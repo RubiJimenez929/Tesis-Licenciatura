@@ -1,0 +1,59 @@
+\babel@toc {spanish}{}\relax 
+\contentsline {chapter}{Resumen}{8}{Doc-Start}%
+\contentsline {chapter}{Introduction}{9}{Doc-Start}%
+\contentsline {part}{\numberline {I}Preliminares}{10}{part.1}%
+\contentsline {chapter}{\numberline {1}Fundamentos Matemáticos}{11}{chapter.1}%
+\contentsline {section}{\numberline {1.1}Inteligencia Artificial (IA)}{11}{section.1.1}%
+\contentsline {subsection}{\numberline {1.1.1}Aprendizaje Automático}{11}{subsection.1.1.1}%
+\contentsline {subsubsection}{\numberline {1.1.1.1}Q-Learning}{14}{subsubsection.1.1.1.1}%
+\contentsline {chapter}{\numberline {2}Fundamentos del Sistema Hidroeléctrico}{16}{chapter.2}%
+\contentsline {section}{\numberline {2.1}Configuración Hidrológica y Operativa de la Cuenca del Río Grijalva}{16}{section.2.1}%
+\contentsline {section}{\numberline {2.2}El Problema de Optimización Operativa Multiobjetivo}{17}{section.2.2}%
+\contentsline {part}{\numberline {II}Modelo Matemático}{19}{part.2}%
+\contentsline {chapter}{\numberline {3}Modelo Matemático de Programación Dinámica Estocástica para Optimizar la Operación de un Sistema Hidroeléctrico}{20}{chapter.3}%
+\contentsline {section}{\numberline {3.1}Tratamiento del Horizonte Temporal: de lo Teórico a lo Computacional}{21}{section.3.1}%
+\contentsline {section}{\numberline {3.2}Formulación Matemática del Proceso de Decisión de Markov}{23}{section.3.2}%
+\contentsline {subsection}{\numberline {3.2.1}Estructura Temporal: quincena y etapas hidrológicas}{23}{subsection.3.2.1}%
+\contentsline {subsection}{\numberline {3.2.2}Espacio de Estados y operador de discretización \(\mathcal {S}\)}{25}{subsection.3.2.2}%
+\contentsline {subsection}{\numberline {3.2.3}Espacio de Acciones}{26}{subsection.3.2.3}%
+\contentsline {section}{\numberline {3.3}Proceso Estocástico de Afluencias y Distribución Clásica}{27}{section.3.3}%
+\contentsline {subsection}{\numberline {3.3.1}Registro hidroclimático histórico y agregación temporal}{27}{subsection.3.3.1}%
+\contentsline {subsection}{\numberline {3.3.2}Discretización y espacio muestral de pares conjuntos}{28}{subsection.3.3.2}%
+\contentsline {section}{\numberline {3.4}Ecuaciones de Balance Físico y Transición en Cascada}{31}{section.3.4}%
+\contentsline {subsection}{\numberline {3.4.1}Construcción del Núcleo de Transición de Estados Markoviano}{33}{subsection.3.4.1}%
+\contentsline {section}{\numberline {3.5}Función de Recompensa y Sistema de Penalizaciones Exteriores}{34}{section.3.5}%
+\contentsline {subsection}{\numberline {3.5.1}Modelo Hidráulico-Energético Relativo y Concavidad}{34}{subsection.3.5.1}%
+\contentsline {subsection}{\numberline {3.5.2}Restricciones de Curva Guía (POL 7)}{36}{subsection.3.5.2}%
+\contentsline {subsection}{\numberline {3.5.3}Penalizaciones exteriores}{37}{subsection.3.5.3}%
+\contentsline {subsection}{\numberline {3.5.4}Operador de Esperanza del Beneficio Inmediato (Cálculo de las Funciones Phi)}{38}{subsection.3.5.4}%
+\contentsline {section}{\numberline {3.6}Ecuación de Optimalidad de Bellman e Inducción hacia Atrás}{39}{section.3.6}%
+\contentsline {subsection}{\numberline {3.6.1}Reglas de decisión y operador de Bellman}{39}{subsection.3.6.1}%
+\contentsline {subsection}{\numberline {3.6.2}Algoritmo de inducción hacia atrás cíclico}{40}{subsection.3.6.2}%
+\contentsline {section}{\numberline {3.7}Convergencia y Semi-norma Span de Puterman}{41}{section.3.7}%
+\contentsline {subsection}{\numberline {3.7.1}Ensamblaje de la Regla de Decisión Óptima: Matriz MEEVS}{41}{subsection.3.7.1}%
+\contentsline {section}{\numberline {3.8}Simulación Cronológica en Lazo Cerrado y Validación Estadística}{44}{section.3.8}%
+\contentsline {subsection}{\numberline {3.8.1}Algoritmo de Desagregación Temporal y Simulación Forward}{44}{subsection.3.8.1}%
+\contentsline {subsection}{\numberline {3.8.2}Modelación Hidráulica Continua y Cálculo de Energía en Gigavatios-Hora}{45}{subsection.3.8.2}%
+\contentsline {subsection}{\numberline {3.8.3}Resultados Numéricos, Validación Histórica y Discusión Comparativa}{46}{subsection.3.8.3}%
+\contentsline {section}{\numberline {3.9}Conclusiones Metodológicas y Analíticas del Capítulo}{49}{section.3.9}%
+\contentsline {chapter}{\numberline {4}Modelo Matemático Fitted Q-Iteration para Optimizar la Operación de un Sistema Hidroeléctrico.}{51}{chapter.4}%
+\contentsline {section}{\numberline {4.1}Formulación como Proceso de Decisión de Markov (MDP)}{51}{section.4.1}%
+\contentsline {subsection}{\numberline {4.1.1}Estructura Temporal \((T)\)}{52}{subsection.4.1.1}%
+\contentsline {subsection}{\numberline {4.1.2}Espacio de estados \((\mathcal {S})\)}{52}{subsection.4.1.2}%
+\contentsline {subsection}{\numberline {4.1.3}Espacio de acciones \((\mathcal {A})\)}{54}{subsection.4.1.3}%
+\contentsline {subsection}{\numberline {4.1.4}Dinámica de transición \((\mathbb {P})\)}{55}{subsection.4.1.4}%
+\contentsline {subsection}{\numberline {4.1.5}Función de recompensa \((\mathcal {R})\)}{57}{subsection.4.1.5}%
+\contentsline {subsubsection}{\numberline {4.1.5.1}Modelo hidráulico-energético linealizado}{57}{subsubsection.4.1.5.1}%
+\contentsline {subsubsection}{\numberline {4.1.5.2}Estructura de penalizaciones}{58}{subsubsection.4.1.5.2}%
+\contentsline {section}{\numberline {4.2}Ecuación de optimalidad de Bellman}{59}{section.4.2}%
+\contentsline {section}{\numberline {4.3}Aproximación numérica mediante Fitted Q-Iteration (FQI)}{60}{section.4.3}%
+\contentsline {subsection}{\numberline {4.3.1}Conjunto de aprendizaje ``parcialmente libre de modelo''}{61}{subsection.4.3.1}%
+\contentsline {subsection}{\numberline {4.3.2}Iteración de Bellman empírica}{61}{subsection.4.3.2}%
+\contentsline {subsection}{\numberline {4.3.3}Aproximación del operador de maximización sobre estados continuos}{62}{subsection.4.3.3}%
+\contentsline {subsection}{\numberline {4.3.4}Aproximación funcional por regresión no paramétrica (ExtraTrees)}{63}{subsection.4.3.4}%
+\contentsline {subsection}{\numberline {4.3.5}Criterio de paro basado en desempeño simulado}{64}{subsection.4.3.5}%
+\contentsline {section}{\numberline {4.4}Política óptima y simulación operativa}{66}{section.4.4}%
+\contentsline {subsection}{\numberline {4.4.1}Métricas de desempeño y validación estadística}{67}{subsection.4.4.1}%
+\contentsline {section}{\numberline {4.5}Conclusiones del capítulo}{69}{section.4.5}%
+\contentsline {chapter}{Referencias}{72}{chapter.6}%
+\providecommand \tocbasic@end@toc@file {}\tocbasic@end@toc@file 

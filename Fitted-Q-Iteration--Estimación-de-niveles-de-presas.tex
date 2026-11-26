@@ -243,7 +243,7 @@
 \title{Fitted Q-Iteration: Estimación de niveles de presas}
 \author{Erika Rubí Jiménez Guzmán \and Asesor: Dr.~Yofre Hernán García
 Gómez}
-\date{2026-11-13}
+\date{2026-11-26}
 \begin{document}
 \begin{titlepage}
 \hspace{-1.7cm} %Este comando es para mandar a la izquierda ;)
@@ -618,13 +618,121 @@ consideraciones metodológicas que permitieron consolidar el modelo y
 discutiendo los resultados obtenidos de la simulación histórica
 quincenal.
 
-\section{Datos históricos}\label{sec-datos-historicos}
+\section{Tratamiento del Horizonte Temporal: de lo Teórico a lo
+Computacional}\label{sec-horizonte-intro}
 
-Sea \(T = 50\) los años históricos disponibles (periodo \(1959–2008\)),
-indexados por \(t \in \{0, \dots, T - 1\}\). Cada uno de ellos
-subdivididos en \(24\) quincenas \(q\), con \(q \in \{0, \dots, 23\}\)
-(correspondientes a las columnas de los datos históricos depurados
-proporcionados por Díaz (\citeproc{ref-Alegria2010}{2010})).
+Uno de los aspectos de mayor rigor conceptual en la formulación del MDP
+del sistema Grijalva es la definición del horizonte temporal de
+optimización. Esta distinción es de carácter fundamental y no meramente
+técnica.
+
+Desde la perspectiva teórica, el horizonte del problema es
+\textbf{infinito}, el sistema hidroeléctrico opera de forma continua año
+tras año, indefinidamente, sin una fecha de terminación prefijada.
+Matemáticamente, el conjunto de épocas de decisión es no acotado,
+\(T = \{1, 2, 3, \ldots\}\), y el objetivo consiste en maximizar el
+beneficio promedio anual \emph{a largo plazo} (criterio de \emph{average
+reward}). En la teoría de MDP desarrollada por Puterman
+(\citeproc{ref-puterman1994markov}{1994}), este tipo de problema posee
+solución en términos de una política periódica estacionaria \(\pi^*\)
+que se repite idénticamente cada año hidrológico.
+
+Desde la perspectiva computacional, siguiendo la metodología
+desarrollada en la tesis de referencia del Instituto de Ingeniería de la
+UNAM (Díaz (\citeproc{ref-Alegria2010}{2010})) el problema se resuelve
+como un problema de horizonte finito aproximado de \(N = 50\) años,
+equivalente a la vida útil de las obras hidráulicas. Se impone la
+condición terminal nula \(V^*(s) = 0\) para todo estado \(s \in S\) al
+final del año \(N\), que representa que no se anticipa beneficio
+económico alguno más allá del horizonte de planificación.
+
+La justificación matemática de esta aproximación es la siguiente,
+conforme el algoritmo de inducción hacia atrás retrocede desde el año
+\(N\) hacia el año 1, los ciclos de cálculo anuales sucesivos hacen que
+el efecto de la condición terminal nula se atenúe exponencialmente.
+Transcurridos un número suficiente de ciclos (en la práctica, entre 4 y
+6 en el presente modelo), la solución computacional converge a la misma
+política estacionaria invariante que se obtendría en el problema teórico
+de horizonte infinito. Este resultado es consecuencia del Teorema de
+Contracción del Operador de Bellman para MDPs no descontados, discutido
+formalmente en la Sección~\ref{sec-convergencia}.
+
+La siguiente figura ilustra conceptualmente esta dualidad:
+
+\begin{itemize}
+\tightlist
+\item
+  En el horizonte teórico (arriba), la operación se extiende
+  indefinidamente con la misma política \(\pi^*\) en cada ciclo anual.
+\item
+  En el horizonte computacional (abajo), el algoritmo retrocede desde
+  \(t = N\) hacia \(t = 1\), y la política óptima converge antes de
+  llegar al año 1.
+\end{itemize}
+
+\begin{center}
+\begin{figure}
+\centering
+\begin{tikzpicture}[
+  node distance=0.6cm and 1.2cm,
+  box/.style={rectangle, draw, rounded corners=3pt, minimum width=1.1cm, minimum height=0.8cm, font=\small},
+  arrow/.style={-{Stealth[length=6pt]}, thick}
+]
+% ---- Infinite horizon (top row) ----
+\node[box, fill=blue!15] (Y1) {$\pi^*$};
+\node[box, fill=blue!15, right=of Y1] (Y2) {$\pi^*$};
+\node[box, fill=blue!15, right=of Y2] (Y3) {$\pi^*$};
+\node[right=0.3cm of Y3, font=\small] (dots1) {$\cdots$};
+\node[right=0.3cm of dots1, font=\small] (inf) {$\infty$};
+
+\draw[arrow] (Y1) -- (Y2);
+\draw[arrow] (Y2) -- (Y3);
+\draw[arrow] (Y3) -- (dots1.west);
+
+\node[left=0.5cm of Y1, font=\small\bfseries] {Teórico:};
+\node[above=0.1cm of Y1, font=\scriptsize] {Año 1};
+\node[above=0.1cm of Y2, font=\scriptsize] {Año 2};
+\node[above=0.1cm of Y3, font=\scriptsize] {Año 3};
+
+% ---- Finite horizon (bottom row, backward) ----
+\node[box, fill=gray!20, below=1.4cm of inf] (N50) {$B^*=0$};
+\node[box, fill=orange!20, left=of N50] (N47) {$c=1$};
+\node[box, fill=yellow!30, left=of N47] (N46) {$c=2$};
+\node[box, fill=green!25, left=of N46] (N45) {$c=3$};
+\node[box, fill=green!40, left=of N45] (N44) {$c=4\,\checkmark$};
+\node[left=0.3cm of N44, font=\small] (dots2) {$\cdots$};
+
+\draw[arrow] (N50) -- (N47) node[midway, above, font=\scriptsize]{};
+\draw[arrow] (N47) -- (N46);
+\draw[arrow] (N46) -- (N45);
+\draw[arrow] (N45) -- (N44);
+\draw[arrow] (N44) -- (dots2.east);
+
+\node[left=0.4cm of dots2, font=\small\bfseries] {Práctico:};
+\node[above=0.1cm of N50, font=\scriptsize] {$t=N$};
+\node[above=0.1cm of N47, font=\scriptsize] {Ciclo 1};
+\node[above=0.1cm of N46, font=\scriptsize] {Ciclo 2};
+\node[above=0.1cm of N45, font=\scriptsize] {Ciclo 3};
+\node[above=0.1cm of N44, font=\scriptsize] {Ciclo 4};
+\node[below=0.1cm of N44, color=gray, font=\scriptsize] {converge a $\pi^*$};
+
+% convergence arrow
+\draw[dashed, -{Stealth[length=5pt]}, gray] (N44.south) .. controls +(down:0.5) and +(down:0.5) .. (Y1.south);
+\end{tikzpicture}
+\label{horizonte}
+\caption{De lo teórico a lo computacional.}
+\end{figure}
+\end{center}
+
+\section{Datos Históricos y Estructura del Sistema
+Hidroeléctrico}\label{datos-histuxf3ricos-y-estructura-del-sistema-hidroeluxe9ctrico}
+
+Sea \(T = 50\) los años históricos disponibles (periodo
+\(1959 – 2008\)), indexados por \(t \in \{0, \dots, T - 1\}\). Cada uno
+de ellos subdivididos en \(24\) quincenas \(q\), con
+\(q \in \{0, \dots, 23\}\) (correspondientes a las columnas de los datos
+históricos depurados proporcionados por Díaz
+(\citeproc{ref-Alegria2010}{2010})).
 
 El sistema físico analizado está compuesto por dos presas principales
 dispuestas en cascada:
@@ -723,29 +831,58 @@ componentes se describen a continuación.
 \end{figure}
 \end{center}
 
-\subsection{Estructura Temporal: quincena y etapas
-hidrológicas}\label{estructura-temporal-quincena-y-etapas-hidroluxf3gicas}
+\subsection{Épocas de Decisión y Estructura Periódica
+Estacional}\label{uxe9pocas-de-decisiuxf3n-y-estructura-periuxf3dica-estacional}
 
-Sea \(T = 50\) el horizonte temporal de operación subdividido en
+De acuerdo a Puterman (\citeproc{ref-puterman1994markov}{1994}), las
+épocas de decisión son los instantes discretos en que el sistema es
+evaluado y se selecciona una acción de control. En el problema
+hidroeléctrico, una época de decisión corresponde a la evaluación del
+estado de los embalses al inicio de cada etapa hidrológica (segmentación
+temporal del año).
+
+El ciclo anual de operación del río Grijalva comprende 24 quincenas.
+Dado que el régimen hidrológico de la cuenca es marcadamente no
+estacionario (alterna entre estiaje prolongado y temporadas de lluvias
+intensas con ciclones tropicales), las 24 quincenas se agrupan en
+\(M = 6\) etapas hidrológicas homogéneas. Esta agrupación, fundamentada
+en el análisis hidrometeorológico de Díaz
+(\citeproc{ref-Alegria2010}{2010}), reduce la dispersión muestral de los
+escurrimientos sin perder la resolución estacional crítica para el
+control de avenidas.
+
+Sea \(N = 50\) el horizonte temporal de operación subdividido en
 quincenas operativas \(q\) para cada año hidrológico. La fuerte
 estacionalidad climática de la cuenca del sureste mexicano,
 caracterizada por un periodo de estiaje prolongado (enero a mayo)
 seguido por temporadas de lluvias intensas y actividad ciclónica (junio
 a diciembre), induce una estructura temporal periódica dentro del ciclo
-anual (Díaz (\citeproc{ref-Alegria2010}{2010})).
+anual.
 
 Para modelar esta periodicidad reduciendo la dimensionalidad
 computacional sin perder resolución hidrológica, las 24 quincenas se
-agrupan en \(M = 6\) etapas hidrológicas (segmentación temporal del año
-indexadas por \(m \in \{0,1,2,3,4,5\}\)), mediante la siguiente función
-de agregación \(\mu : \{0, \dots, 23\} \to \{0, \dots, 5\}\) definida
-por:
+agrupan en \(M = 6\) etapas hidrológicas (indexadas por
+\(m \in \{0,1,2,3,4,5\}\)), mediante la siguiente función de agregación
+\(\mu : \{0, \dots, 23\} \to \{0, \dots, 5\}\) definida por:
 
 \begin{equation}\protect\phantomsection\label{eq-etapas}{\mu(q) = \begin{cases} 0, & 0 \leq q < 10, \quad {\scriptscriptstyle (\text{Ene-May, } N_{q,0} = 10 \text{ quincenas})} \\ 1, & 10 \leq q < 14, \quad {\scriptscriptstyle (\text{Jun-Jul, } N_{q,1} = 4 \text{ quincenas})} \\ 2, & 14 \leq q < 16, \quad {\scriptscriptstyle (\text{Ago, } N_{q,2} = 2 \text{ quincenas})} \\ 3, & 16 \leq q < 18, \quad {\scriptscriptstyle (\text{Sep, } N_{q,3} = 2 \text{ quincenas})} \\ 4, & 18 \leq q < 20, \quad {\scriptscriptstyle (\text{Oct, } N_{q,4} = 2 \text{ quincenas})} \\ 5, & 20 \leq q \leq 23, \quad {\scriptscriptstyle (\text{Nov--Dic, } N_{q,5} = 4 \text{ quincenas})} \end{cases}}\end{equation}
 
 así, la variable \(m = \mu(q)\) representará la etapa hidrológica
 correspondiente a la quincena \(q\) y \(N_{q,m}\) denota el número de
 quincenas contenidas en la etapa \(m\).
+
+La indexación temporal global asigna a cada par \((c, m)\), donde
+\(c \in \{1, \ldots, N\}\) es el ciclo anual y
+\(m \in \{1, \ldots, M\}\) es la etapa dentro del año, una época de
+decisión única mediante:
+
+\[
+t = (c - 1) \cdot M + m \quad \in T = \{1, 2, \ldots, N \cdot M\}
+\]
+
+Para el horizonte computacional de \(N = 50\) años y \(M = 6\) etapas,
+el conjunto de épocas comprende \(|T| = 300\) instantes de decisión. En
+el límite teórico de horizonte infinito, \(T = \{1, 2, 3, \ldots\}\).
 
 \subsection{\texorpdfstring{Espacio de Estados y operador de
 discretización
@@ -770,7 +907,8 @@ la presa \(i \in \{1, 2\}\), se define el operador de cuantización
 (transforma un estado continuo \(V_i\) en su estado discreto
 correspondiente) \(\mathcal{D} : \mathbb{R}^+ \to \{0, \dots, N_i\}\)
 dado por:
-\[s_i = \mathcal{D}(V_{i}) := \min\left(\max\left(\left\lfloor \frac{V_{i}}{\Delta} + \frac{1}{2} \right\rfloor, 0\right), N_i\right) \label{eq:operador-discretizacion}\]
+\begin{equation}\protect\phantomsection\label{eq-operador-discretizacion}{s_i = \mathcal{D}(V_{i}) := \min\left(\max\left(\left\lfloor \frac{V_{i}}{\Delta} + \frac{1}{2} \right\rfloor, 0\right), N_i\right)}\end{equation}
+
 donde \(\lfloor \cdot \rfloor\) es la función piso y \(s_i\) denota el
 estado discreto de almacenamiento de la presa \(i\), adoptando la
 nomenclatura clásica de Puterman
@@ -793,10 +931,14 @@ total de \(476 \times 6 = 2,856\) estados espacio-temporales acoplados.
 Una acción en el sistema representa la decisión simultánea de extracción
 turbinada en ambos embalses durante la etapa estacional \(m\). Siguiendo
 la nomenclatura de Díaz (\citeproc{ref-Alegria2010}{2010}) y adaptada al
-marco de Puterman (\citeproc{ref-puterman1994markov}{1994}), la acción
-se expresa mediante la tupla: \[a = (k_1, k_2) \in \mathcal{A}\] donde
-\(k_1\) y \(k_2\) cuantifican el número de unidades volumétricas
-discretas de agua turbinadas en La Angostura y Malpaso, respectivamente.
+marco de Puterman (\citeproc{ref-puterman1994markov}{1994}), el espacio
+de acciones \(A_s\) contiene todas las decisiones admisibles en el
+estado \(s\). En el modelo hidroeléctrico, el espacio de acciones es
+uniforme (independiente del estado), \(A_s \equiv A\), y se define como
+el conjunto de pares discretos de extracción:
+\[a = (k_1, k_2) \in \mathcal{A}\] donde \(k_1\) y \(k_2\) cuantifican
+el número de unidades volumétricas discretas de agua turbinadas en La
+Angostura y Malpaso, respectivamente.
 
 El espacio de acciones admisibles está acotado por las capacidades
 máximas de turbinado de las obras de toma y cuarto de máquinas
@@ -815,6 +957,12 @@ instalada ni los límites de flujo seguro aguas abajo, asegurando la
 factibilidad física de cada trayectoria evaluada en el espacio de
 decisiones.
 
+La desagregación temporal de la extracción por etapa a escala quincenal
+se obtiene dividiendo uniformemente entre el número de quincenas
+\(N_{q,m}\) que componen la etapa, de modo que la extracción programada
+en la quincena \(q\) de la etapa \(m\) es:
+\begin{equation}\protect\phantomsection\label{eq-desagregacion-quincenal}{\frac{a_i \cdot \Delta V}{N_{q,m}} \quad \forall\, i \in \{1, 2\}}\end{equation}
+
 \section{Proceso Estocástico de Afluencias y Distribución
 Clásica}\label{sec-afluencias}
 
@@ -825,14 +973,14 @@ El disturbio estocástico del sistema hidrológico proviene de las
 afluencias naturales por cuenca propia que ingresan a los embalses en
 cada etapa. Sea \(W_{i,t,q}\) el volumen histórico registrado en la
 presa \(i\) durante la quincena \(q\) del año
-\(t \in \{0, \dots, T-1\}\), lo cual produce dos matrices de dimensión
+\(t \in \{0, \dots, N-1\}\), lo cual produce dos matrices de dimensión
 \(50 \times 24\) (una por presa) que constituyen la base de datos
 empírica del modelo.
 
 Dado que la política de optimización opera a nivel de etapa estacional
 (y no de quincena individual), el primer paso es agregar la afluencia
 quincenal a la escala de etapa. Para la etapa estacional \(m\), el
-volumen acumulado de aportación en el año \(t\) es:
+volumen acumulado de aportación en el año histórico \(t\) es:
 \begin{equation}\protect\phantomsection\label{eq-afluencias-etapa}{W_{i,t,m} = \sum_{q : \mu(q) = m} W_{i,t,q}, \quad i \in \{1, 2\}}\end{equation}
 
 El resultado es, para cada etapa \(m\), un par de vectores de longitud
@@ -872,10 +1020,10 @@ afluencia discreta conjunta de la etapa \(m\) es el par ordenado: \[
 \xi_{t,m} = \bigl(x_{1,t,m},\; x_{2,t,m}\bigr) \in \mathbb{Z}_{\ge 0}^2
 \] La colección de todos los pares observados a lo largo del registro
 histórico forma la \textbf{muestra empírica bivariada}: \[
-\bigl\{\xi_{0,m},\; \xi_{1,m},\; \ldots,\; \xi_{T-1,m}\bigr\}
+\bigl\{\xi_{0,m},\; \xi_{1,m},\; \ldots,\; \xi_{N-1,m}\bigr\}
 \]
 
-Dentro de esta muestra de \(T = 50\) realizaciones pueden existir pares
+Dentro de esta muestra de \(N = 50\) realizaciones pueden existir pares
 repetidos. Identificando los valores distintos se obtiene el
 \textbf{espacio muestral de pares únicos} de la etapa \(m\): \[
 \Omega_m = \bigl\{(x_1, x_2) \in \mathbb{Z}_{\ge 0}^2 \;\big|\; \exists\, t : \xi_{t,m} = (x_1, x_2)\bigr\}
@@ -894,7 +1042,7 @@ exactamente el par \((x_1, x_2)\) es el ``número de casos favorables'',
 la probabilidad clásica empírica del par \((x_1, x_2) \in \Omega_m\) en
 la etapa \(m\) es:
 \begin{equation}\protect\phantomsection\label{eq-probabilidad-clasica}{
-P_m(x_1, x_2) = \frac{n_m(x_1, x_2)}{T}
+P_m(x_1, x_2) = \frac{n_m(x_1, x_2)}{N}
 }\end{equation}
 
 donde:
@@ -902,10 +1050,10 @@ donde:
 \begin{itemize}
 \tightlist
 \item
-  \(T = 50\) es el número total de años de registro (casos posibles,
+  \(N = 50\) es el número total de años de registro (casos posibles,
   igualmente ponderados),
 \item
-  \(n_m(x_1, x_2) = \bigl\{t \in \{0,\ldots,T-1\} : x_{1,t,m} = x_1 \text{ y } x_{2,t,m} = x_2\bigr\}\)
+  \(n_m(x_1, x_2) = \bigl\{t \in \{0,\ldots,N-1\} : x_{1,t,m} = x_1 \text{ y } x_{2,t,m} = x_2\bigr\}\)
   es la frecuencia absoluta (casos favorables) del par en la etapa
   \(m\). Esta definición es operacionalmente equivalente a la frecuencia
   relativa empírica, pero su interpretación es estrictamente laplaciana:
@@ -917,12 +1065,12 @@ La coherencia probabilística de la distribución estimada se verifica
 comprobando que la suma de todas las probabilidades asignadas a los
 pares únicos de cada etapa es exactamente la unidad: \[
 \sum_{(x_1, x_2) \in \Omega_m} P_m(x_1, x_2)
-= \sum_{(x_1, x_2) \in \Omega_m} \frac{n_m(x_1, x_2)}{T}
-= \frac{1}{T} \sum_{(x_1, x_2) \in \Omega_m} n_m(x_1, x_2)
-= \frac{T}{T} = 1
+= \sum_{(x_1, x_2) \in \Omega_m} \frac{n_m(x_1, x_2)}{N}
+= \frac{1}{N} \sum_{(x_1, x_2) \in \Omega_m} n_m(x_1, x_2)
+= \frac{N}{N} = 1
 \quad \forall\, m
 \] La última igualdad se cumple porque las frecuencias absolutas de
-todos los pares únicos de la etapa \(m\) suman exactamente \(T\) (cada
+todos los pares únicos de la etapa \(m\) suman exactamente \(N\) (cada
 año contribuye a exactamente un par de la etapa). Este resultado se
 verifica numéricamente para las seis etapas antes de iniciar el
 algoritmo de optimización, garantizando que la distribución satisface
@@ -974,7 +1122,7 @@ Régimen hidrológico
 2 & Ago & 2 & 13 & Lluvias plenas \\
 3 & Sep & 2 & 21 & Pico de avenidas \\
 4 & Oct & 2 & 26 & Recesión de avenidas (alta variabilidad) \\
-5 & Nov--Dic & 4 & 21 & Transición a estiaje \\
+5 & Nov--Dic & 4 & 21 & Alta (Frente fríos) \\
 \end{longtable}
 
 La etapa 0 presenta la menor diversidad de pares (\(S_0 = 8\)),
@@ -983,7 +1131,7 @@ varianza del estiaje prolongado. Las etapas de mayor actividad
 convectiva y ciclónica (3 y 4) alcanzan los valores más altos de \(S_m\)
 (21 y 26), lo que refleja la alta irregularidad interanual de los
 escurrimientos durante los meses de máximas avenidas. La cardinalidad
-máxima posible es \(T = 50\) pares únicos (un par distinto por año); en
+máxima posible es \(N = 50\) pares únicos (un par distinto por año); en
 ninguna etapa se alcanza este límite, lo que indica la presencia de
 realizaciones repetidas que concentran la masa de probabilidad en los
 escenarios hidrológicos más frecuentes.
@@ -1061,12 +1209,12 @@ p_m(s' \mid s, a) = \sum_{(x_1, x_2) \in \Omega_m} P_m(x_1, x_2) \cdot \mathbf{1
 }\end{equation}
 
 donde \(\mathbf{1}[\cdot]\) es la función indicadora. Este núcleo de
-transición satisface la \textbf{propiedad de Markov}: dada la acción
+transición satisface la \textbf{propiedad de Markov}, dada la acción
 \(a\) y el estado actual \(s\), la distribución de probabilidad del
 estado sucesor \(s'\) es independiente de todos los estados y acciones
 anteriores a \(s\). Esta propiedad es fundamental para la validez del
 principio de optimalidad de Bellman, que se desarrolla en la
-Sección~\ref{sec-bellman} (Puterman
+\textbf{?@sec-bellman} (Puterman
 (\citeproc{ref-puterman1994markov}{1994})).
 
 Por construcción, para cada par \((s, a)\) y cada etapa \(m\), este
@@ -1083,8 +1231,21 @@ la etapa estacional \(m\), el proceso satisface rigurosamente la
 que representan el estado y la acción en la época \(t\),
 respectivamente.
 
-\section{Función de Recompensa y Sistema de Penalizaciones
-Exteriores}\label{sec-recompensa}
+\section{\texorpdfstring{Función de Recompensa y Sistema de
+Penalizaciones Exteriores
+\(\mathcal{R}\)}{Función de Recompensa y Sistema de Penalizaciones Exteriores \textbackslash mathcal\{R\}}}\label{sec-recompensa}
+
+Conforme a Puterman (\citeproc{ref-puterman1994markov}{1994}), cuando la
+recompensa depende del estado al que transita el sistema, se define
+\(r_t(s, a, s')\) como el beneficio recibido cuando se parte del estado
+\(s\), se aplica la acción \(a\) y se llega al estado \(s'\). Su valor
+esperado es:
+
+\begin{equation}\protect\phantomsection\label{eq-recompensa-puterman}{r_t(s, a) = \sum_{s' \in S} r_t(s, a, s')\, p_t(s' \mid s, a)}\end{equation}
+
+En el contexto hidroeléctrico, la recompensa inmediata integra tres
+componentes: la generación de energía eléctrica y dos estructuras de
+penalización por violaciones físicas y normativas.
 
 \subsection{Modelo Hidráulico-Energético Relativo y
 Concavidad}\label{modelo-hidruxe1ulico-energuxe9tico-relativo-y-concavidad}
@@ -1239,8 +1400,7 @@ convierte a estas penalizaciones en barreras casi-exactas que fuerzan a
 la política óptima a permanecer dentro del dominio físicamente
 admisible.
 
-\subsection{Operador de Esperanza del Beneficio Inmediato (Cálculo de
-las Funciones Phi)}\label{sec-beneficio-esperado}
+\subsection{Recompensa Esperada}\label{sec-recompensa-esperada}
 
 Conforme a la Ecuación (2.1.1) de Puterman
 (\citeproc{ref-puterman1994markov}{1994}) (Capítulo 2, Sección 2.1.3),
@@ -1260,21 +1420,120 @@ se incurre una sola vez, y las iteraciones del algoritmo de Bellman se
 reducen a operaciones de comparación sobre la función de valor, con
 acceso constante a la tabla precalculada de beneficios esperados.
 
-\section{Ecuación de Optimalidad de Bellman e Inducción hacia
-Atrás}\label{sec-bellman}
+\section{\texorpdfstring{Factor de Descuento \(\lambda\) y Criterio de
+Optimalidad}{Factor de Descuento \textbackslash lambda y Criterio de Optimalidad}}\label{factor-de-descuento-lambda-y-criterio-de-optimalidad}
 
-\subsection{Reglas de decisión y operador de
-Bellman}\label{reglas-de-decisiuxf3n-y-operador-de-bellman}
+En la teoría general de MDPs de horizonte infinito,
+(\citeproc{ref-puterman1994}{\textbf{puterman1994?}}) (Cap. 5--8)
+distingue varios criterios de optimalidad según el rol del factor de
+descuento \(\lambda \in [0, 1]\):
 
-Una \textbf{regla de decisión determinista markoviana} para la etapa
-\(m\) es una función \(\pi_m: S \to A\) que prescribe una acción de
-extracción \(a = \pi_m(s)\) para cada estado \(s \in S\). Una política
-determinista estacionaria por etapas se define como la secuencia
-\(\pi = \{\pi_0, \ldots, \pi_5\}\), que consiste en la aplicación
-sucesiva de las reglas de decisión \(\pi_m\). El objetivo del agente de
-optimización es encontrar la política óptima
-\(\pi^* = \{\pi_0^*, \ldots, \pi_5^*\}\) que maximiza el beneficio total
-acumulado a lo largo del horizonte de planificación.
+Criterio de recompensa total descontada (\(\lambda \in (0, 1)\)): El
+objetivo es maximizar
+\(\sum_{t=1}^{\infty} \lambda^{t-1} r_t(s_t, a_t)\). El factor
+\(\lambda < 1\) garantiza la convergencia de la serie y la contracción
+del operador de Bellman.
+
+Criterio de recompensa promedio (\(\lambda = 1\), average reward): El
+objetivo es maximizar
+\(\lim_{T \to \infty} \frac{1}{T} \sum_{t=1}^{T} r_t(s_t, a_t)\).
+
+En el modelo computacional del presente trabajo, no se aplica
+explícitamente un factor de descuento (\(\lambda = 1\)). En su lugar, el
+horizonte finito de \(N = 50\) años con condición terminal nula actúa
+como un mecanismo implícito de amortiguamiento: el peso efectivo de la
+recompensa en el año \(c\) es el de \(N - c\) iteraciones hacia atrás,
+que decrece conforme \(c \to N\). Esto es equivalente, en el límite de
+la convergencia de la política, al criterio de recompensa promedio del
+problema de horizonte infinito.
+
+La consecuencia práctica de trabajar con \(\lambda = 1\) es que la
+función de valor \(V^*(s)\) no converge a un valor finito en el
+horizonte infinito ---crecer sin cota a razón de \(g^*\) por ciclo---,
+lo que exige el uso de la semi-norma Span como criterio de convergencia
+en lugar de la norma del supremo (véase Sección~\ref{sec-convergencia}).
+
+\section{Reglas de decisión y
+Políticas}\label{reglas-de-decisiuxf3n-y-poluxedticas}
+
+\subsection{Reglas de decisión markovianas
+deterministas}\label{reglas-de-decisiuxf3n-markovianas-deterministas}
+
+Siguiendo la Sección 2.1.4 de Puterman
+(\citeproc{ref-puterman1994markov}{1994}), una \textbf{regla de
+decisión} \(\pi_t\) para la época \(t\) es una función que prescribe un
+procedimiento de selección de acciones para cada estado del sistema en
+dicha época. Puterman distingue cuatro clases de reglas de decisión
+según dos criterios independientes, 1. \textbf{Dependencia de la
+historia:} Las reglas \emph{dependientes de la historia} pueden utilizar
+toda la trayectoria pasada del sistema, representada por
+\(h_t = (s_1, a_1, \ldots, s_{t-1}, a_{t-1}, s_t) \in H_t\), donde
+\(H_t\) satisface la recursión \(H_t = H_{t-1} \times A \times S\); las
+reglas \textbf{markovianas} (\emph{memoryless}) dependen únicamente del
+estado actual \(s_t\), ignorando los estados y acciones previos. 2.
+\textbf{Determinismo:} Las reglas \emph{determinísticas} prescriben una
+única acción \(d_t(s_t) \in A_{s_t}\) con certeza; las reglas
+\emph{aleatorias} (\emph{randomized}) prescriben una distribución de
+probabilidad \(q_{d_t(s_t)}(\cdot) \in \mathcal{P}(A_{s_t})\) sobre el
+conjunto de acciones admisibles, siendo la determinística un caso
+especial con distribución degenerada.
+
+El cruce de ambos criterios produce cuatro clases canónicas con sus
+respectivos conjuntos de reglas de decisión en la época \(t\):
+\textbf{HR} (\emph{history-dependent randomized}, \(\Pi_t^{HR}\)),
+\textbf{HD} (\emph{history-dependent deterministic}, \(\Pi_t^{HD}\)),
+\textbf{MR} (\emph{Markovian randomized}, \(\Pi_t^{MR}\)) y \textbf{MD}
+(\emph{Markovian deterministic}, \(\Pi_t^{MD}\)). La relación de
+inclusión es \(\Pi_t^{MD} \subseteq \Pi_t^{HD} \subseteq \Pi_t^{HR}\) y
+\(\Pi_t^{MD} \subseteq \Pi_t^{MR} \subseteq \Pi_t^{HR}\), siendo
+\(\Pi_t^{HR}\) la clase más general.
+
+En el presente modelo se emplea la clase más restringida: las
+\textbf{reglas de decisión determinísticas markovianas} (\(\Pi^{MD}\)),
+definidas formalmente como aplicaciones:
+\begin{equation}\protect\phantomsection\label{eq-regla-decision}{
+\pi_m : S \to A, \quad \pi_m(s) = a \in A_s \quad \forall\, s \in S
+}\end{equation}
+
+Esta elección está justificada por el Teorema de Suficiencia de Puterman
+{[}Cap. 4, Teorema 4.4.3, p.~95; Cap. 6, Teorema 6.2.10, p.~153{]}, que
+establece que, para MDPs con espacios de estados y acciones finitos y
+bajo los criterios de recompensa total (tanto finita como descontada),
+\textbf{existe siempre una política óptima markoviana determinística}.
+La consideración de reglas históricas o aleatorias no reporta ninguna
+ganancia adicional en términos del valor esperado del beneficio.
+
+\subsection{Políticas Periódicas
+Estacionarias}\label{poluxedticas-periuxf3dicas-estacionarias}
+
+Una política \(\pi\) es una secuencia de reglas de decisión, una por
+cada época de decisión. Para el MDP periódico de periodo \(M = 6\), la
+clase relevante de políticas es la de las políticas periódicas
+estacionarias:
+
+\begin{equation}\protect\phantomsection\label{eq-politica-periodica}{\pi^* = (\pi_0^*, \pi_1^*, \pi_2^*, \pi_3^*, \pi_4^*, \pi_5^*)^\infty}\end{equation}
+
+donde \((\pi_0^*, \ldots, \pi_5^*)^\infty\) denota la repetición cíclica
+indefinida de la misma secuencia de seis reglas de decisión. Esta
+política asigna a cada par (estado \(s\), etapa \(m\)) una acción
+determinista invariante en el tiempo.
+
+\subsection{Representación Computacional: Matrices
+MEEVS}\label{representaciuxf3n-computacional-matrices-meevs}
+
+La política óptima \(\pi^*\) se representa computacionalmente mediante
+seis matrices de estrategia de extracción por volumen y etapa (MEEVS),
+de dimensión \(28 \times 17\) cada una. Para cada etapa \(m\) y estado
+\(s = (s_1, s_2)\), la regla de decisión óptima
+\(\pi_m^*(s) = (k_1^*, k_2^*)\) se codifica en un entero de cuatro
+dígitos AAMM:
+
+\begin{equation}\protect\phantomsection\label{eq-meevs}{\text{MEEVS}_m(s_1, s_2) = 100 \cdot k_1^*(s_1, s_2, m) + k_2^*(s_1, s_2, m)}\end{equation}
+
+Esta codificación permite recuperar las extracciones óptimas para ambas
+presas en tiempo \(O(1)\) mediante:
+
+\begin{equation}\protect\phantomsection\label{eq-decodificacion-meevs}{k_1^* = \left\lfloor \frac{\text{MEEVS}_m(s_1, s_2)}{100} \right\rfloor, \qquad k_2^* = \text{MEEVS}_m(s_1, s_2) \bmod 100.}\end{equation}
 
 Siguiendo la Definición 6.2.1 y la Ecuación (6.2.2) de Puterman
 (\citeproc{ref-puterman1994markov}{1994}), adaptadas al caso sin
@@ -1293,10 +1552,10 @@ reescribe operativamente sobre el espacio muestral de afluencias como:
 }\end{equation}
 
 donde \(\Phi_m(s,a)\) es el beneficio inmediato esperado definido en la
-Sección~\ref{sec-beneficio-esperado} y \(f_m\) es la función de
-transición en cascada de la Sección~\ref{sec-transicion}. El operador
-\(L_m\) es monótono (conserva el orden parcial entre funciones de valor)
-y, para \(\lambda < 1\), es una contracción en norma infinito.
+\textbf{?@sec-beneficio-esperado} y \(f_m\) es la función de transición
+en cascada de la Sección~\ref{sec-transicion}. El operador \(L_m\) es
+monótono (conserva el orden parcial entre funciones de valor) y, para
+\(\lambda < 1\), es una contracción en norma infinito.
 
 La acción que maximiza el término entre llaves en la Ecuación
 (Ecuación~\ref{eq-bellman-operativo}) define la regla de decisión
@@ -1332,7 +1591,7 @@ L = L_1 \circ L_2 \circ L_3 \circ L_4 \circ L_5 \circ L_6 : \mathbb{R}^{|S|} \to
 valor (\emph{Value Iteration}) satisface:
 \begin{equation}\protect\phantomsection\label{eq-iteracion-valor-anual}{
 v^{(c)} = L\bigl(v^{(c-1)}\bigr) = L^c\bigl(v^{(0)}\bigr) \quad \forall\, c = 1, 2, 3, \ldots
-}\end{equation}
+}\end{equation} :::
 
 \section{Convergencia y Semi-norma Span de
 Puterman}\label{sec-convergencia}
