@@ -1,205 +1,184 @@
 ---
 lang: es
-header-includes:
-  - \usepackage{tikz}
-  - \usetikzlibrary{arrows.meta,positioning,shapes.geometric}
 ---
 
 # Modelo Matemático de Fitted Q-Iteration para la Operación Óptima del Sistema de Presas en Cascada La Angostura–Malpaso
 
 ::: {style="text-align: justify"}
-En este capítulo se formula de manera rigurosa el modelo matemático basado en **Fitted Q-Iteration (FQI)** para la estimación y el control óptimo de los niveles de almacenamiento del sistema hidroeléctrico en cascada La Angostura–Malpaso. En concordancia con el propósito comparativo de la tesis, FQI se presenta como una alternativa formal de Aprendizaje por Refuerzo fuera de línea por lotes (*off-line batch-mode Reinforcement Learning*) frente al enfoque clásico de Programación Dinámica Estocástica (PDE) tabular desarrollado en el capítulo precedente.
+En este capítulo se formula el modelo matemático basado en **Fitted Q-Iteration (FQI)** para la estimación y el control óptimo de los niveles de almacenamiento del sistema hidroeléctrico en cascada La Angostura–Malpaso. En concordancia con el propósito comparativo de la tesis, FQI se desarrolla como una alternativa de Aprendizaje por Refuerzo fuera de línea por lotes (*off-line batch-mode Reinforcement Learning*) [@Ernst2005; @Castelletti2010] frente al enfoque clásico de Programación Dinámica Estocástica (PDE) sobre malla discreta formulado en el capítulo precedente [@puterman1994markov; @Alegria2010].
 
-Siguiendo el marco teórico establecido por @Castelletti2010 y @Ernst2005, el capítulo progresa deductivamente en cinco etapas: primero se formalizan las limitaciones estructurales de la PDE tabular y la transición hacia el aprendizaje por lotes; a continuación se plantea el problema de control óptimo descontado en términos de la función de valor estado-acción $Q$ y su extensión no estacionaria periódica, estableciendo el puente notacional exacto con el capítulo previo; posteriormente se define la construcción del conjunto de experiencia $\mathcal{F}$ bajo el paradigma parcialmente libre de modelo y el diseño de la malla gruesa; en cuarto lugar se deducen el algoritmo iterativo de FQI, su fundamento en esperanza condicional por mínimos cuadrados y la aproximación funcional no paramétrica mediante *Extra-Trees*; finalmente, se analizan el criterio de paro en horizonte deslizante, la extracción de la política periódica aproximada y el marco comparativo teórico frente a la PDE.
+El capítulo progresa deductivamente en siete secciones: primero se formalizan las limitaciones estructurales de la PDE discreta y la transición hacia el aprendizaje por lotes; a continuación se vincula FQI con el mismo Proceso de Decisión de Markov (MDP) subyacente del capítulo previo y se plantea su formulación en términos de la función estado-acción $Q$ y su extensión periódica; en tercer lugar se define el conjunto de experiencia $\mathcal{F}$ bajo el paradigma parcialmente libre de modelo y el diseño de la malla gruesa; posteriormente se deducen la iteración de Bellman empírica, su fundamento como esperanza condicional por mínimos cuadrados y el pseudocódigo formal de FQI; en quinto término se formula la aproximación funcional no paramétrica mediante *Extra-Trees* y sus hiperparámetros; después se analizan el criterio de paro en horizonte deslizante, la extracción de la política periódica y el escalamiento computacional; y finalmente se integran las conclusiones metodológicas junto con la comparación cuantitativa de resultados obtenidos por PDE y FQI sobre el registro histórico de validación.
 :::
 
-## Motivación y Transición desde la PDE hacia el Aprendizaje por Refuerzo {#sec-fqi-motivacion}
+## Limitaciones de la PDE y Transición al Aprendizaje por Refuerzo {#sec-fqi-motivacion}
 
-### Limitaciones Estructurales de la PDE Tabular: La Doble Maldición
+### Limitaciones Estructurales de la PDE Discreta: La Doble Maldición
 
 ::: {style="text-align: justify"}
-En el capítulo precedente se formuló la operación coordinada de La Angostura ($i = 1$) y Malpaso ($i = 2$) como un Proceso de Decisión de Markov (MDP) periódico discreto $M = (\mathcal{T}, \mathcal{S}, \mathcal{A}, \mathbb{P}, \mathcal{R})$ (@sec-mdp), resuelto mediante inducción hacia atrás exacta (@sec-resolucion-pde). Para la representación bivariada de dos embalses ($|\mathcal{S}| = 476$ estados y $|\mathcal{A}| = 121$ decisiones conjuntas), el algoritmo tabular convergió en cuatro ciclos anuales (@tbl-convergencia) y mostró desempeño consistente en la simulación histórica de validación (@sec-simulacion-forward, @tbl-resultados). No obstante, la formulación tabular de la PDE descansa sobre hipótesis restrictivas que impiden escalar el modelo hacia configuraciones hidrológicas de mayor complejidad, tales como la incorporación explícita de los almacenamientos intermedios de Chicoasén y Peñitas o el condicionamiento de las descargas sobre información hidrometeorológica exógena.
+En el capítulo anterior se resolvió exactamente el MDP periódico discreto $M = (\mathcal{T}, \mathcal{S}, \mathcal{A}, \mathbb{P}, \mathcal{R})$ (@sec-mdp) mediante inducción hacia atrás (@sec-resolucion-pde), alcanzando convergencia en cuatro ciclos anuales (@tbl-convergencia) y validación consistente sobre el registro histórico (@sec-simulacion-forward, @tbl-resultados) para la configuración bivariada de La Angostura ($i = 1$) y Malpaso ($i = 2$), con $|\mathcal{S}| = 476$ estados y $|\mathcal{A}| = 121$ decisiones conjuntas. No obstante, el esquema de representación explícita en tablas discretas —donde la función de valor se evalúa y almacena celda por celda sobre una malla densa, sin interpolación— impide extender la metodología hacia sistemas hidráulicos de mayor dimensión (por ejemplo, modelando explícitamente los almacenamientos dinámicos de Chicoasén y Peñitas) o condicionar la operación sobre pronósticos hidrometeorológicos exógenos.
 
-Conforme formalizan @Castelletti2010, la PDE clásica adolece de una **doble maldición** (*dual curse*) que restringe su aplicabilidad práctica a sistemas de baja dimensión:
+Conforme formalizan @Castelletti2010, la PDE clásica adolece de una **doble maldición** (*dual curse*) que restringe su aplicabilidad a sistemas de baja dimensión:
 
-**Maldición de la dimensionalidad.** Para evaluar el operador de optimalidad de Bellman (@eq-operador-bellman), los dominios de estado, decisión y perturbación estocástica deben discretizarse en retículas densas y explorarse de forma exhaustiva en cada iteración [@Bellman1957]. Considérese una red hidráulica de $n_s \in \mathbb{N}$ embalses (con $N_{x_s}$ niveles discretos de almacenamiento por vaso) y un vector opcional $I_t \in \mathbb{R}^{n_I}$ de $n_I \in \mathbb{Z}_{\ge 0}$ variables de información hidrometeorológica exógena —como precipitación antecedente, humedad del suelo o caudales previos— discretizadas en $N_I$ niveles cada una, de modo que la dimensión total del vector de estado es $n_x = n_s + n_I$. Si el vector de decisión posee dimensión $n_u \in \mathbb{N}$ (con $N_u$ niveles por central) y el vector de perturbaciones estocásticas posee dimensión $n_\varepsilon \in \mathbb{N}$ (con $N_\varepsilon$ realizaciones discretas por componente), la resolución iterativa de la ecuación de Bellman durante $k \in \mathbb{N}$ ciclos de periodo $T \in \mathbb{N}$ (con $T = 6$ etapas anuales, denotado como $M = 6$ en la @eq-etapas) exige evaluar el operador de esperanza un número de veces dado por [@Castelletti2010, Ec. 15]:
+**Maldición de la dimensionalidad.** Para evaluar el operador de optimalidad de Bellman (@eq-operador-bellman), los dominios de estado, decisión y perturbación deben discretizarse y explorarse exhaustivamente en cada etapa [@Bellman1957]. Considérese una red de $n_s \in \mathbb{N}$ embalses (con $N_{x_s}$ niveles discretos por vaso) acompañada de un vector opcional $I_t \in \mathbb{R}^{n_I}$ de $n_I \in \mathbb{Z}_{\ge 0}$ variables exógenas de información hidrometeorológica —como precipitación antecedente o caudales previos— discretizadas en $N_I$ niveles cada una, conformando un estado de dimensión $n_x = n_s + n_I$. Si la decisión conjunta tiene dimensión $n_u \in \mathbb{N}$ (con $N_u$ niveles por central) y las perturbaciones estocásticas tienen dimensión $n_\varepsilon \in \mathbb{N}$ (con $N_\varepsilon$ realizaciones discretas por componente), resolver iterativamente la ecuación de Bellman durante $k \in \mathbb{N}$ ciclos anuales de periodo $T \in \mathbb{N}$ (con $T = 6$ etapas en el sistema Grijalva, denotado $M = 6$ en la @eq-etapas) exige un número de evaluaciones del operador de esperanza dado por [@Castelletti2010, Ec. 15]:
 
-$$
-\mathcal{N}_{\text{eval}} = k \, T \cdot \left( N_{x_s}^{n_s} \cdot N_{I}^{n_I} \cdot N_{u}^{n_u} \cdot N_{\varepsilon}^{n_\varepsilon} \right),
-$$ {#eq-fqi-complejidad-pde}
+$$\mathcal{N}_{\text{eval}} = k \, T \cdot \left( N_{x_s}^{n_s} \cdot N_{I}^{n_I} \cdot N_{u}^{n_u} \cdot N_{\varepsilon}^{n_\varepsilon} \right),$$
+ {#eq-fqi-complejidad-pde}
 
-donde por convención $N_I^{n_I} = 1$ cuando $n_I = 0$. El crecimiento exponencial de la @eq-fqi-complejidad-pde respecto de $n_s$, $n_I$, $n_u$ y $n_\varepsilon$ vuelve intratable la PDE tabular en cuanto el sistema supera dos o tres embalses o integra predictores climáticos multivariados.
+donde $N_I^{n_I} = 1$ por convención cuando $n_I = 0$. El crecimiento exponencial de la @eq-fqi-complejidad-pde en $n_s$, $n_I$, $n_u$ y $n_\varepsilon$ vuelve intratable la PDE sobre malla discreta al superar dos o tres vasos o incorporar predictores climáticos multivariados.
 
-**Maldición del modelado.** La PDE requiere especificar explícitamente modelos analíticos y probabilísticos para cada componente del sistema con el fin de anticipar el efecto completo de toda decisión admisible [@BertsekasTsitsiklis1996; @Castelletti2010]. En el capítulo anterior, este requisito se manifestó en la necesidad de estimar la distribución empírica de probabilidad de las afluencias $P_m(x_1, x_2)$ (@eq-probabilidad-clasica), construir explícitamente el núcleo markoviano completo $p_m(s' \mid s, a)$ (@eq-nucleo-markoviano) y precalcular el tensor tridimensional de recompensas esperadas $\Phi_m(s, a)$ (@sec-recompensa-esperada). Más aún, cualquier variable exógena $I_t$ solo puede incorporarse a la PDE si se identifica un modelo estocástico dinámico adicional (por ejemplo, autorregresivo periódico) que gobierne su evolución temporal, exacerbando simultáneamente la dimensionalidad del espacio de estados.
+**Maldición del modelado.** La PDE exige identificar modelos analíticos y probabilísticos explícitos para cada componente del sistema con el fin de anticipar el efecto esperado de cada decisión [@BertsekasTsitsiklis1996; @Castelletti2010]. En el capítulo previo, este requisito demandó estimar la distribución empírica conjunta $P_m(x_1, x_2)$ (@eq-probabilidad-clasica), ensamblar el núcleo markoviano completo $p_m(s' \mid s, a)$ (@eq-nucleo-markoviano) y precalcular el tensor de recompensas esperadas $\Phi_m(s, a)$ (@sec-recompensa-esperada). Más aún, toda variable exógena $I_t$ solo puede integrarse en la PDE mediante un modelo estocástico dinámico adicional que gobierne su evolución temporal, exacerbando simultáneamente la dimensión del espacio de estados.
 :::
 
-### Aprendizaje por Refuerzo Fuera de Línea por Lotes como Alternativa para el Control de Embalses
+### Aprendizaje por Refuerzo Fuera de Línea por Lotes como Alternativa Operativa
 
 ::: {style="text-align: justify"}
-Frente a la doble maldición de la PDE, el **Aprendizaje por Refuerzo** (*Reinforcement Learning*, RL) reemplaza la necesidad de un modelo probabilístico cerrado de las transiciones por la estimación directa de la política óptima a partir de muestras de experiencia [@BartoSutton1998; @Bertsekas2019]. En la operación de presas hidroeléctricas, el aprendizaje en línea (*on-line*) mediante ensayo y error sobre la infraestructura real resulta impracticable debido al riesgo inadmisible de inundaciones, desabasto energético o períodos de muestreo de décadas; por ello, el diseño de políticas debe llevarse a cabo **fuera de línea** (*off-line*) sobre registros históricos y simulaciones de balance físico [@Castelletti2001; @Castelletti2010].
+Frente a la doble maldición, el **Aprendizaje por Refuerzo** (*Reinforcement Learning*, RL) reemplaza el requisito de un modelo probabilístico cerrado de transiciones por la estimación directa de la política óptima a partir de muestras de experiencia [@BartoSutton1998; @Bertsekas2019]. En sistemas de presas reales, el aprendizaje en línea (*on-line*) por ensayo y error resulta inviable por los riesgos de inundación, déficit de suministro y escalas temporales de décadas; en consecuencia, el diseño debe realizarse **fuera de línea** (*off-line*) sobre registros hidrológicos acoplados a las ecuaciones de balance físico [@Castelletti2001; @Castelletti2010].
 
-Los esquemas clásicos de RL incremental, como el algoritmo $Q$-learning [@Watkins1992], evitan enumerar todas las decisiones posibles en cada actualización y prescinden del núcleo de transición explícito, pero actualizan la función de valor secuencialmente a lo largo de trayectorias individuales, lo cual ralentiza la propagación de la información de valor, y en su forma tabular siguen atados a una discretización densa del espacio de estados [@Castelletti2010].
+Los esquemas de RL incremental, como $Q$-learning [@Watkins1992], evitan enumerar las transiciones probabilísticas en cada actualización, pero propagan la información de valor secuencialmente trayectoria por trayectoria y, en su variante discreta, permanecen ligados a retículas densas [@Castelletti2010]. En contraste, el **Aprendizaje por Refuerzo fuera de línea por lotes** (*off-line batch-mode RL*) mediante **Fitted Q-Iteration (FQI)** [@Ernst2005; @Castelletti2010] supera ambas limitaciones mediante dos principios complementarios:
 
-En contraste, el paradigma de **Aprendizaje por Refuerzo fuera de línea por lotes** (*off-line batch-mode RL*) materializado en **Fitted Q-Iteration (FQI)** [@Ernst2005; @Castelletti2010] constituye una alternativa formal idónea para estimar y controlar los niveles de almacenamiento en cascada mediante dos mecanismos complementarios:
-
-1. **Aprendizaje simultáneo por lotes (*batch mode*):** Toda la evidencia disponible en un conjunto finito de transiciones de un paso se procesa de manera conjunta en cada iteración de Bellman, acelerando la convergencia empírica respecto a las actualizaciones incrementales [@Kalyanakrishnan2007].
-2. **Aproximación funcional continua no paramétrica:** La función estado-acción se aproxima de forma continua sobre el dominio mediante regresión supervisada basada en ensambles de árboles [@Ernst2005; @Ormoneit2002]. Esta capacidad de interpolación y generalización permite reducir drásticamente la densidad de muestreo mediante una **malla gruesa** (*coarse grid*), al tiempo que permite evaluar la política óptima sobre cualquier nivel continuo o discretizado de los embalses.
+1.  **Procesamiento simultáneo por lotes (*batch mode*):** La información completa de un conjunto finito de transiciones de un paso se procesa conjuntamente en cada iteración de Bellman, acelerando la convergencia empírica [@Kalyanakrishnan2007].
+2.  **Aproximación funcional continua no paramétrica:** La función de valor estado-acción se ajusta de manera continua mediante regresión basada en ensambles de árboles [@Ernst2005; @Ormoneit2002], permitiendo muestrear una **malla gruesa** (*coarse grid*) y generalizar la política hacia todo el dominio operativo.
 :::
 
-## Formulación del Problema mediante la Función de Valor Estado-Acción $Q$ {#sec-fqi-formulacion-q}
+## Sustento en el Proceso de Decisión de Markov y Formulación mediante la Función $Q$ {#sec-fqi-mdp-q}
 
-### Puente Notacional con el MDP del Capítulo Anterior
+### Herencia del MDP Subyacente y Cambios Estructurales en FQI
 
 ::: {style="text-align: justify"}
-Con el objetivo de mantener estricta continuidad formal con la formulación de @puterman1994markov y @Alegria2010 presentada en el capítulo precedente (@sec-mdp y @sec-politicas-bellman) y adoptar simultáneamente el formalismo de @Castelletti2010, se establecen a continuación los símbolos fundamentales del modelo FQI para el sistema La Angostura–Malpaso:
+Para garantizar una comparación metodológica rigurosa dentro de la tesis, **FQI se formula exactamente sobre el mismo Proceso de Decisión de Markov físico subyacente** $M = (\mathcal{T}, \mathcal{S}, \mathcal{A}, \mathbb{P}, \mathcal{R})$ establecido en el capítulo anterior (@sec-mdp), conservando sin rederivaciones su física hidráulica, su discretización volumétrica y su estructura multicriterio:
 
-- El **periodo anual** comprende $T = 6$ etapas estacionales homogéneas indexadas por $t \in \{0, 1, 2, 3, 4, 5\}$ (correspondientes exactamente al índice $m = \mu(q) \in \{0, \dots, 5\}$ de la @eq-etapas, manteniendo $\tau \in \{0, \dots, N-1\}$ exclusivamente para indexar los $N = 50$ años históricos de la @sec-afluencias).
-- El **vector de estado físico** al inicio del intervalo $[t, t+1)$ es $\mathbf{x}_t = (s_{1,t}, s_{2,t}) \in \mathcal{S}_x \subseteq \mathbb{R}^{n_x}$, donde $s_{i,t} \in [0, N_i]$ representa el almacenamiento de la presa $i \in \{1, 2\}$ en unidades del paso volumétrico $\Delta V = 600\ \text{hm}^3$ (@eq-operador-discretizacion), con $N_1 = 27$ ($16{,}200\ \text{hm}^3$), $N_2 = 16$ ($9{,}600\ \text{hm}^3$) y $n_x = n_s = 2$ (al no incluirse información exógena adicional, $n_I = 0$). El dominio completo de referencia coincide con $\mathcal{S} = \{0, \dots, 27\} \times \{0, \dots, 16\}$ ($|\mathcal{S}| = 476$ pares), mientras que el **estado sucesor** al cierre de la etapa se denota por $\mathbf{x}_{t+1} = (s_{1,t+1}, s_{2,t+1})$ (equivalente a $s' = (s_1', s_2')$ en el capítulo previo).
-- El **vector de decisión de extracción conjunta** es $\mathbf{u}_t = (u_{1,t}, u_{2,t}) \in U \subseteq \mathbb{R}^{n_u}$ ($n_u = 2$), equivalente al par $a = (k_1, k_2)$ de la @sec-mdp. En la formulación FQI para el sistema Grijalva, la extracción por etapa se acota uniformemente en $U = U_1 \times U_2$ con $U_1 = U_2 = \{0, 1, \dots, 8\}$ ($\lvert U \rvert = 81$ decisiones conjuntas).
-- La **perturbación estocástica de afluencias** durante el intervalo $[t, t+1)$ se denota por $\varepsilon_{t+1} = (\varepsilon_{1,t+1}, \varepsilon_{2,t+1})$ —utilizando el subíndice $t+1$ conforme a @Castelletti2010 para indicar que su valor se realiza al cierre del intervalo— y corresponde al par de afluencias agregadas $x = (x_1, x_2)$ de la variable aleatoria $\Xi_m$ (@sec-afluencias).
-- La **función de transición física** en cascada se expresa como $\mathbf{x}_{t+1} = f_t(\mathbf{x}_t, \mathbf{u}_t, \varepsilon_{t+1})$, equivalente al operador $s' = f_m(s, a, x)$ definido en la @eq-mapeo-transicion.
-- La **recompensa inmediata realizada** en la transición bajo $\varepsilon_{t+1}$ se denota por $g_{t+1} = g_t(\mathbf{x}_t, \mathbf{u}_t, \varepsilon_{t+1})$, equivalente al beneficio neto inmediato $b_m(s, a, x)$ de la @sec-recompensa.
-- El **factor de descuento** intertemporal se denota por $\gamma \in (0, 1)$, fijándose $\gamma = 0.95$ por etapa estacional (en contraste con el régimen sin descuento $\lambda = 1$ del capítulo anterior).
-- La **función de valor estado-acción** y la **función de valor de estado** se denotan por $Q_t(\mathbf{x}_t, \mathbf{u}_t)$ (con solución óptima $Q_t^*(\mathbf{x}_t, \mathbf{u}_t)$) y $H_t(\mathbf{x}_t) = \max_{\mathbf{u}_t \in U} Q_t^*(\mathbf{x}_t, \mathbf{u}_t)$, respectivamente, formalizadas más adelante en las ecuaciones (@eq-fqi-bellman-q)–(@eq-fqi-relacion-vq); sus aproximaciones iterativas en la etapa de aprendizaje $h \in \{0, 1, \dots, \bar{h}\}$ se designan por $\hat{Q}_h$ y $\hat{V}_h$.
-- La **política operativa periódica** se denota por $p = \{m_0(\cdot), m_1(\cdot), \dots, m_{T-1}(\cdot)\}^\infty$ (equivalente a $\pi = (\pi_0, \dots, \pi_5)^\infty$ en la @eq-politica-periodica), con política óptima teórica $p^* = \{m_0^*, \dots, m_{T-1}^*\}^\infty$ y aproximación codiciosa en la iteración $h$ denotada por $\hat{p}_h = \{\hat{m}_0, \dots, \hat{m}_{T-1}\}^\infty$.
+- **Espacio de estados y dinámica en cascada:** Los almacenamientos de La Angostura ($i = 1$) y Malpaso ($i = 2$) conservan el paso volumétrico $\Delta V = 600\ \text{hm}^3$ (@eq-operador-discretizacion), las cotas máximas $N_1 = 27$ ($16{,}200\ \text{hm}^3$) y $N_2 = 16$ ($9{,}600\ \text{hm}^3$) y la retícula completa $\mathcal{S} = \{0, \dots, 27\} \times \{0, \dots, 16\}$ ($|\mathcal{S}| = 476$ estados). La evolución entre etapas obedece exactamente al balance de masa acoplado en cascada (@eq-balance-angostura–@eq-mapeo-transicion).
+- **Recompensa inmediata y Curva Guía POL 7:** El desempeño por etapa conserva la función de beneficio neto inmediato $b_m(s, a, x)$ de la @sec-recompensa: generación hidroeléctrica relativa positiva (@eq-generacion-relativa) menos las penalizaciones exteriores por derrame ($C_{\text{derr}} = 10{,}000$), déficit ($C_{\text{def}} = 10{,}000$) y rebase de la Curva Guía **POL 7** ($C_{\text{CG}} = 5{,}000$, @tbl-pol7). En coherencia con la cota operativa adoptada por @Alegria2010, el conjunto de extracciones admisibles en FQI se acota uniformemente a $U = U_1 \times U_2 = \{0, \dots, 8\}^2 \subset \mathcal{A}$ ($|U| = 81$ decisiones frente a $|\mathcal{A}| = 121$ en la PDE).
 
-La @tbl-fqi-puente-notacional sintetiza esta equivalencia simbólica entre ambos capítulos.
+Sobre este mismo sustento físico del MDP, las transformaciones matemáticas introducidas por FQI respecto de la PDE discreta se reducen estrictamente a tres aspectos:
 
-| Elemento matemático | Capítulo previo (Puterman / PDE) | Marco FQI (@Castelletti2010) | Especificación en el sistema Grijalva |
-|:---|:---|:---|:---|
-| Periodo anual | $M = 6$ etapas ($m \in \{0,\dots,5\}$) | $T$ pasos por ciclo ($t \bmod T$) | $T = 6$ etapas estacionales (@eq-etapas) |
-| Vector de estado | $s = (s_1, s_2) \in \mathcal{S}$ | $\mathbf{x}_t = (s_{1,t}, s_{2,t}) \in \mathcal{S}_x$ | Almacenamientos en unidades $\Delta V = 600\ \text{hm}^3$ |
+1.  **Reemplazo de la función iterada (**$V^*$ / $B^*$ frente a $Q_t$): En lugar de iterar la función de valor de estado $v^{(k)}(s)$ hacia $V^*(s)$ (con condición terminal nula $v^{(0)}(s) = 0$, denotada como $B^* = 0$ en @Alegria2010; @sec-horizonte-intro, @eq-valor-optimo, @eq-iteracion-valor), FQI reformula la ecuación de Bellman en términos de la **función de valor estado-acción** $Q_t(\mathbf{x}_t, \mathbf{u}_t)$, desacoplando la extracción de la política respecto del modelo de transición.
+2.  **Sustitución del núcleo explícito** $\mathbb{P}$ por trayectorias muestrales: Se prescinde de estimar $P_m(x_1, x_2)$ (@eq-probabilidad-clasica), construir $p_m(s' \mid s, a)$ (@eq-nucleo-markoviano) y precalcular $\Phi_m(s, a)$ (@sec-recompensa-esperada), reemplazándolos por aproximación supervisada sobre realizaciones históricas individuales.
+3.  **Criterio descontado en horizonte infinito:** Se adopta el criterio de recompensa total descontada con factor $\gamma \in (0, 1)$ ($\gamma = 0.95$) en lugar del criterio promedio sin descuento de horizonte finito aproximado ($\lambda = 1$, $N = 50$; @sec-optimizacion), asegurando contractividad geométrica estricta sin penalización terminal.
+:::
+
+### Puente Notacional entre el MDP Clásico y el Formalismo $Q$
+
+::: {style="text-align: justify"}
+La @tbl-fqi-puente-notacional establece la correspondencia simbólica directa entre la formulación MDP clásica del capítulo precedente [@puterman1994markov; @Alegria2010] y el marco FQI de @Castelletti2010 y @Ernst2005 aplicado al sistema La Angostura–Malpaso (manteniendo $\tau \in \{0, \dots, N-1\}$ exclusivamente para los $N = 50$ años históricos de la @sec-afluencias y reservando $M$ para el tamaño del ensamble arbóreo).
+
+| Elemento matemático | Capítulo previo (Puterman / PDE) | Marco FQI (@Castelletti2010) | Definición en el sistema Grijalva |
+|:-----------------|:-----------------|:-----------------|:-----------------|
+| Periodo anual | $M = 6$ etapas ($m \in \{0,\dots,5\}$) | $T$ pasos por ciclo ($t \bmod T$) | $T = 6$ etapas, $t \in \{0, \dots, 5\}$ (@eq-etapas) |
+| Vector de estado | $s = (s_1, s_2) \in \mathcal{S}$ | $\mathbf{x}_t = (s_{1,t}, s_{2,t}) \in \mathcal{S}_x \subseteq \mathbb{R}^{n_x}$ | Almacenamientos en $\Delta V = 600\ \text{hm}^3$ ($n_x = n_s = 2$, $n_I = 0$) |
 | Estado sucesor | $s' = (s_1', s_2') \in \mathcal{S}$ | $\mathbf{x}_{t+1} = (s_{1,t+1}, s_{2,t+1})$ | Proyección acotada en cascada |
-| Decisión conjunta | $a = (k_1, k_2) \in \mathcal{A}$ ($\lvert \mathcal{A} \rvert = 121$) | $\mathbf{u}_t = (u_{1,t}, u_{2,t}) \in U$ | $u_{i,t} \in \{0, 1, \dots, 8\}$ ($\lvert U \rvert = 81$) |
+| Decisión conjunta | $a = (k_1, k_2) \in \mathcal{A}$ ($\lvert \mathcal{A} \rvert = 121$) | $\mathbf{u}_t = (u_{1,t}, u_{2,t}) \in U \subseteq \mathbb{R}^{n_u}$ | $U = U_1 \times U_2$, $u_{i,t} \in \{0, \dots, 8\}$ ($\lvert U \rvert = 81$, $n_u = 2$) |
 | Perturbación (afluencia) | $\Xi_m$, realizaciones $x = (x_1, x_2)$ | $\varepsilon_{t+1} = (\varepsilon_{1,t+1}, \varepsilon_{2,t+1})$ | Escurrimientos agregados en $[t, t+1)$ |
 | Dinámica física | $s' = f_m(s, a, x)$ y núcleo $p_m(s' \mid s, a)$ | $\mathbf{x}_{t+1} = f_t(\mathbf{x}_t, \mathbf{u}_t, \varepsilon_{t+1})$ | Balance acoplado (@eq-balance-angostura–@eq-mapeo-transicion) |
-| Recompensa de etapa | $b_m(s, a, x)$ y esperada $r_m(s, a)$ | $g_{t+1} = g_t(\mathbf{x}_t, \mathbf{u}_t, \varepsilon_{t+1})$ | Generación relativa menos penalizaciones (@sec-recompensa) |
+| Recompensa de etapa | $b_m(s, a, x)$ y esperada $r_m(s, a)$ | $g_{t+1} = g_t(\mathbf{x}_t, \mathbf{u}_t, \varepsilon_{t+1})$ | Beneficio neto menos penalizaciones (@sec-recompensa) |
 | Descuento | $\lambda = 1$ (recompensa promedio) | $\gamma \in (0, 1)$ (descuento exponencial) | $\gamma = 0.95$ por etapa estacional |
-| Valor de estado | $V^*(s)$ (@eq-valor-optimo) y $(L_m v)(s)$ | $H_t(\mathbf{x}_t) = \max_{\mathbf{u}_t} Q_t^*(\mathbf{x}_t, \mathbf{u}_t)$ | Valor óptimo acumulado descontado |
-| Función estado-acción | Implícita en $\max_{a \in \mathcal{A}}$ (@eq-operador-bellman) | $Q_t(\mathbf{x}_t, \mathbf{u}_t)$ / aproximada $\hat{Q}_h$ | Función continua aproximada de $\mathbb{R}^5$ en $\mathbb{R}$ |
-| Política periódica | $\pi^* = (\pi_0^*, \dots, \pi_5^*)^\infty$ (@eq-politica-periodica) | $p^* = \{m_0^*, \dots, m_{T-1}^*\}^\infty$ | Reglas codiciosas aproximadas $\hat{m}_t(\mathbf{x}_t)$ |
+| Valor de estado | $V^*(s)$, $v^{(k)}(s)$, terminal $B^*$ (@eq-valor-optimo) | $H_t(\mathbf{x}_t) = \max_{\mathbf{u}_t \in U} Q_t^*(\mathbf{x}_t, \mathbf{u}_t)$ | Valor óptimo acumulado descontado |
+| Función estado-acción | Implícita en $\max_{a \in \mathcal{A}}$ (@eq-operador-bellman) | $Q_t(\mathbf{x}_t, \mathbf{u}_t)$ / aproximada $\hat{Q}_h$ | Función continua aproximada de $\mathbb{R}^5$ en $\mathbb{R}$ ($h \ge 0$) |
+| Política periódica | $\pi^* = (\pi_0^*, \dots, \pi_5^*)^\infty$ (@eq-politica-periodica) | $p^* = \{m_0^*, \dots, m_{T-1}^*\}^\infty$ / $\hat{p}_h$ | Reglas aproximadas $\hat{p}_h = \{\hat{m}_0, \dots, \hat{m}_{T-1}\}^\infty$ |
 
-: Correspondencia notacional entre la formulación MDP clásica del capítulo precedente y el marco FQI de @Castelletti2010 para el sistema La Angostura–Malpaso. {#tbl-fqi-puente-notacional}
+: Correspondencia notacional entre la formulación MDP clásica del capítulo precedente y el marco FQI de @Castelletti2010 para el sistema La Angostura–Malpaso.
 :::
 
-### Criterio de Horizonte Infinito Descontado y Ecuación de Bellman en $Q$
+### Criterio Descontado y Ecuación de Bellman en $Q$
 
-::: {style="text-align: justify"}
-En contraste con el criterio de recompensa promedio sin descuento ($\lambda = 1$) adoptado en el capítulo anterior (@sec-optimizacion), la formulación de FQI emplea el criterio de **recompensa total descontada en horizonte infinito** (*Total Discounted Reward*, TDR) [@puterman1994markov, Cap. 6; @Castelletti2010, Sec. 2.2]. La incorporación de un factor de descuento $\gamma \in (0, 1)$ asegura la convergencia absoluta de la suma de recompensas futuras, elimina la necesidad de especificar una función de valor terminal dependiente del estado al truncar un horizonte finito y dota al operador de Bellman de la propiedad de contracción estricta en la norma del supremo.
+:::: {style="text-align: justify"}
+Bajo el criterio de **recompensa total descontada en horizonte infinito** (*Total Discounted Reward*, TDR) [@puterman1994markov, Cap. 6; @Castelletti2010, Sec. 2.2], para una política periódica admisible $p = \{m_0(\cdot), m_1(\cdot), \dots\}$ con $\mathbf{u}_t = m_{t \bmod T}(\mathbf{x}_t) \in U$ y estado inicial $\mathbf{x}_0$, el funcional objetivo esperado se define como [@Castelletti2010, Ec. 8]:
 
-Para una política periódica admisible $p = \{m_0(\cdot), m_1(\cdot), \dots\}$ tal que $\mathbf{u}_t = m_{t \bmod T}(\mathbf{x}_t) \in U$, el funcional objetivo total descontado esperado a partir de un estado inicial $\mathbf{x}_0$ se expresa como [@Castelletti2010, Ec. 8]:
+$$J(p) = \lim_{h \to \infty} \mathbb{E}_{\varepsilon_1, \ldots, \varepsilon_h} \left[ \sum_{t=0}^{h-1} \gamma^t \, g_t\!\left(\mathbf{x}_t,\, \mathbf{u}_t,\, \varepsilon_{t+1}\right) \right].$$
+ {#eq-fqi-criterio-tdr}
 
-$$
-J(p) = \lim_{h \to \infty} \mathbb{E}_{\varepsilon_1, \ldots, \varepsilon_h} \left[ \sum_{t=0}^{h-1} \gamma^t \, g_t\!\left(\mathbf{x}_t,\, \mathbf{u}_t,\, \varepsilon_{t+1}\right) \right].
-$$ {#eq-fqi-criterio-tdr}
+Con $\gamma = 0.95$ por etapa (atenuación anual $\gamma^6 \approx 0.7351$), la serie converge absolutamente para recompensas acotadas y dota al operador de Bellman de contractividad estricta en la norma del supremo. El problema de control óptimo consiste en hallar $p^* = \arg\max_p J(p)$ sujeto a $\mathbf{x}_{t+1} = f_t(\mathbf{x}_t, \mathbf{u}_t, \varepsilon_{t+1})$ y $\mathbf{u}_t \in U$.
 
-Para el sistema La Angostura–Malpaso se adopta $\gamma = 0.95$ por etapa estacional, lo que equivale a un factor de atenuación anual $\gamma^6 \approx 0.7351$. El problema de control óptimo consiste en determinar la política $p^* = \arg\max_p J(p)$ sujeta a la dinámica $\mathbf{x}_{t+1} = f_t(\mathbf{x}_t, \mathbf{u}_t, \varepsilon_{t+1})$ y a la restricción $\mathbf{u}_t \in U$.
-
-::: {.callout-note title="Armonización del sentido de optimización entre maximización de beneficio y minimización de costos"}
-En la formulación teórica general de @Castelletti2010 (Secciones 2.2 y 3.1, Ecs. 8–16), el problema se plantea como **maximización** de la recompensa neta descontada; únicamente en la aplicación particular al Lago de Como (Sección 4.2, Ec. 19) dichos autores sustituyen $\max$ por $\min$ porque los objetivos evaluados representan exclusivamente costos por días de inundación y déficit hídrico. En el sistema hidroeléctrico del Grijalva, debido a que la recompensa inmediata $g_{t+1}$ conserva la estructura de beneficio neto $b_m$ del capítulo previo (@sec-recompensa: generación hidroeléctrica relativa positiva menos penalizaciones exteriores por derrame, déficit y rebase de la Curva Guía POL 7), se mantiene íntegramente el criterio de **maximización** de la @eq-valor-optimo y de la formulación general de @Castelletti2010. Ambos planteamientos son algebraicamente equivalentes mediante cambio de signo ($c_{t+1} = -g_{t+1}$).
+::: {.callout-note title="Armonización del criterio de maximización frente al de minimización"}
+En su planteamiento teórico general [@Castelletti2010, Secs. 2.2 y 3.1, Ecs. 8–16], FQI se formula como **maximización** de la recompensa neta descontada; únicamente en el caso de estudio del Lago de Como (Sec. 4.2, Ec. 19) sustituyen $\max$ por $\min$ al tratarse de costos por inundación y déficit. En el sistema Grijalva, dado que $g_{t+1}$ conserva la estructura de beneficio neto $b_m$ del capítulo previo (@sec-recompensa: generación relativa positiva menos penalizaciones por derrame, déficit y POL 7), se mantiene la convención de **maximización** de la @eq-valor-optimo (algebraicamente equivalente a minimizar costos $c_{t+1} = -g_{t+1}$).
 :::
 
-En virtud del Principio de Optimalidad de Bellman [@puterman1994markov, Teorema 6.2.3; @Castelletti2010, Ec. 12], la solución óptima al problema (@eq-fqi-criterio-tdr) satisface de manera única la ecuación recursiva de Bellman en términos de la **función de valor estado-acción** $Q_t(\mathbf{x}_t, \mathbf{u}_t)$:
+Por el Principio de Optimalidad de Bellman [@puterman1994markov, Teorema 6.2.3; @Castelletti2010, Ec. 12], la solución óptima del problema (@eq-fqi-criterio-tdr) satisface de forma única la ecuación recursiva para la función de valor estado-acción $Q_t(\mathbf{x}_t, \mathbf{u}_t)$:
 
-$$
-Q_t(\mathbf{x}_t, \mathbf{u}_t) = \mathbb{E}_{\varepsilon_{t+1}} \left[ g_t(\mathbf{x}_t, \mathbf{u}_t, \varepsilon_{t+1}) + \gamma \max_{\mathbf{u}_{t+1} \in U} Q_{t+1}(\mathbf{x}_{t+1}, \mathbf{u}_{t+1}) \right], \qquad \forall\, (\mathbf{x}_t, \mathbf{u}_t) \in \mathcal{S}_x \times U,
-$$ {#eq-fqi-bellman-q}
+$$Q_t(\mathbf{x}_t, \mathbf{u}_t) = \mathbb{E}_{\varepsilon_{t+1}} \left[ g_t(\mathbf{x}_t, \mathbf{u}_t, \varepsilon_{t+1}) + \gamma \max_{\mathbf{u}_{t+1} \in U} Q_{t+1}(\mathbf{x}_{t+1}, \mathbf{u}_{t+1}) \right], \qquad \forall\, (\mathbf{x}_t, \mathbf{u}_t) \in \mathcal{S}_x \times U,$$
+ {#eq-fqi-bellman-q}
 
-donde $\mathbf{x}_{t+1} = f_t(\mathbf{x}_t, \mathbf{u}_t, \varepsilon_{t+1})$. La función $Q_t^*(\mathbf{x}_t, \mathbf{u}_t)$ cuantifica la recompensa descontada acumulada esperada al ejecutar la decisión $\mathbf{u}_t$ desde el estado $\mathbf{x}_t$ en la etapa $t$ y operar de manera óptima en todas las transiciones futuras. Su relación exacta con la función de valor de estado $V_t^*(\mathbf{x}_t)$ —equivalente a $V^*(s)$ del capítulo previo (@eq-valor-optimo) y denotada como $H_t(\mathbf{x}_t)$ en @Castelletti2010 (Ec. 13)— está dada por:
+donde $\mathbf{x}_{t+1} = f_t(\mathbf{x}_t, \mathbf{u}_t, \varepsilon_{t+1})$. La solución óptima $Q_t^*(\mathbf{x}_t, \mathbf{u}_t)$ representa la recompensa descontada acumulada esperada al ejecutar $\mathbf{u}_t$ desde $\mathbf{x}_t$ en $t$ y operar óptimamente a partir de $t+1$. Su enlace exacto con la función de valor de estado $V_t^*(\mathbf{x}_t)$ —equivalente a $V^*(s)$ (@eq-valor-optimo) y denotada $H_t(\mathbf{x}_t)$ en @Castelletti2010 (Ec. 13)— está dado por:
 
-$$
-V_t^*(\mathbf{x}_t) \equiv H_t(\mathbf{x}_t) = \max_{\mathbf{u}_t \in U} Q_t^*(\mathbf{x}_t, \mathbf{u}_t),
-$$ {#eq-fqi-relacion-vq}
+$$V_t^*(\mathbf{x}_t) \equiv H_t(\mathbf{x}_t) = \max_{\mathbf{u}_t \in U} Q_t^*(\mathbf{x}_t, \mathbf{u}_t),$$
+ {#eq-fqi-relacion-vq}
 
-de donde la regla de decisión óptima se obtiene inmediatamente mediante:
+de donde la política óptima resulta inmediatamente de:
 
-$$
-m_t^*(\mathbf{x}_t) \in \arg\max_{\mathbf{u}_t \in U} Q_t^*(\mathbf{x}_t, \mathbf{u}_t).
-$$ {#eq-fqi-politica-teorica}
+$$m_t^*(\mathbf{x}_t) \in \arg\max_{\mathbf{u}_t \in U} Q_t^*(\mathbf{x}_t, \mathbf{u}_t).$$
+ {#eq-fqi-politica-teorica}
 
-La comparación estructural entre la @eq-greedy del capítulo anterior y la @eq-fqi-politica-teorica pone de manifiesto una ventaja crucial de trabajar con $Q_t^*$: mientras que recuperar la decisión óptima desde la función de valor de estado $V^*$ exige evaluar el núcleo de transición $p_m(s' \mid s, a)$ y el beneficio esperado $r_m(s, a)$ mediante un modelo explícito, la función estado-acción $Q_t^*$ encapsula ambos efectos y permite extraer $m_t^*(\mathbf{x}_t)$ mediante optimización directa sobre $U$ sin requerir modelo de transición alguno en la fase de decisión [@Castelletti2010, Sec. 2.3].
-:::
+Contrastar la @eq-greedy con la @eq-fqi-politica-teorica evidencia la ventaja estructural de trabajar en $Q$: mientras que recuperar la decisión óptima desde $V^*$ (o $v^{(k)}$ en la PDE) exige evaluar el núcleo $p_m(s' \mid s, a)$ y el beneficio esperado $r_m(s, a)$, la función $Q_t^*$ encapsula dinámica, incertidumbre y recompensa, permitiendo extraer $m_t^*(\mathbf{x}_t)$ por optimización directa sobre $U$ sin modelo de transición en la etapa de decisión [@Castelletti2010, Sec. 2.3].
+::::
 
 ### Extensión No Estacionaria Periódica mediante Estado Aumentado
 
 ::: {style="text-align: justify"}
-En su planteamiento original [@Ernst2005], el algoritmo FQI está concebido para sistemas autónomos estacionarios ($T = 1$), generando una única regla de decisión invariante en el tiempo $\mathbf{u}_t = m(\mathbf{x}_t)$. Sin embargo, la operación de embalses está gobernada por ciclos hidroclimáticos estacionales y por restricciones normativas dependientes de la época del año, como la Curva Guía POL 7 del sistema Grijalva (@tbl-pol7). En consecuencia, se requiere una **política periódica** compuesta por $T$ reglas estacionales distintas $\{m_0^*(\cdot), \dots, m_{T-1}^*(\cdot)\}^\infty$, donde $T = 6$ etapas anuales para el río Grijalva (en contraste con las $T = 365$ etapas diarias del estudio del Lago de Como en @Castelletti2010).
+El algoritmo FQI original [@Ernst2005] está formulado para sistemas estacionarios ($T = 1$) con política invariante en el tiempo. Ante la estacionalidad hidroclimática del río Grijalva y las cotas periódicas de la Curva Guía POL 7 (@tbl-pol7), la operación óptima requiere una política periódica de $T = 6$ etapas anuales [@Castelletti2010, Sec. 3.1].
 
-Para extender FQI al caso **no estacionario periódico** sin fragmentar la muestra ni entrenar $T$ regresores desconectados, @Castelletti2010 (Sec. 3.1) incorporan la fase temporal cíclica $t \in \{0, 1, \dots, T-1\}$ (identificada biunívocamente con la etapa estacional $m \in \{0, \dots, 5\}$ de la @eq-etapas) como componente explícita de un **vector de estado aumentado**:
+Para extender FQI al caso **no estacionario periódico** sin fragmentar la información en $T$ regresores aislados, @Castelletti2010 incorporan el índice cíclico de etapa $t \in \{0, 1, \dots, T-1\}$ (identificado biunívocamente con $m$ de la @eq-etapas) en el **vector de estado aumentado**:
 
-$$
-\tilde{\mathbf{x}}_t = (t,\, \mathbf{x}_t) = (t,\, s_{1,t},\, s_{2,t}) \in \{0, 1, \dots, T-1\} \times \mathcal{S}_x.
-$$ {#eq-fqi-estado-aumentado}
+$$\tilde{\mathbf{x}}_t = (t,\, \mathbf{x}_t) = (t,\, s_{1,t},\, s_{2,t}) \in \{0, 1, \dots, T-1\} \times \mathcal{S}_x,$$
+ {#eq-fqi-estado-aumentado}
 
-La coordenada temporal evoluciona mediante una transición determinista y autónoma gobernada por aritmética modular cíclica:
+cuya coordenada temporal evoluciona de forma autónoma mediante aritmética modular cíclica:
 
-$$
-t \longmapsto t' = (t + 1) \bmod T.
-$$ {#eq-fqi-transicion-temporal}
+$$t \longmapsto t' = (t + 1) \bmod T.$$
+ {#eq-fqi-transicion-temporal}
 
-Bajo esta ampliación del espacio de estados, tanto la dinámica de transición como la recompensa inmediata se tornan estacionarias sobre el dominio aumentado $\{0, \dots, T-1\} \times \mathcal{S}_x$. De este modo se preservan íntegras las propiedades teóricas de convergencia de la formulación estacionaria de @Ernst2005, mientras que la aproximación conjunta de una única función $Q$ sobre $\tilde{\mathbf{x}}_t$ permite recuperar simultáneamente las $T = 6$ reglas operativas periódicas y aprovechar regularidades estacionales entre etapas adyacentes [@Castelletti2010, Sec. 6.1].
+Sobre el dominio aumentado $\{0, \dots, T-1\} \times \mathcal{S}_x$, la dinámica y la recompensa recuperan formalmente la estacionariedad exigida por la teoría de convergencia de @Ernst2005, mientras la estimación conjunta sobre $\tilde{\mathbf{x}}_t$ permite compartir estructura operativa entre etapas adyacentes [@Castelletti2010, Sec. 6.1].
 :::
 
 ## Construcción del Conjunto de Experiencia $\mathcal{F}$ {#sec-fqi-experiencia}
 
-### Enfoque Parcialmente Libre de Modelo y Estructura de las Cuádruplas
+### El Paradigma Parcialmente Libre de Modelo y Estructura de las Cuádruplas
 
 ::: {style="text-align: justify"}
-En el paradigma de FQI, la totalidad del conocimiento empírico sobre el comportamiento dinámico del sistema en cascada y su función objetivo reside en un conjunto finito de muestras de transición de un paso denominado **conjunto de experiencia** (*learning data set*) [@Ernst2005; @Castelletti2010, Sec. 3.1]:
+En FQI, la evidencia empírica sobre la dinámica en cascada y la función objetivo se concentra en un conjunto finito de transiciones de un paso denominado **conjunto de experiencia** [@Ernst2005; @Castelletti2010, Sec. 3.1]:
 
-$$
-\mathcal{F} = \left\{ \left\langle (t, \mathbf{x}_t)^l,\; \mathbf{u}_t^l,\; (t', \mathbf{x}_{t+1})^l,\; g_{t+1}^l \right\rangle \right\}_{l=1}^{\#\mathcal{F}},
-$$ {#eq-fqi-conjunto-F}
+$$\mathcal{F} = \left\{ \left\langle (t, \mathbf{x}_t)^l,\; \mathbf{u}_t^l,\; (t', \mathbf{x}_{t+1})^l,\; g_{t+1}^l \right\rangle \right\}_{l=1}^{\#\mathcal{F}},$$
+ {#eq-fqi-conjunto-F}
 
-donde $\#\mathcal{F}$ denota la cardinalidad del conjunto, $t' = (t + 1) \bmod T$ conforme a la @eq-fqi-transicion-temporal, y cada cuádrupla $l$ registra el estado aumentado de partida $(t, \mathbf{x}_t)^l$, la decisión de extracción aplicada $\mathbf{u}_t^l$, el estado aumentado sucesor $(t', \mathbf{x}_{t+1})^l$ y la recompensa de etapa realizada $g_{t+1}^l$.
+donde $\#\mathcal{F}$ denota la cardinalidad del conjunto, $t' = (t+1)\bmod T$ según la @eq-fqi-transicion-temporal, y cada cuádrupla $l$ registra el estado aumentado inicial $(t, \mathbf{x}_t)^l$, la decisión $\mathbf{u}_t^l$, el estado aumentado sucesor $(t', \mathbf{x}_{t+1})^l$ y la recompensa inmediata realizada $g_{t+1}^l$.
 
-Construir $\mathcal{F}$ únicamente a partir de la trayectoria histórica de operación real del sistema —o mediante pequeñas perturbaciones alrededor de las descargas históricas— conlleva un riesgo metodológico severo: cuando la operación histórica ha sido conservadora o ineficiente, amplias zonas del espacio estado-decisión carecen de muestreo y la política resultante queda atrapada cerca del comportamiento subóptimo pasado [@TsitsiklisRoy1996; @Castelletti2010, Sec. 3.2]. Para superar esta limitación evitando simultáneamente la maldición del modelado sobre la hidrología de la cuenca, se adopta el enfoque **parcialmente libre de modelo** (*partial model-free*) propuesto por @Castelletti2001 y sistematizado en @Castelletti2010 (Sec. 3.2), que distingue dos bloques físicos:
+Extraer $\mathcal{F}$ exclusivamente de la trayectoria histórica real de operación sesga el aprendizaje hacia políticas subóptimas cuando dicha operación fue conservadora [@TsitsiklisRoy1996; @Castelletti2010, Sec. 3.2]. Para garantizar cobertura uniforme del espacio sin reintroducir la maldición del modelado hidrológico, se adopta el esquema **parcialmente libre de modelo** (*partial model-free*) [@Castelletti2001; @Castelletti2010, Sec. 3.2]:
 
-- **Componentes no controlados (escurrimientos de cuenca):** Las afluencias naturales $\varepsilon_{t+1} = (\varepsilon_{1,t+1}, \varepsilon_{2,t+1})$ son independientes de las decisiones de turbinado $\mathbf{u}_t$. En consecuencia, no se identifica modelo hidrológico paramétrico alguno ni se calculan las probabilidades clásicas $P_m(x_1, x_2)$ (@eq-probabilidad-clasica), el núcleo markoviano $p_m(s' \mid s, a)$ (@eq-nucleo-markoviano) ni el tensor de beneficio esperado $\Phi_m(s, a)$ (@sec-recompensa-esperada). Las series históricas de afluencias agregadas por etapa y discretizadas en la @sec-afluencias (@eq-afluencias-etapa) se inyectan directamente como realizaciones no paramétricas que preservan intacta la correlación espacial entre La Angostura y Malpaso.
-- **Componentes controlados (dinámica en cascada y función objetivo):** La evolución física de los almacenamientos y el desempeño inmediato de cada transición muestreada se evalúan exclusivamente mediante las leyes de conservación de masa acopladas en cascada (@eq-balance-angostura, @eq-balance-malp y @eq-mapeo-transicion) y la función de beneficio neto inmediato $b_m$ definida en la @sec-recompensa (generación relativa de la @eq-generacion-relativa menos penalizaciones exteriores por derrame, déficit y Curva Guía POL 7 de la @tbl-pol7):
+- **Componentes no controlados (escurrimientos de cuenca):** Las afluencias naturales $\varepsilon_{t+1} = (\varepsilon_{1,t+1}, \varepsilon_{2,t+1})$ son independientes de las decisiones $\mathbf{u}_t$. Por ello, se prescinde de modelos hidrológicos paramétricos, de las probabilidades $P_m(x_1, x_2)$ (@eq-probabilidad-clasica), del núcleo $p_m(s' \mid s, a)$ (@eq-nucleo-markoviano) y del tensor esperado $\Phi_m(s, a)$ (@sec-recompensa-esperada). Las series históricas agregadas y discretizadas en la @sec-afluencias (@eq-afluencias-etapa) se utilizan directamente como realizaciones no paramétricas que preservan la correlación espacial entre ambos embalses.
+- **Componentes controlados (dinámica en cascada y beneficio neto):** El estado sucesor y el desempeño inmediato de cada muestra se evalúan mediante el balance acoplado en cascada (@eq-balance-angostura–@eq-mapeo-transicion) y la función de beneficio neto $b_m$ de la @sec-recompensa (@eq-generacion-relativa, @tbl-pol7):
 
-$$
-\mathbf{x}_{t+1}^l = f_{t^l}\!\left(\mathbf{x}_t^l,\, \mathbf{u}_t^l,\, \varepsilon_{t+1}^l\right), \qquad g_{t+1}^l = b_{t^l}\!\left(\mathbf{x}_t^l,\, \mathbf{u}_t^l,\, \varepsilon_{t+1}^l\right).
-$$ {#eq-fqi-generacion-tupla}
+$$\mathbf{x}_{t+1}^l = f_{t^l}\!\left(\mathbf{x}_t^l,\, \mathbf{u}_t^l,\, \varepsilon_{t+1}^l\right), \qquad g_{t+1}^l = b_{t^l}\!\left(\mathbf{x}_t^l,\, \mathbf{u}_t^l,\, \varepsilon_{t+1}^l\right).$$
+ {#eq-fqi-generacion-tupla}
 
-Es fundamental subrayar que el término $g_{t+1}^l$ en la @eq-fqi-generacion-tupla representa una **realización individual** asociada a un único escenario $\varepsilon_{t+1}^l$, y no el valor esperado precalculado $\Phi_m(s, a)$ de la @eq-beneficio-esperado.
+Nótese que $g_{t+1}^l$ en la @eq-fqi-generacion-tupla constituye una **realización individual** asociada a un único escenario $\varepsilon_{t+1}^l$, y no la esperanza precalculada $\Phi_m(s, a)$ (@eq-beneficio-esperado).
 :::
 
-### Diseño de la Malla Gruesa frente a la Discretización de la PDE
+### Diseño de la Malla Gruesa en el Espacio Estado-Decisión
 
 ::: {style="text-align: justify"}
-Dado que la PDE tabular representa la función de valor mediante una tabla discreta sin interpolación entre celdas, requiere una retícula fina sobre el espacio estado-decisión para mantener la precisión operativa. Por el contrario, al combinar aprendizaje por lotes con aproximación funcional continua, FQI permite reemplazar la retícula completa de la PDE por una **malla gruesa** (*coarse grid*) que reduce exponencialmente el volumen de evaluaciones necesarias sin degradar la calidad de la política de control [@Castelletti2010, Sec. 3.2 y Fig. 1].
+Al carecer de interpolación entre celdas, la PDE sobre malla discreta debe evaluar exhaustivamente toda la retícula $\mathcal{S} \times \mathcal{A}$. En contraste, la aproximación funcional continua de FQI permite muestrear el dominio sobre una **malla gruesa** (*coarse grid*) manteniendo intacta la calidad de la política derivada [@Castelletti2010, Sec. 3.2 y Fig. 1].
 
-Para el sistema La Angostura–Malpaso, manteniendo la unidad volumétrica $\Delta V = 600\ \text{hm}^3$ y las capacidades de diseño $N_1 = 27$ y $N_2 = 16$ (@sec-mdp), la malla gruesa sobre los almacenamientos se construye mediante submuestreo uniforme con paso $\Delta s = 3$ unidades ($1{,}800\ \text{hm}^3$), asegurando la inclusión explícita de las cotas extremas $0$ y $N_i$:
+Conservando $\Delta V = 600\ \text{hm}^3$ y las capacidades $N_1 = 27$ y $N_2 = 16$ (@sec-mdp), la malla gruesa de almacenamientos se define por submuestreo uniforme con paso $\Delta s = 3$ unidades ($1{,}800\ \text{hm}^3$), asegurando la inclusión explícita de los extremos $0$ y $N_i$:
 
-$$
-S_1^{\text{g}} = \{0,\, 3,\, 6,\, 9,\, 12,\, 15,\, 18,\, 21,\, 24,\, 27\}, \qquad |S_1^{\text{g}}| = 10\ \text{niveles},
-$$ {#eq-fqi-malla-ang}
+$$S_1^{\text{g}} = \{0,\, 3,\, 6,\, 9,\, 12,\, 15,\, 18,\, 21,\, 24,\, 27\}, \qquad |S_1^{\text{g}}| = 10\ \text{niveles},$$
+ {#eq-fqi-malla-ang}
 
-$$
-S_2^{\text{g}} = \{0,\, 3,\, 6,\, 9,\, 12,\, 15,\, 16\}, \qquad |S_2^{\text{g}}| = 7\ \text{niveles}.
-$$ {#eq-fqi-malla-mal}
+$$S_2^{\text{g}} = \{0,\, 3,\, 6,\, 9,\, 12,\, 15,\, 16\}, \qquad |S_2^{\text{g}}| = 7\ \text{niveles}.$$
+ {#eq-fqi-malla-mal}
 
-El producto cartesiano $S^{\text{g}} = S_1^{\text{g}} \times S_2^{\text{g}}$ contiene únicamente $|S^{\text{g}}| = 10 \times 7 = 70$ pares de almacenamiento, lo que equivale al $14.71\%$ de los $|\mathcal{S}| = 476$ estados de la retícula completa de la PDE (un factor de reducción espacial $r_s = 476 / 70 = 6.80$).
+El producto $S^{\text{g}} = S_1^{\text{g}} \times S_2^{\text{g}}$ contiene únicamente $|S^{\text{g}}| = 70$ pares de almacenamiento, equivalentes al $14.71\%$ de los $|\mathcal{S}| = 476$ estados de la PDE (factor de reducción espacial $r_s = 476 / 70 = 6.80$). Para las decisiones conjuntas $\mathbf{u}_t \in U = U_1 \times U_2$ con cota $u_{\text{máx}} = 8$ unidades ($4{,}800\ \text{hm}^3$ por etapa):
 
-Respecto al espacio de decisiones conjuntas $\mathbf{u}_t = (u_{1,t}, u_{2,t}) \in U = U_1 \times U_2$, la extracción máxima admisible por etapa se acota en $u_{\text{máx}} = 8$ unidades discretas ($4{,}800\ \text{hm}^3$ por etapa):
+$$U_1 = U_2 = \{0,\, 1,\, 2,\, \ldots,\, 8\}, \qquad \lvert U \rvert = 9 \times 9 = 81\ \text{decisiones conjuntas},$$
+ {#eq-fqi-espacio-decisiones}
 
-$$
-U_1 = U_2 = \{0,\, 1,\, 2,\, \ldots,\, 8\}, \qquad \lvert U \rvert = 9 \times 9 = 81\ \text{decisiones conjuntas}.
-$$ {#eq-fqi-espacio-decisiones}
+lo cual introduce un factor de reducción $r_u = 121 / 81 \approx 1.49$ respecto de $\mathcal{A}$, generando $5{,}670$ combinaciones estado-decisión por etapa ($9.84\%$ de los $57{,}596$ pares de la PDE). Tomando $N_a = 5$ realizaciones hidrológicas representativas equiespaciadas del registro histórico de $N = 50$ años (1959–2008) para cada etapa $t \in \{0, \dots, 5\}$, la cardinalidad total resulta:
 
-Frente al conjunto $\mathcal{A}$ de la PDE ($\lvert \mathcal{A} \rvert = 121$ decisiones con tope de $10$ unidades), esta acotación introduce un factor de reducción en decisiones $r_u = 121 / 81 \approx 1.49$. En consecuencia, la malla gruesa estado-decisión consta de $70 \times 81 = 5{,}670$ combinaciones por etapa, representando apenas el $9.84\%$ de los $476 \times 121 = 57{,}596$ pares evaluados por la PDE.
+$$\#\mathcal{F} = T \cdot |S_1^{\text{g}}| \cdot |S_2^{\text{g}}| \cdot |U_1| \cdot |U_2| \cdot N_a = 6 \times 10 \times 7 \times 9 \times 9 \times 5 = 170{,}100\ \text{cuádruplas},$$
+ {#eq-fqi-cardinalidad-F}
 
-Para capturar la variabilidad hidrológica estacional de la serie histórica de $N = 50$ años (1959–2008) manteniendo un tamaño muestral compacto, se seleccionan $N_a = 5$ realizaciones hidrológicas representativas equiespaciadas a lo largo del registro histórico para cada etapa $t \in \{0, \dots, 5\}$. Combinando las seis etapas periódicas, la malla gruesa estado-decisión y los escenarios de afluencia, la cardinalidad total del conjunto de experiencia resulta:
+con $28{,}350$ muestras por etapa. La @tbl-fqi-malla sintetiza ambos diseños.
 
-$$
-\#\mathcal{F} = T \cdot |S_1^{\text{g}}| \cdot |S_2^{\text{g}}| \cdot |U_1| \cdot |U_2| \cdot N_a = 6 \times 10 \times 7 \times 9 \times 9 \times 5 = 170{,}100\ \text{cuádruplas},
-$$ {#eq-fqi-cardinalidad-F}
-
-es decir, exactamente $28{,}350$ muestras de transición por etapa estacional. La @tbl-fqi-malla resume el contraste estructural entre ambas discretizaciones.
-
-| Componente del diseño | PDE tabular (capítulo previo) | FQI con malla gruesa | Relación de reducción |
-|:---|:---:|:---:|:---|
+| Componente del diseño | PDE discreta (capítulo previo) | FQI con malla gruesa | Relación de reducción |
+|:----------------|:-----------------:|:-----------------:|:----------------|
 | Periodo anual ($T$) | $6$ etapas estacionales | $6$ etapas estacionales | Misma partición (@eq-etapas) |
 | Niveles en La Angostura | $28$ ($\{0, \dots, 27\}$) | $10$ ($S_1^{\text{g}}$, paso $\Delta s = 3$) | Submuestreo con cotas extremas |
 | Niveles en Malpaso | $17$ ($\{0, \dots, 16\}$) | $7$ ($S_2^{\text{g}}$, paso $\Delta s = 3$ y tope $16$) | Submuestreo con cotas extremas |
@@ -209,402 +188,254 @@ es decir, exactamente $28{,}350$ muestras de transición por etapa estacional. L
 | Escenarios de afluencia / etapa | Hasta $26$ pares únicos ($N=50$) | $N_a = 5$ realizaciones históricas | Muestreo no paramétrico sin $P_m$ |
 | Objeto de aprendizaje | Tensor $\Phi_m$ y núcleo $p_m$ | Conjunto $\mathcal{F}$ ($\#\mathcal{F} = 170{,}100$) | $28{,}350$ cuádruplas por etapa |
 
-: Contraste estructural entre la retícula densa de la PDE tabular y la malla gruesa del conjunto de experiencia $\mathcal{F}$ en FQI para el sistema La Angostura–Malpaso. {#tbl-fqi-malla}
+: Contraste estructural entre la retícula densa de la PDE discreta y la malla gruesa del conjunto de experiencia $\mathcal{F}$ en FQI para el sistema La Angostura–Malpaso.
 :::
 
-## Algoritmo Fitted Q-Iteration y Aproximación Funcional No Paramétrica {#sec-fqi-algoritmo}
+## Algoritmo Fitted Q-Iteration {#sec-fqi-algoritmo}
 
 ### Iteración de Bellman Empírica y Proyección por Mínimos Cuadrados
 
 ::: {style="text-align: justify"}
-En el caso determinista y estacionario ($T = 1$), @Ernst2005 demostraron que la sucesión exacta de funciones $Q_h$ definida sobre todo $(\tilde{\mathbf{x}}_t, \mathbf{u}_t)$ por:
+En el caso determinista y estacionario ($T = 1$), @Ernst2005 demostraron que la sucesión exacta de funciones definida por:
 
-$$
-Q_0(\tilde{\mathbf{x}}_t, \mathbf{u}_t) \equiv 0,
-$$ {#eq-fqi-q0}
+$$Q_0(\tilde{\mathbf{x}}_t, \mathbf{u}_t) \equiv 0,$$
+ {#eq-fqi-q0}
 
-$$
-Q_h(\tilde{\mathbf{x}}_t, \mathbf{u}_t) = g_{t+1} + \gamma \max_{\mathbf{u}_{t+1} \in U} Q_{h-1}\!\left(\tilde{\mathbf{x}}_{t+1}, \mathbf{u}_{t+1}\right), \qquad \forall\, h \ge 1,
-$$ {#eq-fqi-qh-det}
+$$Q_h(\tilde{\mathbf{x}}_t, \mathbf{u}_t) = g_{t+1} + \gamma \max_{\mathbf{u}_{t+1} \in U} Q_{h-1}\!\left(\tilde{\mathbf{x}}_{t+1}, \mathbf{u}_{t+1}\right), \qquad \forall\, h \ge 1,$$
+ {#eq-fqi-qh-det}
 
-converge uniformemente en la norma del supremo hacia la solución única $Q^*$ de la ecuación de Bellman. El algoritmo FQI traduce esta recursión teórica a una secuencia finita de aproximaciones $\hat{Q}_0, \hat{Q}_1, \dots, \hat{Q}_{\bar{h}}$ (hasta un horizonte máximo $\bar{h} \in \mathbb{N}$ cuyo criterio de selección se formaliza en la @sec-fqi-paro-comparacion) resolviendo en cada iteración $h \ge 1$ un problema de regresión supervisada por lotes sobre $\mathcal{F}$ [@Castelletti2010, Sec. 3.1].
+converge uniformemente en la norma del supremo hacia $Q^*$. FQI traslada esta recursión a muestras finitas construyendo una sucesión de aproximaciones $\hat{Q}_0, \hat{Q}_1, \dots, \hat{Q}_{\bar{h}}$ (hasta un horizonte finito $\bar{h} \in \mathbb{N}$ analizado en la @sec-fqi-paro-complejidad) mediante regresión supervisada por lotes sobre $\mathcal{F}$ [@Castelletti2010, Sec. 3.1].
 
-Partiendo de la inicialización nula $\hat{Q}_0(\cdot) \equiv 0$, en la iteración $h$ se construye el **conjunto de entrenamiento supervisado**:
+Partiendo de $\hat{Q}_0(\cdot) \equiv 0$, en cada iteración $h \in \{1, \dots, \bar{h}\}$ se conforma el **conjunto de entrenamiento supervisado**:
 
-$$
-\mathcal{TS}_h = \left\{ \left\langle \mathbf{z}^l,\; o^l \right\rangle \right\}_{l=1}^{\#\mathcal{F}},
-$$ {#eq-fqi-ts}
+$$\mathcal{TS}_h = \left\{ \left\langle \mathbf{z}^l,\; o^l \right\rangle \right\}_{l=1}^{\#\mathcal{F}},$$
+ {#eq-fqi-ts}
 
-donde $\mathbf{z}^l \in \mathbb{R}^5$ es el vector de entrada del regresor (correspondiente al vector $i^l$ en la notación de @Castelletti2010, denotado aquí $\mathbf{z}^l$ para evitar ambigüedad con el índice de presa $i \in \{1, 2\}$) y $o^l \in \mathbb{R}$ es el objetivo respaldado de Bellman:
+donde $\mathbf{z}^l \in \mathbb{R}^5$ denota el vector de entrada estado–decisión (equivalente a $i^l$ en @Castelletti2010, renominado para evitar ambigüedad con el índice de presa $i \in \{1, 2\}$) y $o^l \in \mathbb{R}$ es el valor objetivo respaldado de Bellman:
 
-$$
-\mathbf{z}^l = \left( t^l,\; s_{1,t}^l,\; s_{2,t}^l,\; u_{1,t}^l,\; u_{2,t}^l \right), \qquad
-o^l =
-\begin{cases}
-g_{t+1}^l, & \text{si } h = 1,\\[4pt]
-\Pi_{[-M_Q, M_Q]}\!\left( g_{t+1}^l + \gamma \max_{\mathbf{u}_{t+1} \in U} \hat{Q}_{h-1}\!\left((t'^l, \mathbf{x}_{t+1}^l),\, \mathbf{u}_{t+1}\right) \right), & \text{si } h \ge 2,
-\end{cases}
-$$ {#eq-fqi-ts-acotado}
+$$\mathbf{z}^l = \left( t^l,\; s_{1,t}^l,\; s_{2,t}^l,\; u_{1,t}^l,\; u_{2,t}^l \right), \qquad
+o^l = g_{t+1}^l + \gamma \max_{\mathbf{u}_{t+1} \in U} \hat{Q}_{h-1}\!\left((t'^l, \mathbf{x}_{t+1}^l),\, \mathbf{u}_{t+1}\right),$$
+ {#eq-fqi-ts-acotado}
 
-siendo $\Pi_{[-M_Q, M_Q]}(z) = \min(M_Q, \max(-M_Q, z))$ con $M_Q = 35{,}000$ un operador de acotamiento simétrico aplicado sobre los objetivos respaldados recursivos ($h \ge 2$). La introducción de esta cota responde a la geometría del producto cartesiano $S^{\text{g}} \times U$: combinaciones físicamente inviables en los bordes extremos de la malla (tales como exigir extracción máxima desde vasos vacíos bajo estiaje severo) inducen penalizaciones por déficit o derrame del orden de $10^4\text{–}10^5$ que, al acumularse recursivamente a través de los respaldos de Bellman para $h \ge 2$, incrementarían desproporcionadamente la varianza muestral de $o^l$ y degradarían la resolución del regresor dentro de la región operativa factible. Dado que la generación relativa por etapa es del orden de $10^2$, la cota $M_Q = 35{,}000$ mantiene las regiones inviables severamente penalizadas en dos órdenes de magnitud por encima del beneficio energético sin distorsionar el rango útil de aprendizaje.
+con $t'^l = (t^l + 1) \bmod T$. En particular, para $h = 1$ se verifica $o^l = g_{t+1}^l$ por la inicialización nula $\hat{Q}_0 \equiv 0$; asimismo, para evitar la amplificación ilimitada de penalizaciones exteriores en combinaciones inviables de frontera durante iteraciones recursivas ($h \ge 2$), el objetivo puede proyectarse simétricamente mediante $\Pi_{[-M_Q, M_Q]}(z) = \min(M_Q, \max(-M_Q, z))$ con $M_Q = 35{,}000$, cota que supera en dos órdenes de magnitud a la generación relativa por etapa ($\sim 10^2$) preservando intacta la dominancia de las restricciones físicas y de la Curva Guía POL 7. Aunque los estados de partida $\mathbf{x}_t^l$ pertenecen a la malla gruesa $S^{\text{g}}$, la continuidad funcional de $\hat{Q}_{h-1}$ permite evaluar el máximo futuro $\max_{\mathbf{u}_{t+1} \in U} \hat{Q}_{h-1}((t'^l, \mathbf{x}_{t+1}^l), \mathbf{u}_{t+1})$ sobre cualquiera de los $476$ estados sucesores de $\mathcal{S}$.
 
-Cabe destacar que, aunque los estados iniciales $\mathbf{x}_t^l$ en $\mathcal{F}$ pertenecen a la malla gruesa $S^{\text{g}}$ ($70$ puntos), los estados sucesores $\mathbf{x}_{t+1}^l$ resultantes del balance físico en cascada pueden visitar cualquiera de los $476$ estados de $\mathcal{S}$. Gracias a que $\hat{Q}_{h-1}$ se ajusta de forma continua sobre el dominio de entrada, la función de valor aproximada $\hat{V}_{h-1}(t', \mathbf{x}') = \max_{\mathbf{u}' \in U} \hat{Q}_{h-1}((t', \mathbf{x}'), \mathbf{u}')$ queda definida sobre toda la retícula completa $\mathcal{S}$ sin restringir la dinámica a $S^{\text{g}}$. En la primera iteración ($h = 1$), puesto que $\hat{Q}_0 \equiv 0$, los objetivos coinciden directamente con $o^l = g_{t+1}^l$, de manera que $\hat{Q}_1$ estima la recompensa inmediata esperada; para $h \ge 2$, el término descontado acotado por $\Pi_{[-M_Q, M_Q]}$ propaga progresivamente el valor futuro a lo largo de horizontes crecientes.
+**Justificación en el caso estocástico mediante mínimos cuadrados.** Ante afluencias aleatorias $\varepsilon_{t+1}$, dado un punto fijo $\mathbf{z} = ((t, \mathbf{x}_t), \mathbf{u}_t)$, tanto $\mathbf{x}_{t+1} = f_t(\mathbf{x}_t, \mathbf{u}_t, \varepsilon_{t+1})$ como $g_{t+1}$ son aleatorios, de modo que cada $o^l$ de la @eq-fqi-ts-acotado es una realización muestral de la variable aleatoria:
 
-**Justificación en el caso estocástico mediante mínimos cuadrados.** Cuando el sistema está sujeto a perturbaciones aleatorias $\varepsilon_{t+1}$, para un vector de entrada fijo $\mathbf{z} = ((t, \mathbf{x}_t), \mathbf{u}_t)$, el estado siguiente $\mathbf{x}_{t+1} = f_t(\mathbf{x}_t, \mathbf{u}_t, \varepsilon_{t+1})$ y la recompensa $g_{t+1}$ son aleatorios. En consecuencia, cada objetivo $o^l$ de la @eq-fqi-ts-acotado representa únicamente una realización muestral de la variable aleatoria:
+$$Y_h = g_{t+1} + \gamma \max_{\mathbf{u}_{t+1} \in U} \hat{Q}_{h-1}\!\left((t', \mathbf{x}_{t+1}),\, \mathbf{u}_{t+1}\right).$$
+ {#eq-fqi-yh}
 
-$$
-Y_h = g_{t+1} + \gamma \max_{\mathbf{u}_{t+1} \in U} \hat{Q}_{h-1}\!\left((t', \mathbf{x}_{t+1}),\, \mathbf{u}_{t+1}\right).
-$$ {#eq-fqi-yh}
+Por el teorema de proyección ortogonal en el espacio de Hilbert $L^2$, para toda función medible de cuadrado integrable $\varphi$, el error cuadrático medio respecto a $Y_h$ satisface la descomposición ortogonal:
 
-No obstante, la ecuación de Bellman (@eq-fqi-bellman-q) exige evaluar la **esperanza condicional** $\mathbb{E}[Y_h \mid \mathbf{z}]$. La propiedad fundamental que permite a FQI prescindir del cálculo explícito de probabilidades de transición reside en el teorema de proyección ortogonal en el espacio de Hilbert $L^2$: para cualquier función medible de cuadrado integrable $\varphi$, el error cuadrático medio respecto a $Y_h$ admite la descomposición ortogonal:
-
-$$
-\mathbb{E}\!\left[\left(Y_h - \varphi(\mathbf{z})\right)^2\right]
+$$\mathbb{E}\!\left[\left(Y_h - \varphi(\mathbf{z})\right)^2\right]
 = \mathbb{E}\!\left[\left(Y_h - \mathbb{E}[Y_h \mid \mathbf{z}]\right)^2\right]
-+ \mathbb{E}\!\left[\left(\mathbb{E}[Y_h \mid \mathbf{z}] - \varphi(\mathbf{z})\right)^2\right].
-$$ {#eq-fqi-descomposicion-l2}
++ \mathbb{E}\!\left[\left(\mathbb{E}[Y_h \mid \mathbf{z}] - \varphi(\mathbf{z})\right)^2\right].$$
+ {#eq-fqi-descomposicion-l2}
 
-Dado que el primer sumando del miembro derecho no depende de $\varphi$ y el segundo es no negativo, anulándose exclusivamente cuando $\varphi(\mathbf{z}) = \mathbb{E}[Y_h \mid \mathbf{z}]$ casi seguramente, el minimizador único del criterio de mínimos cuadrados es precisamente la esperanza condicional de Bellman [@Ernst2005; @Castelletti2010, Sec. 3.1]:
+Dado que el primer término no depende de $\varphi$ y el segundo se anula únicamente cuando $\varphi(\mathbf{z}) = \mathbb{E}[Y_h \mid \mathbf{z}]$ casi seguramente, el minimizador único del criterio de mínimos cuadrados es precisamente la esperanza condicional de la ecuación de Bellman (@eq-fqi-bellman-q) [@Ernst2005; @Castelletti2010, Sec. 3.1]:
 
-$$
-\arg\min_{\varphi} \mathbb{E}\!\left[\left(Y_h - \varphi(\mathbf{z})\right)^2\right]
-= \mathbb{E}\!\left[\, g_{t+1} + \gamma \max_{\mathbf{u}_{t+1} \in U} \hat{Q}_{h-1}\!\left((t', \mathbf{x}_{t+1}),\, \mathbf{u}_{t+1}\right) \;\middle|\; (t, \mathbf{x}_t),\, \mathbf{u}_t \,\right].
-$$ {#eq-fqi-esperanza-condicional}
+$$\arg\min_{\varphi} \mathbb{E}\!\left[\left(Y_h - \varphi(\mathbf{z})\right)^2\right]
+= \mathbb{E}\!\left[\, g_{t+1} + \gamma \max_{\mathbf{u}_{t+1} \in U} \hat{Q}_{h-1}\!\left((t', \mathbf{x}_{t+1}),\, \mathbf{u}_{t+1}\right) \;\middle|\; (t, \mathbf{x}_t),\, \mathbf{u}_t \,\right].$$
+ {#eq-fqi-esperanza-condicional}
 
-Por consiguiente, ajustar sobre $\mathcal{TS}_h$ cualquier regresor basado en la minimización del error cuadrático aproxima directamente la esperanza condicional de la @eq-fqi-bellman-q sobre el dominio continuo sin necesidad de integrar explícitamente sobre la distribución de $\varepsilon_{t+1}$.
+En consecuencia, ajustar sobre $\mathcal{TS}_h$ un regresor por mínimos cuadrados aproxima directamente la esperanza condicional de Bellman sobre todo el dominio continuo sin conocer explícitamente $\mathbb{P}$.
 :::
 
-### Algoritmo Formal de Fitted Q-Iteration por Lotes
+### Pseudocódigo Formal de Fitted Q-Iteration Periódico
+
+:::: {style="text-align: justify"}
+Integrando la formulación en estado aumentado periódico (@eq-fqi-estado-aumentado–@eq-fqi-transicion-temporal) con la regresión iterativa por lotes (@eq-fqi-ts–@eq-fqi-esperanza-condicional), el procedimiento formal queda sintetizado en el siguiente algoritmo:
+
+::: {.callout-note appearance="simple" icon="false" title="Algoritmo 1: Fitted Q-Iteration (FQI) periódico por lotes"}
+- **Entradas:** Conjunto de experiencia $\mathcal{F} = \left\{ \left\langle (t, \mathbf{x}_t)^l,\, \mathbf{u}_t^l,\, (t', \mathbf{x}_{t+1})^l,\, g_{t+1}^l \right\rangle \right\}_{l=1}^{\#\mathcal{F}}$ con $t'^l = (t^l + 1) \bmod T$; algoritmo de regresión no paramétrica *Extra-Trees* parametrizado por $(K, n_{\min}, M)$ (@sec-fqi-extratrees); factor de descuento $\gamma \in (0, 1)$; horizonte máximo de iteraciones $\bar{h} \in \mathbb{N}$.
+- **Inicialización:** $$h \gets 0, \qquad \hat{Q}_0\!\left((t, \mathbf{x}_t),\, \mathbf{u}_t\right) \equiv 0 \quad \forall\, (t, \mathbf{x}_t, \mathbf{u}_t) \in \{0, \dots, T-1\} \times \mathcal{S}_x \times U.$$
+- **Ciclo iterativo:** Para $h = 1, 2, \dots, \bar{h}$:
+  1.  **Construcción del conjunto de entrenamiento** $\mathcal{TS}_h = \left\{ \left\langle \mathbf{z}^l,\, o^l \right\rangle \right\}_{l=1}^{\#\mathcal{F}}$, asignando para cada $l = 1, \dots, \#\mathcal{F}$: $$\mathbf{z}^l = \left((t, \mathbf{x}_t)^l,\, \mathbf{u}_t^l\right), \qquad o^l = g_{t+1}^l + \gamma \max_{\mathbf{u}_{t+1} \in U} \hat{Q}_{h-1}\!\left((t'^l, \mathbf{x}_{t+1}^l),\, \mathbf{u}_{t+1}\right),$$ aplicando la cota simétrica $\Pi_{[-M_Q, M_Q]}$ sobre el respaldo recursivo para $h \ge 2$.
+  2.  **Regresión por lotes:** Ajustar el ensamble *Extra-Trees* por mínimos cuadrados sobre $\mathcal{TS}_h$ para obtener la aproximación actualizada $\hat{Q}_h(\cdot)$.
+- **Salida:** Función de valor estado-acción aproximada $\hat{Q}_{\bar{h}}(\cdot)$ y política periódica derivada $\hat{p} = \{\hat{m}_0, \dots, \hat{m}_{T-1}\}^\infty$, donde: $$\hat{m}_t(\mathbf{x}_t) \in \arg\max_{\mathbf{u}_t \in U} \hat{Q}_{\bar{h}}\!\left((t, \mathbf{x}_t),\, \mathbf{u}_t\right), \qquad \forall\, t \in \{0, \dots, T-1\},\; \mathbf{x}_t \in \mathcal{S}.$$
+:::
+::::
+
+## Aproximación Funcional No Paramétrica mediante Extra-Trees {#sec-fqi-extratrees}
+
+### Justificación frente a Aproximadores Paramétricos
 
 ::: {style="text-align: justify"}
-Sea $\mathcal{E} \subset \{(\mathbf{z}^l)\}_{l=1}^{\#\mathcal{F}}$ un subconjunto fijo de referencia (de cardinalidad $|\mathcal{E}| = 4{,}000$) sobre el que se monitorea la variación media absoluta entre aproximaciones sucesivas, $\Delta_h = \frac{1}{|\mathcal{E}|}\sum_{\mathbf{z} \in \mathcal{E}} |\hat{Q}_h(\mathbf{z}) - \hat{Q}_{h-1}(\mathbf{z})|$. Integrando la extensión periódica mediante estado aumentado con la regresión iterativa por lotes, el procedimiento formal de FQI queda especificado en el algoritmo siguiente:
+Aunque el Algoritmo 1 es compatible en principio con cualquier regresor por mínimos cuadrados, su aplicación al control óptimo multirreservorio impone dos condiciones críticas [@Ernst2005; @Castelletti2010, Sec. 3.3.1]:
 
----
+**Flexibilidad estructural.** La combinación de generación hidroeléctrica cóncava, acoplamiento en cascada y penalizaciones discontinuas por derrame, déficit y Curva Guía POL 7 genera superficies de valor $Q^*$ altamente no lineales con cambios de curvatura entre estaciones y fronteras de factibilidad, imposibles de capturar mediante formas paramétricas rígidas.
 
-**Algoritmo 1: Fitted Q-Iteration (FQI) periódico por lotes**
-
-- **Entradas:** Conjunto de experiencia $\mathcal{F} = \{\langle (t, \mathbf{x}_t)^l, \mathbf{u}_t^l, (t', \mathbf{x}_{t+1})^l, g_{t+1}^l \rangle\}_{l=1}^{\#\mathcal{F}}$; factor de descuento $\gamma \in (0, 1)$; algoritmo de regresión por mínimos cuadrados; cota de acotamiento $M_Q$; subconjunto de monitoreo $\mathcal{E}$ y horizonte máximo $\bar{h}$.
-- **Inicialización:**
-  1. Fijar $h \gets 0$.
-  2. Asignar $\hat{Q}_0((t, \mathbf{x}), \mathbf{u}) \gets 0$ para todo $(t, \mathbf{x}, \mathbf{u}) \in \{0, \dots, T-1\} \times \mathcal{S}_x \times U$.
-- **Iteraciones:** Repetir mientras $h < \bar{h}$ (y no se satisfaga la condición empírica de paro):
-  1. Actualizar el contador: $h \gets h + 1$.
-  2. Construir el conjunto de entrenamiento $\mathcal{TS}_h = \{\langle \mathbf{z}^l, o^l \rangle\}_{l=1}^{\#\mathcal{F}}$ asignando $\mathbf{z}^l \gets ((t, \mathbf{x}_t)^l, \mathbf{u}_t^l)$ y evaluando el objetivo para cada $l = 1, \dots, \#\mathcal{F}$:
-     - Si $h = 1$: $o^l \gets g_{t+1}^l$.
-     - Si $h \ge 2$: evaluar $\hat{V}_{h-1}(t', \mathbf{x}') = \max_{\mathbf{u}' \in U} \hat{Q}_{h-1}((t', \mathbf{x}'), \mathbf{u}')$ sobre $\{0, \dots, T-1\} \times \mathcal{S}$ y asignar $o^l \gets \Pi_{[-M_Q, M_Q]}\!\bigl(g_{t+1}^l + \gamma \, \hat{V}_{h-1}(t'^l, \mathbf{x}_{t+1}^l)\bigr)$.
-  3. Ajustar el regresor no paramétrico por mínimos cuadrados sobre $\mathcal{TS}_h$ para obtener $\hat{Q}_h(\cdot)$.
-  4. Evaluar $\Delta_h$ sobre $\mathcal{E}$ y verificar la condición de paro.
-- **Salida:** Función aproximada $\hat{Q}_{\bar{h}}(\cdot)$ y política periódica codiciosa (*greedy*) $\hat{p} = \{\hat{m}_0, \dots, \hat{m}_{T-1}\}^\infty$ con $\hat{m}_t(\mathbf{x}) = \arg\max_{\mathbf{u} \in U} \hat{Q}_{\bar{h}}((t, \mathbf{x}), \mathbf{u})$.
-
----
-
-La @fig-fqi-flujo ilustra la arquitectura iterativa del Algoritmo 1.
-
-::: {#fig-fqi-flujo}
-```{=latex}
-\centering
-\begin{tikzpicture}[
-  node distance=0.45cm and 1.5cm,
-  terminal/.style={rectangle, draw, rounded corners=6pt,
-                   fill=gray!20, minimum width=5.2cm,
-                   minimum height=0.72cm, font=\small\bfseries, align=center},
-  proceso/.style={rectangle, draw, fill=blue!10,
-                  minimum width=6.8cm, minimum height=0.72cm,
-                  font=\small, align=center},
-  bellman/.style={rectangle, draw, fill=green!15,
-                  minimum width=6.8cm, minimum height=0.72cm,
-                  font=\small, align=center},
-  decision/.style={diamond, draw, fill=orange!20, aspect=2.8,
-                   minimum width=4.2cm, minimum height=0.75cm,
-                   font=\small, inner sep=1pt, align=center},
-  flecha/.style={-{Stealth[length=6pt]}, thick},
-  label_lat/.style={font=\scriptsize, text=gray}
-]
-
-\node[terminal] (ini) {INICIO: $\hat{Q}_0 \equiv 0$,\; $h \gets 0$};
-
-\node[proceso, below=of ini] (exp)
-  {Muestra fija $\mathcal{F}$ ($\#\mathcal{F} = 170{,}100$),\\
-   malla gruesa $S^{\text{g}}\times U$ y $N_a=5$ afluencias};
-
-\node[proceso, below=of exp] (inc)
-  {$h \gets h + 1$};
-
-\node[bellman, below=of inc] (val)
-  {$\hat{V}_{h-1}(t',\mathbf{x}') = \max_{\mathbf{u}' \in U} \hat{Q}_{h-1}((t',\mathbf{x}'),\mathbf{u}')$\quad ($h \ge 2$)};
-
-\node[bellman, below=0.35cm of val] (ts)
-  {Construir $\mathcal{TS}_h = \{\langle \mathbf{z}^l,\, o^l \rangle\}$:\\
-   $o^l = g_{t+1}^l$\quad ($h = 1$),\\
-   $o^l = \Pi_{[-M_Q, M_Q]}\!\bigl(g_{t+1}^l + \gamma\,\hat{V}_{h-1}(t'^l,\mathbf{x}_{t+1}^l)\bigr)$\quad ($h \ge 2$)};
-
-\node[proceso, below=0.35cm of ts] (fit)
-  {Regresión no paramétrica por mínimos cuadrados\\
-   sobre $\mathcal{TS}_h \implies \hat{Q}_h(t,\mathbf{x},\mathbf{u})$};
-
-\node[decision, below=0.45cm of fit] (paro)
-  {$h = \bar{h}$ (o paro)\,?};
-
-\node[terminal, below=0.5cm of paro] (fin)
-  {$\hat{m}_t(\mathbf{x}) = \arg\max_{\mathbf{u}\in U} \hat{Q}_{\bar{h}}((t,\mathbf{x}),\mathbf{u})$};
-
-\draw[flecha] (ini) -- (exp);
-\draw[flecha] (exp) -- (inc);
-\draw[flecha] (inc) -- (val);
-\draw[flecha] (val) -- (ts);
-\draw[flecha] (ts)  -- (fit);
-\draw[flecha] (fit) -- (paro);
-\draw[flecha] (paro) -- node[right, label_lat]{S\'i} (fin);
-
-\draw[flecha] (paro.west)
-  -- ([xshift=-0.65cm]ts.west |- paro.west)
-  node[pos=0.45, above, label_lat]{No: siguiente $h$}
-  |- (inc.west);
-
-\end{tikzpicture}
-```
-
-Diagrama de flujo del algoritmo Fitted Q-Iteration (FQI) periódico por lotes aplicado al sistema La Angostura–Malpaso.
-:::
+**Estabilidad iterativa y ausencia de calibración no lineal.** Al ejecutarse la regresión desde cero en cada iteración $h$, los aproximadores paramétricos globales —como redes neuronales artificiales— exigen optimizaciones iterativas costosas en cada paso y pueden divergir al acoplarse con el operador de Bellman [@BertsekasTsitsiklis1996; @TsitsiklisRoy1996]. Por el contrario, los ensambles de árboles de regresión generan estimaciones mediante promedios convexos locales de observaciones en $\mathcal{TS}_h$, lo cual los convierte en operadores no expansivos que garantizan aproximaciones acotadas [@Ernst2005]. Entre las arquitecturas arbóreas comparadas por @Ernst2005 y @Castelletti2010, **Extra-Trees** (*Extremely Randomized Trees*) [@geurts2006] ofrece el equilibrio óptimo entre suavizado, precisión de política y escalabilidad.
 :::
 
-### Aproximación Funcional No Paramétrica mediante Extra-Trees
+### Formulación Matemática de Extra-Trees
 
 ::: {style="text-align: justify"}
-**Criterios de selección frente a aproximadores paramétricos.** Aunque el Algoritmo 1 admite en principio cualquier estimador de regresión por mínimos cuadrados, su aplicación a sistemas multirreservorio exige dos propiedades esenciales [@Ernst2005; @Castelletti2010, Sec. 3.3.1]. En primer lugar, **flexibilidad de modelado**: la interacción entre la generación relativa cóncava, la cascada hidráulica y las penalizaciones discontinuas por derrame, déficit y Curva Guía POL 7 genera superficies de valor $Q$ no lineales y de morfología compleja que no pueden representarse mediante familias paramétricas rígidas. En segundo lugar, **eficiencia computacional y estabilidad iterativa**: debido a que el ajuste se repite en cada iteración $h$, los aproximadores paramétricos globales —como redes neuronales artificiales— exigen costosos procesos de optimización no lineal de parámetros y pueden divergir al acoplarse con el operador de Bellman sobre horizontes infinitos [@BertsekasTsitsiklis1996; @TsitsiklisRoy1996]. Los ensambles basados en árboles de regresión evitan la calibración paramétrica iterativa y, al promediar observaciones locales de manera convexa, son operadores no expansivos que garantizan aproximaciones acotadas [@Ernst2005]. Entre las arquitecturas arbóreas disponibles, **Extra-Trees** (*Extremely Randomized Trees*) [@geurts2006] ofrece el desempeño más robusto y escalable dentro de FQI [@Ernst2005; @Castelletti2010].
+Sobre el conjunto de entrenamiento $\mathcal{TS}_h = \{\langle \mathbf{z}^l, o^l \rangle\}_{l=1}^{\#\mathcal{F}}$ con dimensión de entrada $n = 5$ ($\mathbf{z}^l \in \mathbb{R}^n$), el algoritmo **Extra-Trees** [@geurts2006; @Castelletti2010, Sec. 3.3.2] construye un ensamble de $M \in \mathbb{N}$ árboles binarios independientes sobre la totalidad de $\mathcal{TS}_h$ (sin muestreo *bootstrap*) mediante particionamiento recursivo:
 
-**Construcción matemática del ensamble Extra-Trees.** Sobre el conjunto $\mathcal{TS}_h = \{\langle \mathbf{z}^l, o^l \rangle\}_{l=1}^{\#\mathcal{F}}$ con dimensión de entrada $n = 5$ ($\mathbf{z}^l \in \mathbb{R}^n$), el algoritmo Extra-Trees [@geurts2006; @Castelletti2010, Sec. 3.3.2] construye un ensamble de $M \in \mathbb{N}$ árboles binarios independientes mediante particionamiento recursivo:
+1.  **Condición de hoja terminal y regla de asignación:** Sea $\mathcal{D} \subseteq \mathcal{TS}_h$ el subconjunto muestral que alcanza un nodo de profundidad $d \in \mathbb{Z}_{\ge 0}$. Si la cardinalidad es inferior al umbral mínimo de división ($|\mathcal{D}| < n_{\min}$), si se alcanza la profundidad máxima permitida ($d = d_{\max}$), o si las entradas o salidas en $\mathcal{D}$ son constantes, el nodo se declara **hoja terminal** $\mathcal{L}$ con estimador constante igual a la media local:
 
-1. **Condición de hoja y regla de asignación:** Sea $\mathcal{D} \subseteq \mathcal{TS}_h$ el subconjunto de muestras que alcanza un nodo situado a profundidad $d \in \mathbb{Z}_{\ge 0}$. Si $|\mathcal{D}| < n_{\min}$ (umbral mínimo de partición), si se alcanza la profundidad máxima permitida $d = d_{\max}$, o si todas las entradas o salidas en $\mathcal{D}$ son constantes, el nodo se convierte en una **hoja terminal** $\mathcal{L}$ y recibe la media aritmética local de los objetivos:
+    $$\hat{q}_{\mathcal{L}} = \frac{1}{|\mathcal{D}|} \sum_{\langle \mathbf{z}^l, o^l \rangle \in \mathcal{D}} o^l.$$
+     {#eq-fqi-hoja}
 
-   $$
-   \hat{q}_{\mathcal{L}} = \frac{1}{|\mathcal{D}|} \sum_{\langle \mathbf{z}^l, o^l \rangle \in \mathcal{D}} o^l.
-   $$ {#eq-fqi-hoja}
+2.  **Selección aleatoria de direcciones y puntos de corte:** En cada nodo interno se sortean aleatoriamente sin reemplazo $K \in \{1, \dots, n\}$ coordenadas candidatas $\{d_1, \dots, d_K\} \subseteq \{1, \dots, n\}$. Para cada dirección $d_k$, en lugar de buscar exhaustivamente el corte óptimo sobre todos los datos, se extrae un **umbral aleatorio** $\theta_k$ distribuido uniformemente en $[\min_{l \in \mathcal{D}} z_{d_k}^l,\, \max_{l \in \mathcal{D}} z_{d_k}^l]$, induciendo la partición binaria:
 
-2. **Selección aleatoria de direcciones y puntos de corte:** En todo nodo interno se seleccionan aleatoriamente sin reemplazo $K \in \{1, \dots, n\}$ coordenadas candidatas $\{d_1, \dots, d_K\} \subseteq \{1, \dots, n\}$. Para cada dirección $d_k$, en lugar de efectuar una búsqueda exhaustiva, se sortea un **umbral de corte aleatorio** $\theta_k$ distribuido uniformemente en $[\min_{l \in \mathcal{D}} z_{d_k}^l,\, \max_{l \in \mathcal{D}} z_{d_k}^l]$, induciendo la partición binaria:
+    $$\mathcal{D}_L(d_k, \theta_k) = \left\{ \langle \mathbf{z}^l, o^l \rangle \in \mathcal{D} \;\middle|\; z_{d_k}^l \le \theta_k \right\},
+    \qquad
+    \mathcal{D}_R(d_k, \theta_k) = \mathcal{D} \setminus \mathcal{D}_L(d_k, \theta_k),$$
+     {#eq-fqi-particion}
 
-   $$
-   \mathcal{D}_L(d_k, \theta_k) = \left\{ \langle \mathbf{z}^l, o^l \rangle \in \mathcal{D} \;\middle|\; z_{d_k}^l \le \theta_k \right\},
-   \qquad
-   \mathcal{D}_R(d_k, \theta_k) = \mathcal{D} \setminus \mathcal{D}_L(d_k, \theta_k),
-   $$ {#eq-fqi-particion}
+    sujeta a que ambos hijos satisfagan el requisito de cardinalidad mínima de hoja $|\mathcal{D}_L| \ge n_{\text{hoja}}$ y $|\mathcal{D}_R| \ge n_{\text{hoja}}$.
 
-   sujeta a la restricción de cardinalidad mínima de hoja $|\mathcal{D}_L| \ge n_{\text{hoja}}$ y $|\mathcal{D}_R| \ge n_{\text{hoja}}$.
+3.  **Puntuación por reducción de varianza explicada:** Cada división candidata se evalúa mediante la reducción relativa de varianza muestral del objetivo $o$ [@geurts2006]:
 
-3. **Puntuación por reducción de varianza explicada:** Cada división candidata se evalúa mediante la reducción relativa de varianza de la variable objetivo $o$ [@geurts2006]:
+    $$\text{Score}(d_k, \theta_k; \mathcal{D}) = \frac{\widehat{\text{Var}}(\mathcal{D}) - \dfrac{|\mathcal{D}_L|}{|\mathcal{D}|}\widehat{\text{Var}}(\mathcal{D}_L) - \dfrac{|\mathcal{D}_R|}{|\mathcal{D}|}\widehat{\text{Var}}(\mathcal{D}_R)}{\widehat{\text{Var}}(\mathcal{D})},$$
+     {#eq-fqi-score-varianza}
 
-   $$
-   \text{Score}(d_k, \theta_k; \mathcal{D}) = \frac{\widehat{\text{Var}}(\mathcal{D}) - \dfrac{|\mathcal{D}_L|}{|\mathcal{D}|}\widehat{\text{Var}}(\mathcal{D}_L) - \dfrac{|\mathcal{D}_R|}{|\mathcal{D}|}\widehat{\text{Var}}(\mathcal{D}_R)}{\widehat{\text{Var}}(\mathcal{D})},
-   $$ {#eq-fqi-score-varianza}
+    donde $\widehat{\text{Var}}(\cdot)$ denota la varianza muestral de los valores $o^l$ en el conjunto correspondiente. Se selecciona el par $(d^*, \theta^*)$ que maximiza la @eq-fqi-score-varianza y la construcción prosigue recursivamente en $\mathcal{D}_L^*$ y $\mathcal{D}_R^*$.
 
-   donde $\widehat{\text{Var}}(\cdot)$ denota la varianza muestral de los valores $o^l$ en el subconjunto correspondiente. Se elige el par $(d^*, \theta^*)$ que maximiza la @eq-fqi-score-varianza y la partición continúa recursivamente sobre $\mathcal{D}_L^*$ y $\mathcal{D}_R^*$.
+4.  **Agregación del ensamble:** Repitiendo el proceso estocástico $M$ veces para obtener las funciones constantes a trozos $\hat{Q}_h^{(1)}, \dots, \hat{Q}_h^{(M)}$, la aproximación resultante de la iteración $h$ es su promedio aritmético:
 
-4. **Agregación del ensamble:** Repitiendo el proceso $M$ veces sobre la totalidad de $\mathcal{TS}_h$ (sin remuestreo *bootstrap*), las funciones constantes a trozos $\hat{Q}_h^{(1)}, \dots, \hat{Q}_h^{(M)}$ se combinan por promedio aritmético:
+    $$\hat{Q}_h(\mathbf{z}) = \frac{1}{M} \sum_{r=1}^{M} \hat{Q}_h^{(r)}(\mathbf{z}).$$
+     {#eq-fqi-ensamble}
+:::
 
-   $$
-   \hat{Q}_h(\mathbf{z}) = \frac{1}{M} \sum_{r=1}^{M} \hat{Q}_h^{(r)}(\mathbf{z}).
-   $$ {#eq-fqi-ensamble}
+### Hiperparámetros Adoptados y Compromiso Sesgo–Varianza
 
-**Análisis teórico de hiperparámetros y compromiso sesgo–varianza.** El desempeño de Extra-Trees depende de los hiperparámetros $K$, $n_{\min}$ (junto con $n_{\text{hoja}}$ y $d_{\max}$) y $M$, cuyo ajuste regula el compromiso entre sesgo y varianza [@geurts2006; @Castelletti2010, Sec. 5.2]:
+::: {style="text-align: justify"}
+La capacidad de generalización y suavizado del regresor Extra-Trees está regulada por $K$, $n_{\min}$ (junto con $n_{\text{hoja}}$ y $d_{\max}$) y $M$, cuya selección obedece al equilibrio teórico sesgo–varianza analizado por @geurts2006 y @Castelletti2010 (Sec. 5.2):
 
-- **Direcciones candidatas por corte ($K$):** Toma valores en $\{1, \dots, n\}$ con $n = 5$. Valores pequeños incrementan la aleatoriedad y elevan el sesgo al descartar variables informativas en los nodos; al fijar **$K = n = 5$**, se evalúan todas las coordenadas de entrada y la aleatorización actúa únicamente mediante los umbrales $\theta_k$, configuración demostrada como óptima en regresión por @geurts2006 y @Castelletti2010 (Sec. 5.2.1).
-- **Cardinalidad mínima de nodo ($n_{\min}$) y de hoja ($n_{\text{hoja}}$):** Controlan la profundidad efectiva del árbol y el equilibrio sesgo–varianza. Umbrales bajos reducen el sesgo pero sobreajustan el ruido estocástico de las muestras; umbrales altos suavizan en exceso aumentando el sesgo. Como demuestran @Castelletti2010 (Sec. 5.2.2), puesto que el promedio en cada hoja (@eq-fqi-hoja) debe aproximar la esperanza condicional (@eq-fqi-esperanza-condicional), la cardinalidad mínima de hoja debe ser al menos igual al número $N_a$ de realizaciones históricas de afluencia por punto estado-decisión. Para $N_a = 5$ en el sistema Grijalva, se establece **$n_{\text{hoja}} = 5 = N_a$** junto con **$n_{\min} = 10 = 2\,n_{\text{hoja}}$** (condición que garantiza al menos dos hojas completas por división) y una cota de regularización estructural **$d_{\max} = 14$** (que acota la fragmentación máxima a $2^{14} = 16{,}384$ hojas frente a $\#\mathcal{F} = 170{,}100$ muestras).
-- **Número de árboles en el ensamble ($M$):** De acuerdo con @Breiman2001 y @Castelletti2010 (Sec. 5.2.3), la varianza del estimador decrece de forma inversamente proporcional a $M$, atenuando las fluctuaciones entre iteraciones y reduciendo el sesgo de discretización, mientras el costo de cómputo crece linealmente con $M$ y la ganancia en precisión se satura a partir de $M \approx 30\text{–}40$ árboles. Para el sistema Grijalva se adopta **$M = 100$**, asegurando estabilidad estadística por encima de la región de saturación.
+- **Direcciones candidatas por nodo (**$K$): Al variar en $\{1, \dots, n\}$ con $n = 5$, valores pequeños incrementan la aleatoriedad descartando variables relevantes y elevan el sesgo. Fijar $K = n = 5$ evalúa sistemáticamente las cinco variables de estado-decisión en cada nodo mientras mantiene aleatorios los umbrales $\theta_k$, configuración demostrada como óptima en problemas de regresión continua [@geurts2006; @Castelletti2010, Sec. 5.2.1].
+- **Cardinalidad mínima de hoja (**$n_{\text{hoja}}$) y de división ($n_{\min}$): Valores excesivamente bajos sobreajustan las perturbaciones individuales de las afluencias; valores demasiado altos suavizan en exceso aumentando el sesgo. Como establecen @Castelletti2010 (Sec. 5.2.2), puesto que cada hoja (@eq-fqi-hoja) debe estimar la esperanza condicional (@eq-fqi-esperanza-condicional), su tamaño mínimo no debe ser inferior al número $N_a$ de realizaciones históricas de afluencia por combinación de malla. Para $N_a = 5$ en el sistema Grijalva, se fija $n_{\text{hoja}} = 5 = N_a$ junto con $n_{\min} = 10 = 2\,n_{\text{hoja}}$ (condición necesaria para generar dos hojas completas válidas en toda división) y una profundidad máxima regularizadora $d_{\max} = 14$ (acotando la fragmentación a $2^{14} = 16{,}384$ hojas frente a $\#\mathcal{F} = 170{,}100$ tuplas).
+- **Número de árboles del ensamble (**$M$): Conforme a @Breiman2001 y @Castelletti2010 (Sec. 5.2.3), la varianza del ensamble decae inversamente con $M$ y la ganancia en precisión exhibe saturación a partir de $M \approx 30\text{–}40$ árboles, mientras el costo crece linealmente con $M$. Adoptar $M = 100$ proporciona estabilidad estadística holgada más allá de la región de saturación.
 
-La @tbl-fqi-hiperparametros resume la parametrización teórica adoptada para Extra-Trees.
+La @tbl-fqi-hiperparametros resume la parametrización teórica adoptada para el sistema La Angostura–Malpaso.
 
 | Hiperparámetro | Símbolo | Valor adoptado | Fundamento teórico (@geurts2006; @Castelletti2010) |
-|:---|:---:|:---:|:---|
-| Direcciones candidatas por corte | $K$ | $5$ ($= n$) | Óptimo en regresión; considera las 5 entradas con umbrales $\theta_k$ aleatorios |
-| Tamaño mínimo para dividir nodo | $n_{\min}$ | $10$ | Equivale a $2\,n_{\text{hoja}}$; previene particiones sobre ruido local |
+|:----------------|:-----------------:|:-----------------:|:----------------|
+| Direcciones candidatas por corte | $K$ | $5$ ($= n$) | Óptimo en regresión; examina las 5 coordenadas con umbrales $\theta_k$ aleatorios |
 | Mínimo de muestras por hoja | $n_{\text{hoja}}$ | $5$ ($= N_a$) | Iguala las $N_a$ realizaciones históricas para estimar la esperanza condicional |
+| Tamaño mínimo para dividir nodo | $n_{\min}$ | $10$ | Equivale a $2\,n_{\text{hoja}}$; previene particiones sobre ruido muestral |
 | Profundidad máxima por árbol | $d_{\max}$ | $14$ | Cota regularizadora ($\le 2^{14}$ hojas) sobre $\#\mathcal{F} = 170{,}100$ |
-| Número de árboles del ensamble | $M$ | $100$ | Excede la meseta de saturación ($30\text{–}40$ árboles), estabilizando la varianza |
+| Número de árboles del ensamble | $M$ | $100$ | Supera la meseta de saturación ($30\text{–}40$ árboles), estabilizando la varianza |
 
-: Hiperparámetros del regresor Extra-Trees adoptados en la formulación FQI para el sistema La Angostura–Malpaso. {#tbl-fqi-hiperparametros}
+: Hiperparámetros del regresor Extra-Trees adoptados en la formulación FQI del sistema La Angostura–Malpaso.
 :::
 
-## Criterio de Paro, Extracción de la Política y Análisis Comparativo Teórico {#sec-fqi-paro-comparacion}
+## Criterio de Paro, Extracción de la Política Óptima y Complejidad Computacional {#sec-fqi-paro-complejidad}
 
-### Efecto de la Aleatorización de Extra-Trees en la Convergencia y Criterio de Horizonte Deslizante
+### Aleatorización Estructural, Régimen Oscilatorio y Horizonte Deslizante
 
 ::: {style="text-align: justify"}
-En la PDE tabular del capítulo anterior (@sec-convergencia), la actualización determinista sobre una retícula inmutable garantiza que la semi-norma Span de las diferencias sucesivas converja por debajo de $\varepsilon = 10^{-4}$ en cuatro ciclos anuales (@tbl-convergencia). En FQI con Extra-Trees, por el contrario, la selección aleatoria de umbrales $\theta_k$ regenera por completo la estructura de particiones del ensamble en cada iteración $h$ [@Castelletti2010, Sec. 3.3.2 y 5.1].
+En la PDE discreta del capítulo anterior (@sec-convergencia), la retícula inmutable y determinista asegura la convergencia exacta de la semi-norma Span por debajo de $\varepsilon = 10^{-4}$ en cuatro ciclos anuales (@tbl-convergencia). Por el contrario, cuando FQI utiliza Extra-Trees, el sorteo aleatorio de los umbrales $\theta_k$ regenera en cada iteración $h$ la estructura geométrica de particiones del bosque [@Castelletti2010, Sec. 3.3.2 y 5.1].
 
-Como consecuencia de esta re-aleatorización estructural, la distancia entre aproximaciones consecutivas —medida ya sea en la norma del supremo $\|\hat{Q}_h - \hat{Q}_{h-1}\|_\infty$, mediante la desviación media absoluta empírica $\Delta_h$ o mediante la semi-norma Span sobre el subconjunto de referencia $\mathcal{E}$— disminuye rápidamente durante las primeras iteraciones mientras predomina el aprendizaje de largo alcance de la política, pero **nunca converge estrictamente a cero** al crecer $h$. Una vez asimilada la estructura esencial de la política, tanto $\Delta_h$ como el desempeño simulado de $\hat{p}_h$ ingresan en una meseta de oscilaciones residuales generadas por el ruido propio del ensamble [@Castelletti2010, Fig. 3]. Por lo tanto, un criterio de paro clásico del tipo $\Delta_h < \varepsilon$ con tolerancia estricta resulta inalcanzable y la métrica $\Delta_h$ cumple exclusivamente una función diagnóstica para identificar el término del transitorio inicial de aprendizaje.
+Debido a esta re-aleatorización estructural, la distancia entre aproximaciones consecutivas —medida en la norma del supremo $\|\hat{Q}_h - \hat{Q}_{h-1}\|_\infty$, mediante la variación media absoluta $\Delta_h$ o mediante la semi-norma Span sobre $\{0,\dots,T-1\} \times \mathcal{S}_x \times U$— disminuye aceleradamente durante las primeras iteraciones mientras se aprende la estructura principal de la política, pero **nunca se anula asintóticamente**. Superado dicho transitorio inicial, tanto la discrepancia entre iterados como el desempeño de $\hat{p}_h$ ingresan en una meseta de oscilaciones residuales inducida por la varianza estructural del ensamble [@Castelletti2010, Fig. 3]. En consecuencia, un criterio clásico $\Delta_h < \varepsilon$ con tolerancia estricta resulta analíticamente inalcanzable y las métricas de diferencia cumplen un rol exclusivamente diagnóstico.
 
-**Interpretación como horizonte deslizante y selección de $\bar{h}$.** @Castelletti2010 (Sec. 3.1 y 5.1) demuestran que detener la secuencia $\hat{Q}_h$ en una iteración finita $\bar{h}$ equivale exactamente a ignorar el valor futuro residual más allá de $t+\bar{h}$ (es decir, fijar $H_{\bar{h}}(\mathbf{x}_{t+\bar{h}}) \equiv 0$) al resolver un problema de **horizonte deslizante** (*receding horizon*) de $\bar{h}$ etapas:
+**Interpretación como horizonte deslizante y selección de** $\bar{h}$. @Castelletti2010 (Sec. 3.1 y 5.1) prueban que detener la iteración en un entero finito $\bar{h}$ equivale exactamente a despreciar el valor futuro residual más allá de $t+\bar{h}$ (es decir, imponer $H_{\bar{h}}(\mathbf{x}_{t+\bar{h}}) \equiv 0$) al resolver un problema de **horizonte deslizante** (*receding horizon*) de $\bar{h}$ pasos:
 
-$$
-\hat{p}_{\bar{h}} = \arg\max_{p_{\bar{h}}} \mathbb{E}_{\varepsilon_1, \ldots, \varepsilon_{\bar{h}}} \left[ \sum_{t=0}^{\bar{h}-1} \gamma^t \, g_t\!\left(\mathbf{x}_t,\, \mathbf{u}_t,\, \varepsilon_{t+1}\right) \right].
-$$ {#eq-fqi-horizonte-deslizante}
+$$\hat{p}_{\bar{h}} = \arg\max_{p_{\bar{h}}} \mathbb{E}_{\varepsilon_1, \ldots, \varepsilon_{\bar{h}}} \left[ \sum_{t=0}^{\bar{h}-1} \gamma^t \, g_t\!\left(\mathbf{x}_t,\, \mathbf{u}_t,\, \varepsilon_{t+1}\right) \right].$$
+ {#eq-fqi-horizonte-deslizante}
 
-Bajo esta interpretación, el horizonte de paro $\bar{h}$ se selecciona como la iteración mínima a partir de la cual las mejoras marginales en desempeño quedan superadas por las fluctuaciones de aproximación —equivalentemente, el horizonte físico efectivo tras el cual las decisiones presentes resultan insensibles a la condición terminal nula—. Mientras que en sistemas de baja capacidad relativa como el Lago de Como ($\bar{h} = 150$ días $\approx 5$ meses) la memoria hidráulica es estacional, la capacidad conjunta de $25{,}800\ \text{hm}^3$ de La Angostura y Malpaso permite regulación plurianual. Fijar **$\bar{h} = 20$ iteraciones** equivale a un horizonte deslizante de $20 / 6 \approx 3.33$ años hidrológicos completos, lapso coherente con la estabilización en $3\text{–}4$ ciclos anuales observada en el sistema Grijalva (@tbl-convergencia), suficiente para atenuar el horizonte terminal ($\gamma^{20} = 0.95^{20} \approx 0.3585$) y adecuado para detener el algoritmo antes de acumular ruido innecesario de re-aleatorización.
+Bajo esta equivalencia, $\bar{h}$ debe igualar o superar la memoria física efectiva del sistema hidroeléctrico, es decir, el horizonte a partir del cual las decisiones presentes resultan insensibles a la condición terminal nula. Mientras que sistemas de baja capacidad relativa como el Lago de Como requieren un horizonte estacional ($\bar{h} = 150$ días $\approx 5$ meses), la capacidad conjunta de $25{,}800\ \text{hm}^3$ entre La Angostura y Malpaso confiere regulación plurianual. Establecer $\bar{h} = 20$ iteraciones equivale a un horizonte deslizante de $20 / 6 \approx 3.33$ años hidrológicos completos, coherente con el lapso de estabilización en $3\text{–}4$ ciclos del sistema Grijalva (@tbl-convergencia), suficiente para atenuar el peso terminal ($\gamma^{20} = 0.95^{20} \approx 0.3585$) y apropiado para concluir antes de acumular ruido de re-aleatorización.
 :::
 
-### Extracción de la Política Periódica Aproximada
+### Extracción de la Política Periódica Aproximada y Matrices MEEVS
 
 ::: {style="text-align: justify"}
-Al concluir las $\bar{h} = 20$ iteraciones, la función aproximada $\hat{Q}_{\bar{h}}$ induce directamente la **política periódica aproximada** $\hat{p} = \{\hat{m}_0, \hat{m}_1, \dots, \hat{m}_5\}^\infty$, cuyas seis reglas de decisión markovianas deterministas se recuperan maximizando sobre el conjunto de decisiones admisibles $U$ para cada etapa $t \in \{0, \dots, 5\}$ y estado $\mathbf{x}_t = (s_{1,t}, s_{2,t})$:
+Al alcanzar $\bar{h} = 20$, la función estado-acción final $\hat{Q}_{\bar{h}}$ induce directamente la **política periódica aproximada** $\hat{p} = \{\hat{m}_0, \hat{m}_1, \dots, \hat{m}_5\}^\infty$, cuyas seis reglas markovianas deterministas se obtienen maximizando sobre $U$ para cada etapa $t \in \{0, \dots, 5\}$ y estado $\mathbf{x}_t = (s_{1,t}, s_{2,t})$:
 
-$$
-\hat{m}_t(\mathbf{x}_t) \in \arg\max_{\mathbf{u}_t \in U} \hat{Q}_{\bar{h}}\!\left((t, \mathbf{x}_t),\, \mathbf{u}_t\right), \qquad \forall\, t \in \{0, \dots, 5\},\; \mathbf{x}_t \in \mathcal{S}.
-$$ {#eq-fqi-politica-optima}
+$$\hat{m}_t(\mathbf{x}_t) \in \arg\max_{\mathbf{u}_t \in U} \hat{Q}_{\bar{h}}\!\left((t, \mathbf{x}_t),\, \mathbf{u}_t\right), \qquad \forall\, t \in \{0, \dots, 5\},\; \mathbf{x}_t \in \mathcal{S}.$$
+ {#eq-fqi-politica-optima}
 
-Aunque el entrenamiento se realizó sobre los $70$ estados de la malla gruesa $S^{\text{g}}$, la evaluación de la @eq-fqi-politica-optima sobre los $476$ estados de la retícula completa $\mathcal{S}$ aprovecha la capacidad de generalización continua de Extra-Trees y permite compilar matrices operativas MEEVS (@eq-meevs) directamente evaluables bajo el mismo protocolo cronológico quincenal a lazo cerrado de la @sec-simulacion-forward y la @eq-desagregacion-quincenal. Asimismo, al incluir la fase temporal $t$ como variable de entrada de los árboles, las particiones agrupan de manera natural etapas hidrológicas consecutivas con régimen similar [@Castelletti2010, Sec. 6.1].
+Pese a que $\mathcal{F}$ solo contiene los $70$ puntos de la malla gruesa $S^{\text{g}}$, la evaluación de la @eq-fqi-politica-optima sobre los $476$ estados de la retícula completa $\mathcal{S}$ aprovecha la interpolación no paramétrica de Extra-Trees y permite definir directamente las seis matrices operativas de política periódica (MEEVS, @eq-meevs) para su evaluación comparativa bajo el protocolo cronológico quincenal de la @sec-simulacion-forward (@eq-desagregacion-quincenal). Además, al ser $t$ argumento explícito de los árboles, las particiones agrupan de manera natural etapas consecutivas con régimen hidrológico similar [@Castelletti2010, Sec. 6.1].
 :::
 
-### Complejidad Computacional y Marco Comparativo Teórico entre PDE y FQI
+### Análisis Comparativo de Complejidad Computacional
 
 ::: {style="text-align: justify"}
-De acuerdo con las leyes de escalamiento deducidas por @Castelletti2010 (Sec. 6.2, Ecs. 21–23), el tiempo de cómputo de la PDE tabular ($t_{\text{PDE}}$) crece de manera directamente proporcional a la @eq-fqi-complejidad-pde:
+Siguiendo las leyes de escalamiento de @Castelletti2010 (Sec. 6.2, Ecs. 21–23), el tiempo de cómputo teórico de la PDE discreta ($t_{\text{PDE}}$) resulta proporcional a la @eq-fqi-complejidad-pde:
 
-$$
-t_{\text{PDE}} = a \cdot k \, T \cdot N_{x_s}^{n_s} \cdot N_{I}^{n_I} \cdot N_{u}^{n_u} \cdot N_{\varepsilon}^{n_\varepsilon},
-$$ {#eq-fqi-tiempo-pde}
+$$t_{\text{PDE}} = a \cdot k \, T \cdot N_{x_s}^{n_s} \cdot N_{I}^{n_I} \cdot N_{u}^{n_u} \cdot N_{\varepsilon}^{n_\varepsilon},$$
+ {#eq-fqi-tiempo-pde}
 
-donde $a > 0$ es una constante dependiente de la arquitectura de cómputo. En FQI, el costo total $t_Q = t_{Q_1} + t_{Q_2}$ se descompone en el tiempo $t_{Q_1}$ requerido para construir el conjunto de experiencia $\mathcal{F}$ y el tiempo $t_{Q_2}$ destinado al entrenamiento del ensamble de Extra-Trees durante $\bar{h}$ iteraciones. Cuando la malla gruesa reduce la densidad de estados y decisiones por factores $r_s$ y $r_u$ respecto de una PDE equivalente, se obtiene [@Castelletti2010, Ecs. 22–23]:
+y en FQI el costo total $t_Q = t_{Q_1} + t_{Q_2}$ se descompone en el costo $t_{Q_1}$ de generación del conjunto $\mathcal{F}$ y el costo $t_{Q_2}$ del ajuste de Extra-Trees durante $\bar{h}$ iteraciones. Cuando la malla gruesa reduce la densidad de estados y decisiones por factores $r_s$ y $r_u$ respecto de una PDE equivalente, se obtiene [@Castelletti2010, Ecs. 22–23]:
 
-$$
-t_{Q_1} = b \cdot T \cdot \left(\frac{N_{x_s}}{r_s}\right)^{n_s} \cdot \left(\frac{N_{u}}{r_u}\right)^{n_u} \cdot N_a,
-$$ {#eq-fqi-tiempo-q1}
+$$t_{Q_1} = b \cdot T \cdot \left(\frac{N_{x_s}}{r_s}\right)^{n_s} \cdot \left(\frac{N_{u}}{r_u}\right)^{n_u} \cdot N_a,$$
+ {#eq-fqi-tiempo-q1}
 
-$$
-t_{Q_2} = c \cdot \left(\#\mathcal{F} \, \log(\#\mathcal{F})\right) \cdot M \cdot \left(n_s + n_I + n_u + 1\right) \cdot \bar{h},
-$$ {#eq-fqi-tiempo-q2}
+$$t_{Q_2} = c \cdot \left(\#\mathcal{F} \, \log(\#\mathcal{F})\right) \cdot M \cdot \left(n_s + n_I + n_u + 1\right) \cdot \bar{h},$$
+ {#eq-fqi-tiempo-q2}
 
-siendo $\#\mathcal{F} = T \, (N_{x_s}/r_s)^{n_s} \, (N_{u}/r_u)^{n_u} \, N_a$ y $b, c > 0$ constantes del entorno de cálculo. Las implicaciones estructurales que distinguen a ambos métodos en el control de sistemas en cascada se sintetizan en la @tbl-fqi-complejidad.
+siendo $\#\mathcal{F} = T \, (N_{x_s}/r_s)^{n_s} \, (N_{u}/r_u)^{n_u} \, N_a$ y $a, b, c > 0$ constantes positivas de proporcionalidad. La @tbl-fqi-complejidad resume las propiedades de escalamiento asintótico entre ambos métodos.
 
-| Dimensión comparativa | Programación Dinámica Estocástica (PDE) | Fitted Q-Iteration (FQI) con Extra-Trees | Implicación para el control de embalses |
-|:---|:---|:---|:---|
-| Criterio intertemporal | Recompensa promedio sin descuento ($\lambda = 1$, horizonte finito $N=50$) | Recompensa total descontada ($\gamma = 0.95$, horizonte deslizante $\bar{h}=20$) | Contracción geométrica garantizada sin penalización terminal |
-| Modelado de la cuenca | Exige distribución explícita $P_m$ y núcleo markoviano $p_m$ (@eq-probabilidad-clasica, @eq-nucleo-markoviano) | Parcialmente libre de modelo: series históricas directas en $\mathcal{F}$ | Evita supuestos paramétricos y preserva correlación espacial |
-| Representación del valor | Tabla discreta $V^*(s)$ sobre retícula densa ($\lvert \mathcal{S} \rvert = 476$) | Función continua a trozos $\hat{Q}_h(t, \mathbf{x}_t, \mathbf{u}_t)$ sobre $\mathbb{R}^5$ | Generaliza desde malla gruesa ($r_s = 6.80$) a todo $\mathcal{S}$ |
-| Extracción de política | Requiere evaluar el modelo físico en la @eq-greedy | Optimización directa sobre $U$ (@eq-fqi-politica-optima) sin modelo | Desacopla el cálculo de decisión de la transición estocástica |
-| Criterio de paro | Exacto: semi-norma Span $< 10^{-4}$ y $0$ cambios de política (@eq-criterio-parada) | Empírico: horizonte deslizante $\bar{h} = 20$ ante oscilación de árboles | Requiere equilibrar sesgo–varianza mediante $(K, n_{\min}, M)$ |
-| Escalamiento con $n_s, n_I, n_\varepsilon$ | Exponencial en $n_s, n_I, n_u, n_\varepsilon$ (@eq-fqi-tiempo-pde) | Atenuado por $(r_s, r_u)$ en $t_{Q_1}$; **lineal** en $n_I$ y $N_a$ (@eq-fqi-tiempo-q2) | Extiende tratabilidad a redes de $5\text{–}6$ vasos y pronósticos exógenos |
-| Paralelismo estructural | Barrido acoplado por estado y etapa | $M$ árboles independientes en cada iteración $h$ | Permite aceleración teórica de orden $M$ en arquitecturas paralelas |
+| Factor de escalamiento | PDE discreta (@eq-fqi-tiempo-pde) | FQI con Extra-Trees (@eq-fqi-tiempo-q1–@eq-fqi-tiempo-q2) | Ventaja estructural de FQI |
+|:-----------------|:-----------------|:-----------------|:-----------------|
+| Embalses ($n_s$) y decisiones ($n_u$) | Exponencial sobre retícula densa: $N_{x_s}^{n_s} N_u^{n_u}$ | Atenuado por $(r_s, r_u)$ en $\#\mathcal{F}$; lineal en $(n_s + n_u)$ en $t_{Q_2}$ | Extiende tratabilidad de $2\text{–}3$ hasta $5\text{–}6$ vasos |
+| Información exógena ($n_I$) | Exponencial: $N_I^{n_I}$ + modelo dinámico adicional | **Lineal** en $(n_s + n_I + n_u + 1)$ en $t_{Q_2}$; nulo en $t_{Q_1}$ | Permite incorporar pronósticos sin explosión combinatoria |
+| Perturbaciones ($n_\varepsilon$) | Exponencial: $N_\varepsilon^{n_\varepsilon}$ en la esperanza | **Lineal** en muestras históricas $N_a$ | Independiente del número de afluencias correlacionadas |
+| Estructura de cálculo | Barrido acoplado por estado y etapa | $M$ árboles mutuamente independientes por iteración | Descomposición paralela natural de orden $M$ |
 
-: Marco comparativo teórico entre la Programación Dinámica Estocástica (PDE) y Fitted Q-Iteration (FQI) para la operación óptima de embalses en cascada. {#tbl-fqi-complejidad}
-
-**Síntesis metodológica y puente hacia la evaluación experimental.** Mientras la PDE tabular formulada en el capítulo anterior proporciona una referencia exacta sobre la retícula discreta del sistema reducido La Angostura–Malpaso, el modelo FQI aquí desarrollado ofrece una formulación alternativa que atenúa la explosión combinatoria mediante muestreo en malla gruesa, evita la estimación explícita de núcleos de probabilidad de transición y aproxima de forma continua la función estado-acción mediante regresión no paramétrica. Quedan así formalmente establecidos ambos paradigmas matemáticos sobre un mismo dominio físico, normativo y energético —compartiendo el balance acoplado en cascada, la Curva Guía POL 7 y la métrica de beneficio neto—, dejando preparado el terreno teórico para contrastar cuantitativamente sus políticas operativas, niveles de almacenamiento, generación hidroeléctrica, derrames y cumplimiento de restricciones sobre el registro histórico en la fase experimental comparativa de la tesis.
+: Comparación analítica de complejidad computacional y escalamiento entre la PDE discreta y FQI con Extra-Trees [@Castelletti2010].
 :::
 
-<!-- ============================================================
-     ENTRADAS BibTeX NUEVAS PARA references.bib
-     (No duplica puterman1994markov, Alegria2010 ni Bertsekas2019,
-      ya utilizadas en el capítulo previo.)
-     ============================================================
+## Conclusiones del Capítulo: Comparación Metodológica y de Resultados entre PDE y FQI {#sec-fqi-conclusiones}
 
-@article{Castelletti2010,
-  author  = {Castelletti, Andrea and Galelli, Stefano and Restelli, Marcello and Soncini-Sessa, Rodolfo},
-  title   = {Tree-based reinforcement learning for optimal water reservoir operation},
-  journal = {Water Resources Research},
-  volume  = {46},
-  number  = {9},
-  pages   = {W09507},
-  year    = {2010},
-  doi     = {10.1029/2009WR008898}
-}
+### Síntesis Metodológica Comparativa
 
-@article{Ernst2005,
-  author  = {Ernst, Damien and Geurts, Pierre and Wehenkel, Louis},
-  title   = {Tree-based batch mode reinforcement learning},
-  journal = {Journal of Machine Learning Research},
-  volume  = {6},
-  pages   = {503--556},
-  year    = {2005}
-}
+::: {style="text-align: justify"}
+En correspondencia con el objetivo central de la tesis —evaluar a **Fitted Q-Iteration** como una alternativa moderna de control óptimo frente a la Programación Dinámica Estocástica clásica para la operación y regulación de niveles del sistema en cascada La Angostura–Malpaso—, la formulación desarrollada permite establecer cuatro conclusiones fundamentales:
 
-@article{geurts2006,
-  author  = {Geurts, Pierre and Ernst, Damien and Wehenkel, Louis},
-  title   = {Extremely randomized trees},
-  journal = {Machine Learning},
-  volume  = {63},
-  number  = {1},
-  pages   = {3--42},
-  year    = {2006},
-  doi     = {10.1007/s10994-006-6226-1}
-}
+1.  **Identidad física y continuidad axiomática:** FQI se construye sobre el mismo MDP físico del capítulo anterior (mismo espacio volumétrico discreto $\mathcal{S}$, idéntico balance hidráulico en cascada y la misma estructura de beneficio neto con Curva Guía POL 7), asegurando que las diferencias de desempeño operativo obedezcan exclusivamente al paradigma de resolución y optimización.
+2.  **Eliminación de la dependencia probabilística explícita:** Al sustituir el cálculo de $P_m(x_1, x_2)$ y del núcleo $p_m(s' \mid s, a)$ por la proyección en mínimos cuadrados sobre el conjunto de experiencia $\mathcal{F}$, FQI elimina la maldición del modelado hidrológico y preserva intacta la estructura de dependencia espacial entre las aportaciones de ambas presas.
+3.  **Capacidad de generalización desde una malla gruesa:** Gracias a la aproximación no paramétrica con Extra-Trees ($M = 100$, $K = 5$, $n_{\min} = 10$, $n_{\text{hoja}} = 5$, $d_{\max} = 14$), FQI aprende una política periódica completa para los $476$ estados de $\mathcal{S}$ a partir de únicamente $70$ estados muestreados en $S^{\text{g}}$ ($r_s = 6.80$) y $N_a = 5$ escenarios históricos por etapa.
+4.  **Compromiso entre exactitud discreta y escalabilidad:** Mientras la PDE entrega un referente exacto sobre la malla densa de dos vasos, FQI introduce una variabilidad inherente de aproximación arbórea que exige un paro en horizonte deslizante ($\bar{h} = 20$ etapas), a cambio de abrir la puerta a sistemas multirreservorio completos y pronósticos climáticos exógenos.
 
-@book{Bellman1957,
-  author    = {Bellman, Richard},
-  title     = {Dynamic Programming},
-  publisher = {Princeton University Press},
-  address   = {Princeton, NJ},
-  year      = {1957}
-}
+La @tbl-fqi-comparacion-pde sintetiza integralmente el contraste metodológico entre ambos enfoques en todas las dimensiones relevantes para el control óptimo del sistema Grijalva.
 
-@book{BertsekasTsitsiklis1996,
-  author    = {Bertsekas, Dimitri P. and Tsitsiklis, John N.},
-  title     = {Neuro-Dynamic Programming},
-  publisher = {Athena Scientific},
-  address   = {Belmont, MA},
-  year      = {1996}
-}
+| Dimensión metodológica | Programación Dinámica Estocástica (PDE) | Fitted Q-Iteration (FQI) con Extra-Trees |
+|:-----------------------|:-----------------------|:-----------------------|
+| **Formulación sobre el MDP** | MDP periódico discreto $M = (\mathcal{T}, \mathcal{S}, \mathcal{A}, \mathbb{P}, \mathcal{R})$ (@sec-mdp); balance acoplado y Curva Guía POL 7 sobre $|\mathcal{S}|=476$, $|\mathcal{A}|=121$. | Mismo MDP físico, balance en cascada y beneficio neto con POL 7; acota el conjunto de decisiones a $U \subset \mathcal{A}$ ($|U| = 81$). |
+| **Requisito de modelo probabilístico** $P$ | Estricto: exige estimar $P_m(x_1, x_2)$ (@eq-probabilidad-clasica), ensamblar $p_m(s' \mid s, a)$ (@eq-nucleo-markoviano) y precalcular $\Phi_m(s, a)$. | Parcialmente libre de modelo: prescinde de $P_m$, $p_m$ y $\Phi_m$, inyectando realizaciones históricas directas en $\mathcal{F}$ (@eq-fqi-conjunto-F). |
+| **Representación estado–acción** | Malla densa discreta completa ($476 \times 121 = 57{,}596$ pares/etapa), sin interpolación entre celdas. | Malla gruesa ($70 \times 81 = 5{,}670$ pares/etapa; $r_s = 6.80$, $r_u = 1.49$) con aproximación continua a trozos $\hat{Q}_h$ sobre $\mathbb{R}^5$. |
+| **Función objetivo iterada** | Función de valor de estado $v^{(k)}(s) \to V^*(s)$ con condición terminal $B^* = 0$ (@eq-valor-optimo, @eq-iteracion-valor), criterio promedio sin descuento ($\lambda = 1$, $N = 50$). | Función estado-acción $Q_t(\mathbf{x}_t, \mathbf{u}_t)$ (@eq-fqi-bellman-q), criterio total descontado ($\gamma = 0.95$) en horizonte infinito y cota simétrica $\Pi_{[-M_Q, M_Q]}$ ($h \ge 2$). |
+| **Manejo de la estacionalidad** | Inducción cíclica acoplada por etapa $m \in \{0,\dots,5\}$ dentro de cada ciclo anual de $N = 50$ años (@eq-induccion-ciclo–@eq-enlace-ciclico). | Extensión periódica estacionaria mediante estado aumentado $(t, \mathbf{x}_t)$ con transición modular $t' = (t+1) \bmod T$ (@eq-fqi-estado-aumentado–@eq-fqi-transicion-temporal). |
+| **Convergencia y criterio de paro** | Convergencia monótona exacta en semi-norma Span ($< 10^{-4}$) y estabilización total de política en 4 ciclos (@eq-criterio-parada, @tbl-convergencia). | Sin convergencia a cero de $\Delta_h$ por re-aleatorización de cortes $\theta_k$; paro empírico en horizonte deslizante $\bar{h} = 20$ etapas ($3.33$ años). |
+| **Escalabilidad (**$n_s$ y $n_I$) | Explosión combinatoria exponencial en $n_s, n_I, n_u, n_\varepsilon$ (@eq-fqi-tiempo-pde); intratable más allá de $2\text{–}3$ presas. | Crecimiento atenuado por malla gruesa en $t_{Q_1}$ y estrictamente **lineal** en $(n_s + n_I + n_u + 1)$ y $N_a$ en $t_{Q_2}$ (@eq-fqi-tiempo-q2). |
+| **Compromisos en regulación y energía** | Referencia óptima exacta sobre la retícula discreta; decisiones rígidas sin suavizado entre celdas vecinas en bordes de restricción. | Políticas suaves con generalización continua; tiende a operar de forma más preventiva ante avenidas, buscando equilibrar generación eléctrica, derrames y respeto a la Curva Guía POL 7 con eventual varianza residual de aproximación. |
 
-@book{BartoSutton1998,
-  author    = {Sutton, Richard S. and Barto, Andrew G.},
-  title     = {Reinforcement Learning: An Introduction},
-  publisher = {MIT Press},
-  address   = {Cambridge, MA},
-  year      = {1998}
-}
+: Comparación metodológica integral entre la Programación Dinámica Estocástica (PDE) y Fitted Q-Iteration (FQI) para la operación óptima del sistema La Angostura–Malpaso.
+:::
 
-@article{Watkins1992,
-  author  = {Watkins, Christopher J. C. H. and Dayan, Peter},
-  title   = {{Q}-learning},
-  journal = {Machine Learning},
-  volume  = {8},
-  number  = {3--4},
-  pages   = {279--292},
-  year    = {1992}
-}
+### Comparación Cuantitativa de Resultados sobre el Registro Histórico (1959–2008)
 
-@article{TsitsiklisRoy1996,
-  author  = {Tsitsiklis, John N. and Van Roy, Benjamin},
-  title   = {Feature-based methods for large scale dynamic programming},
-  journal = {Machine Learning},
-  volume  = {22},
-  number  = {1--3},
-  pages   = {59--94},
-  year    = {1996}
-}
+::: {style="text-align: justify"}
+Al evaluar las políticas periódicas MEEVS inducidas por PDE (@tbl-resultados, @tbl-comparativa-tesis) y por FQI bajo exactamente el mismo protocolo cronológico quincenal a lazo cerrado sobre el registro histórico de $50$ años ($1{,}200$ quincenas, partiendo al $70\%$ de capacidad útil conforme a la @sec-simulacion-forward), se obtienen los indicadores operativos y energéticos reportados en la @tbl-fqi-resultados-comparados.
 
-@article{Ormoneit2002,
-  author  = {Ormoneit, Dirk and Sen, {\'S}aunak},
-  title   = {Kernel-based reinforcement learning},
-  journal = {Machine Learning},
-  volume  = {49},
-  number  = {2--3},
-  pages   = {161--178},
-  year    = {2002}
-}
+| Indicador operativo / energético (1959–2008) | PDE (Referencia) | FQI (Extra-Trees) | Diferencia / Variación |
+|:-----------------|:----------------:|:----------------:|:----------------:|
+| Generación media La Angostura ($\text{GWh}/\text{quincena}$) | $337.00$ ($58.2\%$) | $335.78$ ($59.5\%$) | $-0.36\%$ |
+| Generación media Malpaso ($\text{GWh}/\text{quincena}$) | $242.16$ ($41.8\%$) | $228.65$ ($40.5\%$) | $-5.58\%$ |
+| **Generación media total del sistema (**$\text{GWh}/\text{quincena}$) | $579.16$ | $564.43$ | $-2.54\%$ |
+| Generación anual promedio ($\text{GWh}/\text{año}$) | $13{,}899.90$ | $13{,}546.34$ | $-2.54\%$ |
+| Turbinado medio La Angostura ($\text{hm}^3/\text{quincena}$) | $472.80$ ($364.81\ \text{m}^3/\text{s}$) | $472.77$ ($364.80\ \text{m}^3/\text{s}$) | $-0.01\%$ |
+| Turbinado medio Malpaso ($\text{hm}^3/\text{quincena}$) | $768.75$ ($593.17\ \text{m}^3/\text{s}$) | $775.67$ ($598.51\ \text{m}^3/\text{s}$) | $+0.90\%$ |
+| Turbinado medio total del sistema ($\text{hm}^3/\text{quincena}$) | $1{,}241.55$ | $1{,}248.45$ | $+0.56\%$ |
+| Almacenamiento mínimo La Angostura ($\text{hm}^3$) | $671.90$ | $2{,}441.90$ | $+263.43\%$ |
+| Almacenamiento medio La Angostura ($\text{hm}^3$) | $5{,}908.24$ | $5{,}496.18$ | $-6.97\%$ |
+| Almacenamiento mínimo Malpaso ($\text{hm}^3$) | $6{,}668.80$ | $3{,}939.30$ | $-40.93\%$ |
+| Almacenamiento medio Malpaso ($\text{hm}^3$) | $8{,}864.19$ | $6{,}353.01$ | $-28.33\%$ |
+| Derrame acumulado La Angostura ($\text{hm}^3$) | $5{,}222.10$ ($5$ q.) | $6{,}062.10$ ($5$ q.) | $+16.09\%$ |
+| Derrame acumulado Malpaso ($\text{hm}^3$) | $11{,}692.40$ ($64$ q.) | $6{,}950.10$ ($8$ q.) | $-40.56\%$ |
+| **Derrame acumulado total del sistema (**$\text{hm}^3$) | $16{,}914.50$ ($64$ q.) | $13{,}012.20$ ($9$ q.) | $-23.07\%$ |
+| **Déficit acumulado total / Confiabilidad** | $0.00\ \text{hm}^3$ ($100.00\%$) | $0.00\ \text{hm}^3$ ($100.00\%$) | $0.00\%$ |
+| Cumplimiento Curva Guía POL 7 — La Angostura | $98.92\%$ ($13$ rebases) | $98.50\%$ ($18$ rebases) | $-0.42\%$ |
+| Cumplimiento Curva Guía POL 7 — Malpaso | $94.25\%$ ($69$ rebases) | $99.00\%$ ($12$ rebases) | $+5.04\%$ |
+| **Cumplimiento Curva Guía POL 7 — Sistema Total** | $94.00\%$ ($72$ rebases) | $98.50\%$ ($18$ rebases) | $+4.79\%$ ($-75.00\%$ rebases) |
 
-@article{Breiman2001,
-  author  = {Breiman, Leo},
-  title   = {Random forests},
-  journal = {Machine Learning},
-  volume  = {45},
-  number  = {1},
-  pages   = {5--32},
-  year    = {2001}
-}
+: Comparación cuantitativa de desempeño operativo y energético entre PDE y FQI en la simulación histórica cronológica quincenal del sistema La Angostura–Malpaso (1959–2008, $1{,}200$ quincenas).
 
-@inproceedings{Castelletti2001,
-  author    = {Castelletti, Andrea and Corani, Giorgio and Rizzoli, Andrea Emilio and Soncini-Sessa, Rodolfo and Weber, Enrico},
-  title     = {A reinforcement learning approach for the operational management of a water system},
-  booktitle = {Proceedings of the IFAC Workshop on Modelling and Control in Environmental Issues},
-  address   = {Yokohama, Japan},
-  year      = {2001}
-}
+Los resultados de la @tbl-fqi-resultados-comparados confirman cuantitativamente las hipótesis teóricas de @Castelletti2010 (Sec. 5) y explican el mecanismo físico que distingue a ambas políticas sobre el control de niveles en cascada:
 
-@inproceedings{Kalyanakrishnan2007,
-  author    = {Kalyanakrishnan, Shivaram and Stone, Peter},
-  title     = {Batch reinforcement learning in a complex domain},
-  booktitle = {Proceedings of the 6th International Conference on Autonomous Agents and Multiagent Systems (AAMAS)},
-  address   = {Honolulu, HI},
-  year      = {2007}
-}
-
-============================================================ -->
+- **Competitividad energética casi óptima:** FQI alcanza el $97.46\%$ de la generación eléctrica obtenida por la solución exacta de la PDE ($564.43$ frente a $579.16\ \text{GWh}/\text{quincena}$, una diferencia de $-2.54\%$, inferior al umbral de $5\%$ reportado en la literatura), con un aprovechamiento volumétrico turbinado prácticamente equivalente ($+0.56\%$ total).
+- **Regulación preventiva de niveles y reducción sustancial de derrames:** Mientras la PDE mantiene a Malpaso cerca de su límite superior (almacenamiento medio de $8{,}864.19\ \text{hm}^3$) para maximizar la carga neta hidráulica, la política aprendida por FQI adopta una estrategia preventivamente más conservadora en el vaso regulador inferior ($6{,}353.01\ \text{hm}^3$ en media, $-28.33\%$), sacrificando $5.58\%$ de generación en Malpaso por menor carga pero liberando colchón de amortiguamiento ante avenidas. En consecuencia, el derrame acumulado en Malpaso cae un $40.56\%$ (de $11{,}692.40$ a $6{,}950.10\ \text{hm}^3$) y el derrame total del sistema disminuye en $3{,}902.30\ \text{hm}^3$ ($-23.07\%$, bajando de $64$ a solo $9$ quincenas con vertido).
+- **Seguridad hidrológica máxima y cero déficit:** Ambas metodologías garantizan $100.00\%$ de confiabilidad sin déficit hídrico en los $50$ años (con un almacenamiento mínimo más holgado en La Angostura bajo FQI: $2{,}441.90$ frente a $671.90\ \text{hm}^3$), mientras FQI reduce los rebases a la Curva Guía POL 7 en un $75.00\%$ (de $72$ a $18$ quincenas), elevando el cumplimiento seguro global de $94.00\%$ a $98.50\%$.
+:::
