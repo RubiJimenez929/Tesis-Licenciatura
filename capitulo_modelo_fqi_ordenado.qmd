@@ -21,8 +21,7 @@ Conforme formalizan @Castelletti2010, la PDE clásica adolece de una **doble mal
 
 **Maldición de la dimensionalidad.** Para evaluar el operador de optimalidad de Bellman (@eq-operador-bellman), los dominios de estado, decisión y perturbación deben discretizarse y explorarse exhaustivamente en cada etapa [@Bellman1957]. Considérese una red de $n_s \in \mathbb{N}$ embalses (con $N_{x_s}$ niveles discretos por vaso) acompañada de un vector opcional $I_t \in \mathbb{R}^{n_I}$ de $n_I \in \mathbb{Z}_{\ge 0}$ variables exógenas de información hidrometeorológica —como precipitación antecedente o caudales previos— discretizadas en $N_I$ niveles cada una, conformando un estado de dimensión $n_x = n_s + n_I$. Si la decisión conjunta tiene dimensión $n_u \in \mathbb{N}$ (con $N_u$ niveles por central) y las perturbaciones estocásticas tienen dimensión $n_\varepsilon \in \mathbb{N}$ (con $N_\varepsilon$ realizaciones discretas por componente), resolver iterativamente la ecuación de Bellman durante $k \in \mathbb{N}$ ciclos anuales de periodo $T \in \mathbb{N}$ (con $T = 6$ etapas en el sistema Grijalva, denotado $M = 6$ en la @eq-etapas) exige un número de evaluaciones del operador de esperanza dado por [@Castelletti2010, Ec. 15]:
 
-$$\mathcal{N}_{\text{eval}} = k \, T \cdot \left( N_{x_s}^{n_s} \cdot N_{I}^{n_I} \cdot N_{u}^{n_u} \cdot N_{\varepsilon}^{n_\varepsilon} \right),$$
- {#eq-fqi-complejidad-pde}
+$$\mathcal{N}_{\text{eval}} = k \, T \cdot \left( N_{x_s}^{n_s} \cdot N_{I}^{n_I} \cdot N_{u}^{n_u} \cdot N_{\varepsilon}^{n_\varepsilon} \right),$$ {#eq-fqi-complejidad-pde}
 
 donde $N_I^{n_I} = 1$ por convención cuando $n_I = 0$. El crecimiento exponencial de la @eq-fqi-complejidad-pde en $n_s$, $n_I$, $n_u$ y $n_\varepsilon$ vuelve intratable la PDE sobre malla discreta al superar dos o tres vasos o incorporar predictores climáticos multivariados.
 
@@ -84,8 +83,7 @@ La @tbl-fqi-puente-notacional establece la correspondencia simbólica directa en
 :::: {style="text-align: justify"}
 Bajo el criterio de **recompensa total descontada en horizonte infinito** (*Total Discounted Reward*, TDR) [@puterman1994markov, Cap. 6; @Castelletti2010, Sec. 2.2], para una política periódica admisible $p = \{m_0(\cdot), m_1(\cdot), \dots\}$ con $\mathbf{u}_t = m_{t \bmod T}(\mathbf{x}_t) \in U$ y estado inicial $\mathbf{x}_0$, el funcional objetivo esperado se define como [@Castelletti2010, Ec. 8]:
 
-$$J(p) = \lim_{h \to \infty} \mathbb{E}_{\varepsilon_1, \ldots, \varepsilon_h} \left[ \sum_{t=0}^{h-1} \gamma^t \, g_t\!\left(\mathbf{x}_t,\, \mathbf{u}_t,\, \varepsilon_{t+1}\right) \right].$$
- {#eq-fqi-criterio-tdr}
+$$J(p) = \lim_{h \to \infty} \mathbb{E}_{\varepsilon_1, \ldots, \varepsilon_h} \left[ \sum_{t=0}^{h-1} \gamma^t \, g_t\!\left(\mathbf{x}_t,\, \mathbf{u}_t,\, \varepsilon_{t+1}\right) \right].$$ {#eq-fqi-criterio-tdr}
 
 Con $\gamma = 0.95$ por etapa (atenuación anual $\gamma^6 \approx 0.7351$), la serie converge absolutamente para recompensas acotadas y dota al operador de Bellman de contractividad estricta en la norma del supremo. El problema de control óptimo consiste en hallar $p^* = \arg\max_p J(p)$ sujeto a $\mathbf{x}_{t+1} = f_t(\mathbf{x}_t, \mathbf{u}_t, \varepsilon_{t+1})$ y $\mathbf{u}_t \in U$.
 
@@ -95,18 +93,15 @@ En su planteamiento teórico general [@Castelletti2010, Secs. 2.2 y 3.1, Ecs. 8�
 
 Por el Principio de Optimalidad de Bellman [@puterman1994markov, Teorema 6.2.3; @Castelletti2010, Ec. 12], la solución óptima del problema (@eq-fqi-criterio-tdr) satisface de forma única la ecuación recursiva para la función de valor estado-acción $Q_t(\mathbf{x}_t, \mathbf{u}_t)$:
 
-$$Q_t(\mathbf{x}_t, \mathbf{u}_t) = \mathbb{E}_{\varepsilon_{t+1}} \left[ g_t(\mathbf{x}_t, \mathbf{u}_t, \varepsilon_{t+1}) + \gamma \max_{\mathbf{u}_{t+1} \in U} Q_{t+1}(\mathbf{x}_{t+1}, \mathbf{u}_{t+1}) \right], \qquad \forall\, (\mathbf{x}_t, \mathbf{u}_t) \in \mathcal{S}_x \times U,$$
- {#eq-fqi-bellman-q}
+$$Q_t(\mathbf{x}_t, \mathbf{u}_t) = \mathbb{E}_{\varepsilon_{t+1}} \left[ g_t(\mathbf{x}_t, \mathbf{u}_t, \varepsilon_{t+1}) + \gamma \max_{\mathbf{u}_{t+1} \in U} Q_{t+1}(\mathbf{x}_{t+1}, \mathbf{u}_{t+1}) \right], \qquad \forall\, (\mathbf{x}_t, \mathbf{u}_t) \in \mathcal{S}_x \times U,$$ {#eq-fqi-bellman-q}
 
 donde $\mathbf{x}_{t+1} = f_t(\mathbf{x}_t, \mathbf{u}_t, \varepsilon_{t+1})$. La solución óptima $Q_t^*(\mathbf{x}_t, \mathbf{u}_t)$ representa la recompensa descontada acumulada esperada al ejecutar $\mathbf{u}_t$ desde $\mathbf{x}_t$ en $t$ y operar óptimamente a partir de $t+1$. Su enlace exacto con la función de valor de estado $V_t^*(\mathbf{x}_t)$ —equivalente a $V^*(s)$ (@eq-valor-optimo) y denotada $H_t(\mathbf{x}_t)$ en @Castelletti2010 (Ec. 13)— está dado por:
 
-$$V_t^*(\mathbf{x}_t) \equiv H_t(\mathbf{x}_t) = \max_{\mathbf{u}_t \in U} Q_t^*(\mathbf{x}_t, \mathbf{u}_t),$$
- {#eq-fqi-relacion-vq}
+$$V_t^*(\mathbf{x}_t) \equiv H_t(\mathbf{x}_t) = \max_{\mathbf{u}_t \in U} Q_t^*(\mathbf{x}_t, \mathbf{u}_t),$$ {#eq-fqi-relacion-vq}
 
 de donde la política óptima resulta inmediatamente de:
 
-$$m_t^*(\mathbf{x}_t) \in \arg\max_{\mathbf{u}_t \in U} Q_t^*(\mathbf{x}_t, \mathbf{u}_t).$$
- {#eq-fqi-politica-teorica}
+$$m_t^*(\mathbf{x}_t) \in \arg\max_{\mathbf{u}_t \in U} Q_t^*(\mathbf{x}_t, \mathbf{u}_t).$$ {#eq-fqi-politica-teorica}
 
 Contrastar la @eq-greedy con la @eq-fqi-politica-teorica evidencia la ventaja estructural de trabajar en $Q$: mientras que recuperar la decisión óptima desde $V^*$ (o $v^{(k)}$ en la PDE) exige evaluar el núcleo $p_m(s' \mid s, a)$ y el beneficio esperado $r_m(s, a)$, la función $Q_t^*$ encapsula dinámica, incertidumbre y recompensa, permitiendo extraer $m_t^*(\mathbf{x}_t)$ por optimización directa sobre $U$ sin modelo de transición en la etapa de decisión [@Castelletti2010, Sec. 2.3].
 ::::
@@ -118,13 +113,11 @@ El algoritmo FQI original [@Ernst2005] está formulado para sistemas estacionari
 
 Para extender FQI al caso **no estacionario periódico** sin fragmentar la información en $T$ regresores aislados, @Castelletti2010 incorporan el índice cíclico de etapa $t \in \{0, 1, \dots, T-1\}$ (identificado biunívocamente con $m$ de la @eq-etapas) en el **vector de estado aumentado**:
 
-$$\tilde{\mathbf{x}}_t = (t,\, \mathbf{x}_t) = (t,\, s_{1,t},\, s_{2,t}) \in \{0, 1, \dots, T-1\} \times \mathcal{S}_x,$$
- {#eq-fqi-estado-aumentado}
+$$\tilde{\mathbf{x}}_t = (t,\, \mathbf{x}_t) = (t,\, s_{1,t},\, s_{2,t}) \in \{0, 1, \dots, T-1\} \times \mathcal{S}_x,$$ {#eq-fqi-estado-aumentado}
 
 cuya coordenada temporal evoluciona de forma autónoma mediante aritmética modular cíclica:
 
-$$t \longmapsto t' = (t + 1) \bmod T.$$
- {#eq-fqi-transicion-temporal}
+$$t \longmapsto t' = (t + 1) \bmod T.$$ {#eq-fqi-transicion-temporal}
 
 Sobre el dominio aumentado $\{0, \dots, T-1\} \times \mathcal{S}_x$, la dinámica y la recompensa recuperan formalmente la estacionariedad exigida por la teoría de convergencia de @Ernst2005, mientras la estimación conjunta sobre $\tilde{\mathbf{x}}_t$ permite compartir estructura operativa entre etapas adyacentes [@Castelletti2010, Sec. 6.1].
 :::
@@ -136,8 +129,7 @@ Sobre el dominio aumentado $\{0, \dots, T-1\} \times \mathcal{S}_x$, la dinámic
 ::: {style="text-align: justify"}
 En FQI, la evidencia empírica sobre la dinámica en cascada y la función objetivo se concentra en un conjunto finito de transiciones de un paso denominado **conjunto de experiencia** [@Ernst2005; @Castelletti2010, Sec. 3.1]:
 
-$$\mathcal{F} = \left\{ \left\langle (t, \mathbf{x}_t)^l,\; \mathbf{u}_t^l,\; (t', \mathbf{x}_{t+1})^l,\; g_{t+1}^l \right\rangle \right\}_{l=1}^{\#\mathcal{F}},$$
- {#eq-fqi-conjunto-F}
+$$\mathcal{F} = \left\{ \left\langle (t, \mathbf{x}_t)^l,\; \mathbf{u}_t^l,\; (t', \mathbf{x}_{t+1})^l,\; g_{t+1}^l \right\rangle \right\}_{l=1}^{\#\mathcal{F}},$$ {#eq-fqi-conjunto-F}
 
 donde $\#\mathcal{F}$ denota la cardinalidad del conjunto, $t' = (t+1)\bmod T$ según la @eq-fqi-transicion-temporal, y cada cuádrupla $l$ registra el estado aumentado inicial $(t, \mathbf{x}_t)^l$, la decisión $\mathbf{u}_t^l$, el estado aumentado sucesor $(t', \mathbf{x}_{t+1})^l$ y la recompensa inmediata realizada $g_{t+1}^l$.
 
@@ -146,8 +138,7 @@ Extraer $\mathcal{F}$ exclusivamente de la trayectoria histórica real de operac
 - **Componentes no controlados (escurrimientos de cuenca):** Las afluencias naturales $\varepsilon_{t+1} = (\varepsilon_{1,t+1}, \varepsilon_{2,t+1})$ son independientes de las decisiones $\mathbf{u}_t$. Por ello, se prescinde de modelos hidrológicos paramétricos, de las probabilidades $P_m(x_1, x_2)$ (@eq-probabilidad-clasica), del núcleo $p_m(s' \mid s, a)$ (@eq-nucleo-markoviano) y del tensor esperado $\Phi_m(s, a)$ (@sec-recompensa-esperada). Las series históricas agregadas y discretizadas en la @sec-afluencias (@eq-afluencias-etapa) se utilizan directamente como realizaciones no paramétricas que preservan la correlación espacial entre ambos embalses.
 - **Componentes controlados (dinámica en cascada y beneficio neto):** El estado sucesor y el desempeño inmediato de cada muestra se evalúan mediante el balance acoplado en cascada (@eq-balance-angostura–@eq-mapeo-transicion) y la función de beneficio neto $b_m$ de la @sec-recompensa (@eq-generacion-relativa, @tbl-pol7):
 
-$$\mathbf{x}_{t+1}^l = f_{t^l}\!\left(\mathbf{x}_t^l,\, \mathbf{u}_t^l,\, \varepsilon_{t+1}^l\right), \qquad g_{t+1}^l = b_{t^l}\!\left(\mathbf{x}_t^l,\, \mathbf{u}_t^l,\, \varepsilon_{t+1}^l\right).$$
- {#eq-fqi-generacion-tupla}
+$$\mathbf{x}_{t+1}^l = f_{t^l}\!\left(\mathbf{x}_t^l,\, \mathbf{u}_t^l,\, \varepsilon_{t+1}^l\right), \qquad g_{t+1}^l = b_{t^l}\!\left(\mathbf{x}_t^l,\, \mathbf{u}_t^l,\, \varepsilon_{t+1}^l\right).$$ {#eq-fqi-generacion-tupla}
 
 Nótese que $g_{t+1}^l$ en la @eq-fqi-generacion-tupla constituye una **realización individual** asociada a un único escenario $\varepsilon_{t+1}^l$, y no la esperanza precalculada $\Phi_m(s, a)$ (@eq-beneficio-esperado).
 :::
@@ -159,21 +150,17 @@ Al carecer de interpolación entre celdas, la PDE sobre malla discreta debe eval
 
 Conservando $\Delta V = 600\ \text{hm}^3$ y las capacidades $N_1 = 27$ y $N_2 = 16$ (@sec-mdp), la malla gruesa de almacenamientos se define por submuestreo uniforme con paso $\Delta s = 3$ unidades ($1{,}800\ \text{hm}^3$), asegurando la inclusión explícita de los extremos $0$ y $N_i$:
 
-$$S_1^{\text{g}} = \{0,\, 3,\, 6,\, 9,\, 12,\, 15,\, 18,\, 21,\, 24,\, 27\}, \qquad |S_1^{\text{g}}| = 10\ \text{niveles},$$
- {#eq-fqi-malla-ang}
+$$S_1^{\text{g}} = \{0,\, 3,\, 6,\, 9,\, 12,\, 15,\, 18,\, 21,\, 24,\, 27\}, \qquad |S_1^{\text{g}}| = 10\ \text{niveles},$$ {#eq-fqi-malla-ang}
 
-$$S_2^{\text{g}} = \{0,\, 3,\, 6,\, 9,\, 12,\, 15,\, 16\}, \qquad |S_2^{\text{g}}| = 7\ \text{niveles}.$$
- {#eq-fqi-malla-mal}
+$$S_2^{\text{g}} = \{0,\, 3,\, 6,\, 9,\, 12,\, 15,\, 16\}, \qquad |S_2^{\text{g}}| = 7\ \text{niveles}.$$ {#eq-fqi-malla-mal}
 
 El producto $S^{\text{g}} = S_1^{\text{g}} \times S_2^{\text{g}}$ contiene únicamente $|S^{\text{g}}| = 70$ pares de almacenamiento, equivalentes al $14.71\%$ de los $|\mathcal{S}| = 476$ estados de la PDE (factor de reducción espacial $r_s = 476 / 70 = 6.80$). Para las decisiones conjuntas $\mathbf{u}_t \in U = U_1 \times U_2$ con cota $u_{\text{máx}} = 8$ unidades ($4{,}800\ \text{hm}^3$ por etapa):
 
-$$U_1 = U_2 = \{0,\, 1,\, 2,\, \ldots,\, 8\}, \qquad \lvert U \rvert = 9 \times 9 = 81\ \text{decisiones conjuntas},$$
- {#eq-fqi-espacio-decisiones}
+$$U_1 = U_2 = \{0,\, 1,\, 2,\, \ldots,\, 8\}, \qquad \lvert U \rvert = 9 \times 9 = 81\ \text{decisiones conjuntas},$$ {#eq-fqi-espacio-decisiones}
 
 lo cual introduce un factor de reducción $r_u = 121 / 81 \approx 1.49$ respecto de $\mathcal{A}$, generando $5{,}670$ combinaciones estado-decisión por etapa ($9.84\%$ de los $57{,}596$ pares de la PDE). Tomando $N_a = 5$ realizaciones hidrológicas representativas equiespaciadas del registro histórico de $N = 50$ años (1959–2008) para cada etapa $t \in \{0, \dots, 5\}$, la cardinalidad total resulta:
 
-$$\#\mathcal{F} = T \cdot |S_1^{\text{g}}| \cdot |S_2^{\text{g}}| \cdot |U_1| \cdot |U_2| \cdot N_a = 6 \times 10 \times 7 \times 9 \times 9 \times 5 = 170{,}100\ \text{cuádruplas},$$
- {#eq-fqi-cardinalidad-F}
+$$\#\mathcal{F} = T \cdot |S_1^{\text{g}}| \cdot |S_2^{\text{g}}| \cdot |U_1| \cdot |U_2| \cdot N_a = 6 \times 10 \times 7 \times 9 \times 9 \times 5 = 170{,}100\ \text{cuádruplas},$$ {#eq-fqi-cardinalidad-F}
 
 con $28{,}350$ muestras por etapa. La @tbl-fqi-malla sintetiza ambos diseños.
 
@@ -198,44 +185,37 @@ con $28{,}350$ muestras por etapa. La @tbl-fqi-malla sintetiza ambos diseños.
 ::: {style="text-align: justify"}
 En el caso determinista y estacionario ($T = 1$), @Ernst2005 demostraron que la sucesión exacta de funciones definida por:
 
-$$Q_0(\tilde{\mathbf{x}}_t, \mathbf{u}_t) \equiv 0,$$
- {#eq-fqi-q0}
+$$Q_0(\tilde{\mathbf{x}}_t, \mathbf{u}_t) \equiv 0,$$ {#eq-fqi-q0}
 
-$$Q_h(\tilde{\mathbf{x}}_t, \mathbf{u}_t) = g_{t+1} + \gamma \max_{\mathbf{u}_{t+1} \in U} Q_{h-1}\!\left(\tilde{\mathbf{x}}_{t+1}, \mathbf{u}_{t+1}\right), \qquad \forall\, h \ge 1,$$
- {#eq-fqi-qh-det}
+$$Q_h(\tilde{\mathbf{x}}_t, \mathbf{u}_t) = g_{t+1} + \gamma \max_{\mathbf{u}_{t+1} \in U} Q_{h-1}\!\left(\tilde{\mathbf{x}}_{t+1}, \mathbf{u}_{t+1}\right), \qquad \forall\, h \ge 1,$$ {#eq-fqi-qh-det}
 
 converge uniformemente en la norma del supremo hacia $Q^*$. FQI traslada esta recursión a muestras finitas construyendo una sucesión de aproximaciones $\hat{Q}_0, \hat{Q}_1, \dots, \hat{Q}_{\bar{h}}$ (hasta un horizonte finito $\bar{h} \in \mathbb{N}$ analizado en la @sec-fqi-paro-complejidad) mediante regresión supervisada por lotes sobre $\mathcal{F}$ [@Castelletti2010, Sec. 3.1].
 
 Partiendo de $\hat{Q}_0(\cdot) \equiv 0$, en cada iteración $h \in \{1, \dots, \bar{h}\}$ se conforma el **conjunto de entrenamiento supervisado**:
 
-$$\mathcal{TS}_h = \left\{ \left\langle \mathbf{z}^l,\; o^l \right\rangle \right\}_{l=1}^{\#\mathcal{F}},$$
- {#eq-fqi-ts}
+$$\mathcal{TS}_h = \left\{ \left\langle \mathbf{z}^l,\; o^l \right\rangle \right\}_{l=1}^{\#\mathcal{F}},$$ {#eq-fqi-ts}
 
 donde $\mathbf{z}^l \in \mathbb{R}^5$ denota el vector de entrada estado–decisión (equivalente a $i^l$ en @Castelletti2010, renominado para evitar ambigüedad con el índice de presa $i \in \{1, 2\}$) y $o^l \in \mathbb{R}$ es el valor objetivo respaldado de Bellman:
 
 $$\mathbf{z}^l = \left( t^l,\; s_{1,t}^l,\; s_{2,t}^l,\; u_{1,t}^l,\; u_{2,t}^l \right), \qquad
-o^l = g_{t+1}^l + \gamma \max_{\mathbf{u}_{t+1} \in U} \hat{Q}_{h-1}\!\left((t'^l, \mathbf{x}_{t+1}^l),\, \mathbf{u}_{t+1}\right),$$
- {#eq-fqi-ts-acotado}
+o^l = g_{t+1}^l + \gamma \max_{\mathbf{u}_{t+1} \in U} \hat{Q}_{h-1}\!\left((t'^l, \mathbf{x}_{t+1}^l),\, \mathbf{u}_{t+1}\right),$$ {#eq-fqi-ts-acotado}
 
 con $t'^l = (t^l + 1) \bmod T$. En particular, para $h = 1$ se verifica $o^l = g_{t+1}^l$ por la inicialización nula $\hat{Q}_0 \equiv 0$; asimismo, para evitar la amplificación ilimitada de penalizaciones exteriores en combinaciones inviables de frontera durante iteraciones recursivas ($h \ge 2$), el objetivo puede proyectarse simétricamente mediante $\Pi_{[-M_Q, M_Q]}(z) = \min(M_Q, \max(-M_Q, z))$ con $M_Q = 35{,}000$, cota que supera en dos órdenes de magnitud a la generación relativa por etapa ($\sim 10^2$) preservando intacta la dominancia de las restricciones físicas y de la Curva Guía POL 7. Aunque los estados de partida $\mathbf{x}_t^l$ pertenecen a la malla gruesa $S^{\text{g}}$, la continuidad funcional de $\hat{Q}_{h-1}$ permite evaluar el máximo futuro $\max_{\mathbf{u}_{t+1} \in U} \hat{Q}_{h-1}((t'^l, \mathbf{x}_{t+1}^l), \mathbf{u}_{t+1})$ sobre cualquiera de los $476$ estados sucesores de $\mathcal{S}$.
 
 **Justificación en el caso estocástico mediante mínimos cuadrados.** Ante afluencias aleatorias $\varepsilon_{t+1}$, dado un punto fijo $\mathbf{z} = ((t, \mathbf{x}_t), \mathbf{u}_t)$, tanto $\mathbf{x}_{t+1} = f_t(\mathbf{x}_t, \mathbf{u}_t, \varepsilon_{t+1})$ como $g_{t+1}$ son aleatorios, de modo que cada $o^l$ de la @eq-fqi-ts-acotado es una realización muestral de la variable aleatoria:
 
-$$Y_h = g_{t+1} + \gamma \max_{\mathbf{u}_{t+1} \in U} \hat{Q}_{h-1}\!\left((t', \mathbf{x}_{t+1}),\, \mathbf{u}_{t+1}\right).$$
- {#eq-fqi-yh}
+$$Y_h = g_{t+1} + \gamma \max_{\mathbf{u}_{t+1} \in U} \hat{Q}_{h-1}\!\left((t', \mathbf{x}_{t+1}),\, \mathbf{u}_{t+1}\right).$$ {#eq-fqi-yh}
 
 Por el teorema de proyección ortogonal en el espacio de Hilbert $L^2$, para toda función medible de cuadrado integrable $\varphi$, el error cuadrático medio respecto a $Y_h$ satisface la descomposición ortogonal:
 
 $$\mathbb{E}\!\left[\left(Y_h - \varphi(\mathbf{z})\right)^2\right]
 = \mathbb{E}\!\left[\left(Y_h - \mathbb{E}[Y_h \mid \mathbf{z}]\right)^2\right]
-+ \mathbb{E}\!\left[\left(\mathbb{E}[Y_h \mid \mathbf{z}] - \varphi(\mathbf{z})\right)^2\right].$$
- {#eq-fqi-descomposicion-l2}
++ \mathbb{E}\!\left[\left(\mathbb{E}[Y_h \mid \mathbf{z}] - \varphi(\mathbf{z})\right)^2\right].$$ {#eq-fqi-descomposicion-l2}
 
 Dado que el primer término no depende de $\varphi$ y el segundo se anula únicamente cuando $\varphi(\mathbf{z}) = \mathbb{E}[Y_h \mid \mathbf{z}]$ casi seguramente, el minimizador único del criterio de mínimos cuadrados es precisamente la esperanza condicional de la ecuación de Bellman (@eq-fqi-bellman-q) [@Ernst2005; @Castelletti2010, Sec. 3.1]:
 
 $$\arg\min_{\varphi} \mathbb{E}\!\left[\left(Y_h - \varphi(\mathbf{z})\right)^2\right]
-= \mathbb{E}\!\left[\, g_{t+1} + \gamma \max_{\mathbf{u}_{t+1} \in U} \hat{Q}_{h-1}\!\left((t', \mathbf{x}_{t+1}),\, \mathbf{u}_{t+1}\right) \;\middle|\; (t, \mathbf{x}_t),\, \mathbf{u}_t \,\right].$$
- {#eq-fqi-esperanza-condicional}
+= \mathbb{E}\!\left[\, g_{t+1} + \gamma \max_{\mathbf{u}_{t+1} \in U} \hat{Q}_{h-1}\!\left((t', \mathbf{x}_{t+1}),\, \mathbf{u}_{t+1}\right) \;\middle|\; (t, \mathbf{x}_t),\, \mathbf{u}_t \,\right].$$ {#eq-fqi-esperanza-condicional}
 
 En consecuencia, ajustar sobre $\mathcal{TS}_h$ un regresor por mínimos cuadrados aproxima directamente la esperanza condicional de Bellman sobre todo el dominio continuo sin conocer explícitamente $\mathbb{P}$.
 :::
@@ -274,29 +254,25 @@ Sobre el conjunto de entrenamiento $\mathcal{TS}_h = \{\langle \mathbf{z}^l, o^l
 
 1.  **Condición de hoja terminal y regla de asignación:** Sea $\mathcal{D} \subseteq \mathcal{TS}_h$ el subconjunto muestral que alcanza un nodo de profundidad $d \in \mathbb{Z}_{\ge 0}$. Si la cardinalidad es inferior al umbral mínimo de división ($|\mathcal{D}| < n_{\min}$), si se alcanza la profundidad máxima permitida ($d = d_{\max}$), o si las entradas o salidas en $\mathcal{D}$ son constantes, el nodo se declara **hoja terminal** $\mathcal{L}$ con estimador constante igual a la media local:
 
-    $$\hat{q}_{\mathcal{L}} = \frac{1}{|\mathcal{D}|} \sum_{\langle \mathbf{z}^l, o^l \rangle \in \mathcal{D}} o^l.$$
-     {#eq-fqi-hoja}
+    $$\hat{q}_{\mathcal{L}} = \frac{1}{|\mathcal{D}|} \sum_{\langle \mathbf{z}^l, o^l \rangle \in \mathcal{D}} o^l.$$ {#eq-fqi-hoja}
 
 2.  **Selección aleatoria de direcciones y puntos de corte:** En cada nodo interno se sortean aleatoriamente sin reemplazo $K \in \{1, \dots, n\}$ coordenadas candidatas $\{d_1, \dots, d_K\} \subseteq \{1, \dots, n\}$. Para cada dirección $d_k$, en lugar de buscar exhaustivamente el corte óptimo sobre todos los datos, se extrae un **umbral aleatorio** $\theta_k$ distribuido uniformemente en $[\min_{l \in \mathcal{D}} z_{d_k}^l,\, \max_{l \in \mathcal{D}} z_{d_k}^l]$, induciendo la partición binaria:
 
     $$\mathcal{D}_L(d_k, \theta_k) = \left\{ \langle \mathbf{z}^l, o^l \rangle \in \mathcal{D} \;\middle|\; z_{d_k}^l \le \theta_k \right\},
     \qquad
-    \mathcal{D}_R(d_k, \theta_k) = \mathcal{D} \setminus \mathcal{D}_L(d_k, \theta_k),$$
-     {#eq-fqi-particion}
+    \mathcal{D}_R(d_k, \theta_k) = \mathcal{D} \setminus \mathcal{D}_L(d_k, \theta_k),$$ {#eq-fqi-particion}
 
     sujeta a que ambos hijos satisfagan el requisito de cardinalidad mínima de hoja $|\mathcal{D}_L| \ge n_{\text{hoja}}$ y $|\mathcal{D}_R| \ge n_{\text{hoja}}$.
 
 3.  **Puntuación por reducción de varianza explicada:** Cada división candidata se evalúa mediante la reducción relativa de varianza muestral del objetivo $o$ [@geurts2006]:
 
-    $$\text{Score}(d_k, \theta_k; \mathcal{D}) = \frac{\widehat{\text{Var}}(\mathcal{D}) - \dfrac{|\mathcal{D}_L|}{|\mathcal{D}|}\widehat{\text{Var}}(\mathcal{D}_L) - \dfrac{|\mathcal{D}_R|}{|\mathcal{D}|}\widehat{\text{Var}}(\mathcal{D}_R)}{\widehat{\text{Var}}(\mathcal{D})},$$
-     {#eq-fqi-score-varianza}
+    $$\text{Score}(d_k, \theta_k; \mathcal{D}) = \frac{\widehat{\text{Var}}(\mathcal{D}) - \dfrac{|\mathcal{D}_L|}{|\mathcal{D}|}\widehat{\text{Var}}(\mathcal{D}_L) - \dfrac{|\mathcal{D}_R|}{|\mathcal{D}|}\widehat{\text{Var}}(\mathcal{D}_R)}{\widehat{\text{Var}}(\mathcal{D})},$$ {#eq-fqi-score-varianza}
 
     donde $\widehat{\text{Var}}(\cdot)$ denota la varianza muestral de los valores $o^l$ en el conjunto correspondiente. Se selecciona el par $(d^*, \theta^*)$ que maximiza la @eq-fqi-score-varianza y la construcción prosigue recursivamente en $\mathcal{D}_L^*$ y $\mathcal{D}_R^*$.
 
 4.  **Agregación del ensamble:** Repitiendo el proceso estocástico $M$ veces para obtener las funciones constantes a trozos $\hat{Q}_h^{(1)}, \dots, \hat{Q}_h^{(M)}$, la aproximación resultante de la iteración $h$ es su promedio aritmético:
 
-    $$\hat{Q}_h(\mathbf{z}) = \frac{1}{M} \sum_{r=1}^{M} \hat{Q}_h^{(r)}(\mathbf{z}).$$
-     {#eq-fqi-ensamble}
+    $$\hat{Q}_h(\mathbf{z}) = \frac{1}{M} \sum_{r=1}^{M} \hat{Q}_h^{(r)}(\mathbf{z}).$$ {#eq-fqi-ensamble}
 :::
 
 ### Hiperparámetros Adoptados y Compromiso Sesgo–Varianza
@@ -332,8 +308,7 @@ Debido a esta re-aleatorización estructural, la distancia entre aproximaciones 
 
 **Interpretación como horizonte deslizante y selección de** $\bar{h}$. @Castelletti2010 (Sec. 3.1 y 5.1) prueban que detener la iteración en un entero finito $\bar{h}$ equivale exactamente a despreciar el valor futuro residual más allá de $t+\bar{h}$ (es decir, imponer $H_{\bar{h}}(\mathbf{x}_{t+\bar{h}}) \equiv 0$) al resolver un problema de **horizonte deslizante** (*receding horizon*) de $\bar{h}$ pasos:
 
-$$\hat{p}_{\bar{h}} = \arg\max_{p_{\bar{h}}} \mathbb{E}_{\varepsilon_1, \ldots, \varepsilon_{\bar{h}}} \left[ \sum_{t=0}^{\bar{h}-1} \gamma^t \, g_t\!\left(\mathbf{x}_t,\, \mathbf{u}_t,\, \varepsilon_{t+1}\right) \right].$$
- {#eq-fqi-horizonte-deslizante}
+$$\hat{p}_{\bar{h}} = \arg\max_{p_{\bar{h}}} \mathbb{E}_{\varepsilon_1, \ldots, \varepsilon_{\bar{h}}} \left[ \sum_{t=0}^{\bar{h}-1} \gamma^t \, g_t\!\left(\mathbf{x}_t,\, \mathbf{u}_t,\, \varepsilon_{t+1}\right) \right].$$ {#eq-fqi-horizonte-deslizante}
 
 Bajo esta equivalencia, $\bar{h}$ debe igualar o superar la memoria física efectiva del sistema hidroeléctrico, es decir, el horizonte a partir del cual las decisiones presentes resultan insensibles a la condición terminal nula. Mientras que sistemas de baja capacidad relativa como el Lago de Como requieren un horizonte estacional ($\bar{h} = 150$ días $\approx 5$ meses), la capacidad conjunta de $25{,}800\ \text{hm}^3$ entre La Angostura y Malpaso confiere regulación plurianual. Establecer $\bar{h} = 20$ iteraciones equivale a un horizonte deslizante de $20 / 6 \approx 3.33$ años hidrológicos completos, coherente con el lapso de estabilización en $3\text{–}4$ ciclos del sistema Grijalva (@tbl-convergencia), suficiente para atenuar el peso terminal ($\gamma^{20} = 0.95^{20} \approx 0.3585$) y apropiado para concluir antes de acumular ruido de re-aleatorización.
 :::
@@ -343,8 +318,7 @@ Bajo esta equivalencia, $\bar{h}$ debe igualar o superar la memoria física efec
 ::: {style="text-align: justify"}
 Al alcanzar $\bar{h} = 20$, la función estado-acción final $\hat{Q}_{\bar{h}}$ induce directamente la **política periódica aproximada** $\hat{p} = \{\hat{m}_0, \hat{m}_1, \dots, \hat{m}_5\}^\infty$, cuyas seis reglas markovianas deterministas se obtienen maximizando sobre $U$ para cada etapa $t \in \{0, \dots, 5\}$ y estado $\mathbf{x}_t = (s_{1,t}, s_{2,t})$:
 
-$$\hat{m}_t(\mathbf{x}_t) \in \arg\max_{\mathbf{u}_t \in U} \hat{Q}_{\bar{h}}\!\left((t, \mathbf{x}_t),\, \mathbf{u}_t\right), \qquad \forall\, t \in \{0, \dots, 5\},\; \mathbf{x}_t \in \mathcal{S}.$$
- {#eq-fqi-politica-optima}
+$$\hat{m}_t(\mathbf{x}_t) \in \arg\max_{\mathbf{u}_t \in U} \hat{Q}_{\bar{h}}\!\left((t, \mathbf{x}_t),\, \mathbf{u}_t\right), \qquad \forall\, t \in \{0, \dots, 5\},\; \mathbf{x}_t \in \mathcal{S}.$$ {#eq-fqi-politica-optima}
 
 Pese a que $\mathcal{F}$ solo contiene los $70$ puntos de la malla gruesa $S^{\text{g}}$, la evaluación de la @eq-fqi-politica-optima sobre los $476$ estados de la retícula completa $\mathcal{S}$ aprovecha la interpolación no paramétrica de Extra-Trees y permite definir directamente las seis matrices operativas de política periódica (MEEVS, @eq-meevs) para su evaluación comparativa bajo el protocolo cronológico quincenal de la @sec-simulacion-forward (@eq-desagregacion-quincenal). Además, al ser $t$ argumento explícito de los árboles, las particiones agrupan de manera natural etapas consecutivas con régimen hidrológico similar [@Castelletti2010, Sec. 6.1].
 :::
@@ -354,16 +328,13 @@ Pese a que $\mathcal{F}$ solo contiene los $70$ puntos de la malla gruesa $S^{\t
 ::: {style="text-align: justify"}
 Siguiendo las leyes de escalamiento de @Castelletti2010 (Sec. 6.2, Ecs. 21–23), el tiempo de cómputo teórico de la PDE discreta ($t_{\text{PDE}}$) resulta proporcional a la @eq-fqi-complejidad-pde:
 
-$$t_{\text{PDE}} = a \cdot k \, T \cdot N_{x_s}^{n_s} \cdot N_{I}^{n_I} \cdot N_{u}^{n_u} \cdot N_{\varepsilon}^{n_\varepsilon},$$
- {#eq-fqi-tiempo-pde}
+$$t_{\text{PDE}} = a \cdot k \, T \cdot N_{x_s}^{n_s} \cdot N_{I}^{n_I} \cdot N_{u}^{n_u} \cdot N_{\varepsilon}^{n_\varepsilon},$$ {#eq-fqi-tiempo-pde}
 
 y en FQI el costo total $t_Q = t_{Q_1} + t_{Q_2}$ se descompone en el costo $t_{Q_1}$ de generación del conjunto $\mathcal{F}$ y el costo $t_{Q_2}$ del ajuste de Extra-Trees durante $\bar{h}$ iteraciones. Cuando la malla gruesa reduce la densidad de estados y decisiones por factores $r_s$ y $r_u$ respecto de una PDE equivalente, se obtiene [@Castelletti2010, Ecs. 22–23]:
 
-$$t_{Q_1} = b \cdot T \cdot \left(\frac{N_{x_s}}{r_s}\right)^{n_s} \cdot \left(\frac{N_{u}}{r_u}\right)^{n_u} \cdot N_a,$$
- {#eq-fqi-tiempo-q1}
+$$t_{Q_1} = b \cdot T \cdot \left(\frac{N_{x_s}}{r_s}\right)^{n_s} \cdot \left(\frac{N_{u}}{r_u}\right)^{n_u} \cdot N_a,$$ {#eq-fqi-tiempo-q1}
 
-$$t_{Q_2} = c \cdot \left(\#\mathcal{F} \, \log(\#\mathcal{F})\right) \cdot M \cdot \left(n_s + n_I + n_u + 1\right) \cdot \bar{h},$$
- {#eq-fqi-tiempo-q2}
+$$t_{Q_2} = c \cdot \left(\#\mathcal{F} \, \log(\#\mathcal{F})\right) \cdot M \cdot \left(n_s + n_I + n_u + 1\right) \cdot \bar{h},$$ {#eq-fqi-tiempo-q2}
 
 siendo $\#\mathcal{F} = T \, (N_{x_s}/r_s)^{n_s} \, (N_{u}/r_u)^{n_u} \, N_a$ y $a, b, c > 0$ constantes positivas de proporcionalidad. La @tbl-fqi-complejidad resume las propiedades de escalamiento asintótico entre ambos métodos.
 

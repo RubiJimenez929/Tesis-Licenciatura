@@ -56,6 +56,8 @@ book:
       
     - part: "Modelo Matemático"
       chapters:
+        - ModeloMatematicoNew_ordenado.qmd
+        - capitulo_modelo_fqi_ordenado.qmd
         - ModeloMatematicoNew.qmd
         - capitulo_modelo_fqi.qmd
 
