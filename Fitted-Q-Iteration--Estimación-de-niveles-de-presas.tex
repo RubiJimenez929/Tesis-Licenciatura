@@ -1808,67 +1808,100 @@ convergen conforme al criterio formal establecido en la
 Sección~\ref{sec-convergencia}.
 
 El procedimiento integral de resolución mediante Programación Dinámica
-Estocástica se formaliza en el siguiente algoritmo: :::
-\{\#algoritmo-pde .callout-note appearance=``simple'' icon=false
-title=``Algoritmo 1: Programación Dinámica Estocástica (PDE) por
-Inducción hacia Atrás''\} - \textbf{Entradas:} Etapas periódicas
-\(m \in \{0, 1, \ldots, M - 1\}\) con \(M = 6\)
-(Ecuación~\ref{eq-etapas}); espacio de estados discretos
-\(\mathcal{S} = \mathcal{S}_1 \times \mathcal{S}_2\); espacio de
-acciones admisibles uniforme
-\(\mathcal{A} = \mathcal{K}_1 \times \mathcal{K}_2\)
-(\(\mathcal{A}_s \equiv \mathcal{A}\)); espacios muestrales de
-afluencias \(\Omega_m\) con probabilidades empíricas \(P_m(x_1, x_2)\)
-(Ecuación~\ref{eq-probabilidad-clasica}); función de transición
-determinista en cascada \(f_m(s, a, x)\)
-(Ecuación~\ref{eq-mapeo-transicion}) asociada al núcleo
-\(p_m(s' \mid s, a)\) (Ecuación~\ref{eq-nucleo-markoviano}); función de
-beneficio inmediato \(b_m(s, a, x)\) con penalizaciones exteriores y
-Curva Guía POL 7 \(s_i^{\text{CG}}(m)\) (Tabla~\ref{tbl-pol7});
-horizonte máximo \(N = 50\) ciclos anuales, factor de descuento
-\(\lambda = 1\) y tolerancia \(\varepsilon = 10^{-4}\). - \textbf{Paso 1
-(Precálculo del beneficio inmediato esperado):} Para cada etapa
-\(m \in \{0, \ldots, M-1\}\), cada estado \(s \in \mathcal{S}\) y cada
-acción \(a \in \mathcal{A}\), evaluar la esperanza sobre los escenarios
-de afluencia (Ecuación~\ref{eq-beneficio-esperado}):
-\[\Phi_m(s, a) \gets \sum_{(x_1, x_2) \in \Omega_m} P_m(x_1, x_2) \cdot b_m\bigl(s, a, (x_1, x_2)\bigr).\]
-- \textbf{Paso 2 (Inicialización):} Imponer la condición terminal nula
-al final del horizonte de planificación:
-\[v^{(0)}(s) \gets 0, \qquad \tilde{v}^{(0)}(s) \gets 0 \qquad \forall\, s \in \mathcal{S}.\]
-- \textbf{Paso 3 (Ciclo iterativo de inducción hacia atrás):} Para
-\(c = 1, 2, \ldots, N\): 1. \textbf{Respaldo de la función de valor
-previa y enlace intercíclico:} Fijar (Ecuación~\ref{eq-enlace-ciclico}):
-\[u_M^{(c)}(s) \gets v^{(c-1)}(s) \qquad \forall\, s \in \mathcal{S}.\]
-2. \textbf{Barrido inverso por etapas:} Para
-\(m = M - 1, M - 2, \ldots, 0\): - Para cada estado
-\(s \in \mathcal{S}\), evaluar la Ecuación de Optimalidad de Bellman
-sumando el beneficio inmediato esperado más el valor futuro esperado,
-actualizar la función de valor mediante maximización
-(Ecuación~\ref{eq-operador-bellman}, Ecuación~\ref{eq-induccion-ciclo})
-y seleccionar la decisión óptima (Ecuación~\ref{eq-greedy}):
-\[u_m^{(c)}(s) \gets \max_{a \in \mathcal{A}} \left\{ \Phi_m(s, a) + \sum_{(x_1, x_2) \in \Omega_m} P_m(x_1, x_2) \cdot u_{m+1}^{(c)}\!\bigl(f_m(s, a, (x_1, x_2))\bigr) \right\},\]
-\[\pi_m^{(c)}(s) \in \arg\max_{a \in \mathcal{A}} \left\{ \Phi_m(s, a) + \sum_{(x_1, x_2) \in \Omega_m} P_m(x_1, x_2) \cdot u_{m+1}^{(c)}\!\bigl(f_m(s, a, (x_1, x_2))\bigr) \right\}.\]
-3. \textbf{Actualización anual y normalización relativa:} Asignar
-\(v^{(c)}(s) \gets u_0^{(c)}(s)\) (Ecuación~\ref{eq-iteracion-valor}) y
-calcular la función de valor normalizada respecto al mínimo
-(Sección~\ref{sec-convergencia}):
-\[\tilde{v}^{(c)}(s) \gets v^{(c)}(s) - \min_{s' \in \mathcal{S}} v^{(c)}(s') \qquad \forall\, s \in \mathcal{S}.\]
-4. \textbf{Evaluación del criterio de convergencia interanual:} Calcular
-los incrementos anuales \(d^{(c)}(s) = v^{(c)}(s) - v^{(c-1)}(s)\)
-(Ecuación~\ref{eq-incrementos-convergen}) y verificar el criterio dual
-(Ecuación~\ref{eq-span}, Ecuación~\ref{eq-criterio-parada}):
-\[\text{sp}\!\bigl(d^{(c)}\bigr) = \text{sp}\!\bigl(v^{(c)} - v^{(c-1)}\bigr) < \varepsilon \quad \text{y} \quad \Delta d^{(c)} = \sum_{m=0}^{5} \sum_{s \in \mathcal{S}} \mathbf{1}\!\left[\pi_m^{(c)}(s) \neq \pi_m^{(c-1)}(s)\right] = 0.\]
-Si ambas condiciones se satisfacen simultáneamente (con \(c \ge 4\)),
-asignar \(\pi_m^*(s) \gets \pi_m^{(c)}(s)\) para todo
-\(m \in \{0, \ldots, 5\}\) y \(s \in \mathcal{S}\), y detener
-anticipadamente el ciclo iterativo (o al concluir \(c = N\)). -
-\textbf{Salida:} Política periódica estacionaria óptima
-\(\pi^* = (\pi_0^*, \pi_1^*, \ldots, \pi_5^*)^\infty\) y función de
-valor estacionaria relativa \(\tilde{v}^{(c)}(s)\) (junto con la función
-de valor acumulada \(V^*(s) \equiv v^{(c)}(s)\) en el ciclo de detención
-\(c\)) para todo \(s \in \mathcal{S}\).
+Estocástica se formaliza en el siguiente algoritmo:
 
-:::
+\begin{tcolorbox}[enhanced jigsaw, arc=.35mm, bottomrule=.15mm, breakable, colback=white, colframe=quarto-callout-note-color-frame, left=2mm, leftrule=.75mm, opacityback=0, rightrule=.15mm, toprule=.15mm]
+
+\vspace{-3mm}\textbf{Algoritmo 1: Programación Dinámica Estocástica (PDE) por Inducción hacia
+Atrás}\vspace{3mm}
+
+\begin{itemize}
+\item
+  \textbf{Entradas:} Etapas periódicas \(m \in \{0, 1, \ldots, M - 1\}\)
+  con \(M = 6\) (Ecuación~\ref{eq-etapas}); espacio de estados discretos
+  \(\mathcal{S} = \mathcal{S}_1 \times \mathcal{S}_2\); espacio de
+  acciones admisibles uniforme
+  \(\mathcal{A} = \mathcal{K}_1 \times \mathcal{K}_2\)
+  (\(\mathcal{A}_s \equiv \mathcal{A}\)); espacios muestrales de
+  afluencias \(\Omega_m\) con probabilidades empíricas \(P_m(x_1, x_2)\)
+  (Ecuación~\ref{eq-probabilidad-clasica}); función de transición
+  determinista en cascada \(f_m(s, a, x)\)
+  (Ecuación~\ref{eq-mapeo-transicion}) asociada al núcleo
+  \(p_m(s' \mid s, a)\) (Ecuación~\ref{eq-nucleo-markoviano}); función
+  de beneficio inmediato \(b_m(s, a, x)\) con penalizaciones exteriores
+  y Curva Guía POL 7 \(s_i^{\text{CG}}(m)\) (Tabla~\ref{tbl-pol7});
+  horizonte máximo \(N = 50\) ciclos anuales, factor de descuento
+  \(\lambda = 1\) y tolerancia \(\varepsilon = 10^{-4}\).
+\item
+  \textbf{Paso 1 (Precálculo del beneficio inmediato esperado):} Para
+  cada etapa \(m \in \{0, \ldots, M-1\}\), cada estado
+  \(s \in \mathcal{S}\) y cada acción \(a \in \mathcal{A}\), evaluar la
+  esperanza sobre los escenarios de afluencia
+  (Ecuación~\ref{eq-beneficio-esperado}):
+  \[\Phi_m(s, a) \gets \sum_{(x_1, x_2) \in \Omega_m} P_m(x_1, x_2) \cdot b_m\bigl(s, a, (x_1, x_2)\bigr).\]
+\item
+  \textbf{Paso 2 (Inicialización):} Imponer la condición terminal nula
+  al final del horizonte de planificación:
+  \[v^{(0)}(s) \gets 0, \qquad \tilde{v}^{(0)}(s) \gets 0 \qquad \forall\, s \in \mathcal{S}.\]
+\item
+  \textbf{Paso 3 (Ciclo iterativo de inducción hacia atrás):} Para
+  \(c = 1, 2, \ldots, N\):
+\end{itemize}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \textbf{Respaldo de la función de valor previa y enlace intercíclico:}
+  Fijar (Ecuación~\ref{eq-enlace-ciclico}):
+  \[u_M^{(c)}(s) \gets v^{(c-1)}(s) \qquad \forall\, s \in \mathcal{S}.\]
+
+  \begin{enumerate}
+  \def\labelenumii{\arabic{enumii}.}
+  \setcounter{enumii}{1}
+  \tightlist
+  \item
+    \textbf{Barrido inverso por etapas:} Para
+    \(m = M - 1, M - 2, \ldots, 0\): - Para cada estado
+    \(s \in \mathcal{S}\), evaluar la Ecuación de Optimalidad de Bellman
+    sumando el beneficio inmediato esperado más el valor futuro
+    esperado, actualizar la función de valor mediante maximización
+    (Ecuación~\ref{eq-operador-bellman},
+    Ecuación~\ref{eq-induccion-ciclo}) y seleccionar la decisión óptima
+    (Ecuación~\ref{eq-greedy}):
+    \[u_m^{(c)}(s) \gets \max_{a \in \mathcal{A}} \left\{ \Phi_m(s, a) + \sum_{(x_1, x_2) \in \Omega_m} P_m(x_1, x_2) \cdot u_{m+1}^{(c)}\!\bigl(f_m(s, a, (x_1, x_2))\bigr) \right\},\]
+    \[\pi_m^{(c)}(s) \in \arg\max_{a \in \mathcal{A}} \left\{ \Phi_m(s, a) + \sum_{(x_1, x_2) \in \Omega_m} P_m(x_1, x_2) \cdot u_{m+1}^{(c)}\!\bigl(f_m(s, a, (x_1, x_2))\bigr) \right\}.\]
+  \item
+    \textbf{Actualización anual y normalización relativa:} Asignar
+    \(v^{(c)}(s) \gets u_0^{(c)}(s)\)
+    (Ecuación~\ref{eq-iteracion-valor}) y calcular la función de valor
+    normalizada respecto al mínimo (Sección~\ref{sec-convergencia}):
+    \[\tilde{v}^{(c)}(s) \gets v^{(c)}(s) - \min_{s' \in \mathcal{S}} v^{(c)}(s') \qquad \forall\, s \in \mathcal{S}.\]
+  \item
+    \textbf{Evaluación del criterio de convergencia interanual:}
+    Calcular los incrementos anuales
+    \(d^{(c)}(s) = v^{(c)}(s) - v^{(c-1)}(s)\)
+    (Ecuación~\ref{eq-incrementos-convergen}) y verificar el criterio
+    dual (Ecuación~\ref{eq-span}, Ecuación~\ref{eq-criterio-parada}):
+    \[\text{sp}\!\bigl(d^{(c)}\bigr) = \text{sp}\!\bigl(v^{(c)} - v^{(c-1)}\bigr) < \varepsilon \quad \text{y} \quad \Delta d^{(c)} = \sum_{m=0}^{5} \sum_{s \in \mathcal{S}} \mathbf{1}\!\left[\pi_m^{(c)}(s) \neq \pi_m^{(c-1)}(s)\right] = 0.\]
+    Si ambas condiciones se satisfacen simultáneamente (con
+    \(c \ge 4\)), asignar \(\pi_m^*(s) \gets \pi_m^{(c)}(s)\) para todo
+    \(m \in \{0, \ldots, 5\}\) y \(s \in \mathcal{S}\), y detener
+    anticipadamente el ciclo iterativo (o al concluir \(c = N\)).
+  \end{enumerate}
+\end{enumerate}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Salida:} Política periódica estacionaria óptima
+  \(\pi^* = (\pi_0^*, \pi_1^*, \ldots, \pi_5^*)^\infty\) y función de
+  valor estacionaria relativa \(\tilde{v}^{(c)}(s)\) (junto con la
+  función de valor acumulada \(V^*(s) \equiv v^{(c)}(s)\) en el ciclo de
+  detención \(c\)) para todo \(s \in \mathcal{S}.\)
+\end{itemize}
+
+\end{tcolorbox}
 
 \subsection{Convergencia, Normalización Relativa y Semi-norma
 Span}\label{sec-convergencia}
