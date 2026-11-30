@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.28 (MiKTeX 25.12) (preloaded format=pdflatex 2026.11.25)  30 NOV 2026 03:09
+This is pdfTeX, Version 3.141592653-2.6-1.40.28 (MiKTeX 25.12) (preloaded format=pdflatex 2026.11.25)  30 NOV 2026 03:11
 entering extended mode
  restricted \write18 enabled.
  file:line:error style messages enabled.
@@ -1093,895 +1093,1996 @@ chapter 3.
 
 LaTeX Warning: Citation `ref-Alegria2010' on page 18 undefined on input line 647.
 
+
+LaTeX Warning: Citation `ref-puterman1994markov' on page 18 undefined on input line 649.
+
 [18
 
 ]
 
-LaTeX Warning: Citation `ref-puterman1994markov' on page 19 undefined on input line 670.
-
-
-LaTeX Warning: Citation `ref-Alegria2010' on page 19 undefined on input line 676.
+LaTeX Warning: Citation `ref-Alegria2010' on page 19 undefined on input line 691.
 
 [19]
-LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <10> on input line 714.
-LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <7> on input line 714.
-LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <5> on input line 714.
 
-Overfull \hbox (53.18677pt too wide) in paragraph at lines 753--755
- [][] 
- []
+LaTeX Warning: Citation `ref-puterman1994markov' on page 20 undefined on input line 708.
 
 
-LaTeX Warning: Command \textendash invalid in math mode on input line 763.
+LaTeX Warning: Reference `sec-politicas-bellman' on page 20 undefined on input line 711.
 
 
-LaTeX Warning: Citation `ref-Alegria2010' on page 20 undefined on input line 767.
+LaTeX Warning: Citation `ref-Alegria2010' on page 20 undefined on input line 715.
+
+
+LaTeX Warning: Reference `sec-optimizacion' on page 20 undefined on input line 719.
+
+
+LaTeX Warning: Citation `ref-Alegria2010' on page 20 undefined on input line 721.
+
+
+LaTeX Warning: Reference `sec-resolucion-pde' on page 20 undefined on input line 727.
 
 [20]
+LaTeX Font Info:    External font `lmex10' loaded for size
+(Font)              <10> on input line 758.
+LaTeX Font Info:    External font `lmex10' loaded for size
+(Font)              <7> on input line 758.
+LaTeX Font Info:    External font `lmex10' loaded for size
+(Font)              <5> on input line 758.
 
-LaTeX Warning: Citation `ref-puterman1994markov' on page 21 undefined on input line 784.
+Overfull \hbox (53.18677pt too wide) in paragraph at lines 797--798
+ [][] 
+ []
 
 
-Overfull \hbox (19.66006pt too wide) in paragraph at lines 856--858
+LaTeX Warning: Citation `ref-puterman1994markov' on page 21 undefined on input line 807.
+
+[21]
+Overfull \hbox (19.66006pt too wide) in paragraph at lines 882--883
  [][] 
  []
 
 LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <12> on input line 864.
+(Font)              <12> on input line 890.
 
-LaTeX Warning: Citation `ref-puterman1994markov' on page 21 undefined on input line 866.
+LaTeX Warning: Citation `ref-puterman1994markov' on page 22 undefined on input line 892.
+
+[22]
+
+LaTeX Warning: Citation `ref-Alegria2010' on page 23 undefined on input line 919.
 
 
-LaTeX Warning: Citation `ref-Alegria2010' on page 21 undefined on input line 879.
-
-[21] [22]
-Underfull \hbox (badness 2213) in paragraph at lines 903--907
+Underfull \hbox (badness 2213) in paragraph at lines 923--927
 []\T1/lmr/m/n/10.95 (+20) La in-de-xa-ci�n tem-po-ral glo-bal asig-na a ca-da par $\OT1/lmr/m/n/10.95 (+20) (\OML/lmm/m/it/10.95 c; m\OT1/lmr/m/n/10.95 (+20) )$\T1/lmr/m/n/10.95 (+20) , don-de
  []
 
-[23{C:/Users/rubi_/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/lm/lm-mathex.enc}]
+[23{C:/Users/rubi_/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/lm/lm-mathex.enc}] [24]
 
-LaTeX Warning: Citation `ref-puterman1994markov' on page 24 undefined on input line 944.
-
-[24]
-
-LaTeX Warning: Citation `ref-Alegria2010' on page 25 undefined on input line 963.
+LaTeX Warning: Citation `ref-puterman1994markov' on page 25 undefined on input line 968.
 
 
-LaTeX Warning: Citation `ref-puterman1994markov' on page 25 undefined on input line 964.
+LaTeX Warning: Citation `ref-Alegria2010' on page 25 undefined on input line 991.
 
-[25] [26] [27]
-Overfull \hbox (12.6544pt too wide) detected at line 1061
+
+LaTeX Warning: Citation `ref-puterman1994markov' on page 25 undefined on input line 992.
+
+[25]
+Overfull \hbox (1.10365pt too wide) detected at line 1009
+\OMS/lmsy/m/n/10.95 A \OT1/lmr/m/n/10.95 = \OMS/lmsy/m/n/10.95 K[] ^^B K[] \OT1/lmr/m/n/10.95 = [](\OML/lmm/m/it/10.95 k[]; k[]\OT1/lmr/m/n/10.95 ) \OMS/lmsy/m/n/10.95 j \OML/lmm/m/it/10.95 k[] \OMS/lmsy/m/n/10.95 2 f\OT1/lmr/m/n/10.95 0\OML/lmm/m/it/10.95 ; \OT1/lmr/m/n/10.95 1\OML/lmm/m/it/10.95 ; [] ; K[]\OMS/lmsy/m/n/10.95 g\OML/lmm/m/it/10.95 ;  k[] \OMS/lmsy/m/n/10.95 2 f\OT1/lmr/m/n/10.95 0\OML/lmm/m/it/10.95 ; \OT1/lmr/m/n/10.95 1\OML/lmm/m/it/10.95 ; [] ; K[]\OMS/lmsy/m/n/10.95 g[]\OML/lmm/m/it/10.95 ;
+ []
+
+[26] [27] [28]
+Overfull \hbox (94.00569pt too wide) detected at line 1100
 \OT1/lmr/m/n/10.95 
-[] = [](\OML/lmm/m/it/10.95 x[]; x[]\OT1/lmr/m/n/10.95 ) \OMS/lmsy/m/n/10.95 2 \U/msb/m/n/10.95 Z[] [] \OMS/lmsy/m/n/10.95 9 \OML/lmm/m/it/10.95 t \OT1/lmr/m/n/10.95 : \OML/lmm/m/it/10.95 ^^X[] \OT1/lmr/m/n/10.95 = (\OML/lmm/m/it/10.95 x[]; x[]\OT1/lmr/m/n/10.95 )[] [] \OML/lmm/m/it/10.95 S[] \OT1/lmr/m/n/10.95 = \OMS/lmsy/m/n/10.95 j\OT1/lmr/m/n/10.95 
+[] = [](\OML/lmm/m/it/10.95 x[]; x[]\OT1/lmr/m/n/10.95 ) \OMS/lmsy/m/n/10.95 2 \U/msb/m/n/10.95 Z[] [] \OMS/lmsy/m/n/10.95 9 \OML/lmm/m/it/10.95 ^^\ \OMS/lmsy/m/n/10.95 2 f\OT1/lmr/m/n/10.95 0\OML/lmm/m/it/10.95 ; [] ; N \OMS/lmsy/m/n/10.95 ^^@ \OT1/lmr/m/n/10.95 1\OMS/lmsy/m/n/10.95 g \OT1/lmr/m/n/10.95 : \OML/lmm/m/it/10.95 ^^X[] \OT1/lmr/m/n/10.95 = (\OML/lmm/m/it/10.95 x[]; x[]\OT1/lmr/m/n/10.95 )[] [] \OML/lmm/m/it/10.95 S[] \OT1/lmr/m/n/10.95 = \OMS/lmsy/m/n/10.95 j\OT1/lmr/m/n/10.95 
 []\OMS/lmsy/m/n/10.95 j\OML/lmm/m/it/10.95 :
  []
 
-[28]
-Overfull \hbox (63.46751pt too wide) detected at line 1102
-[] \OML/lmm/m/it/10.95 P[]\OT1/lmr/m/n/10.95 (\OML/lmm/m/it/10.95 x[]; x[]\OT1/lmr/m/n/10.95 ) = [] [] = [] [] \OML/lmm/m/it/10.95 n[]\OT1/lmr/m/n/10.95 (\OML/lmm/m/it/10.95 x[]; x[]\OT1/lmr/m/n/10.95 ) = [] = 1 \OMS/lmsy/m/n/10.95 8 \OML/lmm/m/it/10.95 m
+[29]
+Overfull \hbox (126.12561pt too wide) detected at line 1143
+[] \OML/lmm/m/it/10.95 P[]\OT1/lmr/m/n/10.95 (\OML/lmm/m/it/10.95 x[]; x[]\OT1/lmr/m/n/10.95 ) = [] [] = [] [] \OML/lmm/m/it/10.95 n[]\OT1/lmr/m/n/10.95 (\OML/lmm/m/it/10.95 x[]; x[]\OT1/lmr/m/n/10.95 ) = [] = 1 \OMS/lmsy/m/n/10.95 8 \OML/lmm/m/it/10.95 m \OMS/lmsy/m/n/10.95 2 f\OT1/lmr/m/n/10.95 0\OML/lmm/m/it/10.95 ; [] ; \OT1/lmr/m/n/10.95 5\OMS/lmsy/m/n/10.95 g\OML/lmm/m/it/10.95 :
  []
 
-c:/Users/rubi_/OneDrive/Documentos/TESIS/Quarto/tesis/Fitted-Q-Iteration--Estimación-de-niveles-de-presas.tex:1156: ignored error: Infinite glue shrinkage found in box being split [29]
-LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <14.4> on input line 1170.
- [30] [31]
 
-LaTeX Warning: Reference `eq-balance-angostura' on page 32 undefined on input line 1221.
+LaTeX Warning: Reference `tbl-afluencias' on page 30 undefined on input line 1152.
 
+c:/Users/rubi_/OneDrive/Documentos/TESIS/Quarto/tesis/Fitted-Q-Iteration--Estimación-de-niveles-de-presas.tex:1199: ignored error: Infinite glue shrinkage found in box being split [30]
 
-LaTeX Warning: Reference `eq-balance-malp' on page 32 undefined on input line 1222.
+LaTeX Warning: Reference `sec-afluencias' on page 31 undefined on input line 1217.
 
+[31] [32]
 
-LaTeX Warning: Citation `ref-puterman1994markov' on page 32 undefined on input line 1232.
+LaTeX Warning: Reference `eq-balance-angostura' on page 33 undefined on input line 1279.
 
 
-LaTeX Warning: Reference `sec-bellman' on page 32 undefined on input line 1247.
+LaTeX Warning: Reference `eq-balance-malp' on page 33 undefined on input line 1280.
 
 
-LaTeX Warning: Citation `ref-puterman1994markov' on page 32 undefined on input line 1248.
-
-[32]
-
-LaTeX Warning: Citation `ref-puterman1994markov' on page 33 undefined on input line 1268.
+LaTeX Warning: Citation `ref-puterman1994markov' on page 33 undefined on input line 1288.
 
 [33]
 
-LaTeX Warning: Citation `ref-Alegria2010' on page 34 undefined on input line 1295.
+LaTeX Warning: Reference `sec-bellman' on page 34 undefined on input line 1317.
 
 
-LaTeX Warning: Citation `ref-Bertsekas2019' on page 34 undefined on input line 1310.
+LaTeX Warning: Citation `ref-puterman1994markov' on page 34 undefined on input line 1318.
+
+
+LaTeX Warning: Citation `ref-puterman1994markov' on page 34 undefined on input line 1324.
 
 [34]
-c:/Users/rubi_/OneDrive/Documentos/TESIS/Quarto/tesis/Fitted-Q-Iteration--Estimación-de-niveles-de-presas.tex:1380: ignored error: Infinite glue shrinkage found in box being split [35] [36]
 
-LaTeX Warning: Citation `ref-puterman1994markov' on page 37 undefined on input line 1436.
+LaTeX Warning: Citation `ref-Alegria2010' on page 35 undefined on input line 1356.
+
+[35]
+
+LaTeX Warning: Citation `ref-Bertsekas2019' on page 36 undefined on input line 1376.
+
+[36]
+
+LaTeX Warning: Reference `tbl-pol7' on page 37 undefined on input line 1401.
 
 [37]
 
-LaTeX Warning: Citation `ref-puterman1994markov' on page 38 undefined on input line 1457.
+LaTeX Warning: Reference `tbl-pol7' on page 38 undefined on input line 1481.
+
+
+LaTeX Warning: Citation `ref-puterman1994markov' on page 38 undefined on input line 1502.
+
+
+LaTeX Warning: Reference `eq-recompensa-puterman' on page 38 undefined on input line 1503.
 
 [38]
 
-LaTeX Warning: Reference `sec-convergencia' on page 39 undefined on input line 1487.
+LaTeX Warning: Citation `ref-puterman1994markov' on page 39 undefined on input line 1516.
+
+[39]
+
+LaTeX Warning: Reference `sec-funcion-valor' on page 40 undefined on input line 1544.
 
 
-LaTeX Warning: Citation `ref-puterman1994markov' on page 39 undefined on input line 1496.
-
-[39] [40] [41]
-
-LaTeX Warning: Citation `ref-Alegria2010' on page 42 undefined on input line 1598.
+LaTeX Warning: Reference `sec-convergencia' on page 40 undefined on input line 1548.
 
 
-LaTeX Warning: Citation `ref-puterman1994markov' on page 42 undefined on input line 1606.
+LaTeX Warning: Citation `ref-puterman1994markov' on page 40 undefined on input line 1564.
+
+[40]
+c:/Users/rubi_/OneDrive/Documentos/TESIS/Quarto/tesis/Fitted-Q-Iteration--Estimación-de-niveles-de-presas.tex:1586: Undefined control sequence.
+l.1586   \(q_{\pi_t(s_t)}(\cdot) \in \mathscr
+                                             {P}(\mathcal{A}_{s_t})\) sobre el
+The control sequence at the end of the top line
+of your error message was never \def'ed. If you have
+misspelled it (e.g., `\hobx'), type `I' and the correct
+spelling (e.g., `I\hbox'). Otherwise just continue,
+and I'll forget about whatever was undefined.
 
 
-Overfull \hbox (1.43457pt too wide) detected at line 1625
+LaTeX Warning: Citation `ref-puterman1994markov' on page 41 undefined on input line 1610.
+
+[41] [42]
+
+LaTeX Warning: Citation `ref-Alegria2010' on page 43 undefined on input line 1659.
+
+
+LaTeX Warning: Citation `ref-puterman1994markov' on page 43 undefined on input line 1670.
+
+
+Overfull \hbox (2.7006pt too wide) detected at line 1680
 [][][][][][]
  []
 
-[42] [43]
 
-LaTeX Warning: Reference `sec-convergencia' on page 44 undefined on input line 1682.
+LaTeX Warning: Reference `eq-nucleo-markoviano' on page 43 undefined on input line 1682.
 
 
-LaTeX Warning: Citation `ref-puterman1994markov' on page 44 undefined on input line 1692.
+Overfull \hbox (1.43457pt too wide) detected at line 1696
+[][][][][][]
+ []
+
+[43]
+
+LaTeX Warning: Reference `eq-beneficio-esperado' on page 44 undefined on input line 1706.
+
+
+LaTeX Warning: Reference `eq-operador-bellman' on page 44 undefined on input line 1713.
+
+
+LaTeX Warning: Reference `eq-bellman-conceptual' on page 44 undefined on input line 1714.
 
 [44]
 
-LaTeX Warning: Citation `ref-puterman1994markov' on page 45 undefined on input line 1715.
+LaTeX Warning: Reference `sec-optimizacion' on page 45 undefined on input line 1737.
+
+
+LaTeX Warning: Reference `eq-beneficio-esperado' on page 45 undefined on input line 1750.
 
 [45]
-
-LaTeX Warning: Citation `ref-Alegria2010' on page 46 undefined on input line 1732.
-
-
-LaTeX Warning: Citation `ref-puterman1994markov' on page 46 undefined on input line 1742.
+LaTeX Font Info:    Font shape `T1/lmss/bx/it' in size <12> not available
+(Font)              Font shape `T1/lmss/bx/sl' tried instead on input line 1773.
 
 
-Overfull \hbox (7.2681pt too wide) detected at line 1748
-[][][][][][]
- []
+LaTeX Warning: Reference `eq-operador-bellman' on page 46 undefined on input line 1780.
+
+[46]
+
+LaTeX Warning: Reference `eq-greedy' on page 47 undefined on input line 1804.
 
 
-c:/Users/rubi_/OneDrive/Documentos/TESIS/Quarto/tesis/Fitted-Q-Iteration--Estimación-de-niveles-de-presas.tex:1796: LaTeX Error: Unicode character ✓ (U+2713)
-               not set up for use with LaTeX.
+LaTeX Warning: Reference `sec-convergencia' on page 47 undefined on input line 1808.
 
-See the LaTeX manual or LaTeX Companion for explanation.
-Type  H <return>  for immediate help.
- ...                                              
-                                                  
-l.1796 ...f{4} & \(7.57 \times 10^{-5}\) & 0 & ✓
-                                                   & \\
-You may provide a definition with
-\DeclareUnicodeCharacter 
 
-c:/Users/rubi_/OneDrive/Documentos/TESIS/Quarto/tesis/Fitted-Q-Iteration--Estimación-de-niveles-de-presas.tex:1797: ignored error: Infinite glue shrinkage found in box being split [46]
+LaTeX Warning: Reference `eq-etapas' on page 47 undefined on input line 1816.
 
-LaTeX Warning: Reference `sec-recompensa' on page 47 undefined on input line 1820.
+
+LaTeX Warning: Reference `eq-probabilidad-clasica' on page 47 undefined on input line 1822.
+
+
+LaTeX Warning: Reference `eq-mapeo-transicion' on page 47 undefined on input line 1824.
+
+
+LaTeX Warning: Reference `eq-nucleo-markoviano' on page 47 undefined on input line 1825.
+
+
+LaTeX Warning: Reference `tbl-pol7' on page 47 undefined on input line 1827.
+
+
+LaTeX Warning: Reference `eq-beneficio-esperado' on page 47 undefined on input line 1833.
 
 [47]
 
-LaTeX Warning: Citation `ref-Alegria2010' on page 48 undefined on input line 1864.
+LaTeX Warning: Reference `eq-enlace-ciclico' on page 48 undefined on input line 1840.
 
 
-LaTeX Warning: Citation `ref-Alegria2010' on page 48 undefined on input line 1880.
+LaTeX Warning: Reference `eq-operador-bellman' on page 48 undefined on input line 1847.
+
+
+LaTeX Warning: Reference `eq-induccion-ciclo' on page 48 undefined on input line 1847.
+
+
+LaTeX Warning: Reference `eq-greedy' on page 48 undefined on input line 1848.
+
+
+Overfull \hbox (11.922pt too wide) detected at line 1849
+\OML/lmm/m/it/10.95 u[]\OT1/lmr/m/n/10.95 (\OML/lmm/m/it/10.95 s\OT1/lmr/m/n/10.95 ) \OMS/lmsy/m/n/10.95   [] [] \OML/lmm/m/it/10.95 ;
+ []
+
+
+Overfull \hbox (25.84184pt too wide) detected at line 1850
+\OML/lmm/m/it/10.95 ^^Y[]\OT1/lmr/m/n/10.95 (\OML/lmm/m/it/10.95 s\OT1/lmr/m/n/10.95 ) \OMS/lmsy/m/n/10.95 2 [] [] [] \OML/lmm/m/it/10.95 :
+ []
+
+
+LaTeX Warning: Reference `eq-iteracion-valor' on page 48 undefined on input line 1852.
+
+
+LaTeX Warning: Reference `sec-convergencia' on page 48 undefined on input line 1854.
+
+
+LaTeX Warning: Reference `eq-incrementos-convergen' on page 48 undefined on input line 1858.
+
+
+LaTeX Warning: Reference `eq-span' on page 48 undefined on input line 1859.
+
+
+LaTeX Warning: Reference `eq-criterio-parada' on page 48 undefined on input line 1859.
+
+
+Overfull \hbox (19.35587pt too wide) detected at line 1860
+[] []\OML/lmm/m/it/10.95 d[][] \OT1/lmr/m/n/10.95 = [] []\OML/lmm/m/it/10.95 v[] \OMS/lmsy/m/n/10.95 ^^@ \OML/lmm/m/it/10.95 v[][] < " [] \OT1/lmr/m/n/10.95 ^^A\OML/lmm/m/it/10.95 d[] \OT1/lmr/m/n/10.95 = [] [] \OT1/lmr/bx/n/10.95 1  [] \OT1/lmr/m/n/10.95 = 0\OML/lmm/m/it/10.95 :
+ []
 
 [48]
 
-LaTeX Warning: Reference `eq-elevacion-media' on page 49 undefined on input line 1919.
-
-c:/Users/rubi_/OneDrive/Documentos/TESIS/Quarto/tesis/Fitted-Q-Iteration--Estimación-de-niveles-de-presas.tex:1924: ignored error: Infinite glue shrinkage found in box being split [49]
-
-LaTeX Warning: Citation `ref-Alegria2010' on page 50 undefined on input line 1933.
+LaTeX Warning: Citation `ref-puterman1994markov' on page 49 undefined on input line 1879.
 
 
-LaTeX Warning: Citation `ref-Alegria2010' on page 50 undefined on input line 1948.
+LaTeX Warning: Citation `ref-puterman1994markov' on page 49 undefined on input line 1902.
+
+[49]
+
+LaTeX Warning: Reference `eq-incrementos-convergen' on page 50 undefined on input line 1914.
+
+
+LaTeX Warning: Citation `ref-Alegria2010' on page 50 undefined on input line 1920.
+
+
+LaTeX Warning: Reference `eq-greedy' on page 50 undefined on input line 1930.
+
+
+LaTeX Warning: Citation `ref-puterman1994markov' on page 50 undefined on input line 1933.
+
+
+Overfull \hbox (12.29723pt too wide) detected at line 1938
+[][][][][][]
+ []
 
 [50]
 
-LaTeX Warning: Reference `eq-generacion-relativa' on page 51 undefined on input line 1971.
-
-
-LaTeX Warning: Reference `eq-energia-gwh' on page 51 undefined on input line 1973.
-
-
-LaTeX Warning: Reference `eq-operador-discretizacion' on page 51 undefined on input line 1993.
-
-
-Overfull \hbox (17.80461pt too wide) in paragraph at lines 1995--1998
-[]\T1/lmr/m/n/10.95 (-20) Se con-sul-ta la po-l�-ti-ca �p-ti-ma pe-ri�-di-ca: $\OT1/lmr/m/n/10.95 (-20) (\OML/lmm/m/it/10.95 k[]; k[]\OT1/lmr/m/n/10.95 (-20) ) \OMS/lmsy/m/n/10.95   [][]\OT1/lmr/m/n/10.95 (-20) (\OML/lmm/m/it/10.95 s[]; s[]\OT1/lmr/m/n/10.95 (-20) )$\T1/lmr/m/n/10.95 (-20) . 
- []
-
-
-LaTeX Warning: Reference `eq-desagregacion-quincenal' on page 51 undefined on input line 2000.
+LaTeX Warning: Reference `sec-convergencia' on page 51 undefined on input line 1996.
 
 [51]
-
-LaTeX Warning: Reference `eq-elevacion-angostura' on page 52 undefined on input line 2024.
-
-
-LaTeX Warning: Reference `eq-elevacion-malpaso' on page 52 undefined on input line 2025.
+LaTeX Font Info:    Font shape `T1/lmss/bx/it' in size <14.4> not available
+(Font)              Font shape `T1/lmss/bx/sl' tried instead on input line 2014.
 
 
-LaTeX Warning: Reference `eq-elevacion-media' on page 52 undefined on input line 2026.
-
-
-LaTeX Warning: Reference `eq-carga-angostura' on page 52 undefined on input line 2030.
-
-
-LaTeX Warning: Reference `eq-carga-malpaso' on page 52 undefined on input line 2030.
-
-
-LaTeX Warning: Reference `eq-energia-gwh' on page 52 undefined on input line 2034.
-
-
-LaTeX Warning: Reference `tbl-resultados' on page 52 undefined on input line 2038.
+LaTeX Warning: Reference `sec-recompensa' on page 52 undefined on input line 2029.
 
 [52]
 
-LaTeX Warning: Citation `ref-puterman1994markov' on page 53 undefined on input line 2099.
+LaTeX Warning: Citation `ref-Alegria2010' on page 53 undefined on input line 2075.
+
+
+LaTeX Warning: Citation `ref-Alegria2010' on page 53 undefined on input line 2088.
 
 [53]
 
-LaTeX Warning: Citation `ref-Alegria2010' on page 54 undefined on input line 2112.
+LaTeX Warning: Reference `eq-elevacion-media' on page 54 undefined on input line 2129.
+
+c:/Users/rubi_/OneDrive/Documentos/TESIS/Quarto/tesis/Fitted-Q-Iteration--Estimación-de-niveles-de-presas.tex:2134: ignored error: Infinite glue shrinkage found in box being split [54]
+
+LaTeX Warning: Citation `ref-Alegria2010' on page 55 undefined on input line 2143.
 
 
-LaTeX Warning: Reference `tbl-comparativa-tesis' on page 54 undefined on input line 2127.
+LaTeX Warning: Citation `ref-Alegria2010' on page 55 undefined on input line 2155.
 
-LaTeX Font Info:    Trying to load font information for T1+lmtt on input line 2128.
-(C:\Users\rubi_\AppData\Local\Programs\MiKTeX\tex/latex/lm\t1lmtt.fd
-File: t1lmtt.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
-)
+[55]
 
-LaTeX Warning: Citation `ref-Alegria2010' on page 54 undefined on input line 2130.
+LaTeX Warning: Reference `eq-generacion-relativa' on page 56 undefined on input line 2179.
 
 
-LaTeX Warning: Citation `ref-Alegria2010' on page 54 undefined on input line 2142.
+LaTeX Warning: Reference `eq-energia-gwh' on page 56 undefined on input line 2181.
 
 
-LaTeX Warning: Citation `ref-Alegria2010' on page 54 undefined on input line 2142.
+LaTeX Warning: Reference `eq-operador-discretizacion' on page 56 undefined on input line 2202.
+
+[56]
+
+LaTeX Warning: Reference `eq-decodificacion-meevs' on page 57 undefined on input line 2205.
 
 
-Overfull \hbox (4.46512pt too wide) in paragraph at lines 2147--2148
- []\T1/lmtt/m/n/10.95 Simulador_pde.py 
+LaTeX Warning: Reference `eq-desagregacion-quincenal' on page 57 undefined on input line 2210.
+
+
+Underfull \hbox (badness 1484) in paragraph at lines 2218--2226
+[]\T1/lmr/m/n/10.95 (+20) En La An-gos-tu-ra ($\OML/lmm/m/it/10.95 i \OT1/lmr/m/n/10.95 (+20) = 1$\T1/lmr/m/n/10.95 (+20) ): $\OML/lmm/m/it/10.95 V[] \OT1/lmr/m/n/10.95 (+20) = \OML/lmm/m/it/10.95 V[] \OT1/lmr/m/n/10.95 (+20) + \OML/lmm/m/it/10.95 W[] \OMS/lmsy/m/n/10.95 ^^@$
  []
 
 
-Overfull \hbox (4.46512pt too wide) in paragraph at lines 2159--2160
- []\T1/lmtt/m/n/10.95 Simulador_pde.py 
+Underfull \hbox (badness 1874) in paragraph at lines 2218--2226
+$\OML/lmm/m/it/10.95 k[] \OMS/lmsy/m/n/10.95 ^^A \OT1/lmr/m/n/10.95 (+20) ^^A\OML/lmm/m/it/10.95 V=N[]$\T1/lmr/m/n/10.95 (+20) , de don-de $\OML/lmm/m/it/10.95 D[] \OT1/lmr/m/n/10.95 (+20) = [](0\OML/lmm/m/it/10.95 ; V[] \OMS/lmsy/m/n/10.95 ^^@ \OML/lmm/m/it/10.95 V[]\OT1/lmr/m/n/10.95 (+20) )$\T1/lmr/m/n/10.95 (+20) ,
  []
 
 
-Overfull \hbox (9.27788pt too wide) in paragraph at lines 2169--2169
+LaTeX Warning: Reference `eq-elevacion-angostura' on page 57 undefined on input line 2238.
+
+
+LaTeX Warning: Reference `eq-elevacion-malpaso' on page 57 undefined on input line 2239.
+
+
+LaTeX Warning: Reference `eq-elevacion-media' on page 57 undefined on input line 2240.
+
+
+LaTeX Warning: Reference `eq-carga-angostura' on page 57 undefined on input line 2244.
+
+
+LaTeX Warning: Reference `eq-carga-malpaso' on page 57 undefined on input line 2245.
+
+
+LaTeX Warning: Reference `eq-energia-gwh' on page 57 undefined on input line 2249.
+
+
+LaTeX Warning: Reference `tbl-resultados' on page 57 undefined on input line 2253.
+
+[57]
+
+LaTeX Warning: Citation `ref-puterman1994markov' on page 58 undefined on input line 2313.
+
+[58]
+
+LaTeX Warning: Citation `ref-Alegria2010' on page 59 undefined on input line 2327.
+
+
+LaTeX Warning: Reference `tbl-comparativa-tesis' on page 59 undefined on input line 2343.
+
+
+LaTeX Warning: Citation `ref-Alegria2010' on page 59 undefined on input line 2345.
+
+
+LaTeX Warning: Citation `ref-Alegria2010' on page 59 undefined on input line 2358.
+
+
+LaTeX Warning: Citation `ref-Alegria2010' on page 59 undefined on input line 2358.
+
+
+Overfull \hbox (0.51968pt too wide) in paragraph at lines 2385--2385
 \T1/lmr/m/n/10.95 (-20) (GWh/quincena)|  
  []
 
 
-Overfull \hbox (9.27788pt too wide) in paragraph at lines 2171--2171
+Overfull \hbox (0.51968pt too wide) in paragraph at lines 2387--2387
 \T1/lmr/m/n/10.95 (-20) (GWh/quincena)|  
  []
 
 
-Overfull \hbox (22.73578pt too wide) in paragraph at lines 2173--2173
+Overfull \hbox (13.97758pt too wide) in paragraph at lines 2389--2389
 \T1/lmr/bx/sc/10.95 (-20) (GWh/quincena)|  
  []
 
 
-Overfull \hbox (8.09282pt too wide) in paragraph at lines 2177--2177
-[]|\T1/lmr/m/n/10.95 (-20) Almacenamiento 
- []
-
-
-c:/Users/rubi_/OneDrive/Documentos/TESIS/Quarto/tesis/Fitted-Q-Iteration--Estimación-de-niveles-de-presas.tex:2177: LaTeX Error: Unicode character − (U+2212)
+c:/Users/rubi_/OneDrive/Documentos/TESIS/Quarto/tesis/Fitted-Q-Iteration--Estimación-de-niveles-de-presas.tex:2394: LaTeX Error: Unicode character − (U+2212)
                not set up for use with LaTeX.
 
 See the LaTeX manual or LaTeX Companion for explanation.
 Type  H <return>  for immediate help.
  ...                                              
                                                   
-l.2177 ...gostura (hm³) & 671.90 & 3,085.39 & −
-                                                  2,413.49
+l.2394 & −
+            2,413.49 \(\text{hm}^3\) (sin déficit) \\
 You may provide a definition with
 \DeclareUnicodeCharacter 
 
+[59]
+c:/Users/rubi_/OneDrive/Documentos/TESIS/Quarto/tesis/Fitted-Q-Iteration--Estimación-de-niveles-de-presas.tex:2407: ignored error: Infinite glue shrinkage found in box being split [60]
 
-Overfull \hbox (8.09282pt too wide) in paragraph at lines 2179--2179
-[]|\T1/lmr/m/n/10.95 (-20) Almacenamiento 
- []
-
-
-Overfull \hbox (1.64668pt too wide) in paragraph at lines 2188--2189
-[]|\T1/lmr/bx/sc/10.95 (-20) Confiabilidad 
- []
-
-[54]
-c:/Users/rubi_/OneDrive/Documentos/TESIS/Quarto/tesis/Fitted-Q-Iteration--Estimación-de-niveles-de-presas.tex:2191: ignored error: Infinite glue shrinkage found in box being split [55]
-
-LaTeX Warning: Reference `tbl-comparativa-tesis' on page 56 undefined on input line 2193.
+LaTeX Warning: Reference `tbl-comparativa-tesis' on page 61 undefined on input line 2409.
 
 
-LaTeX Warning: Citation `ref-Alegria2010' on page 56 undefined on input line 2213.
+LaTeX Warning: Citation `ref-Alegria2010' on page 61 undefined on input line 2429.
 
 
-LaTeX Warning: Citation `ref-Alegria2010' on page 56 undefined on input line 2223.
+LaTeX Warning: Citation `ref-Alegria2010' on page 61 undefined on input line 2439.
 
-[56] [57]
+[61] [62]
 chapter 4.
 
-LaTeX Warning: Reference `sec-convergencia' on page 58 undefined on input line 2240.
+LaTeX Warning: Citation `ref-Ernst2005' on page 63 undefined on input line 2459.
 
 
-LaTeX Warning: Reference `sec-simulacion-forward' on page 58 undefined on input line 2246.
+LaTeX Warning: Citation `ref-Castelletti2010' on page 63 undefined on input line 2460.
 
 
-LaTeX Warning: Reference `tbl-resultados' on page 58 undefined on input line 2246.
+LaTeX Warning: Citation `ref-puterman1994markov' on page 63 undefined on input line 2463.
 
 
-LaTeX Warning: Citation `ref-Castelletti2010' on page 58 undefined on input line 2254.
+LaTeX Warning: Citation `ref-Alegria2010' on page 63 undefined on input line 2464.
 
-
-LaTeX Warning: Reference `eq-operador-bellman' on page 58 undefined on input line 2264.
-
-
-LaTeX Warning: Citation `ref-Bellman1957' on page 58 undefined on input line 2267.
-
-
-LaTeX Warning: Citation `ref-Castelletti2010' on page 58 undefined on input line 2278.
-
-[58
+[63
 
 ]
 
-LaTeX Warning: Reference `eq-fqi-complejidad-pde' on page 59 undefined on input line 2284.
+LaTeX Warning: Reference `sec-mdp' on page 64 undefined on input line 2493.
 
 
-LaTeX Warning: Citation `ref-BertsekasTsitsiklis1996' on page 59 undefined on input line 2293.
+LaTeX Warning: Reference `sec-resolucion-pde' on page 64 undefined on input line 2494.
 
 
-LaTeX Warning: Citation `ref-Castelletti2010' on page 59 undefined on input line 2294.
+LaTeX Warning: Reference `sec-simulacion-forward' on page 64 undefined on input line 2496.
 
 
-LaTeX Warning: Reference `eq-nucleo-markoviano' on page 59 undefined on input line 2298.
+LaTeX Warning: Reference `tbl-resultados' on page 64 undefined on input line 2497.
 
 
-LaTeX Warning: Reference `eq-beneficio-esperado' on page 59 undefined on input line 2300.
+LaTeX Warning: Citation `ref-Castelletti2010' on page 64 undefined on input line 2508.
 
 
-LaTeX Warning: Citation `ref-BartoSutton1998' on page 59 undefined on input line 2313.
+LaTeX Warning: Reference `eq-operador-bellman' on page 64 undefined on input line 2513.
 
 
-LaTeX Warning: Citation `ref-Bertsekas2019' on page 59 undefined on input line 2314.
+LaTeX Warning: Citation `ref-Bellman1957' on page 64 undefined on input line 2516.
 
 
-LaTeX Warning: Citation `ref-Castelletti2001' on page 59 undefined on input line 2321.
+LaTeX Warning: Reference `eq-etapas' on page 64 undefined on input line 2529.
 
 
-LaTeX Warning: Citation `ref-Castelletti2010' on page 59 undefined on input line 2322.
+LaTeX Warning: Citation `ref-Castelletti2010' on page 64 undefined on input line 2531.
 
-[59]
+[64]
 
-LaTeX Warning: Citation `ref-Watkins1992' on page 60 undefined on input line 2325.
-
-
-LaTeX Warning: Citation `ref-Ernst2005' on page 60 undefined on input line 2334.
+LaTeX Warning: Reference `eq-fqi-complejidad-pde' on page 65 undefined on input line 2536.
 
 
-LaTeX Warning: Citation `ref-Castelletti2010' on page 60 undefined on input line 2335.
+LaTeX Warning: Citation `ref-BertsekasTsitsiklis1996' on page 65 undefined on input line 2544.
 
 
-LaTeX Warning: Citation `ref-Kalyanakrishnan2007' on page 60 undefined on input line 2346.
+LaTeX Warning: Citation `ref-Castelletti2010' on page 65 undefined on input line 2545.
 
 
-LaTeX Warning: Citation `ref-Ernst2005' on page 60 undefined on input line 2354.
+LaTeX Warning: Reference `eq-probabilidad-clasica' on page 65 undefined on input line 2547.
 
 
-LaTeX Warning: Citation `ref-Ormoneit2002' on page 60 undefined on input line 2355.
+LaTeX Warning: Reference `eq-nucleo-markoviano' on page 65 undefined on input line 2549.
 
 
-LaTeX Warning: Citation `ref-Castelletti2010' on page 60 undefined on input line 2356.
+LaTeX Warning: Reference `sec-recompensa-esperada' on page 65 undefined on input line 2551.
 
 
-LaTeX Warning: Citation `ref-Castelletti2010' on page 60 undefined on input line 2366.
+LaTeX Warning: Citation `ref-BartoSutton1998' on page 65 undefined on input line 2564.
 
 
-LaTeX Warning: Citation `ref-Ernst2005' on page 60 undefined on input line 2367.
+LaTeX Warning: Citation `ref-Bertsekas2019' on page 65 undefined on input line 2565.
 
 
-LaTeX Warning: Reference `tbl-fqi-puente-notacional' on page 60 undefined on input line 2368.
+LaTeX Warning: Citation `ref-Castelletti2001' on page 65 undefined on input line 2571.
 
 
-LaTeX Warning: Citation `ref-Castelletti2010' on page 60 undefined on input line 2374.
+LaTeX Warning: Citation `ref-Castelletti2010' on page 65 undefined on input line 2572.
+
+[65]
+
+LaTeX Warning: Citation `ref-Watkins1992' on page 66 undefined on input line 2575.
 
 
-LaTeX Warning: Reference `sec-afluencias' on page 60 undefined on input line 2376.
-
-[60]
-
-LaTeX Warning: Citation `ref-Castelletti2010' on page 61 undefined on input line 2390.
+LaTeX Warning: Citation `ref-Castelletti2010' on page 66 undefined on input line 2579.
 
 
-LaTeX Warning: Citation `ref-Castelletti2010' on page 61 undefined on input line 2390.
+LaTeX Warning: Citation `ref-Ernst2005' on page 66 undefined on input line 2582.
 
 
-LaTeX Warning: Citation `ref-Castelletti2010' on page 61 undefined on input line 2397.
+LaTeX Warning: Citation `ref-Castelletti2010' on page 66 undefined on input line 2583.
 
 
-LaTeX Warning: Citation `ref-Castelletti2010' on page 61 undefined on input line 2409.
+LaTeX Warning: Citation `ref-Kalyanakrishnan2007' on page 66 undefined on input line 2594.
 
 
-Overfull \hbox (3.56746pt too wide) in paragraph at lines 2423--2424
+LaTeX Warning: Citation `ref-Ernst2005' on page 66 undefined on input line 2599.
+
+
+LaTeX Warning: Citation `ref-Ormoneit2002' on page 66 undefined on input line 2599.
+
+LaTeX Font Info:    External font `lmex10' loaded for size
+(Font)              <14.4> on input line 2606.
+
+LaTeX Warning: Reference `sec-mdp' on page 66 undefined on input line 2615.
+
+[66]
+
+LaTeX Warning: Reference `eq-operador-discretizacion' on page 67 undefined on input line 2625.
+
+
+LaTeX Warning: Reference `eq-balance-angostura' on page 67 undefined on input line 2631.
+
+
+LaTeX Warning: Reference `eq-mapeo-transicion' on page 67 undefined on input line 2631.
+
+
+LaTeX Warning: Reference `sec-recompensa' on page 67 undefined on input line 2635.
+
+
+LaTeX Warning: Reference `eq-generacion-relativa' on page 67 undefined on input line 2636.
+
+
+LaTeX Warning: Reference `tbl-pol7' on page 67 undefined on input line 2640.
+
+
+LaTeX Warning: Citation `ref-Alegria2010' on page 67 undefined on input line 2642.
+
+
+LaTeX Warning: Citation `ref-Alegria2010' on page 67 undefined on input line 2660.
+
+
+LaTeX Warning: Reference `sec-horizonte-intro' on page 67 undefined on input line 2660.
+
+
+LaTeX Warning: Reference `eq-valor-optimo' on page 67 undefined on input line 2661.
+
+
+LaTeX Warning: Reference `eq-iteracion-valor' on page 67 undefined on input line 2661.
+
+
+LaTeX Warning: Reference `eq-probabilidad-clasica' on page 67 undefined on input line 2669.
+
+
+LaTeX Warning: Reference `eq-nucleo-markoviano' on page 67 undefined on input line 2670.
+
+
+LaTeX Warning: Reference `sec-recompensa-esperada' on page 67 undefined on input line 2671.
+
+[67]
+
+LaTeX Warning: Reference `sec-optimizacion' on page 68 undefined on input line 2679.
+
+
+LaTeX Warning: Reference `tbl-fqi-puente-notacional' on page 68 undefined on input line 2688.
+
+
+LaTeX Warning: Citation `ref-puterman1994markov' on page 68 undefined on input line 2690.
+
+
+LaTeX Warning: Citation `ref-Alegria2010' on page 68 undefined on input line 2691.
+
+
+LaTeX Warning: Citation `ref-Castelletti2010' on page 68 undefined on input line 2692.
+
+
+LaTeX Warning: Citation `ref-Ernst2005' on page 68 undefined on input line 2693.
+
+
+LaTeX Warning: Reference `sec-afluencias' on page 68 undefined on input line 2696.
+
+
+LaTeX Warning: Citation `ref-Castelletti2010' on page 68 undefined on input line 2707.
+
+
+LaTeX Warning: Citation `ref-Castelletti2010' on page 68 undefined on input line 2707.
+
+
+LaTeX Warning: Citation `ref-Castelletti2010' on page 68 undefined on input line 2714.
+
+
+LaTeX Warning: Citation `ref-Castelletti2010' on page 68 undefined on input line 2726.
+
+
+LaTeX Warning: Reference `eq-etapas' on page 68 undefined on input line 2736.
+
+
+Overfull \hbox (3.56746pt too wide) in paragraph at lines 2739--2741
 []|\T1/lmr/m/n/10.95 (-20) Almacenamientos 
  []
 
 
-LaTeX Warning: Reference `eq-balance-angostura' on page 61 undefined on input line 2443.
+LaTeX Warning: Reference `eq-balance-angostura' on page 68 undefined on input line 2755.
 
 
-LaTeX Warning: Reference `eq-valor-optimo' on page 61 undefined on input line 2453.
+LaTeX Warning: Reference `eq-mapeo-transicion' on page 68 undefined on input line 2755.
 
 
-Overfull \hbox (0.70172pt too wide) in paragraph at lines 2454--2455
+LaTeX Warning: Reference `sec-recompensa' on page 68 undefined on input line 2758.
+
+
+LaTeX Warning: Reference `eq-valor-optimo' on page 68 undefined on input line 2763.
+
+
+Overfull \hbox (12.5252pt too wide) in paragraph at lines 2764--2765
 $[][] \OML/lmm/m/it/10.95 Q[]\OT1/lmr/m/n/10.95 (-20) (\OT1/lmr/bx/n/10.95 (-20) x[]\OML/lmm/m/it/10.95 ; \OT1/lmr/bx/n/10.95 (-20) u[]\OT1/lmr/m/n/10.95 (-20) )$|  
  []
 
 
-LaTeX Warning: Reference `eq-politica-periodica' on page 61 undefined on input line 2460.
-
-c:/Users/rubi_/OneDrive/Documentos/TESIS/Quarto/tesis/Fitted-Q-Iteration--Estimación-de-niveles-de-presas.tex:2464: ignored error: Infinite glue shrinkage found in box being split [61]
-c:/Users/rubi_/OneDrive/Documentos/TESIS/Quarto/tesis/Fitted-Q-Iteration--Estimación-de-niveles-de-presas.tex:2464: ignored error: Infinite glue shrinkage found in box being split [62]
-
-LaTeX Warning: Citation `ref-puterman1994' on page 63 undefined on input line 2479.
+LaTeX Warning: Reference `eq-operador-bellman' on page 68 undefined on input line 2767.
 
 
-LaTeX Warning: Citation `ref-Castelletti2010' on page 63 undefined on input line 2480.
+LaTeX Warning: Reference `eq-politica-periodica' on page 68 undefined on input line 2772.
 
 
-LaTeX Warning: Citation `ref-Castelletti2010' on page 63 undefined on input line 2494.
-
-[63]
-
-LaTeX Warning: Citation `ref-Castelletti2010' on page 64 undefined on input line 2506.
+Overfull \hbox (6.99591pt too wide) in paragraph at lines 2773--2773
+$\OMS/lmsy/m/n/10.95 f\OML/lmm/m/it/10.95 m[]; [] ; m[]\OMS/lmsy/m/n/10.95 g[]$ 
+ []
 
 
-LaTeX Warning: Reference `eq-fqi-criterio-tdr' on page 64 undefined on input line 2510.
+Overfull \hbox (6.99585pt too wide) in paragraph at lines 2773--2776
+$\OMS/lmsy/m/n/10.95 f[]\OML/lmm/m/it/10.95 ; [] ; []\OMS/lmsy/m/n/10.95 g[]$|  
+ []
 
-LaTeX Font Info:    Trying to load font information for U+fontawesomefree1 on input line 2517.
+c:/Users/rubi_/OneDrive/Documentos/TESIS/Quarto/tesis/Fitted-Q-Iteration--Estimación-de-niveles-de-presas.tex:2776: ignored error: Infinite glue shrinkage found in box being split [68]
+c:/Users/rubi_/OneDrive/Documentos/TESIS/Quarto/tesis/Fitted-Q-Iteration--Estimación-de-niveles-de-presas.tex:2776: ignored error: Infinite glue shrinkage found in box being split [69]
+
+LaTeX Warning: Citation `ref-puterman1994markov' on page 70 undefined on input line 2783.
+
+
+LaTeX Warning: Citation `ref-Castelletti2010' on page 70 undefined on input line 2784.
+
+
+LaTeX Warning: Citation `ref-Castelletti2010' on page 70 undefined on input line 2789.
+
+LaTeX Font Info:    Trying to load font information for U+fontawesomefree1 on input line 2801.
 (C:\Users\rubi_\AppData\Local\Programs\MiKTeX\tex/latex/fontawesome5\ufontawesomefree1.fd)
 
-LaTeX Warning: Citation `ref-Castelletti2010' on page 64 undefined on input line 2520.
+LaTeX Warning: Citation `ref-Castelletti2010' on page 70 undefined on input line 2804.
 
 
-LaTeX Warning: Reference `eq-valor-optimo' on page 64 undefined on input line 2531.
+LaTeX Warning: Reference `sec-recompensa' on page 70 undefined on input line 2810.
 
 
-LaTeX Warning: Citation `ref-Castelletti2010' on page 64 undefined on input line 2532.
+LaTeX Warning: Reference `eq-valor-optimo' on page 70 undefined on input line 2813.
 
-[64{C:/Users/rubi_/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/fontawesome5/fa5free1.enc}]
+[70]
 
-LaTeX Warning: Citation `ref-puterman1994' on page 65 undefined on input line 2539.
-
-
-LaTeX Warning: Citation `ref-Castelletti2010' on page 65 undefined on input line 2540.
+LaTeX Warning: Citation `ref-puterman1994markov' on page 71 undefined on input line 2819.
 
 
-Overfull \hbox (61.43613pt too wide) detected at line 2551
+LaTeX Warning: Citation `ref-Castelletti2010' on page 71 undefined on input line 2820.
+
+
+LaTeX Warning: Reference `eq-fqi-criterio-tdr' on page 71 undefined on input line 2821.
+
+
+Overfull \hbox (66.54846pt too wide) detected at line 2825
 [][][][][][]
  []
 
 
-LaTeX Warning: Reference `eq-valor-optimo' on page 65 undefined on input line 2558.
+LaTeX Warning: Reference `eq-valor-optimo' on page 71 undefined on input line 2834.
 
 
-LaTeX Warning: Citation `ref-Castelletti2010' on page 65 undefined on input line 2559.
+LaTeX Warning: Citation `ref-Castelletti2010' on page 71 undefined on input line 2835.
 
 
-LaTeX Warning: Reference `eq-greedy' on page 65 undefined on input line 2574.
+LaTeX Warning: Reference `eq-greedy' on page 71 undefined on input line 2844.
 
 
-LaTeX Warning: Reference `eq-fqi-politica-teorica' on page 65 undefined on input line 2575.
+LaTeX Warning: Reference `eq-fqi-politica-teorica' on page 71 undefined on input line 2845.
 
 
-LaTeX Warning: Citation `ref-Ernst2005' on page 65 undefined on input line 2588.
+LaTeX Warning: Citation `ref-Castelletti2010' on page 71 undefined on input line 2852.
+
+[71{C:/Users/rubi_/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/fontawesome5/fa5free1.enc}]
+
+LaTeX Warning: Citation `ref-Ernst2005' on page 72 undefined on input line 2857.
 
 
-LaTeX Warning: Reference `tbl-pol7' on page 65 undefined on input line 2594.
+LaTeX Warning: Reference `tbl-pol7' on page 72 undefined on input line 2861.
 
 
-LaTeX Warning: Citation `ref-Castelletti2010' on page 65 undefined on input line 2597.
-
-[65]
-
-LaTeX Warning: Citation `ref-Castelletti2010' on page 66 undefined on input line 2600.
+LaTeX Warning: Citation `ref-Castelletti2010' on page 72 undefined on input line 2863.
 
 
-LaTeX Warning: Citation `ref-Castelletti2010' on page 66 undefined on input line 2610.
+LaTeX Warning: Citation `ref-Castelletti2010' on page 72 undefined on input line 2867.
 
 
-LaTeX Warning: Citation `ref-Ernst2005' on page 66 undefined on input line 2633.
+LaTeX Warning: Reference `eq-etapas' on page 72 undefined on input line 2869.
 
 
-LaTeX Warning: Citation `ref-Castelletti2010' on page 66 undefined on input line 2638.
-
-[66]
-
-LaTeX Warning: Citation `ref-Ernst2005' on page 67 undefined on input line 2653.
+LaTeX Warning: Citation `ref-Ernst2005' on page 72 undefined on input line 2882.
 
 
-LaTeX Warning: Citation `ref-Castelletti2010' on page 67 undefined on input line 2654.
+LaTeX Warning: Citation `ref-Castelletti2010' on page 72 undefined on input line 2885.
 
 
-LaTeX Warning: Citation `ref-Castelletti2010' on page 67 undefined on input line 2674.
+LaTeX Warning: Citation `ref-Ernst2005' on page 72 undefined on input line 2897.
 
 
-LaTeX Warning: Citation `ref-TsitsiklisRoy1996' on page 67 undefined on input line 2675.
-
-[67]
-
-LaTeX Warning: Citation `ref-Castelletti2001' on page 68 undefined on input line 2685.
-
-
-LaTeX Warning: Citation `ref-Castelletti2010' on page 68 undefined on input line 2686.
-
-
-LaTeX Warning: Reference `eq-nucleo-markoviano' on page 68 undefined on input line 2701.
-
-
-LaTeX Warning: Reference `eq-balance-angostura' on page 68 undefined on input line 2710.
-
-
-LaTeX Warning: Reference `eq-generacion-relativa' on page 68 undefined on input line 2712.
-
-
-LaTeX Warning: Reference `tbl-pol7' on page 68 undefined on input line 2724.
-
-
-LaTeX Warning: Reference `eq-beneficio-esperado' on page 68 undefined on input line 2728.
-
-[68]
-
-LaTeX Warning: Citation `ref-Castelletti2010' on page 69 undefined on input line 2739.
-
-[69]
-Overfull \hbox (41.69043pt too wide) detected at line 2794
-[][][][][][]
- []
-
-
-LaTeX Warning: Reference `tbl-fqi-malla' on page 70 undefined on input line 2797.
-
-[70] [71]
-
-LaTeX Warning: Citation `ref-Ernst2005' on page 72 undefined on input line 2867.
-
-
-LaTeX Warning: Citation `ref-Castelletti2010' on page 72 undefined on input line 2882.
-
-
-Overfull \hbox (99.55818pt too wide) detected at line 2898
-[][][][][][]
- []
+LaTeX Warning: Citation `ref-Castelletti2010' on page 72 undefined on input line 2898.
 
 [72]
 
-LaTeX Warning: Reference `eq-fqi-ts-acotado' on page 73 undefined on input line 2940.
+LaTeX Warning: Reference `eq-fqi-transicion-temporal' on page 73 undefined on input line 2904.
+
+
+LaTeX Warning: Citation `ref-TsitsiklisRoy1996' on page 73 undefined on input line 2913.
+
+
+LaTeX Warning: Citation `ref-Castelletti2010' on page 73 undefined on input line 2914.
+
+
+LaTeX Warning: Citation `ref-Castelletti2001' on page 73 undefined on input line 2918.
+
+
+LaTeX Warning: Citation `ref-Castelletti2010' on page 73 undefined on input line 2919.
+
+
+LaTeX Warning: Reference `eq-probabilidad-clasica' on page 73 undefined on input line 2929.
+
+
+LaTeX Warning: Reference `eq-nucleo-markoviano' on page 73 undefined on input line 2930.
+
+
+LaTeX Warning: Reference `sec-recompensa-esperada' on page 73 undefined on input line 2932.
+
+
+LaTeX Warning: Reference `sec-afluencias' on page 73 undefined on input line 2933.
+
+
+LaTeX Warning: Reference `eq-afluencias-etapa' on page 73 undefined on input line 2934.
+
+
+LaTeX Warning: Reference `eq-balance-angostura' on page 73 undefined on input line 2941.
+
+
+LaTeX Warning: Reference `eq-mapeo-transicion' on page 73 undefined on input line 2941.
+
+
+LaTeX Warning: Reference `sec-recompensa' on page 73 undefined on input line 2943.
+
+
+LaTeX Warning: Reference `eq-generacion-relativa' on page 73 undefined on input line 2943.
+
+
+LaTeX Warning: Reference `tbl-pol7' on page 73 undefined on input line 2944.
 
 [73]
 
-LaTeX Warning: Reference `eq-fqi-bellman-q' on page 74 undefined on input line 2947.
+LaTeX Warning: Reference `eq-fqi-generacion-tupla' on page 74 undefined on input line 2949.
 
 
-Overfull \hbox (44.29512pt too wide) detected at line 2973
+LaTeX Warning: Reference `eq-beneficio-esperado' on page 74 undefined on input line 2952.
+
+
+LaTeX Warning: Citation `ref-Castelletti2010' on page 74 undefined on input line 2963.
+
+
+LaTeX Warning: Reference `sec-mdp' on page 74 undefined on input line 2967.
+
+[74]
+Overfull \hbox (44.7321pt too wide) detected at line 2993
 [][][][][][]
  []
 
 
-LaTeX Warning: Citation `ref-Ernst2005' on page 74 undefined on input line 2980.
+LaTeX Warning: Reference `tbl-fqi-malla' on page 75 undefined on input line 2995.
 
 
-LaTeX Warning: Citation `ref-Castelletti2010' on page 74 undefined on input line 2981.
+LaTeX Warning: Reference `eq-etapas' on page 75 undefined on input line 3033.
 
-[74]
-Overfull \hbox (39.20726pt too wide) in paragraph at lines 2997--3004
-[]\T1/lmr/bx/sc/10.95 (-20) Entradas: \T1/lmr/m/n/10.95 (-20) Con-jun-to de ex-pe-rien-cia $\OMS/lmsy/m/n/10.95 F \OT1/lmr/m/n/10.95 (-20) = \OMS/lmsy/m/n/10.95 fh\OT1/lmr/m/n/10.95 (-20) (\OML/lmm/m/it/10.95 ^^\[]; \OT1/lmr/bx/n/10.95 (-20) x[]\OT1/lmr/m/n/10.95 (-20) )[]\OML/lmm/m/it/10.95 ; \OT1/lmr/bx/n/10.95 (-20) u[]\OML/lmm/m/it/10.95 ; \OT1/lmr/m/n/10.95 (-20) (\OML/lmm/m/it/10.95 ^^\[]; \OT1/lmr/bx/n/10.95 (-20) x[]\OT1/lmr/m/n/10.95 (-20) )[]\OML/lmm/m/it/10.95 ; g[]\OMS/lmsy/m/n/10.95 ig[]$\T1/lmr/m/n/10.95 (-20) ;
- []
+c:/Users/rubi_/OneDrive/Documentos/TESIS/Quarto/tesis/Fitted-Q-Iteration--Estimación-de-niveles-de-presas.tex:3053: ignored error: Infinite glue shrinkage found in box being split [75]
 
-
-Overfull \hbox (26.92647pt too wide) detected at line 3033
-\OML/lmm/m/it/10.95 i[] \OMS/lmsy/m/n/10.95   [] \OML/lmm/m/it/10.95 ;  o[] \OMS/lmsy/m/n/10.95   \OT1/lmr/m/n/10.95 ^^E[]  []
- []
-
-[75]
-Underfull \hbox (badness 2393) in paragraph at lines 3042--3046
-[]\T1/lmr/bx/sc/10.95 (+20) Salida: \T1/lmr/m/n/10.95 (+20) Apro-xi-ma-ci�n fi-nal $[]\OT1/lmr/m/n/10.95 (+20) (\OMS/lmsy/m/n/10.95 ^^A\OT1/lmr/m/n/10.95 (+20) )$ \T1/lmr/m/n/10.95 (+20) y po-l�-ti-ca pe-ri�-di-ca co-di-
- []
-
-
-Underfull \hbox (badness 2134) in paragraph at lines 3042--3046
-\T1/lmr/m/n/10.95 (+20) cio-sa (\T1/lmr/m/it/10.95 (+20) greedy\T1/lmr/m/n/10.95 (+20) ) $[] \OT1/lmr/m/n/10.95 (+20) = \OMS/lmsy/m/n/10.95 f[]\OML/lmm/m/it/10.95 ; [] ; []\OMS/lmsy/m/n/10.95 g[]$ \T1/lmr/m/n/10.95 (+20) de-fi-ni-da por $[]\OT1/lmr/m/n/10.95 (+20) (\OT1/lmr/bx/n/10.95 (+20) x\OT1/lmr/m/n/10.95 (+20) ) =$
- []
-
-
-Overfull \hbox (1329.42943pt too wide) detected at line 3058
-[][]$ $\T1/lmtt/m/n/10.95 %| fig-cap: "Diagrama de flujo del algoritmo Fitted Q-Iteration (FQI) peri�dico por lotes aplicado al sistema La Angostura^^UMalpaso. En cada iteraci�n $h$, el ensamble de Extra-Trees ajusta $\\hat{Q}_h$ sobre el conjunto completo de entrenamiento $\\mathcal{TS}_h$ derivado de $\\mathcal{F}$."[] 
- []
-
-
-Overfull \hbox (97.37549pt too wide) detected at line 3065
-[][]                   \T1/lmtt/m/n/10.95 minimum height=0.72cm, font=\small\bfseries, align=center},[] 
- []
-
-
-Overfull \hbox (5.39575pt too wide) detected at line 3073
-[][]                   \T1/lmtt/m/n/10.95 minimum width=4.2cm, minimum height=0.75cm,[] 
- []
-
-
-Overfull \hbox (39.88815pt too wide) detected at line 3079
-[][]\T1/lmtt/m/n/10.95 \node[terminal] (ini) {INICIO: $\hat{Q}_0 \equiv 0$,\; $h \gets 0$};[] 
- []
-
-
-Overfull \hbox (5.39575pt too wide) detected at line 3082
-[][]  \T1/lmtt/m/n/10.95 {Muestra fija $\mathcal{F}$ ($\#\mathcal{F} = 170{,}100$),\\[] 
- []
-
-LaTeX Font Info:    Trying to load font information for TS1+lmtt on input line 3089.
-(C:\Users\rubi_\AppData\Local\Programs\MiKTeX\tex/latex/lm\ts1lmtt.fd
-File: ts1lmtt.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
-)
-Overfull \hbox (298.58116pt too wide) detected at line 3089
-[][]  \T1/lmtt/m/n/10.95 {$\hat{V}_{h-1}(\tau\TS1/lmtt/m/n/10.95 '\T1/lmtt/m/n/10.95 ,\mathbf{x}\TS1/lmtt/m/n/10.95 '\T1/lmtt/m/n/10.95 ) = \max_{\mathbf{u}\TS1/lmtt/m/n/10.95 ' \T1/lmtt/m/n/10.95 \in U} \hat{Q}_{h-1}((\tau\TS1/lmtt/m/n/10.95 '\T1/lmtt/m/n/10.95 ,\mathbf{x}\TS1/lmtt/m/n/10.95 '\T1/lmtt/m/n/10.95 ),\mathbf{u}\TS1/lmtt/m/n/10.95 '\T1/lmtt/m/n/10.95 )$};[] 
- []
-
-
-Overfull \hbox (39.88815pt too wide) detected at line 3092
-[][]  \T1/lmtt/m/n/10.95 {Construir $\mathcal{TS}_h = \{\langle i^^Bl,\, o^^Bl \rangle\}$ con\\[] 
- []
-
-
-Overfull \hbox (281.33496pt too wide) detected at line 3093
-[][]   \T1/lmtt/m/n/10.95 $o^^Bl = \Pi_{[-M_Q, M_Q]}\!\bigl(g_{t+1}^^Bl + \gamma\,\hat{V}_{h-1}(\tau_{t+1}^^Bl,\mathbf{x}_{t+1}^^Bl)\bigr)$};[] 
- []
-
-
-Overfull \hbox (74.38055pt too wide) detected at line 3097
-[][]   \T1/lmtt/m/n/10.95 sobre $\mathcal{TS}_h \implies \hat{Q}_h(\tau,\mathbf{x},\mathbf{u})$};[] 
- []
-
-
-Overfull \hbox (269.8375pt too wide) detected at line 3103
-[][]  \T1/lmtt/m/n/10.95 {$\hat{m}_\tau(\mathbf{x}) = \arg\max_{\mathbf{u}\in U} \hat{Q}_{\bar{h}}((\tau,\mathbf{x}),\mathbf{u})$};[] 
- []
+LaTeX Warning: Citation `ref-Ernst2005' on page 76 undefined on input line 3061.
 
 [76]
-Underfull \vbox (badness 10000) detected at line 3120
+
+LaTeX Warning: Reference `sec-fqi-paro-complejidad' on page 77 undefined on input line 3072.
+
+
+LaTeX Warning: Citation `ref-Castelletti2010' on page 77 undefined on input line 3074.
+
+
+LaTeX Warning: Citation `ref-Castelletti2010' on page 77 undefined on input line 3084.
+
+
+Overfull \hbox (25.13641pt too wide) detected at line 3089
+[][][][][][]
  []
 
 
-Underfull \vbox (badness 10000) detected at line 3120
- []
+LaTeX Warning: Reference `eq-fqi-ts-acotado' on page 77 undefined on input line 3112.
 
 [77]
 
-LaTeX Warning: Citation `ref-Ernst2005' on page 78 undefined on input line 3133.
+LaTeX Warning: Reference `eq-fqi-bellman-q' on page 78 undefined on input line 3131.
 
 
-LaTeX Warning: Citation `ref-Castelletti2010' on page 78 undefined on input line 3134.
-
-[78]
-
-LaTeX Warning: Citation `ref-BertsekasTsitsiklis1996' on page 79 undefined on input line 3159.
+LaTeX Warning: Citation `ref-Ernst2005' on page 78 undefined on input line 3132.
 
 
-LaTeX Warning: Citation `ref-TsitsiklisRoy1996' on page 79 undefined on input line 3160.
+LaTeX Warning: Citation `ref-Castelletti2010' on page 78 undefined on input line 3133.
 
 
-LaTeX Warning: Citation `ref-Castelletti2010' on page 79 undefined on input line 3161.
-
-
-LaTeX Warning: Citation `ref-Ernst2005' on page 79 undefined on input line 3171.
-
-
-LaTeX Warning: Citation `ref-Ernst2005' on page 79 undefined on input line 3174.
-
-
-LaTeX Warning: Citation `ref-geurts2006' on page 79 undefined on input line 3176.
-
-
-LaTeX Warning: Citation `ref-geurts2006' on page 79 undefined on input line 3184.
-
-
-LaTeX Warning: Citation `ref-geurts2006' on page 79 undefined on input line 3191.
-
-
-LaTeX Warning: Citation `ref-Castelletti2010' on page 79 undefined on input line 3192.
-
-[79]
-Overfull \hbox (13.3172pt too wide) detected at line 3227
+Overfull \hbox (34.77596pt too wide) detected at line 3136
 [][][][][][]
  []
 
 
-LaTeX Warning: Citation `ref-geurts2006' on page 80 undefined on input line 3236.
+LaTeX Warning: Reference `eq-fqi-estado-aumentado' on page 78 undefined on input line 3147.
+
+
+LaTeX Warning: Reference `eq-fqi-transicion-temporal' on page 78 undefined on input line 3147.
+
+
+LaTeX Warning: Reference `eq-fqi-ts' on page 78 undefined on input line 3149.
+
+
+LaTeX Warning: Reference `eq-fqi-esperanza-condicional' on page 78 undefined on input line 3149.
+
+
+LaTeX Warning: Reference `sec-fqi-extratrees' on page 78 undefined on input line 3163.
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 3159--3167
+[]\T1/lmr/bx/sc/10.95 (+20) Entradas: \T1/lmr/m/n/10.95 (+20) Con-jun-to de ex-pe-rien-cia $\OMS/lmsy/m/n/10.95 F \OT1/lmr/m/n/10.95 (+20) =$
+ []
+
+
+Overfull \hbox (21.40558pt too wide) detected at line 3168
+\OML/lmm/m/it/10.95 h \OMS/lmsy/m/n/10.95   \OT1/lmr/m/n/10.95 0\OML/lmm/m/it/10.95 ;  []  [] \OMS/lmsy/m/n/10.95 ^^Q \OT1/lmr/m/n/10.95 0 \OMS/lmsy/m/n/10.95 8 \OT1/lmr/m/n/10.95 (\OML/lmm/m/it/10.95 t; \OT1/lmr/bx/n/10.95 x[]\OML/lmm/m/it/10.95 ; \OT1/lmr/bx/n/10.95 u[]\OT1/lmr/m/n/10.95 ) \OMS/lmsy/m/n/10.95 2 f\OT1/lmr/m/n/10.95 0\OML/lmm/m/it/10.95 ; [] ; T \OMS/lmsy/m/n/10.95 ^^@ \OT1/lmr/m/n/10.95 1\OMS/lmsy/m/n/10.95 g ^^B S[] ^^B \OML/lmm/m/it/10.95 U:
+ []
+
+
+Overfull \hbox (42.75604pt too wide) detected at line 3179
+\OT1/lmr/bx/n/10.95 z[] \OT1/lmr/m/n/10.95 = [] \OML/lmm/m/it/10.95 ;  o[] \OT1/lmr/m/n/10.95 = \OML/lmm/m/it/10.95 g[] \OT1/lmr/m/n/10.95 + \OML/lmm/m/it/10.95 ^^M [] []  [] ;
+ []
+
+
+Overfull \hbox (12.96494pt too wide) detected at line 3191
+[]\OT1/lmr/m/n/10.95 (\OT1/lmr/bx/n/10.95 x[]\OT1/lmr/m/n/10.95 ) \OMS/lmsy/m/n/10.95 2 [] [] []  [] \OML/lmm/m/it/10.95 ;  \OMS/lmsy/m/n/10.95 8 \OML/lmm/m/it/10.95 t \OMS/lmsy/m/n/10.95 2 f\OT1/lmr/m/n/10.95 0\OML/lmm/m/it/10.95 ; [] ; T \OMS/lmsy/m/n/10.95 ^^@ \OT1/lmr/m/n/10.95 1\OMS/lmsy/m/n/10.95 g\OML/lmm/m/it/10.95 ;  \OT1/lmr/bx/n/10.95 x[] \OMS/lmsy/m/n/10.95 2 S\OML/lmm/m/it/10.95 :
+ []
+
+[78]
+
+LaTeX Warning: Citation `ref-Ernst2005' on page 79 undefined on input line 3205.
+
+
+LaTeX Warning: Citation `ref-Castelletti2010' on page 79 undefined on input line 3206.
+
+[79]
+
+LaTeX Warning: Citation `ref-BertsekasTsitsiklis1996' on page 80 undefined on input line 3220.
+
+
+LaTeX Warning: Citation `ref-TsitsiklisRoy1996' on page 80 undefined on input line 3221.
+
+
+LaTeX Warning: Citation `ref-Ernst2005' on page 80 undefined on input line 3226.
+
+
+LaTeX Warning: Citation `ref-Ernst2005' on page 80 undefined on input line 3227.
+
+
+LaTeX Warning: Citation `ref-Castelletti2010' on page 80 undefined on input line 3228.
+
+
+LaTeX Warning: Citation `ref-geurts2006' on page 80 undefined on input line 3230.
+
+
+LaTeX Warning: Citation `ref-geurts2006' on page 80 undefined on input line 3240.
+
+
+LaTeX Warning: Citation `ref-Castelletti2010' on page 80 undefined on input line 3241.
 
 [80]
-
-LaTeX Warning: Reference `eq-fqi-score-varianza' on page 81 undefined on input line 3245.
-
-
-LaTeX Warning: Citation `ref-geurts2006' on page 81 undefined on input line 3268.
-
-
-LaTeX Warning: Citation `ref-Castelletti2010' on page 81 undefined on input line 3269.
+Overfull \hbox (19.50285pt too wide) detected at line 3273
+[][][][][][]
+ []
 
 
 LaTeX Warning: Citation `ref-geurts2006' on page 81 undefined on input line 3282.
 
 
-LaTeX Warning: Citation `ref-Castelletti2010' on page 81 undefined on input line 3283.
+LaTeX Warning: Reference `eq-fqi-score-varianza' on page 81 undefined on input line 3289.
 
 [81]
 
-LaTeX Warning: Citation `ref-Castelletti2010' on page 82 undefined on input line 3294.
+LaTeX Warning: Citation `ref-geurts2006' on page 82 undefined on input line 3307.
 
 
-LaTeX Warning: Reference `eq-fqi-esperanza-condicional' on page 82 undefined on input line 3297.
+LaTeX Warning: Citation `ref-Castelletti2010' on page 82 undefined on input line 3308.
 
 
-LaTeX Warning: Reference `eq-fqi-hoja' on page 82 undefined on input line 3298.
+LaTeX Warning: Citation `ref-geurts2006' on page 82 undefined on input line 3319.
 
 
-LaTeX Warning: Citation `ref-Breiman2001' on page 82 undefined on input line 3315.
+LaTeX Warning: Citation `ref-Castelletti2010' on page 82 undefined on input line 3320.
 
 
-LaTeX Warning: Citation `ref-Castelletti2010' on page 82 undefined on input line 3316.
+LaTeX Warning: Citation `ref-Castelletti2010' on page 82 undefined on input line 3326.
 
 
-LaTeX Warning: Citation `ref-Castelletti2010' on page 82 undefined on input line 3323.
+LaTeX Warning: Reference `eq-fqi-hoja' on page 82 undefined on input line 3327.
+
+
+LaTeX Warning: Reference `eq-fqi-esperanza-condicional' on page 82 undefined on input line 3328.
 
 [82]
 
-LaTeX Warning: Reference `tbl-fqi-hiperparametros' on page 83 undefined on input line 3329.
+LaTeX Warning: Citation `ref-Breiman2001' on page 83 undefined on input line 3339.
 
 
-Overfull \hbox (4.61777pt too wide) in paragraph at lines 3342--3343
-[]\T1/lmr/m/n/10.95 (-20) Hiperpar�metro  
- []
+LaTeX Warning: Citation `ref-Castelletti2010' on page 83 undefined on input line 3340.
 
 
-LaTeX Warning: Citation `ref-geurts2006' on page 83 undefined on input line 3349.
+LaTeX Warning: Reference `tbl-fqi-hiperparametros' on page 83 undefined on input line 3348.
 
 
-LaTeX Warning: Citation `ref-Castelletti2010' on page 83 undefined on input line 3350.
+LaTeX Warning: Citation `ref-geurts2006' on page 83 undefined on input line 3366.
 
 
-Overfull \hbox (4.61777pt too wide) in paragraph at lines 3356--3357
-[]\T1/lmr/m/n/10.95 (-20) Hiperpar�metro  
- []
+LaTeX Warning: Citation `ref-Castelletti2010' on page 83 undefined on input line 3367.
 
 
-LaTeX Warning: Citation `ref-geurts2006' on page 83 undefined on input line 3363.
+LaTeX Warning: Citation `ref-geurts2006' on page 83 undefined on input line 3379.
 
 
-LaTeX Warning: Citation `ref-Castelletti2010' on page 83 undefined on input line 3364.
+LaTeX Warning: Citation `ref-Castelletti2010' on page 83 undefined on input line 3380.
 
-c:/Users/rubi_/OneDrive/Documentos/TESIS/Quarto/tesis/Fitted-Q-Iteration--Estimación-de-niveles-de-presas.tex:3383: ignored error: Infinite glue shrinkage found in box being split [83]
+c:/Users/rubi_/OneDrive/Documentos/TESIS/Quarto/tesis/Fitted-Q-Iteration--Estimación-de-niveles-de-presas.tex:3399: ignored error: Infinite glue shrinkage found in box being split [83]
 
-LaTeX Warning: Reference `sec-convergencia' on page 84 undefined on input line 3394.
+LaTeX Warning: Reference `sec-convergencia' on page 84 undefined on input line 3408.
 
 
-LaTeX Warning: Citation `ref-Castelletti2010' on page 84 undefined on input line 3403.
+LaTeX Warning: Citation `ref-Castelletti2010' on page 84 undefined on input line 3415.
 
 [84]
 
-LaTeX Warning: Citation `ref-Castelletti2010' on page 85 undefined on input line 3419.
+LaTeX Warning: Citation `ref-Castelletti2010' on page 85 undefined on input line 3428.
 
 
-LaTeX Warning: Citation `ref-Castelletti2010' on page 85 undefined on input line 3436.
+LaTeX Warning: Citation `ref-Castelletti2010' on page 85 undefined on input line 3434.
 
 [85]
 
-LaTeX Warning: Citation `ref-Castelletti2010' on page 86 undefined on input line 3450.
+LaTeX Warning: Reference `eq-fqi-politica-optima' on page 86 undefined on input line 3474.
+
+
+LaTeX Warning: Reference `eq-meevs' on page 86 undefined on input line 3478.
+
+
+LaTeX Warning: Reference `sec-simulacion-forward' on page 86 undefined on input line 3480.
+
+
+LaTeX Warning: Reference `eq-desagregacion-quincenal' on page 86 undefined on input line 3481.
+
+
+LaTeX Warning: Citation `ref-Castelletti2010' on page 86 undefined on input line 3484.
+
+
+LaTeX Warning: Citation `ref-Castelletti2010' on page 86 undefined on input line 3490.
+
+
+LaTeX Warning: Reference `eq-fqi-complejidad-pde' on page 86 undefined on input line 3492.
+
+
+LaTeX Warning: Citation `ref-Castelletti2010' on page 86 undefined on input line 3501.
 
 [86]
 
-LaTeX Warning: Reference `eq-fqi-politica-optima' on page 87 undefined on input line 3495.
+LaTeX Warning: Reference `tbl-fqi-complejidad' on page 87 undefined on input line 3510.
 
 
-LaTeX Warning: Reference `eq-greedy' on page 87 undefined on input line 3496.
+LaTeX Warning: Citation `ref-Castelletti2010' on page 87 undefined on input line 3521.
 
 
-LaTeX Warning: Reference `eq-fqi-politica-optima' on page 87 undefined on input line 3505.
+LaTeX Warning: Citation `ref-Castelletti2010' on page 87 undefined on input line 3521.
 
 
-LaTeX Warning: Reference `eq-meevs' on page 87 undefined on input line 3508.
+LaTeX Warning: Reference `eq-fqi-tiempo-pde' on page 87 undefined on input line 3526.
 
 
-LaTeX Warning: Reference `sec-simulacion-forward' on page 87 undefined on input line 3510.
+LaTeX Warning: Reference `eq-fqi-tiempo-q1' on page 87 undefined on input line 3529.
 
 
-LaTeX Warning: Reference `eq-desagregacion-quincenal' on page 87 undefined on input line 3511.
+LaTeX Warning: Reference `eq-fqi-tiempo-q2' on page 87 undefined on input line 3529.
 
 
-LaTeX Warning: Citation `ref-Castelletti2010' on page 87 undefined on input line 3517.
+LaTeX Warning: Reference `eq-fqi-tiempo-pde' on page 87 undefined on input line 3539.
 
 
-LaTeX Warning: Citation `ref-Castelletti2010' on page 87 undefined on input line 3526.
+LaTeX Warning: Reference `eq-fqi-tiempo-q1' on page 87 undefined on input line 3542.
 
 
-LaTeX Warning: Reference `eq-fqi-complejidad-pde' on page 87 undefined on input line 3529.
+LaTeX Warning: Reference `eq-fqi-tiempo-q2' on page 87 undefined on input line 3542.
 
-[87]
+c:/Users/rubi_/OneDrive/Documentos/TESIS/Quarto/tesis/Fitted-Q-Iteration--Estimación-de-niveles-de-presas.tex:3565: ignored error: Infinite glue shrinkage found in box being split [87] [88]
 
-LaTeX Warning: Citation `ref-Castelletti2010' on page 88 undefined on input line 3543.
-
-
-LaTeX Warning: Reference `tbl-fqi-complejidad' on page 88 undefined on input line 3555.
+LaTeX Warning: Reference `sec-mdp' on page 89 undefined on input line 3649.
 
 
-LaTeX Warning: Citation `ref-Castelletti2010' on page 88 undefined on input line 3566.
+LaTeX Warning: Reference `eq-probabilidad-clasica' on page 89 undefined on input line 3654.
 
 
-LaTeX Warning: Citation `ref-Castelletti2010' on page 88 undefined on input line 3566.
+LaTeX Warning: Reference `eq-nucleo-markoviano' on page 89 undefined on input line 3655.
 
 
-LaTeX Warning: Reference `eq-fqi-tiempo-pde' on page 88 undefined on input line 3571.
+LaTeX Warning: Reference `eq-fqi-conjunto-F' on page 89 undefined on input line 3658.
 
 
-LaTeX Warning: Reference `eq-fqi-tiempo-q1' on page 88 undefined on input line 3574.
+LaTeX Warning: Reference `eq-valor-optimo' on page 89 undefined on input line 3666.
 
 
-LaTeX Warning: Reference `eq-fqi-tiempo-q2' on page 88 undefined on input line 3574.
+LaTeX Warning: Reference `eq-iteracion-valor' on page 89 undefined on input line 3666.
 
 
-LaTeX Warning: Reference `eq-fqi-tiempo-pde' on page 88 undefined on input line 3584.
+LaTeX Warning: Reference `eq-fqi-bellman-q' on page 89 undefined on input line 3669.
 
 
-LaTeX Warning: Reference `eq-fqi-tiempo-q1' on page 88 undefined on input line 3587.
+LaTeX Warning: Reference `eq-induccion-ciclo' on page 89 undefined on input line 3675.
 
 
-LaTeX Warning: Reference `eq-fqi-tiempo-q2' on page 88 undefined on input line 3587.
-
-[88]
-
-LaTeX Warning: Reference `eq-fqi-tiempo-pde' on page 89 undefined on input line 3613.
+LaTeX Warning: Reference `eq-enlace-ciclico' on page 89 undefined on input line 3675.
 
 
-LaTeX Warning: Reference `eq-fqi-tiempo-q2' on page 89 undefined on input line 3613.
+LaTeX Warning: Reference `eq-fqi-estado-aumentado' on page 89 undefined on input line 3678.
 
 
-LaTeX Warning: Reference `tbl-fqi-complejidad' on page 89 undefined on input line 3614.
+LaTeX Warning: Reference `eq-fqi-transicion-temporal' on page 89 undefined on input line 3678.
+
+
+LaTeX Warning: Reference `eq-criterio-parada' on page 89 undefined on input line 3681.
+
+
+LaTeX Warning: Reference `eq-fqi-tiempo-pde' on page 89 undefined on input line 3687.
+
+
+LaTeX Warning: Reference `eq-fqi-tiempo-q2' on page 89 undefined on input line 3690.
 
 [89]
+c:/Users/rubi_/OneDrive/Documentos/TESIS/Quarto/tesis/Fitted-Q-Iteration--Estimación-de-niveles-de-presas.tex:3697: ignored error: Infinite glue shrinkage found in box being split [90]
+c:/Users/rubi_/OneDrive/Documentos/TESIS/Quarto/tesis/Fitted-Q-Iteration--Estimación-de-niveles-de-presas.tex:3697: ignored error: Infinite glue shrinkage found in box being split [91]
 
-LaTeX Warning: Citation `ref-puterman1994' on page 90 undefined on input line 3642.
+LaTeX Warning: Reference `tbl-resultados' on page 92 undefined on input line 3704.
 
 
-LaTeX Warning: Citation `ref-Castelletti2010' on page 90 undefined on input line 3644.
+LaTeX Warning: Reference `tbl-comparativa-tesis' on page 92 undefined on input line 3704.
 
 
-LaTeX Warning: Reference `tbl-fqi-puente-notacional' on page 90 undefined on input line 3645.
+LaTeX Warning: Reference `sec-simulacion-forward' on page 92 undefined on input line 3708.
 
-[90] [91]
+
+Overfull \hbox (1.99335pt too wide) in paragraph at lines 3747--3747
+\T1/lmr/m/n/10.95 (-20) ($[]\OML/lmm/m/it/10.95 =[]$\T1/lmr/m/n/10.95 (-20) )|  
+ []
+
+
+Overfull \hbox (1.99335pt too wide) in paragraph at lines 3749--3749
+\T1/lmr/m/n/10.95 (-20) ($[]\OML/lmm/m/it/10.95 =[]$\T1/lmr/m/n/10.95 (-20) )|  
+ []
+
+
+Overfull \hbox (3.90012pt too wide) in paragraph at lines 3752--3752
+\T1/lmr/bx/sc/10.95 (-20) ($[]\OML/lmm/m/it/10.95 =[]$\T1/lmr/m/n/10.95 (-20) )|  
+ []
+
+[92]
+c:/Users/rubi_/OneDrive/Documentos/TESIS/Quarto/tesis/Fitted-Q-Iteration--Estimación-de-niveles-de-presas.tex:3788: ignored error: Infinite glue shrinkage found in box being split [93]
+c:/Users/rubi_/OneDrive/Documentos/TESIS/Quarto/tesis/Fitted-Q-Iteration--Estimación-de-niveles-de-presas.tex:3788: ignored error: Infinite glue shrinkage found in box being split [94]
+
+LaTeX Warning: Citation `ref-Castelletti2010' on page 95 undefined on input line 3792.
+
+[95] [96]
 chapter 5.
-[92
+
+LaTeX Warning: Citation `ref-Alegria2010' on page 97 undefined on input line 3842.
+
+[97
 
 ]
+
+LaTeX Warning: Citation `ref-puterman1994markov' on page 98 undefined on input line 3865.
+
+
+LaTeX Warning: Citation `ref-Alegria2010' on page 98 undefined on input line 3871.
+
+[98]
+Overfull \hbox (53.18677pt too wide) in paragraph at lines 3948--3950
+ [][] 
+ []
+
+
+LaTeX Warning: Command \textendash invalid in math mode on input line 3958.
+
+
+LaTeX Warning: Citation `ref-Alegria2010' on page 99 undefined on input line 3962.
+
+[99]
+
+LaTeX Warning: Citation `ref-puterman1994markov' on page 100 undefined on input line 3979.
+
+
+Overfull \hbox (19.66006pt too wide) in paragraph at lines 4051--4053
+ [][] 
+ []
+
+
+LaTeX Warning: Citation `ref-puterman1994markov' on page 100 undefined on input line 4061.
+
+
+LaTeX Warning: Citation `ref-Alegria2010' on page 100 undefined on input line 4074.
+
+[100] [101]
+Underfull \hbox (badness 2213) in paragraph at lines 4098--4102
+[]\T1/lmr/m/n/10.95 (+20) La in-de-xa-ci�n tem-po-ral glo-bal asig-na a ca-da par $\OT1/lmr/m/n/10.95 (+20) (\OML/lmm/m/it/10.95 c; m\OT1/lmr/m/n/10.95 (+20) )$\T1/lmr/m/n/10.95 (+20) , don-de
+ []
+
+[102]
+
+LaTeX Warning: Citation `ref-puterman1994markov' on page 103 undefined on input line 4139.
+
+[103]
+
+LaTeX Warning: Citation `ref-Alegria2010' on page 104 undefined on input line 4158.
+
+
+LaTeX Warning: Citation `ref-puterman1994markov' on page 104 undefined on input line 4159.
+
+[104] [105] [106]
+Overfull \hbox (12.6544pt too wide) detected at line 4256
+\OT1/lmr/m/n/10.95 
+[] = [](\OML/lmm/m/it/10.95 x[]; x[]\OT1/lmr/m/n/10.95 ) \OMS/lmsy/m/n/10.95 2 \U/msb/m/n/10.95 Z[] [] \OMS/lmsy/m/n/10.95 9 \OML/lmm/m/it/10.95 t \OT1/lmr/m/n/10.95 : \OML/lmm/m/it/10.95 ^^X[] \OT1/lmr/m/n/10.95 = (\OML/lmm/m/it/10.95 x[]; x[]\OT1/lmr/m/n/10.95 )[] [] \OML/lmm/m/it/10.95 S[] \OT1/lmr/m/n/10.95 = \OMS/lmsy/m/n/10.95 j\OT1/lmr/m/n/10.95 
+[]\OMS/lmsy/m/n/10.95 j\OML/lmm/m/it/10.95 :
+ []
+
+[107]
+Overfull \hbox (63.46751pt too wide) detected at line 4297
+[] \OML/lmm/m/it/10.95 P[]\OT1/lmr/m/n/10.95 (\OML/lmm/m/it/10.95 x[]; x[]\OT1/lmr/m/n/10.95 ) = [] [] = [] [] \OML/lmm/m/it/10.95 n[]\OT1/lmr/m/n/10.95 (\OML/lmm/m/it/10.95 x[]; x[]\OT1/lmr/m/n/10.95 ) = [] = 1 \OMS/lmsy/m/n/10.95 8 \OML/lmm/m/it/10.95 m
+ []
+
+c:/Users/rubi_/OneDrive/Documentos/TESIS/Quarto/tesis/Fitted-Q-Iteration--Estimación-de-niveles-de-presas.tex:4351: ignored error: Infinite glue shrinkage found in box being split [108] [109] [110]
+
+LaTeX Warning: Reference `eq-balance-angostura' on page 111 undefined on input line 4416.
+
+
+LaTeX Warning: Reference `eq-balance-malp' on page 111 undefined on input line 4417.
+
+
+LaTeX Warning: Citation `ref-puterman1994markov' on page 111 undefined on input line 4427.
+
+
+LaTeX Warning: Reference `sec-bellman' on page 111 undefined on input line 4442.
+
+
+LaTeX Warning: Citation `ref-puterman1994markov' on page 111 undefined on input line 4443.
+
+[111]
+
+LaTeX Warning: Citation `ref-puterman1994markov' on page 112 undefined on input line 4463.
+
+[112]
+
+LaTeX Warning: Citation `ref-Alegria2010' on page 113 undefined on input line 4490.
+
+
+LaTeX Warning: Citation `ref-Bertsekas2019' on page 113 undefined on input line 4505.
+
+[113]
+c:/Users/rubi_/OneDrive/Documentos/TESIS/Quarto/tesis/Fitted-Q-Iteration--Estimación-de-niveles-de-presas.tex:4575: ignored error: Infinite glue shrinkage found in box being split [114] [115]
+
+LaTeX Warning: Citation `ref-puterman1994markov' on page 116 undefined on input line 4631.
+
+[116]
+
+LaTeX Warning: Citation `ref-puterman1994markov' on page 117 undefined on input line 4652.
+
+[117]
+
+LaTeX Warning: Reference `sec-convergencia' on page 118 undefined on input line 4682.
+
+
+LaTeX Warning: Citation `ref-puterman1994markov' on page 118 undefined on input line 4691.
+
+[118] [119] [120]
+
+LaTeX Warning: Citation `ref-Alegria2010' on page 121 undefined on input line 4793.
+
+
+LaTeX Warning: Citation `ref-puterman1994markov' on page 121 undefined on input line 4801.
+
+
+Overfull \hbox (1.43457pt too wide) detected at line 4820
+[][][][][][]
+ []
+
+[121] [122]
+
+LaTeX Warning: Reference `sec-convergencia' on page 123 undefined on input line 4877.
+
+
+LaTeX Warning: Citation `ref-puterman1994markov' on page 123 undefined on input line 4887.
+
+[123]
+
+LaTeX Warning: Citation `ref-puterman1994markov' on page 124 undefined on input line 4910.
+
+[124]
+
+LaTeX Warning: Citation `ref-Alegria2010' on page 125 undefined on input line 4927.
+
+
+LaTeX Warning: Citation `ref-puterman1994markov' on page 125 undefined on input line 4937.
+
+
+Overfull \hbox (7.2681pt too wide) detected at line 4943
+[][][][][][]
+ []
+
+
+c:/Users/rubi_/OneDrive/Documentos/TESIS/Quarto/tesis/Fitted-Q-Iteration--Estimación-de-niveles-de-presas.tex:4991: LaTeX Error: Unicode character ✓ (U+2713)
+               not set up for use with LaTeX.
+
+See the LaTeX manual or LaTeX Companion for explanation.
+Type  H <return>  for immediate help.
+ ...                                              
+                                                  
+l.4991 ...f{4} & \(7.57 \times 10^{-5}\) & 0 & ✓
+                                                   & \\
+You may provide a definition with
+\DeclareUnicodeCharacter 
+
+c:/Users/rubi_/OneDrive/Documentos/TESIS/Quarto/tesis/Fitted-Q-Iteration--Estimación-de-niveles-de-presas.tex:4992: ignored error: Infinite glue shrinkage found in box being split [125]
+
+LaTeX Warning: Reference `sec-recompensa' on page 126 undefined on input line 5015.
+
+[126]
+
+LaTeX Warning: Citation `ref-Alegria2010' on page 127 undefined on input line 5059.
+
+
+LaTeX Warning: Citation `ref-Alegria2010' on page 127 undefined on input line 5075.
+
+[127]
+
+LaTeX Warning: Reference `eq-elevacion-media' on page 128 undefined on input line 5114.
+
+c:/Users/rubi_/OneDrive/Documentos/TESIS/Quarto/tesis/Fitted-Q-Iteration--Estimación-de-niveles-de-presas.tex:5119: ignored error: Infinite glue shrinkage found in box being split [128]
+
+LaTeX Warning: Citation `ref-Alegria2010' on page 129 undefined on input line 5128.
+
+
+LaTeX Warning: Citation `ref-Alegria2010' on page 129 undefined on input line 5143.
+
+[129]
+
+LaTeX Warning: Reference `eq-generacion-relativa' on page 130 undefined on input line 5166.
+
+
+LaTeX Warning: Reference `eq-energia-gwh' on page 130 undefined on input line 5168.
+
+
+LaTeX Warning: Reference `eq-operador-discretizacion' on page 130 undefined on input line 5188.
+
+
+Overfull \hbox (17.80461pt too wide) in paragraph at lines 5190--5193
+[]\T1/lmr/m/n/10.95 (-20) Se con-sul-ta la po-l�-ti-ca �p-ti-ma pe-ri�-di-ca: $\OT1/lmr/m/n/10.95 (-20) (\OML/lmm/m/it/10.95 k[]; k[]\OT1/lmr/m/n/10.95 (-20) ) \OMS/lmsy/m/n/10.95   [][]\OT1/lmr/m/n/10.95 (-20) (\OML/lmm/m/it/10.95 s[]; s[]\OT1/lmr/m/n/10.95 (-20) )$\T1/lmr/m/n/10.95 (-20) . 
+ []
+
+
+LaTeX Warning: Reference `eq-desagregacion-quincenal' on page 130 undefined on input line 5195.
+
+[130]
+
+LaTeX Warning: Reference `eq-elevacion-angostura' on page 131 undefined on input line 5219.
+
+
+LaTeX Warning: Reference `eq-elevacion-malpaso' on page 131 undefined on input line 5220.
+
+
+LaTeX Warning: Reference `eq-elevacion-media' on page 131 undefined on input line 5221.
+
+
+LaTeX Warning: Reference `eq-carga-angostura' on page 131 undefined on input line 5225.
+
+
+LaTeX Warning: Reference `eq-carga-malpaso' on page 131 undefined on input line 5225.
+
+
+LaTeX Warning: Reference `eq-energia-gwh' on page 131 undefined on input line 5229.
+
+
+LaTeX Warning: Reference `tbl-resultados' on page 131 undefined on input line 5233.
+
+[131]
+
+LaTeX Warning: Citation `ref-puterman1994markov' on page 132 undefined on input line 5295.
+
+[132]
+
+LaTeX Warning: Citation `ref-Alegria2010' on page 133 undefined on input line 5308.
+
+
+LaTeX Warning: Reference `tbl-comparativa-tesis' on page 133 undefined on input line 5323.
+
+LaTeX Font Info:    Trying to load font information for T1+lmtt on input line 5324.
+(C:\Users\rubi_\AppData\Local\Programs\MiKTeX\tex/latex/lm\t1lmtt.fd
+File: t1lmtt.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
+)
+
+LaTeX Warning: Citation `ref-Alegria2010' on page 133 undefined on input line 5326.
+
+
+LaTeX Warning: Citation `ref-Alegria2010' on page 133 undefined on input line 5338.
+
+
+LaTeX Warning: Citation `ref-Alegria2010' on page 133 undefined on input line 5338.
+
+
+Overfull \hbox (4.46512pt too wide) in paragraph at lines 5343--5344
+ []\T1/lmtt/m/n/10.95 Simulador_pde.py 
+ []
+
+
+Overfull \hbox (4.46512pt too wide) in paragraph at lines 5355--5356
+ []\T1/lmtt/m/n/10.95 Simulador_pde.py 
+ []
+
+
+Overfull \hbox (9.27788pt too wide) in paragraph at lines 5365--5365
+\T1/lmr/m/n/10.95 (-20) (GWh/quincena)|  
+ []
+
+
+Overfull \hbox (9.27788pt too wide) in paragraph at lines 5367--5367
+\T1/lmr/m/n/10.95 (-20) (GWh/quincena)|  
+ []
+
+
+Overfull \hbox (22.73578pt too wide) in paragraph at lines 5369--5369
+\T1/lmr/bx/sc/10.95 (-20) (GWh/quincena)|  
+ []
+
+
+Overfull \hbox (8.09282pt too wide) in paragraph at lines 5373--5373
+[]|\T1/lmr/m/n/10.95 (-20) Almacenamiento 
+ []
+
+
+c:/Users/rubi_/OneDrive/Documentos/TESIS/Quarto/tesis/Fitted-Q-Iteration--Estimación-de-niveles-de-presas.tex:5373: LaTeX Error: Unicode character − (U+2212)
+               not set up for use with LaTeX.
+
+See the LaTeX manual or LaTeX Companion for explanation.
+Type  H <return>  for immediate help.
+ ...                                              
+                                                  
+l.5373 ...gostura (hm³) & 671.90 & 3,085.39 & −
+                                                  2,413.49
+You may provide a definition with
+\DeclareUnicodeCharacter 
+
+
+Overfull \hbox (8.09282pt too wide) in paragraph at lines 5375--5375
+[]|\T1/lmr/m/n/10.95 (-20) Almacenamiento 
+ []
+
+
+Overfull \hbox (1.64668pt too wide) in paragraph at lines 5384--5385
+[]|\T1/lmr/bx/sc/10.95 (-20) Confiabilidad 
+ []
+
+[133]
+c:/Users/rubi_/OneDrive/Documentos/TESIS/Quarto/tesis/Fitted-Q-Iteration--Estimación-de-niveles-de-presas.tex:5387: ignored error: Infinite glue shrinkage found in box being split [134]
+
+LaTeX Warning: Reference `tbl-comparativa-tesis' on page 135 undefined on input line 5389.
+
+
+LaTeX Warning: Citation `ref-Alegria2010' on page 135 undefined on input line 5409.
+
+
+LaTeX Warning: Citation `ref-Alegria2010' on page 135 undefined on input line 5419.
+
+[135] [136]
 chapter 6.
-[93
+
+LaTeX Warning: Reference `sec-convergencia' on page 137 undefined on input line 5436.
+
+
+LaTeX Warning: Reference `sec-simulacion-forward' on page 137 undefined on input line 5442.
+
+
+LaTeX Warning: Reference `tbl-resultados' on page 137 undefined on input line 5442.
+
+
+LaTeX Warning: Citation `ref-Castelletti2010' on page 137 undefined on input line 5450.
+
+
+LaTeX Warning: Reference `eq-operador-bellman' on page 137 undefined on input line 5460.
+
+
+LaTeX Warning: Citation `ref-Bellman1957' on page 137 undefined on input line 5463.
+
+
+LaTeX Warning: Citation `ref-Castelletti2010' on page 137 undefined on input line 5474.
+
+[137
+
+]
+
+LaTeX Warning: Reference `eq-fqi-complejidad-pde' on page 138 undefined on input line 5480.
+
+
+LaTeX Warning: Citation `ref-BertsekasTsitsiklis1996' on page 138 undefined on input line 5489.
+
+
+LaTeX Warning: Citation `ref-Castelletti2010' on page 138 undefined on input line 5490.
+
+
+LaTeX Warning: Reference `eq-nucleo-markoviano' on page 138 undefined on input line 5494.
+
+
+LaTeX Warning: Reference `eq-beneficio-esperado' on page 138 undefined on input line 5496.
+
+
+LaTeX Warning: Citation `ref-BartoSutton1998' on page 138 undefined on input line 5509.
+
+
+LaTeX Warning: Citation `ref-Bertsekas2019' on page 138 undefined on input line 5510.
+
+
+LaTeX Warning: Citation `ref-Castelletti2001' on page 138 undefined on input line 5517.
+
+
+LaTeX Warning: Citation `ref-Castelletti2010' on page 138 undefined on input line 5518.
+
+[138]
+
+LaTeX Warning: Citation `ref-Watkins1992' on page 139 undefined on input line 5521.
+
+
+LaTeX Warning: Citation `ref-Ernst2005' on page 139 undefined on input line 5530.
+
+
+LaTeX Warning: Citation `ref-Castelletti2010' on page 139 undefined on input line 5531.
+
+
+LaTeX Warning: Citation `ref-Kalyanakrishnan2007' on page 139 undefined on input line 5542.
+
+
+LaTeX Warning: Citation `ref-Ernst2005' on page 139 undefined on input line 5550.
+
+
+LaTeX Warning: Citation `ref-Ormoneit2002' on page 139 undefined on input line 5551.
+
+
+LaTeX Warning: Citation `ref-Castelletti2010' on page 139 undefined on input line 5552.
+
+
+LaTeX Warning: Citation `ref-Castelletti2010' on page 139 undefined on input line 5562.
+
+
+LaTeX Warning: Citation `ref-Ernst2005' on page 139 undefined on input line 5563.
+
+
+LaTeX Warning: Reference `tbl-fqi-puente-notacional' on page 139 undefined on input line 5564.
+
+
+LaTeX Warning: Citation `ref-Castelletti2010' on page 139 undefined on input line 5570.
+
+
+LaTeX Warning: Reference `sec-afluencias' on page 139 undefined on input line 5572.
+
+[139]
+
+LaTeX Warning: Citation `ref-Castelletti2010' on page 140 undefined on input line 5586.
+
+
+LaTeX Warning: Citation `ref-Castelletti2010' on page 140 undefined on input line 5586.
+
+
+LaTeX Warning: Citation `ref-Castelletti2010' on page 140 undefined on input line 5593.
+
+
+LaTeX Warning: Citation `ref-Castelletti2010' on page 140 undefined on input line 5605.
+
+
+Overfull \hbox (3.56746pt too wide) in paragraph at lines 5619--5620
+[]|\T1/lmr/m/n/10.95 (-20) Almacenamientos 
+ []
+
+
+LaTeX Warning: Reference `eq-balance-angostura' on page 140 undefined on input line 5639.
+
+
+LaTeX Warning: Reference `eq-valor-optimo' on page 140 undefined on input line 5649.
+
+
+Overfull \hbox (0.70172pt too wide) in paragraph at lines 5650--5651
+$[][] \OML/lmm/m/it/10.95 Q[]\OT1/lmr/m/n/10.95 (-20) (\OT1/lmr/bx/n/10.95 (-20) x[]\OML/lmm/m/it/10.95 ; \OT1/lmr/bx/n/10.95 (-20) u[]\OT1/lmr/m/n/10.95 (-20) )$|  
+ []
+
+
+LaTeX Warning: Reference `eq-politica-periodica' on page 140 undefined on input line 5656.
+
+c:/Users/rubi_/OneDrive/Documentos/TESIS/Quarto/tesis/Fitted-Q-Iteration--Estimación-de-niveles-de-presas.tex:5660: ignored error: Infinite glue shrinkage found in box being split [140]
+c:/Users/rubi_/OneDrive/Documentos/TESIS/Quarto/tesis/Fitted-Q-Iteration--Estimación-de-niveles-de-presas.tex:5660: ignored error: Infinite glue shrinkage found in box being split [141]
+
+LaTeX Warning: Citation `ref-puterman1994' on page 142 undefined on input line 5675.
+
+
+LaTeX Warning: Citation `ref-Castelletti2010' on page 142 undefined on input line 5676.
+
+
+LaTeX Warning: Citation `ref-Castelletti2010' on page 142 undefined on input line 5690.
+
+[142]
+
+LaTeX Warning: Citation `ref-Castelletti2010' on page 143 undefined on input line 5702.
+
+
+LaTeX Warning: Reference `eq-fqi-criterio-tdr' on page 143 undefined on input line 5706.
+
+
+LaTeX Warning: Citation `ref-Castelletti2010' on page 143 undefined on input line 5716.
+
+
+LaTeX Warning: Reference `eq-valor-optimo' on page 143 undefined on input line 5727.
+
+
+LaTeX Warning: Citation `ref-Castelletti2010' on page 143 undefined on input line 5728.
+
+[143]
+
+LaTeX Warning: Citation `ref-puterman1994' on page 144 undefined on input line 5735.
+
+
+LaTeX Warning: Citation `ref-Castelletti2010' on page 144 undefined on input line 5736.
+
+
+Overfull \hbox (61.43613pt too wide) detected at line 5747
+[][][][][][]
+ []
+
+
+LaTeX Warning: Reference `eq-valor-optimo' on page 144 undefined on input line 5754.
+
+
+LaTeX Warning: Citation `ref-Castelletti2010' on page 144 undefined on input line 5755.
+
+
+LaTeX Warning: Reference `eq-greedy' on page 144 undefined on input line 5770.
+
+
+LaTeX Warning: Reference `eq-fqi-politica-teorica' on page 144 undefined on input line 5771.
+
+
+LaTeX Warning: Citation `ref-Ernst2005' on page 144 undefined on input line 5784.
+
+
+LaTeX Warning: Reference `tbl-pol7' on page 144 undefined on input line 5790.
+
+
+LaTeX Warning: Citation `ref-Castelletti2010' on page 144 undefined on input line 5793.
+
+[144]
+
+LaTeX Warning: Citation `ref-Castelletti2010' on page 145 undefined on input line 5796.
+
+
+LaTeX Warning: Citation `ref-Castelletti2010' on page 145 undefined on input line 5806.
+
+
+LaTeX Warning: Citation `ref-Ernst2005' on page 145 undefined on input line 5829.
+
+
+LaTeX Warning: Citation `ref-Castelletti2010' on page 145 undefined on input line 5834.
+
+[145]
+
+LaTeX Warning: Citation `ref-Ernst2005' on page 146 undefined on input line 5849.
+
+
+LaTeX Warning: Citation `ref-Castelletti2010' on page 146 undefined on input line 5850.
+
+
+LaTeX Warning: Citation `ref-Castelletti2010' on page 146 undefined on input line 5870.
+
+
+LaTeX Warning: Citation `ref-TsitsiklisRoy1996' on page 146 undefined on input line 5871.
+
+[146]
+
+LaTeX Warning: Citation `ref-Castelletti2001' on page 147 undefined on input line 5881.
+
+
+LaTeX Warning: Citation `ref-Castelletti2010' on page 147 undefined on input line 5882.
+
+
+LaTeX Warning: Reference `eq-nucleo-markoviano' on page 147 undefined on input line 5897.
+
+
+LaTeX Warning: Reference `eq-balance-angostura' on page 147 undefined on input line 5906.
+
+
+LaTeX Warning: Reference `eq-generacion-relativa' on page 147 undefined on input line 5908.
+
+
+LaTeX Warning: Reference `tbl-pol7' on page 147 undefined on input line 5920.
+
+
+LaTeX Warning: Reference `eq-beneficio-esperado' on page 147 undefined on input line 5924.
+
+[147]
+
+LaTeX Warning: Citation `ref-Castelletti2010' on page 148 undefined on input line 5935.
+
+[148]
+Overfull \hbox (41.69043pt too wide) detected at line 5990
+[][][][][][]
+ []
+
+
+LaTeX Warning: Reference `tbl-fqi-malla' on page 149 undefined on input line 5993.
+
+[149] [150]
+
+LaTeX Warning: Citation `ref-Ernst2005' on page 151 undefined on input line 6063.
+
+
+LaTeX Warning: Citation `ref-Castelletti2010' on page 151 undefined on input line 6078.
+
+
+Overfull \hbox (99.55818pt too wide) detected at line 6094
+[][][][][][]
+ []
+
+[151]
+
+LaTeX Warning: Reference `eq-fqi-ts-acotado' on page 152 undefined on input line 6136.
+
+[152]
+
+LaTeX Warning: Reference `eq-fqi-bellman-q' on page 153 undefined on input line 6143.
+
+
+Overfull \hbox (44.29512pt too wide) detected at line 6169
+[][][][][][]
+ []
+
+
+LaTeX Warning: Citation `ref-Ernst2005' on page 153 undefined on input line 6176.
+
+
+LaTeX Warning: Citation `ref-Castelletti2010' on page 153 undefined on input line 6177.
+
+[153]
+Overfull \hbox (39.20726pt too wide) in paragraph at lines 6193--6200
+[]\T1/lmr/bx/sc/10.95 (-20) Entradas: \T1/lmr/m/n/10.95 (-20) Con-jun-to de ex-pe-rien-cia $\OMS/lmsy/m/n/10.95 F \OT1/lmr/m/n/10.95 (-20) = \OMS/lmsy/m/n/10.95 fh\OT1/lmr/m/n/10.95 (-20) (\OML/lmm/m/it/10.95 ^^\[]; \OT1/lmr/bx/n/10.95 (-20) x[]\OT1/lmr/m/n/10.95 (-20) )[]\OML/lmm/m/it/10.95 ; \OT1/lmr/bx/n/10.95 (-20) u[]\OML/lmm/m/it/10.95 ; \OT1/lmr/m/n/10.95 (-20) (\OML/lmm/m/it/10.95 ^^\[]; \OT1/lmr/bx/n/10.95 (-20) x[]\OT1/lmr/m/n/10.95 (-20) )[]\OML/lmm/m/it/10.95 ; g[]\OMS/lmsy/m/n/10.95 ig[]$\T1/lmr/m/n/10.95 (-20) ;
+ []
+
+
+Overfull \hbox (26.92647pt too wide) detected at line 6229
+\OML/lmm/m/it/10.95 i[] \OMS/lmsy/m/n/10.95   [] \OML/lmm/m/it/10.95 ;  o[] \OMS/lmsy/m/n/10.95   \OT1/lmr/m/n/10.95 ^^E[]  []
+ []
+
+[154]
+Underfull \hbox (badness 2393) in paragraph at lines 6238--6242
+[]\T1/lmr/bx/sc/10.95 (+20) Salida: \T1/lmr/m/n/10.95 (+20) Apro-xi-ma-ci�n fi-nal $[]\OT1/lmr/m/n/10.95 (+20) (\OMS/lmsy/m/n/10.95 ^^A\OT1/lmr/m/n/10.95 (+20) )$ \T1/lmr/m/n/10.95 (+20) y po-l�-ti-ca pe-ri�-di-ca co-di-
+ []
+
+
+Underfull \hbox (badness 2134) in paragraph at lines 6238--6242
+\T1/lmr/m/n/10.95 (+20) cio-sa (\T1/lmr/m/it/10.95 (+20) greedy\T1/lmr/m/n/10.95 (+20) ) $[] \OT1/lmr/m/n/10.95 (+20) = \OMS/lmsy/m/n/10.95 f[]\OML/lmm/m/it/10.95 ; [] ; []\OMS/lmsy/m/n/10.95 g[]$ \T1/lmr/m/n/10.95 (+20) de-fi-ni-da por $[]\OT1/lmr/m/n/10.95 (+20) (\OT1/lmr/bx/n/10.95 (+20) x\OT1/lmr/m/n/10.95 (+20) ) =$
+ []
+
+
+Overfull \hbox (1329.42943pt too wide) detected at line 6254
+[][]$ $\T1/lmtt/m/n/10.95 %| fig-cap: "Diagrama de flujo del algoritmo Fitted Q-Iteration (FQI) peri�dico por lotes aplicado al sistema La Angostura^^UMalpaso. En cada iteraci�n $h$, el ensamble de Extra-Trees ajusta $\\hat{Q}_h$ sobre el conjunto completo de entrenamiento $\\mathcal{TS}_h$ derivado de $\\mathcal{F}$."[] 
+ []
+
+
+Overfull \hbox (97.37549pt too wide) detected at line 6261
+[][]                   \T1/lmtt/m/n/10.95 minimum height=0.72cm, font=\small\bfseries, align=center},[] 
+ []
+
+
+Overfull \hbox (5.39575pt too wide) detected at line 6269
+[][]                   \T1/lmtt/m/n/10.95 minimum width=4.2cm, minimum height=0.75cm,[] 
+ []
+
+
+Overfull \hbox (39.88815pt too wide) detected at line 6275
+[][]\T1/lmtt/m/n/10.95 \node[terminal] (ini) {INICIO: $\hat{Q}_0 \equiv 0$,\; $h \gets 0$};[] 
+ []
+
+
+Overfull \hbox (5.39575pt too wide) detected at line 6278
+[][]  \T1/lmtt/m/n/10.95 {Muestra fija $\mathcal{F}$ ($\#\mathcal{F} = 170{,}100$),\\[] 
+ []
+
+LaTeX Font Info:    Trying to load font information for TS1+lmtt on input line 6285.
+(C:\Users\rubi_\AppData\Local\Programs\MiKTeX\tex/latex/lm\ts1lmtt.fd
+File: ts1lmtt.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
+)
+Overfull \hbox (298.58116pt too wide) detected at line 6285
+[][]  \T1/lmtt/m/n/10.95 {$\hat{V}_{h-1}(\tau\TS1/lmtt/m/n/10.95 '\T1/lmtt/m/n/10.95 ,\mathbf{x}\TS1/lmtt/m/n/10.95 '\T1/lmtt/m/n/10.95 ) = \max_{\mathbf{u}\TS1/lmtt/m/n/10.95 ' \T1/lmtt/m/n/10.95 \in U} \hat{Q}_{h-1}((\tau\TS1/lmtt/m/n/10.95 '\T1/lmtt/m/n/10.95 ,\mathbf{x}\TS1/lmtt/m/n/10.95 '\T1/lmtt/m/n/10.95 ),\mathbf{u}\TS1/lmtt/m/n/10.95 '\T1/lmtt/m/n/10.95 )$};[] 
+ []
+
+
+Overfull \hbox (39.88815pt too wide) detected at line 6288
+[][]  \T1/lmtt/m/n/10.95 {Construir $\mathcal{TS}_h = \{\langle i^^Bl,\, o^^Bl \rangle\}$ con\\[] 
+ []
+
+
+Overfull \hbox (281.33496pt too wide) detected at line 6289
+[][]   \T1/lmtt/m/n/10.95 $o^^Bl = \Pi_{[-M_Q, M_Q]}\!\bigl(g_{t+1}^^Bl + \gamma\,\hat{V}_{h-1}(\tau_{t+1}^^Bl,\mathbf{x}_{t+1}^^Bl)\bigr)$};[] 
+ []
+
+
+Overfull \hbox (74.38055pt too wide) detected at line 6293
+[][]   \T1/lmtt/m/n/10.95 sobre $\mathcal{TS}_h \implies \hat{Q}_h(\tau,\mathbf{x},\mathbf{u})$};[] 
+ []
+
+
+Overfull \hbox (269.8375pt too wide) detected at line 6299
+[][]  \T1/lmtt/m/n/10.95 {$\hat{m}_\tau(\mathbf{x}) = \arg\max_{\mathbf{u}\in U} \hat{Q}_{\bar{h}}((\tau,\mathbf{x}),\mathbf{u})$};[] 
+ []
+
+[155]
+Underfull \vbox (badness 10000) detected at line 6316
+ []
+
+
+Underfull \vbox (badness 10000) detected at line 6316
+ []
+
+[156]
+
+LaTeX Warning: Citation `ref-Ernst2005' on page 157 undefined on input line 6329.
+
+
+LaTeX Warning: Citation `ref-Castelletti2010' on page 157 undefined on input line 6330.
+
+[157]
+
+LaTeX Warning: Citation `ref-BertsekasTsitsiklis1996' on page 158 undefined on input line 6355.
+
+
+LaTeX Warning: Citation `ref-TsitsiklisRoy1996' on page 158 undefined on input line 6356.
+
+
+LaTeX Warning: Citation `ref-Castelletti2010' on page 158 undefined on input line 6357.
+
+
+LaTeX Warning: Citation `ref-Ernst2005' on page 158 undefined on input line 6367.
+
+
+LaTeX Warning: Citation `ref-Ernst2005' on page 158 undefined on input line 6370.
+
+
+LaTeX Warning: Citation `ref-geurts2006' on page 158 undefined on input line 6372.
+
+
+LaTeX Warning: Citation `ref-geurts2006' on page 158 undefined on input line 6380.
+
+
+LaTeX Warning: Citation `ref-geurts2006' on page 158 undefined on input line 6387.
+
+
+LaTeX Warning: Citation `ref-Castelletti2010' on page 158 undefined on input line 6388.
+
+[158]
+Overfull \hbox (13.3172pt too wide) detected at line 6423
+[][][][][][]
+ []
+
+
+LaTeX Warning: Citation `ref-geurts2006' on page 159 undefined on input line 6432.
+
+[159]
+
+LaTeX Warning: Reference `eq-fqi-score-varianza' on page 160 undefined on input line 6441.
+
+
+LaTeX Warning: Citation `ref-geurts2006' on page 160 undefined on input line 6464.
+
+
+LaTeX Warning: Citation `ref-Castelletti2010' on page 160 undefined on input line 6465.
+
+
+LaTeX Warning: Citation `ref-geurts2006' on page 160 undefined on input line 6478.
+
+
+LaTeX Warning: Citation `ref-Castelletti2010' on page 160 undefined on input line 6479.
+
+[160]
+
+LaTeX Warning: Citation `ref-Castelletti2010' on page 161 undefined on input line 6490.
+
+
+LaTeX Warning: Reference `eq-fqi-esperanza-condicional' on page 161 undefined on input line 6493.
+
+
+LaTeX Warning: Reference `eq-fqi-hoja' on page 161 undefined on input line 6494.
+
+
+LaTeX Warning: Citation `ref-Breiman2001' on page 161 undefined on input line 6511.
+
+
+LaTeX Warning: Citation `ref-Castelletti2010' on page 161 undefined on input line 6512.
+
+
+LaTeX Warning: Citation `ref-Castelletti2010' on page 161 undefined on input line 6519.
+
+[161]
+
+LaTeX Warning: Reference `tbl-fqi-hiperparametros' on page 162 undefined on input line 6525.
+
+
+Overfull \hbox (4.61777pt too wide) in paragraph at lines 6538--6539
+[]\T1/lmr/m/n/10.95 (-20) Hiperpar�metro  
+ []
+
+
+LaTeX Warning: Citation `ref-geurts2006' on page 162 undefined on input line 6545.
+
+
+LaTeX Warning: Citation `ref-Castelletti2010' on page 162 undefined on input line 6546.
+
+
+Overfull \hbox (4.61777pt too wide) in paragraph at lines 6552--6553
+[]\T1/lmr/m/n/10.95 (-20) Hiperpar�metro  
+ []
+
+
+LaTeX Warning: Citation `ref-geurts2006' on page 162 undefined on input line 6559.
+
+
+LaTeX Warning: Citation `ref-Castelletti2010' on page 162 undefined on input line 6560.
+
+c:/Users/rubi_/OneDrive/Documentos/TESIS/Quarto/tesis/Fitted-Q-Iteration--Estimación-de-niveles-de-presas.tex:6579: ignored error: Infinite glue shrinkage found in box being split [162]
+
+LaTeX Warning: Reference `sec-convergencia' on page 163 undefined on input line 6590.
+
+
+LaTeX Warning: Citation `ref-Castelletti2010' on page 163 undefined on input line 6599.
+
+[163]
+
+LaTeX Warning: Citation `ref-Castelletti2010' on page 164 undefined on input line 6615.
+
+
+LaTeX Warning: Citation `ref-Castelletti2010' on page 164 undefined on input line 6632.
+
+[164]
+
+LaTeX Warning: Citation `ref-Castelletti2010' on page 165 undefined on input line 6646.
+
+[165]
+
+LaTeX Warning: Reference `eq-fqi-politica-optima' on page 166 undefined on input line 6691.
+
+
+LaTeX Warning: Reference `eq-greedy' on page 166 undefined on input line 6692.
+
+
+LaTeX Warning: Reference `eq-fqi-politica-optima' on page 166 undefined on input line 6701.
+
+
+LaTeX Warning: Reference `eq-meevs' on page 166 undefined on input line 6704.
+
+
+LaTeX Warning: Reference `sec-simulacion-forward' on page 166 undefined on input line 6706.
+
+
+LaTeX Warning: Reference `eq-desagregacion-quincenal' on page 166 undefined on input line 6707.
+
+
+LaTeX Warning: Citation `ref-Castelletti2010' on page 166 undefined on input line 6713.
+
+
+LaTeX Warning: Citation `ref-Castelletti2010' on page 166 undefined on input line 6722.
+
+
+LaTeX Warning: Reference `eq-fqi-complejidad-pde' on page 166 undefined on input line 6725.
+
+[166]
+
+LaTeX Warning: Citation `ref-Castelletti2010' on page 167 undefined on input line 6739.
+
+
+LaTeX Warning: Reference `tbl-fqi-complejidad' on page 167 undefined on input line 6751.
+
+
+LaTeX Warning: Citation `ref-Castelletti2010' on page 167 undefined on input line 6762.
+
+
+LaTeX Warning: Citation `ref-Castelletti2010' on page 167 undefined on input line 6762.
+
+
+LaTeX Warning: Reference `eq-fqi-tiempo-pde' on page 167 undefined on input line 6767.
+
+
+LaTeX Warning: Reference `eq-fqi-tiempo-q1' on page 167 undefined on input line 6770.
+
+
+LaTeX Warning: Reference `eq-fqi-tiempo-q2' on page 167 undefined on input line 6770.
+
+
+LaTeX Warning: Reference `eq-fqi-tiempo-pde' on page 167 undefined on input line 6780.
+
+
+LaTeX Warning: Reference `eq-fqi-tiempo-q1' on page 167 undefined on input line 6783.
+
+
+LaTeX Warning: Reference `eq-fqi-tiempo-q2' on page 167 undefined on input line 6783.
+
+[167]
+
+LaTeX Warning: Reference `eq-fqi-tiempo-pde' on page 168 undefined on input line 6809.
+
+
+LaTeX Warning: Reference `eq-fqi-tiempo-q2' on page 168 undefined on input line 6809.
+
+
+LaTeX Warning: Reference `tbl-fqi-complejidad' on page 168 undefined on input line 6810.
+
+[168]
+
+LaTeX Warning: Citation `ref-puterman1994' on page 169 undefined on input line 6838.
+
+
+LaTeX Warning: Citation `ref-Castelletti2010' on page 169 undefined on input line 6840.
+
+
+LaTeX Warning: Reference `tbl-fqi-puente-notacional' on page 169 undefined on input line 6841.
+
+[169] [170]
+chapter 7.
+[171
+
+]
+chapter 8.
+[172
 
 ]
 chapter without number
 
-Overfull \hbox (0.13039pt too wide) in paragraph at lines 3718--3720
+Overfull \hbox (0.13039pt too wide) in paragraph at lines 6914--6916
 $\T1/lmr/m/n/10.95 (+2) m . c o m / mx -[] e s / t h i n k / t o p i c s / r e i n f o r c e m e n t -[] l e a r n i n g ? m h s r c = i b m s e a r c h$
  []
 
-[94
+[173
 
 ] (Fitted-Q-Iteration--Estimación-de-niveles-de-presas.aux
 LaTeX Info: Redefining \. on input line 10.
@@ -2003,17 +3104,17 @@ LaTeX Warning: Label(s) may have changed. Rerun to get cross-references right.
 
  ) 
 Here is how much of TeX's memory you used:
- 39420 strings out of 467871
- 798469 string characters out of 5418375
- 1363117 words of memory out of 5000000
- 66830 multiletter control sequences out of 15000+600000
- 797821 words of font info for 354 fonts, out of 8000000 for 9000
+ 39907 strings out of 467871
+ 805429 string characters out of 5418375
+ 1366117 words of memory out of 5000000
+ 66944 multiletter control sequences out of 15000+600000
+ 809123 words of font info for 383 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
  108i,12n,107p,11328b,1059s stack positions out of 10000i,1000n,20000p,200000b,200000s
-<C:/Users/rubi_/AppData/Local/Programs/MiKTeX/fonts/type1/public/fontawesome5/FontAwesome5Free-Solid.pfb><C:/Users/rubi_/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmbx10.pfb><C:/Users/rubi_/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmbx12.pfb><C:/Users/rubi_/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmbx8.pfb><C:/Users/rubi_/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmbxi10.pfb><C:/Users/rubi_/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmcsc10.pfb><C:/Users/rubi_/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmex10.pfb><C:/Users/rubi_/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmmi10.pfb><C:/Users/rubi_/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmmi12.pfb><C:/Users/rubi_/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmmi6.pfb><C:/Users/rubi_/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmmi8.pfb><C:/Users/rubi_/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmr10.pfb><C:/Users/rubi_/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmr12.pfb><C:/Users/rubi_/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmr6.pfb><C:/Users/rubi_/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmr7.pfb><C:/Users/rubi_/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmr8.pfb><C:/Users/rubi_/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmri10.pfb><C:/Users/rubi_/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmss10.pfb><C:/Users/rubi_/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmssbx10.pfb><C:/Users/rubi_/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmsy10.pfb><C:/Users/rubi_/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmsy6.pfb><C:/Users/rubi_/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmsy7.pfb><C:/Users/rubi_/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmsy8.pfb><C:/Users/rubi_/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmtt10.pfb><C:/Users/rubi_/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/symbols/msam10.pfb><C:/Users/rubi_/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/symbols/msbm10.pfb>
-Output written on Fitted-Q-Iteration--Estimación-de-niveles-de-presas.pdf (94 pages, 2354882 bytes).
+<C:/Users/rubi_/AppData/Local/Programs/MiKTeX/fonts/type1/public/fontawesome5/FontAwesome5Free-Solid.pfb><C:/Users/rubi_/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmbx10.pfb><C:/Users/rubi_/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmbx12.pfb><C:/Users/rubi_/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmbx8.pfb><C:/Users/rubi_/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmbxi10.pfb><C:/Users/rubi_/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmcsc10.pfb><C:/Users/rubi_/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmex10.pfb><C:/Users/rubi_/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmmi10.pfb><C:/Users/rubi_/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmmi12.pfb><C:/Users/rubi_/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmmi6.pfb><C:/Users/rubi_/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmmi8.pfb><C:/Users/rubi_/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmr10.pfb><C:/Users/rubi_/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmr12.pfb><C:/Users/rubi_/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmr6.pfb><C:/Users/rubi_/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmr7.pfb><C:/Users/rubi_/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmr8.pfb><C:/Users/rubi_/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmri10.pfb><C:/Users/rubi_/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmss10.pfb><C:/Users/rubi_/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmssbo10.pfb><C:/Users/rubi_/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmssbx10.pfb><C:/Users/rubi_/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmsy10.pfb><C:/Users/rubi_/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmsy6.pfb><C:/Users/rubi_/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmsy7.pfb><C:/Users/rubi_/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmsy8.pfb><C:/Users/rubi_/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmtt10.pfb><C:/Users/rubi_/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/symbols/msam10.pfb><C:/Users/rubi_/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/symbols/msbm10.pfb>
+Output written on Fitted-Q-Iteration--Estimación-de-niveles-de-presas.pdf (173 pages, 2685784 bytes).
 PDF statistics:
- 1216 PDF objects out of 1440 (max. 8388607)
- 432 named destinations out of 1000 (max. 500000)
- 98892 words of extra memory for PDF output out of 106986 (max. 10000000)
+ 2018 PDF objects out of 2073 (max. 8388607)
+ 751 named destinations out of 1000 (max. 500000)
+ 105460 words of extra memory for PDF output out of 106986 (max. 10000000)
 
