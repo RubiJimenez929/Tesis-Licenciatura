@@ -57,7 +57,7 @@ book:
     - part: "Modelo Matemático"
       chapters:
         - ModeloMatematicoNew.qmd
-        - modelo_matematico_fqi_corregido.qmd
+        - capitulo_modelo_fqi.qmd
 
 
     - conclusiones.qmd

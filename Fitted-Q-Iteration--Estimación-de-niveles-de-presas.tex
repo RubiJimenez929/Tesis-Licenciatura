@@ -65,6 +65,46 @@
 \fi
 \makeatother
 
+\usepackage{color}
+\usepackage{fancyvrb}
+\newcommand{\VerbBar}{|}
+\newcommand{\VERB}{\Verb[commandchars=\\\{\}]}
+\DefineVerbatimEnvironment{Highlighting}{Verbatim}{commandchars=\\\{\}}
+% Add ',fontsize=\small' for more characters per line
+\usepackage{framed}
+\definecolor{shadecolor}{RGB}{241,243,245}
+\newenvironment{Shaded}{\begin{snugshade}}{\end{snugshade}}
+\newcommand{\AlertTok}[1]{\textcolor[rgb]{0.68,0.00,0.00}{#1}}
+\newcommand{\AnnotationTok}[1]{\textcolor[rgb]{0.37,0.37,0.37}{#1}}
+\newcommand{\AttributeTok}[1]{\textcolor[rgb]{0.40,0.45,0.13}{#1}}
+\newcommand{\BaseNTok}[1]{\textcolor[rgb]{0.68,0.00,0.00}{#1}}
+\newcommand{\BuiltInTok}[1]{\textcolor[rgb]{0.00,0.23,0.31}{#1}}
+\newcommand{\CharTok}[1]{\textcolor[rgb]{0.13,0.47,0.30}{#1}}
+\newcommand{\CommentTok}[1]{\textcolor[rgb]{0.37,0.37,0.37}{#1}}
+\newcommand{\CommentVarTok}[1]{\textcolor[rgb]{0.37,0.37,0.37}{\textit{#1}}}
+\newcommand{\ConstantTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{#1}}
+\newcommand{\ControlFlowTok}[1]{\textcolor[rgb]{0.00,0.23,0.31}{\textbf{#1}}}
+\newcommand{\DataTypeTok}[1]{\textcolor[rgb]{0.68,0.00,0.00}{#1}}
+\newcommand{\DecValTok}[1]{\textcolor[rgb]{0.68,0.00,0.00}{#1}}
+\newcommand{\DocumentationTok}[1]{\textcolor[rgb]{0.37,0.37,0.37}{\textit{#1}}}
+\newcommand{\ErrorTok}[1]{\textcolor[rgb]{0.68,0.00,0.00}{#1}}
+\newcommand{\ExtensionTok}[1]{\textcolor[rgb]{0.00,0.23,0.31}{#1}}
+\newcommand{\FloatTok}[1]{\textcolor[rgb]{0.68,0.00,0.00}{#1}}
+\newcommand{\FunctionTok}[1]{\textcolor[rgb]{0.28,0.35,0.67}{#1}}
+\newcommand{\ImportTok}[1]{\textcolor[rgb]{0.00,0.46,0.62}{#1}}
+\newcommand{\InformationTok}[1]{\textcolor[rgb]{0.37,0.37,0.37}{#1}}
+\newcommand{\KeywordTok}[1]{\textcolor[rgb]{0.00,0.23,0.31}{\textbf{#1}}}
+\newcommand{\NormalTok}[1]{\textcolor[rgb]{0.00,0.23,0.31}{#1}}
+\newcommand{\OperatorTok}[1]{\textcolor[rgb]{0.37,0.37,0.37}{#1}}
+\newcommand{\OtherTok}[1]{\textcolor[rgb]{0.00,0.23,0.31}{#1}}
+\newcommand{\PreprocessorTok}[1]{\textcolor[rgb]{0.68,0.00,0.00}{#1}}
+\newcommand{\RegionMarkerTok}[1]{\textcolor[rgb]{0.00,0.23,0.31}{#1}}
+\newcommand{\SpecialCharTok}[1]{\textcolor[rgb]{0.37,0.37,0.37}{#1}}
+\newcommand{\SpecialStringTok}[1]{\textcolor[rgb]{0.13,0.47,0.30}{#1}}
+\newcommand{\StringTok}[1]{\textcolor[rgb]{0.13,0.47,0.30}{#1}}
+\newcommand{\VariableTok}[1]{\textcolor[rgb]{0.07,0.07,0.07}{#1}}
+\newcommand{\VerbatimStringTok}[1]{\textcolor[rgb]{0.13,0.47,0.30}{#1}}
+\newcommand{\WarningTok}[1]{\textcolor[rgb]{0.37,0.37,0.37}{\textit{#1}}}
 
 \usepackage{longtable,booktabs,array}
 \newcounter{none} % for unnumbered tables
@@ -93,12 +133,6 @@
 \def\fps@figure{htbp}
 \makeatother
 
-\ifLuaTeX
-  \usepackage{luacolor}
-  \usepackage[soul]{lua-ul}
-\else
-  \usepackage{soul}
-\fi
 
 % definitions for citeproc citations
 \NewDocumentCommand\citeproctext{}{}
@@ -243,7 +277,7 @@
 \title{Fitted Q-Iteration: Estimación de niveles de presas}
 \author{Erika Rubí Jiménez Guzmán \and Asesor: Dr.~Yofre Hernán García
 Gómez}
-\date{2026-11-26}
+\date{2026-11-27}
 \begin{document}
 \begin{titlepage}
 \hspace{-1.7cm} %Este comando es para mandar a la izquierda ;)
@@ -653,9 +687,7 @@ el efecto de la condición terminal nula se atenúe exponencialmente.
 Transcurridos un número suficiente de ciclos (en la práctica, entre 4 y
 6 en el presente modelo), la solución computacional converge a la misma
 política estacionaria invariante que se obtendría en el problema teórico
-de horizonte infinito. Este resultado es consecuencia del Teorema de
-Contracción del Operador de Bellman para MDPs no descontados, discutido
-formalmente en la Sección~\ref{sec-convergencia}.
+de horizonte infinito.
 
 La siguiente figura ilustra conceptualmente esta dualidad:
 
@@ -745,10 +777,6 @@ embalse intermedio que recibe por el cauce del río Grijalva el agua
 descargada por La Angostura, las aportaciones de su cuenca propia
 tributaria y la carga de la presa Peñitas.
 
-El volumen de almacenamiento de cada una de ellas en la quincena \(q\)
-del año \(t\) se representará por:
-\[V_{i,t,q} \in \mathbb{R}^+ \cup \{0\} \quad (\text{Millones de metros cúbicos} - \text{Mm}^3 \text{ o hm}^3)\]
-
 \section{Formulación Matemática del Proceso de Decisión de
 Markov}\label{sec-mdp}
 
@@ -831,8 +859,9 @@ componentes se describen a continuación.
 \end{figure}
 \end{center}
 
-\subsection{Épocas de Decisión y Estructura Periódica
-Estacional}\label{uxe9pocas-de-decisiuxf3n-y-estructura-periuxf3dica-estacional}
+\subsection{\texorpdfstring{Épocas de Decisión y Estructura Periódica
+Estacional
+\(\mathcal{T}\)}{Épocas de Decisión y Estructura Periódica Estacional \textbackslash mathcal\{T\}}}\label{uxe9pocas-de-decisiuxf3n-y-estructura-periuxf3dica-estacional-mathcalt}
 
 De acuerdo a Puterman (\citeproc{ref-puterman1994markov}{1994}), las
 épocas de decisión son los instantes discretos en que el sistema es
@@ -926,7 +955,8 @@ Al incorporar explícitamente la etapa estacional
 completamente descrito por la terna \((s_1, s_2, m)\), lo que suma un
 total de \(476 \times 6 = 2,856\) estados espacio-temporales acoplados.
 
-\subsection{Espacio de Acciones}\label{espacio-de-acciones}
+\subsection{\texorpdfstring{Espacio de Acciones
+\(\mathcal{A}\)}{Espacio de Acciones \textbackslash mathcal\{A\}}}\label{espacio-de-acciones-mathcala}
 
 Una acción en el sistema representa la decisión simultánea de extracción
 turbinada en ambos embalses durante la etapa estacional \(m\). Siguiendo
@@ -961,7 +991,7 @@ La desagregación temporal de la extracción por etapa a escala quincenal
 se obtiene dividiendo uniformemente entre el número de quincenas
 \(N_{q,m}\) que componen la etapa, de modo que la extracción programada
 en la quincena \(q\) de la etapa \(m\) es:
-\begin{equation}\protect\phantomsection\label{eq-desagregacion-quincenal}{\frac{a_i \cdot \Delta V}{N_{q,m}} \quad \forall\, i \in \{1, 2\}}\end{equation}
+\begin{equation}\protect\phantomsection\label{eq-desagregacion-quincenal}{\frac{k_i \cdot \Delta V}{N_{q,m}} \quad \forall\, i \in \{1, 2\}}\end{equation}
 
 \section{Proceso Estocástico de Afluencias y Distribución
 Clásica}\label{sec-afluencias}
@@ -1136,8 +1166,8 @@ ninguna etapa se alcanza este límite, lo que indica la presencia de
 realizaciones repetidas que concentran la masa de probabilidad en los
 escenarios hidrológicos más frecuentes.
 
-\section{Ecuaciones de Balance Físico y Transición en
-Cascada}\label{sec-transicion}
+\section{\texorpdfstring{Probabilidad de Transición
+\(\mathcal{P}\)}{Probabilidad de Transición \textbackslash mathcal\{P\}}}\label{sec-transicion}
 
 La evolución del sistema está gobernada por la ley física de
 conservación de masa hidrológica. En un sistema de presas en cascada, la
@@ -1214,7 +1244,7 @@ transición satisface la \textbf{propiedad de Markov}, dada la acción
 estado sucesor \(s'\) es independiente de todos los estados y acciones
 anteriores a \(s\). Esta propiedad es fundamental para la validez del
 principio de optimalidad de Bellman, que se desarrolla en la
-\textbf{?@sec-bellman} (Puterman
+Sección~\ref{sec-bellman} (Puterman
 (\citeproc{ref-puterman1994markov}{1994})).
 
 Por construcción, para cada par \((s, a)\) y cada etapa \(m\), este
@@ -1271,7 +1301,7 @@ etapa: \[\bar{s}_i = \frac{s_i + s_{i}'}{2}, \quad i \in \{1, 2\}.\]
 
 La generación relativa se define entonces como el producto del turbinado
 efectivo y el almacenamiento medio:
-\[ge_1(s_1, k_1, x_1) = turb_1 \cdot \left( \frac{s_1 + s_{1}'}{2} \right)\]
+\begin{equation}\protect\phantomsection\label{eq-generacion-relativa}{ge_1(s_1, k_1, x_1) = turb_1 \cdot \left( \frac{s_1 + s_{1}'}{2} \right)}\end{equation}
 \[ge_2(s_2, k_2, x_2, k_1) = turb_2 \cdot \left( \frac{s_2 + s_{2}'}{2} \right)\]
 \[GE_{rel}(s, a, X_m) = ge_1 + ge_2\]
 
@@ -1423,20 +1453,23 @@ acceso constante a la tabla precalculada de beneficios esperados.
 \section{\texorpdfstring{Factor de Descuento \(\lambda\) y Criterio de
 Optimalidad}{Factor de Descuento \textbackslash lambda y Criterio de Optimalidad}}\label{factor-de-descuento-lambda-y-criterio-de-optimalidad}
 
-En la teoría general de MDPs de horizonte infinito,
-(\citeproc{ref-puterman1994}{\textbf{puterman1994?}}) (Cap. 5--8)
-distingue varios criterios de optimalidad según el rol del factor de
-descuento \(\lambda \in [0, 1]\):
+En la teoría general de MDPs de horizonte infinito, Puterman
+(\citeproc{ref-puterman1994markov}{1994}) (Cap. 5--8) distingue varios
+criterios de optimalidad según el rol del factor de descuento
+\(\lambda \in [0, 1]\):
 
-Criterio de recompensa total descontada (\(\lambda \in (0, 1)\)): El
-objetivo es maximizar
-\(\sum_{t=1}^{\infty} \lambda^{t-1} r_t(s_t, a_t)\). El factor
-\(\lambda < 1\) garantiza la convergencia de la serie y la contracción
-del operador de Bellman.
-
-Criterio de recompensa promedio (\(\lambda = 1\), average reward): El
-objetivo es maximizar
-\(\lim_{T \to \infty} \frac{1}{T} \sum_{t=1}^{T} r_t(s_t, a_t)\).
+\begin{itemize}
+\item
+  Criterio de recompensa total descontada (\(\lambda \in (0, 1)\)): El
+  objetivo es maximizar
+  \[\sum_{t=1}^{\infty} \lambda^{t-1} r_t(s_t, a_t).\] El factor
+  \(\lambda < 1\) garantiza la convergencia de la serie y la contracción
+  del operador de Bellman.
+\item
+  Criterio de recompensa promedio (\(\lambda = 1\), average reward): El
+  objetivo es maximizar
+  \[\lim_{T \to \infty} \frac{1}{T} \sum_{t=1}^{T} r_t(s_t, a_t).\]
+\end{itemize}
 
 En el modelo computacional del presente trabajo, no se aplica
 explícitamente un factor de descuento (\(\lambda = 1\)). En su lugar, el
@@ -1449,9 +1482,9 @@ problema de horizonte infinito.
 
 La consecuencia práctica de trabajar con \(\lambda = 1\) es que la
 función de valor \(V^*(s)\) no converge a un valor finito en el
-horizonte infinito ---crecer sin cota a razón de \(g^*\) por ciclo---,
-lo que exige el uso de la semi-norma Span como criterio de convergencia
-en lugar de la norma del supremo (véase Sección~\ref{sec-convergencia}).
+horizonte infinito, crecer sin cota a razón de \(g^*\) por ciclo, lo que
+exige el uso de la semi-norma Span como criterio de convergencia en
+lugar de la norma del supremo (véase Sección~\ref{sec-convergencia}).
 
 \section{Reglas de decisión y
 Políticas}\label{reglas-de-decisiuxf3n-y-poluxedticas}
@@ -1464,19 +1497,27 @@ Siguiendo la Sección 2.1.4 de Puterman
 decisión} \(\pi_t\) para la época \(t\) es una función que prescribe un
 procedimiento de selección de acciones para cada estado del sistema en
 dicha época. Puterman distingue cuatro clases de reglas de decisión
-según dos criterios independientes, 1. \textbf{Dependencia de la
-historia:} Las reglas \emph{dependientes de la historia} pueden utilizar
-toda la trayectoria pasada del sistema, representada por
-\(h_t = (s_1, a_1, \ldots, s_{t-1}, a_{t-1}, s_t) \in H_t\), donde
-\(H_t\) satisface la recursión \(H_t = H_{t-1} \times A \times S\); las
-reglas \textbf{markovianas} (\emph{memoryless}) dependen únicamente del
-estado actual \(s_t\), ignorando los estados y acciones previos. 2.
-\textbf{Determinismo:} Las reglas \emph{determinísticas} prescriben una
-única acción \(d_t(s_t) \in A_{s_t}\) con certeza; las reglas
-\emph{aleatorias} (\emph{randomized}) prescriben una distribución de
-probabilidad \(q_{d_t(s_t)}(\cdot) \in \mathcal{P}(A_{s_t})\) sobre el
-conjunto de acciones admisibles, siendo la determinística un caso
-especial con distribución degenerada.
+según dos criterios independientes,
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\item
+  \textbf{Dependencia de la historia:} Las reglas \emph{dependientes de
+  la historia} pueden utilizar toda la trayectoria pasada del sistema,
+  representada por
+  \(h_t = (s_1, a_1, \ldots, s_{t-1}, a_{t-1}, s_t) \in H_t\), donde
+  \(H_t\) satisface la recursión \(H_t = H_{t-1} \times A \times S\);
+  las reglas \textbf{markovianas} (\emph{memoryless}) dependen
+  únicamente del estado actual \(s_t\), ignorando los estados y acciones
+  previos.
+\item
+  \textbf{Determinismo:} Las reglas \emph{determinísticas} prescriben
+  una única acción \(\pi_t(s_t) \in A_{s_t}\) con certeza; las reglas
+  \emph{aleatorias} (\emph{randomized}) prescriben una distribución de
+  probabilidad \(q_{\pi_t(s_t)}(\cdot) \in \mathcal{P}(A_{s_t})\) sobre
+  el conjunto de acciones admisibles, siendo la determinística un caso
+  especial con distribución degenerada.
+\end{enumerate}
 
 El cruce de ambos criterios produce cuatro clases canónicas con sus
 respectivos conjuntos de reglas de decisión en la época \(t\):
@@ -1484,21 +1525,21 @@ respectivos conjuntos de reglas de decisión en la época \(t\):
 \textbf{HD} (\emph{history-dependent deterministic}, \(\Pi_t^{HD}\)),
 \textbf{MR} (\emph{Markovian randomized}, \(\Pi_t^{MR}\)) y \textbf{MD}
 (\emph{Markovian deterministic}, \(\Pi_t^{MD}\)). La relación de
-inclusión es \(\Pi_t^{MD} \subseteq \Pi_t^{HD} \subseteq \Pi_t^{HR}\) y
-\(\Pi_t^{MD} \subseteq \Pi_t^{MR} \subseteq \Pi_t^{HR}\), siendo
+inclusión es \[\Pi_t^{MD} \subseteq \Pi_t^{HD} \subseteq \Pi_t^{HR}\] y
+\[\Pi_t^{MD} \subseteq \Pi_t^{MR} \subseteq \Pi_t^{HR},\] siendo
 \(\Pi_t^{HR}\) la clase más general.
 
 En el presente modelo se emplea la clase más restringida: las
 \textbf{reglas de decisión determinísticas markovianas} (\(\Pi^{MD}\)),
 definidas formalmente como aplicaciones:
 \begin{equation}\protect\phantomsection\label{eq-regla-decision}{
-\pi_m : S \to A, \quad \pi_m(s) = a \in A_s \quad \forall\, s \in S
+\pi_m : S \to A, \quad \pi_m(s) = a \in A_s \quad \forall\, s \in S.
 }\end{equation}
 
 Esta elección está justificada por el Teorema de Suficiencia de Puterman
-{[}Cap. 4, Teorema 4.4.3, p.~95; Cap. 6, Teorema 6.2.10, p.~153{]}, que
-establece que, para MDPs con espacios de estados y acciones finitos y
-bajo los criterios de recompensa total (tanto finita como descontada),
+(Cap. 4, Teorema 4.4.3,; Cap. 6, Teorema 6.2.10), que establece que,
+para MDPs con espacios de estados y acciones finitos y bajo los
+criterios de recompensa total (tanto finita como descontada),
 \textbf{existe siempre una política óptima markoviana determinística}.
 La consideración de reglas históricas o aleatorias no reporta ninguna
 ganancia adicional en términos del valor esperado del beneficio.
@@ -1528,316 +1569,484 @@ de dimensión \(28 \times 17\) cada una. Para cada etapa \(m\) y estado
 \(\pi_m^*(s) = (k_1^*, k_2^*)\) se codifica en un entero de cuatro
 dígitos AAMM:
 
-\begin{equation}\protect\phantomsection\label{eq-meevs}{\text{MEEVS}_m(s_1, s_2) = 100 \cdot k_1^*(s_1, s_2, m) + k_2^*(s_1, s_2, m)}\end{equation}
+\begin{equation}\protect\phantomsection\label{eq-meevs}{\text{MEEVS}_m(s_1, s_2) = 100 \cdot k_1^*(s_1, s_2, m) + k_2^*(s_1, s_2, m).}\end{equation}
 
 Esta codificación permite recuperar las extracciones óptimas para ambas
 presas en tiempo \(O(1)\) mediante:
 
 \begin{equation}\protect\phantomsection\label{eq-decodificacion-meevs}{k_1^* = \left\lfloor \frac{\text{MEEVS}_m(s_1, s_2)}{100} \right\rfloor, \qquad k_2^* = \text{MEEVS}_m(s_1, s_2) \bmod 100.}\end{equation}
 
+\section{Función de Valor y Ecuación de Optimalidad de
+Bellman}\label{sec-bellman}
+
+\subsection{Función de Valor de una
+Política}\label{funciuxf3n-de-valor-de-una-poluxedtica}
+
+Para una política periódica \(\pi = (\pi_0, \ldots, \pi_5)^\infty\) y un
+horizonte finito de \(N\) ciclos anuales, el \textbf{beneficio total
+esperado} al iniciar en el estado \(s\) en la época \(t = 1\) es:
+
+\begin{equation}\protect\phantomsection\label{eq-valor-politica}{V_N^\pi(s) = \mathbb{E}_s^\pi\!\left[\sum_{t=1}^{N \cdot M} b_{m(t)}\!\bigl(s_t,\, \pi_{m(t)}(s_t),\, X_{m(t)}\bigr)\right]}\end{equation}
+
+donde \(m(t) = ((t-1) \bmod M) + 1\) es la etapa estacional de la época
+\(t\). La \textbf{función de valor óptima} se define como:
+
+\begin{equation}\protect\phantomsection\label{eq-valor-optimo}{V^*(s) = \max_{\pi \in \Pi^{MD}} V_N^\pi(s) \quad \forall\, s \in S}\end{equation}
+
+donde \(\Pi^{MD}\) denota el conjunto de todas las políticas markovianas
+determinísticas. En la notación de Díaz
+(\citeproc{ref-Alegria2010}{2010}), esta función corresponde a
+\(V^*(s_1, s_2)\), el beneficio esperado acumulado óptimo dado el estado
+inicial del sistema.
+
+\subsection{Operador de Bellman por
+Etapa}\label{operador-de-bellman-por-etapa}
+
 Siguiendo la Definición 6.2.1 y la Ecuación (6.2.2) de Puterman
 (\citeproc{ref-puterman1994markov}{1994}), adaptadas al caso sin
-descuento temporal (\(\lambda = 1\)), se define el \textbf{operador de
-optimalidad de Bellman} para la etapa \(m\), denotado
-\(L_m: \mathbb{R}^{|S|} \to \mathbb{R}^{|S|}\), como:
-\begin{equation}\protect\phantomsection\label{eq-operador-bellman-etapa}{
-(L_m\, v)(s) = \max_{a \in A} \left\{ \Phi_m(s, a) + \sum_{s' \in S} p_m(s' \mid s, a)\, v(s') \right\} \quad \forall\, s \in S
+descuento y con estructura periódica, el \textbf{operador de optimalidad
+de Bellman} para la etapa \(m\) es el operador
+\(L_m : \mathbb{R}^{|S|} \to \mathbb{R}^{|S|}\) definido por:
+
+\begin{equation}\protect\phantomsection\label{eq-operador-bellman}{(L_m\, v)(s) = \max_{a \in A}\left\{
+  r_m(s, a) + \sum_{(x_1,x_2) \in \Omega_m} P_m(x_1,x_2)\cdot v\!\left(f_m(s,a,(x_1,x_2))\right)
+\right\}}\end{equation}
+
+Este operador es \textbf{monótono} (si \(v \leq w\) componente a
+componente, entonces \(L_m v \leq L_m w\)) y satisface las condiciones
+del Principio de Optimalidad de Bellman.
+
+La \textbf{regla de decisión codiciosa} (\emph{greedy}) asociada a la
+función de valor \(v\) es:
+
+\begin{equation}\protect\phantomsection\label{eq-greedy}{\pi_m^v(s) \in \arg\max_{a \in A}\left\{
+  r_m(s, a) + \sum_{(x_1,x_2) \in \Omega_m} P_m(x_1,x_2)\cdot v\!\left(f_m(s,a,(x_1,x_2))\right)
+\right\}.
 }\end{equation}
 
-Sustituyendo el núcleo estocástico
-(Ecuación~\ref{eq-nucleo-markoviano}), el operador de Bellman se
-reescribe operativamente sobre el espacio muestral de afluencias como:
-\begin{equation}\protect\phantomsection\label{eq-bellman-operativo}{
-(L_m\, v)(s) = \max_{a \in A} \left\{ \Phi_m(s, a) + \sum_{(x_1, x_2) \in \Omega_m} P_m(x_1, x_2) \cdot v\Bigl(f_m\bigl(s, a, (x_1, x_2)\bigr)\Bigr) \right\}
-}\end{equation}
+\subsection{Ecuación de Recurrencia de
+Bellman}\label{ecuaciuxf3n-de-recurrencia-de-bellman}
 
-donde \(\Phi_m(s,a)\) es el beneficio inmediato esperado definido en la
-\textbf{?@sec-beneficio-esperado} y \(f_m\) es la función de transición
-en cascada de la Sección~\ref{sec-transicion}. El operador \(L_m\) es
-monótono (conserva el orden parcial entre funciones de valor) y, para
-\(\lambda < 1\), es una contracción en norma infinito.
+Dentro de cada ciclo anual \(c\), la inducción hacia atrás aplica el
+operador de Bellman retrocediendo de la etapa 5 a la etapa 0:
 
-La acción que maximiza el término entre llaves en la Ecuación
-(Ecuación~\ref{eq-bellman-operativo}) define la regla de decisión
-codiciosa (\emph{greedy}) asociada a la función de valor \(v\):
-\begin{equation}\protect\phantomsection\label{eq-regla-greedy}{
-\pi_m^v(s) \in \arg\max_{a \in A} \left\{ \Phi_m(s, a) + \sum_{(x_1, x_2) \in \Omega_m} P_m(x_1, x_2) \cdot v\Bigl(f_m\bigl(s, a, (x_1, x_2)\bigr)\Bigr) \right\}.
-}\end{equation}
+\begin{equation}\protect\phantomsection\label{eq-induccion-ciclo}{u_m^{(c)}(s) = (L_m\, u_{m+1}^{(c)})(s) \quad \text{para } m = 5, 4, 3, 2, 1, 0}\end{equation}
 
-\subsection{Algoritmo de inducción hacia atrás
-cíclico}\label{algoritmo-de-inducciuxf3n-hacia-atruxe1s-cuxedclico}
+El enlace intercíclico que conecta un ciclo con el anterior, equivalente
+al principio de optimalidad sobre el horizonte acumulado, establece:
 
-Dentro de un ciclo anual determinado \(c \in \{1, 2, \ldots\}\), el
-principio de optimalidad de Bellman
-(\citeproc{ref-puterman1994markov}{Puterman 1994}, Algoritmo 4.3.1) se
-aplica en sentido cronológico inverso, retrocediendo desde la etapa 5
-hasta la etapa 0:
-\begin{equation}\protect\phantomsection\label{eq-recorrido-etapas}{
-u_m^{(c)}(s) = (L_m\, u_{m+1}^{(c)})(s) \quad \text{para } m = 5,\, 4,\, 3,\, 2,\, 1, \, 0.
-}\end{equation} El enlace inter-anual fundamental que conecta los ciclos
-de planificación consecutivos establece que la función de valor terminal
-de la etapa 6 en el ciclo \(c\) corresponde a la función de valor
-calculada al inicio del año previo (\citeproc{ref-Alegria2010}{Díaz
-2010}): \begin{equation}\protect\phantomsection\label{eq-enlace-ciclos}{
-u_{M+1}^{(c)}(s) \equiv v^{(c-1)}(s) \quad \forall\, s \in S
-}\end{equation} con condición inicial nula \(v^{(0)}(s) = 0\) para todo
-\(s \in S\). Por tanto, el resultado de una barrida anual completa que
-integra las seis etapas queda encapsulado por el \textbf{operador anual
-compuesto}:
-\begin{equation}\protect\phantomsection\label{eq-operador-anual-compuesto}{
-L = L_1 \circ L_2 \circ L_3 \circ L_4 \circ L_5 \circ L_6 : \mathbb{R}^{|S|} \to \mathbb{R}^{|S|}
-}\end{equation} La sucesión de funciones de valor anuales
-\(\{v^{(c)}\}_{c \ge 1}\) generada por el algoritmo de iteración de
-valor (\emph{Value Iteration}) satisface:
-\begin{equation}\protect\phantomsection\label{eq-iteracion-valor-anual}{
-v^{(c)} = L\bigl(v^{(c-1)}\bigr) = L^c\bigl(v^{(0)}\bigr) \quad \forall\, c = 1, 2, 3, \ldots
-}\end{equation} :::
+\begin{equation}\protect\phantomsection\label{eq-enlace-ciclico}{u_{M+1}^{(c)}(s) \equiv v^{(c-1)}(s) \quad \forall\, s \in S, \quad \text{con } v^{(0)}(s) = 0}\end{equation}
+
+La iteración del operador anual compuesto
+\(L = L_1 \circ L_2 \circ \cdots \circ L_6\) genera la sucesión:
+
+\begin{equation}\protect\phantomsection\label{eq-iteracion-valor}{v^{(c)} = L\bigl(v^{(c-1)}\bigr) = L^c\bigl(v^{(0)}\bigr) \quad \forall\, c = 1, 2, 3, \ldots}\end{equation}
+
+\section{Planteamiento del Problema de Optimización y Resolución por
+PDE}\label{sec-optimizacion}
+
+\subsection{Problema de Optimización
+Global}\label{problema-de-optimizaciuxf3n-global}
+
+El problema de optimización de la operación del sistema de presas se
+enuncia como:
+
+\begin{equation}\protect\phantomsection\label{eq-problema-horizonte-infinito}{\max_{\pi \in \Pi^{MD}} \lim_{N \to \infty} \frac{1}{N} V_N^\pi(s) \quad \forall\, s \in S}\end{equation}
+
+en su versión teórica de criterio de recompensa promedio (horizonte
+infinito), y como:
+
+\begin{equation}\protect\phantomsection\label{eq-problema-horizonte-finito}{\max_{\pi \in \Pi^{MD}} V_N^\pi(s), \quad N = 50 \text{ ciclos anuales}}\end{equation}
+
+en su aproximación computacional de horizonte finito con
+\(v^{(0)}(s) = 0\).
+
+\subsection{Algoritmo de Inducción hacia
+Atrás}\label{algoritmo-de-inducciuxf3n-hacia-atruxe1s}
+
+Formalmente, el Algoritmo de Inducción hacia Atrás (\emph{Backward
+Induction} / \emph{Value Iteration}) parte de la condición terminal
+\(v^{(0)} = \mathbf{0}\), ausencia de beneficio más allá del horizonte
+de planificación, y procede mediante la aplicación iterativa del
+\emph{Operador de Bellman}: en cada ciclo anual \(c\), y para cada etapa
+\(m\) recorrida en sentido inverso (\(m = 5, 4, \ldots, 0\)), se
+actualiza la función de valor de acuerdo con la ecuación de optimalidad
+\begin{equation}\protect\phantomsection\label{eq-bellman-conceptual}{
+V^*(s) = \max_{a \in A_s} \Bigl[r_m(s,a) + \mathbb{E}_x\bigl[V^*(f_m(s, a, x))\bigr]\Bigr],
+}\end{equation} donde \(r_m(s,a)\) es el beneficio inmediato esperado de
+decidir \(a\) en el estado \(s\) durante la etapa \(m\), y
+\(\mathbb{E}_x[\cdot]\) denota la esperanza sobre la incertidumbre
+hidrológica. La regla de decisión óptima \(\pi_m^*(s)\) es la acción que
+alcanza dicho máximo. El proceso se repite hasta que la función de valor
+converge, en el sentido de que la política \(\{\pi_m^*\}_{m=0}^5\) no
+varía entre ciclos consecutivos (véase Sección~\ref{sec-convergencia}).
 
 \section{Convergencia y Semi-norma Span de
 Puterman}\label{sec-convergencia}
 
-En problemas de optimización con horizonte infinito y sin descuento
-(\(\lambda = 1\)), los beneficios se acumulan ilimitadamente en cada
-ciclo anual. Conforme a la teoría general de procesos unichain de
-Puterman (\citeproc{ref-puterman1994markov}{1994}) (Capítulo 8, Sección
-8.4; Sección 8.5), cuando el proceso posee una única clase recurrente
-bajo la política óptima, los iterados de valor admiten la
-\textbf{descomposición de Laurent de ganancia y sesgo} {[}Teorema
-8.5.1{]}:
-\begin{equation}\protect\phantomsection\label{eq-descomposicion-laurent}{
-v^{(c)}(s) = c \cdot g^* + h^*(s) + \varepsilon^{(c)}(s) \quad \forall\, s \in S
-}\end{equation} donde:
+\subsection{Comportamiento Asintótico de los Iterados de
+Bellman}\label{comportamiento-asintuxf3tico-de-los-iterados-de-bellman}
+
+En MDPs sin descuento (\(\lambda = 1\)) con estructura unichain (una
+única clase recurrente bajo la política óptima), Puterman
+(\citeproc{ref-puterman1994markov}{1994}) demuestra que los iterados de
+valor admiten la \emph{descomposición de Laurent en ganancia y sesgo}:
+
+\begin{equation}\protect\phantomsection\label{eq-descomposicion-laurent}{v^{(c)}(s) = c \cdot g^* + h^*(s) + \varepsilon^{(c)}(s) \quad \forall\, s \in S}\end{equation}
+
+donde \(g^* > 0\) es la \textbf{ganancia media anual óptima} (escalar
+idéntico para todos los estados, por unichain), \(h^*(s)\) es la
+\textbf{función de sesgo} (que expresa la ventaja relativa de iniciar en
+el estado \(s\)) y \(\varepsilon^{(c)}(s) \to 0\) es el error
+transitorio.
+
+Los \textbf{incrementos anuales} del valor convergen al escalar \(g^*\):
+
+\begin{equation}\protect\phantomsection\label{eq-incrementos-convergen}{d^{(c)}(s) = v^{(c)}(s) - v^{(c-1)}(s) \xrightarrow{c \to \infty} g^* \quad \forall\, s \in S}\end{equation}
+
+Esto implica que \(\|v^{(c)} - v^{(c-1)}\|_\infty \to g^* > 0\), por lo
+que la norma del supremo \textbf{no converge a cero} y no puede
+emplearse como criterio de parada.
+
+\subsection{Semi-norma Span}\label{semi-norma-span}
+
+Para detectar la convergencia de la función de valor relativa
+(eliminando el crecimiento lineal \(g^*\)), Puterman
+(\citeproc{ref-puterman1994markov}{1994}) introduce la
+\textbf{semi-norma Span}:
+
+\begin{equation}\protect\phantomsection\label{eq-span}{\text{sp}(u) = \max_{s \in S} u(s) - \min_{s \in S} u(s) \quad \forall\, u \in \mathbb{R}^{|S|}}\end{equation}
+
+La propiedad clave es la \textbf{invarianza traslacional}: para todo
+escalar \(k\) y vector \(\mathbf{e} = (1,\ldots,1)^\top\),
+
+\begin{equation}\protect\phantomsection\label{eq-invarianza-traslacional}{\text{sp}(u + k \cdot \mathbf{e}) = \text{sp}(u)}\end{equation}
+
+Aplicando esta propiedad al vector de incrementos \(d^{(c)}\):
+
+\begin{equation}\protect\phantomsection\label{eq-span-convergencia}{\text{sp}\bigl(d^{(c)}\bigr) = \text{sp}\!\left(g^* \cdot \mathbf{e} + \varepsilon^{(c)} - \varepsilon^{(c-1)}\right)
+= \text{sp}\!\left(\varepsilon^{(c)} - \varepsilon^{(c-1)}\right) \xrightarrow{c \to \infty} 0
+}\end{equation}
+
+La conexión con la metodología de Díaz
+(\citeproc{ref-Alegria2010}{2010}) es directa: el criterio de
+convergencia utilizado en la tesis de la UNAM, ``comparar los resultados
+\(V^*(s) - V^*_{\text{mín}}\) entre ciclos consecutivos hasta que no
+exista variación'' es algebraicamente equivalente a evaluar
+\(\text{sp}(d^{(c)})\), ya que restar el mínimo de un vector es una
+traslación uniforme que no afecta el Span.
+
+\subsection{Criterio de Parada Dual}\label{criterio-de-parada-dual}
+
+Conforme a los Teoremas 8.5.6 y 8.5.7 de Puterman
+(\citeproc{ref-puterman1994markov}{1994}), el modelo implementa el
+siguiente \emph{criterio de parada dual}:
+
+\begin{equation}\protect\phantomsection\label{eq-criterio-parada}{\text{sp}\!\bigl(v^{(c)} - v^{(c-1)}\bigr) < \varepsilon = 10^{-4}
+\quad \text{y} \quad
+\Delta d^{(c)} = \sum_{m=0}^{5} \sum_{s \in S} \mathbf{1}\!\left[d_m^{(c)}(s) \neq d_m^{(c-1)}(s)\right] = 0
+}\end{equation}
+
+donde \(\Delta d^{(c)}\) contabiliza los cambios en la política entre
+ciclos consecutivos. Ambas condiciones deben satisfacerse
+simultáneamente a partir del ciclo \(c \geq 4\).
+
+La siguiente tabla documenta la trayectoria de convergencia del
+algoritmo:
+
+\begin{longtable}[]{@{}
+  >{\centering\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2000}}
+  >{\centering\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2000}}
+  >{\centering\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2000}}
+  >{\centering\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2000}}
+  >{\centering\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2000}}@{}}
+\caption{Historial de convergencia del algoritmo de inducción hacia
+atrás.}\tabularnewline
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\centering
+Ciclo \(c\)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+\(\text{sp}(d^{(c)})\)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+Cambios de política \(\Delta d^{(c)}\)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+¿Convergió?
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+\end{minipage} \\
+\midrule\noalign{}
+\endfirsthead
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\centering
+Ciclo \(c\)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+\(\text{sp}(d^{(c)})\)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+Cambios de política \(\Delta d^{(c)}\)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+¿Convergió?
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+1 & 1,047.5921 & 2,856 & No & \\
+2 & 5.9814 & 810 & No & \\
+3 & 0.0241 & 0 & Política estable & \\
+\textbf{4} & \(7.57 \times 10^{-5}\) & 0 & ✓ & \\
+\end{longtable}
+
+La convergencia en el ciclo 4, muy por debajo del máximo de \(N = 50\)
+ciclos configurados, confirma que el horizonte finito aproximado es más
+que suficiente para recuperar la política estacionaria óptima del
+problema de horizonte infinito teórico.
+
+\section{Simulación de validación
+(Forward)}\label{sec-simulacion-forward}
+
+Una vez obtenida la política óptima
+\(\pi^* = \{\text{MEEVS}_m\}_{m=0}^5\), su desempeño se evalúa mediante
+una simulación cronológica quincenal a lazo cerrado sobre el registro
+histórico completo de 50 años (1,200 quincenas), sin discretizar las
+afluencias, es decir, utilizando los volúmenes físicos continuos
+observados.
+
+\subsection{Fundamentos físicos de la conversión
+energética}\label{sec-fundamentos-energeticos}
+
+La simulación \emph{forward} opera con volúmenes físicos continuos (en
+\(\text{hm}^3 \equiv \text{Mm}^3 = 10^6\ \text{m}^3\)) y requiere
+cuantificar la generación eléctrica real en \(\text{GWh}\), a diferencia
+del modelo de optimización (Sección~\ref{sec-recompensa}), que emplea la
+métrica relativa \(ge_i = turb_i \cdot \bar{s}_i\). Para traducir la
+operación física de cada quincena a energía eléctrica generada, se
+requieren las curvas empíricas de elevación--volumen, el cálculo de las
+cargas hidráulicas netas y la ecuación de potencia hidroeléctrica.
 
 \begin{itemize}
-\tightlist
 \item
-  \(g^* \in \mathbb{R}\) es la \textbf{ganancia media anual óptima}
-  (\emph{optimal average reward} o \emph{gain}), un escalar
-  estrictamente idéntico para todos los estados \(s \in S\) {[}Puterman
-  1994, Teorema 8.4.1, p.~344{]}.
+  \textbf{Curvas de elevación-volumen} La cota de la superficie libre
+  del presa \(i\), denominada \emph{nivel de aguas arriba} o
+  \emph{elevación del embalse}, depende del volumen de agua almacenado
+  mediante una relación batimétrica no lineal de tipo potencial:
+  \begin{equation}\protect\phantomsection\label{eq-curva-ev-general}{
+  Z_i(V_i) = \alpha_i \cdot V_i^{\beta_i} + Z_{i,0} \quad [\text{msnm}]
+  }\end{equation} donde:
+
+  {\def\LTcaptype{none} % do not increment counter
+  \begin{longtable}[]{@{}
+    >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}
+    >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}
+    >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}@{}}
+  \toprule\noalign{}
+  \begin{minipage}[b]{\linewidth}\raggedright
+  Símbolo
+  \end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+  Significado
+  \end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+  Unidades
+  \end{minipage} \\
+  \midrule\noalign{}
+  \endhead
+  \bottomrule\noalign{}
+  \endlastfoot
+  \(Z_i(V_i)\) & Elevación de la superficie del embalse \(i\) & metros
+  sobre el nivel del mar (msnm) \\
+  \(V_i\) & Almacenamiento útil en el embalse \(i\) medido desde el
+  NAMINO & \(\text{hm}^3\) (\(\equiv\) millones de \(\text{m}^3\)) \\
+  \(\alpha_i,\, \beta_i\) & Coeficientes empíricos de la curva potencial
+  & --- \\
+  \(Z_{i,0}\) & Cota mínima de operación (NAMINO) del embalse \(i\) &
+  msnm \\
+  \end{longtable}
+  }
+
+  En la tesis de referencia Díaz (\citeproc{ref-Alegria2010}{2010}),
+  (Cap. 4, Sec. 4.4, Ecuaciones 4.4 y 4.5), estas relaciones empíricas
+  se expresan explícitamente como \(\text{Elev}_{La\ Ang}\) y
+  \(\text{Elev}_{Malp}\) (denotadas aquí de manera unificada como
+  \(Z_1\) y \(Z_2\)):
+  \begin{equation}\protect\phantomsection\label{eq-elevacion-angostura}{
+  Z_1(V_1) = 0.0214 \cdot V_1^{0.7763} + 500.0 \quad [\text{msnm}]
+  }\end{equation}
+  \begin{equation}\protect\phantomsection\label{eq-elevacion-malpaso}{
+  Z_2(V_2) = 0.0100 \cdot V_2^{0.8982} + 144.0 \quad [\text{msnm}]
+  }\end{equation}
+
+  Dado que el volumen del embalse varía durante cada quincena conforme
+  ingresan las afluencias y se turbina agua, la elevación efectiva del
+  intervalo se aproxima mediante la \textbf{elevación media quincenal},
+  análoga al promediado entre inicio y fin de intervalo empleado en Díaz
+  (\citeproc{ref-Alegria2010}{2010}) (Cap. 3, Ecuación 3.10,
+  pp.~41--42):
+  \begin{equation}\protect\phantomsection\label{eq-elevacion-media}{
+  \bar{Z}_i = \frac{Z_i(V_{i,\text{ini}}) + Z_i(V_{i,\text{fin}})}{2} \quad [\text{msnm}]
+  }\end{equation} donde \(V_{i,\text{ini}}\) y \(V_{i,\text{fin}}\) son
+  los almacenamientos útiles continuos (en \(\text{hm}^3\)) al inicio y
+  al final de la quincena, respectivamente.
 \item
-  \(h^*(s) \in \mathbb{R}\) es la \textbf{función de sesgo} (\emph{bias
-  function}), que expresa el valor diferencial o ventaja relativa de
-  iniciar el año en el estado \(s\) en comparación con un estado neutro
-  de referencia.
+  \textbf{Carga hidráulica neta} Siguiendo la formulación de cargas
+  referidas al nivel de desfogue y la reducción del sistema
+  hidroeléctrico del río Grijalva a un sistema equivalente de dos
+  presas, la \textbf{carga hidráulica neta} \(H_{\text{net},i}\) integra
+  el salto propio de la presa \(i\) y la contribución hidráulica de la
+  central de paso inmediatamente aguas abajo:
+  \begin{equation}\protect\phantomsection\label{eq-carga-neta-general}{
+  H_{\text{net},i} = \bigl(\bar{Z}_i - Z_{i,\text{abajo}}\bigr) + \Delta H_{i,\text{int}} \quad [\text{m}]
+  }\end{equation} donde:
+
+  {\def\LTcaptype{none} % do not increment counter
+  \begin{longtable}[]{@{}
+    >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2222}}
+    >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2222}}
+    >{\centering\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2778}}
+    >{\centering\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2778}}@{}}
+  \toprule\noalign{}
+  \begin{minipage}[b]{\linewidth}\raggedright
+  Símbolo
+  \end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+  Significado
+  \end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+  Valor para \(i=1\)
+  \end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+  Valor para \(i=2\)
+  \end{minipage} \\
+  \midrule\noalign{}
+  \endhead
+  \bottomrule\noalign{}
+  \endlastfoot
+  \(\bar{Z}_i\) & Elevación media del embalse \(i\) (ver
+  Ecuación~\ref{eq-elevacion-media}) & --- & --- \\
+  \(Z_{i,\text{abajo}}\) & Cota de restitución / nivel de desfogue
+  (\(h_{\text{desfogue},i}\)) & 392.5 msnm & 87.5 msnm \\
+  \(\Delta H_{i,\text{int}}\) & Carga equivalente aportada por la
+  central intermedia & +170.0 m (Chicoasén) & +40.0 m (Peñitas) \\
+  \end{longtable}
+  }
+
+  La central Chicoasén, ubicada entre La Angostura y Malpaso, posee un
+  NAMO de \(392.50\ \text{msnm}\) que fija la cota de referencia
+  \(Z_{1,\text{abajo}}\), mientras que su caída efectiva se contabiliza
+  en el aprovechamiento de La Angostura. Análogamente, Peñitas, con NAMO
+  de \(87.40\ \text{msnm}\), aproximado a \(87.5\ \text{msnm}\), se
+  contabiliza en el aprovechamiento de Malpaso. Si bien Díaz
+  (\citeproc{ref-Alegria2010}{2010}) establece conceptualmente esta
+  agregación de cargas, los incrementos fijos
+  \(\Delta H_{1,\text{int}} = 170.0\ \text{m}\) y
+  \(\Delta H_{2,\text{int}} = 40.0\ \text{m}\), así como los pisos
+  mínimos operativos de \(100.0\ \text{m}\) y \(50.0\ \text{m}\) para
+  garantizar el funcionamiento seguro de las turbinas, corresponden a la
+  parametrización implementada en el simulador computacional
+  \begin{equation}\protect\phantomsection\label{eq-carga-angostura}{
+  H_{\text{net},1} = \max\!\bigl((\bar{Z}_1 - 392.5) + 170.0,\ 100.0\bigr) \quad [\text{m}],
+  }\end{equation}
+  \begin{equation}\protect\phantomsection\label{eq-carga-malpaso}{
+  H_{\text{net},2} = \max\!\bigl((\bar{Z}_2 - 87.5) + 40.0,\ 50.0\bigr) \quad [\text{m}].
+  }\end{equation}
 \item
-  \(\varepsilon^{(c)}(s)\) es un término transitorio de aproximación que
-  satisface \(\lim_{c \to \infty} \|\varepsilon^{(c)}\|_\infty = 0\).
+  \textbf{Conversión de turbinado a energía eléctrica} Con base en la
+  Ecuación (3.10) de Díaz (\citeproc{ref-Alegria2010}{2010}) (Cap. 3,
+  Sec. 3.2.2), la energía eléctrica producida al turbinar un volumen
+  \(V_{\text{m}^3}\) bajo carga media
+  \(H = (H_{\text{ini}} + H_{\text{fin}})/2\) es
+  \[E\,[\text{kWh}] = H \cdot V_{\text{m}^3} \cdot \frac{9.81\,\eta}{3600}.\]
+
+  Al expresar el volumen efectivamente turbinado \(\text{Turb}_i\) en
+  \(\text{hm}^3\) (\(1\ \text{hm}^3 = 10^6\ \text{m}^3\)) y la energía
+  \(E_i\) en \(\text{GWh}\) (\(1\ \text{GWh} = 10^6\ \text{kWh}\)),
+  ambos factores \(10^6\) se cancelan. En consecuencia, la energía
+  generada por la presa \(i\) en la quincena es:
+  \begin{equation}\protect\phantomsection\label{eq-energia-gwh}{
+  E_i = \mathcal{C}_{\text{GWh}} \cdot H_{\text{net},i} \cdot \text{Turb}_i \quad [\text{GWh}]
+  }\end{equation} con la constante de conversión:
+  \begin{equation}\protect\phantomsection\label{eq-constante-gwh}{
+  \mathcal{C}_{\text{GWh}} = \frac{9.81 \cdot \eta}{3600} = \frac{9.81 \times 0.88}{3600} \approx 2.398 \times 10^{-3} \quad \left[\frac{\text{GWh}}{\text{m} \cdot \text{hm}^3}\right]
+  }\end{equation}
+
+  donde \(\eta = 0.88\) es la eficiencia global turbina--generador
+  adoptada en el simulador y \(\text{Turb}_i\) es el volumen
+  efectivamente turbinado por la presa \(i\) durante la quincena (en
+  \(\text{hm}^3\)). Nótese la consistencia estructural con la métrica
+  relativa \(ge_i = k_i \cdot \bar{s}_i\) empleada en la optimización
+  (Ecuación~\ref{eq-generacion-relativa}), ambas son proporcionales al
+  producto entre volumen turbinado efectivo y carga media disponible; la
+  diferencia radica en que Ecuación~\ref{eq-energia-gwh} opera con
+  volúmenes físicos continuos y elevaciones reales en \(\text{msnm}\),
+  mientras que \(ge_i\) utiliza índices discretos de estado y acción.
 \end{itemize}
 
-\subsection{Ensamblaje de la Regla de Decisión Óptima: Matriz
-MEEVS}\label{ensamblaje-de-la-regla-de-decisiuxf3n-uxf3ptima-matriz-meevs}
+\subsection{Procedimiento de
+simulación}\label{procedimiento-de-simulaciuxf3n}
 
-Para posibilitar la instrumentación operativa en los centros de despacho
-y salas de control de la CFE y el Centro Nacional de Control de Energía
-(CENACE), la política de extracción óptima obtenida se compacta en la
-\textbf{Matriz de Extracciones de Embalses en Vasos del Sistema (MEEVS)}
-(\citeproc{ref-Alegria2010}{Díaz 2010}).
+Partiendo al inicio de 1959 con el 70\% de la capacidad máxima de diseño
+del modelo (\(V_{1,\text{ini}} = 11{,}340\ \text{hm}^3\),
+\(V_{2,\text{ini}} = 6{,}720\ \text{hm}^3\)), y actualizando al cierre
+de cada paso \(V_{i,\text{ini}} \gets V_{i,\text{fin}}\), en cada
+quincena \(q \in \{1, \ldots, 24\}\) de cada año histórico
+\(t \in \{1959, \ldots, 2008\}\):
 
-Para cada una de las 6 etapas estacionales, la matriz MEEVS se
-estructura como una retícula bidimensional de tamaño \(28 \times 17\)
-(28 estados de La Angostura \(\times\) 17 estados de Malpaso), en la
-cual cada elemento contiene un código entero posicional de cuatro
-dígitos en formato \texttt{AAMM}:
-\[\text{MEEVS}_m(i_1, i_2) = 100 \cdot k_1^*(i_1, i_2, m) + k_2^*(i_1, i_2, m)\]
-donde:
-
-\begin{itemize}
-\tightlist
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
 \item
-  \texttt{AA} (centenas y millares): Unidades discretas de turbinado
-  óptimo asignadas a La Angostura (\(k_1^* \in [0, 10]\)).
+  Se cuantiza el almacenamiento continuo actual:
+  \(s_i = \mathcal{D}(V_{i,\text{ini}})\) mediante la
+  Ecuación~\ref{eq-operador-discretizacion}.
 \item
-  \texttt{MM} (decenas y unidades): Unidades discretas de turbinado
-  óptimo asignadas a Malpaso (\(k_2^* \in [0, 10]\)).
-\end{itemize}
+  Se consulta la política óptima periódica:
+  \((k_1^*, k_2^*) \gets \text{MEEVS}_{m=\mu(q)}(s_1, s_2)\).
+\item
+  Se desagrega la extracción programada por quincena:
+  \(k_i^* \cdot \Delta V / N_{q,m}\)
+  (Ecuación~\ref{eq-desagregacion-quincenal}), en \(\text{hm}^3\).
+\item
+  Se ejecuta el balance físico continuo acoplado en cascada (en
+  \(\text{hm}^3\)) con la afluencia histórica observada \(W_{i,t,q}\):
 
-A continuación se muestra un extracto representativo de la matriz MEEVS
-calculada para la Etapa 1 (Enero--Mayo) en la zona de almacenamientos
-medios y altos:
+  \begin{itemize}
+  \item
+    En La Angostura (\(i = 1\)):
+    \(V_{1,\text{bal}} = V_{1,\text{ini}} + W_{1,t,q} - k_1^* \cdot \Delta V / N_{q,m}\),
+    de donde \[D_1 = \max(0, V_{1,\text{bal}} - V_{1,\text{máx}}),\]
+    \[\text{Def}_1 = \max(0, -V_{1,\text{bal}}),\]
+    \[\text{Turb}_1 = \max(0, k_i1^* \cdot \Delta V / N_{q,m} - \text{Def}_1)\]
+    y
+    \[V_{1,\text{fin}} = \min(\max(V_{1,\text{bal}}, 0), V_{1,\text{máx}}).\]
+  \item
+    En Malpaso (\(i = 2\)): recibe la descarga total de La Angostura
+    (\(\text{Turb}_1 + D_1\)), resultando
+    \(V_{2,\text{bal}} = V_{2,\text{ini}} + W_{2,t,q} + (\text{Turb}_1 + D_1) - k_1^* \cdot \Delta V / N_{q,m}\),
+    con las correspondientes holguras \(D_2\), \(\text{Def}_2\),
+    \(\text{Turb}_2\) y el volumen final acotado
+    \(V_{2,\text{fin}} \in [0, V_{2,\text{máx}}]\).
+  \end{itemize}
+\item
+  Se evalúa la elevación media quincenal \(\bar{Z}_i\) mediante
+  Ecuación~\ref{eq-elevacion-angostura},
+  Ecuación~\ref{eq-elevacion-malpaso} y
+  Ecuación~\ref{eq-elevacion-media} a partir de \(V_{i,\text{ini}}\) y
+  \(V_{i,\text{fin}}\) en \(\text{hm}^3\).
+\item
+  Se calcula la carga hidráulica neta \(H_{\text{net},i}\) mediante
+  Ecuación~\ref{eq-carga-angostura} y Ecuación~\ref{eq-carga-malpaso}.
+\item
+  Se convierte el turbinado efectivo \(\text{Turb}_i\) a energía
+  eléctrica \(E_i\) (en \(\text{GWh}\)) mediante
+  Ecuación~\ref{eq-energia-gwh}.
+\end{enumerate}
 
-\begin{longtable}[]{@{}
-  >{\raggedright\arraybackslash}p{(\linewidth - 14\tabcolsep) * \real{0.1026}}
-  >{\centering\arraybackslash}p{(\linewidth - 14\tabcolsep) * \real{0.1282}}
-  >{\centering\arraybackslash}p{(\linewidth - 14\tabcolsep) * \real{0.1282}}
-  >{\centering\arraybackslash}p{(\linewidth - 14\tabcolsep) * \real{0.1282}}
-  >{\centering\arraybackslash}p{(\linewidth - 14\tabcolsep) * \real{0.1282}}
-  >{\centering\arraybackslash}p{(\linewidth - 14\tabcolsep) * \real{0.1282}}
-  >{\centering\arraybackslash}p{(\linewidth - 14\tabcolsep) * \real{0.1282}}
-  >{\centering\arraybackslash}p{(\linewidth - 14\tabcolsep) * \real{0.1282}}@{}}
-\caption{Extracto de la Matriz MEEVS para la Etapa 1 (Enero--Mayo) en
-niveles de almacenamiento medio y alto.}\tabularnewline
-\toprule\noalign{}
-\begin{minipage}[b]{\linewidth}\raggedright
-Angostura (\(i_1\)) \(\backslash\) Malpaso (\(i_2\))
-\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
-\(i_2 = 10\)
-\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
-\(i_2 = 11\)
-\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
-\(i_2 = 12\)
-\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
-\(i_2 = 13\)
-\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
-\(i_2 = 14\)
-\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
-\(i_2 = 15\)
-\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
-\(i_2 = 16\)
-\end{minipage} \\
-\midrule\noalign{}
-\endfirsthead
-\toprule\noalign{}
-\begin{minipage}[b]{\linewidth}\raggedright
-Angostura (\(i_1\)) \(\backslash\) Malpaso (\(i_2\))
-\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
-\(i_2 = 10\)
-\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
-\(i_2 = 11\)
-\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
-\(i_2 = 12\)
-\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
-\(i_2 = 13\)
-\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
-\(i_2 = 14\)
-\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
-\(i_2 = 15\)
-\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
-\(i_2 = 16\)
-\end{minipage} \\
-\midrule\noalign{}
-\endhead
-\bottomrule\noalign{}
-\endlastfoot
-\textbf{\(i_1 = 20\)} & 0300 & 0200 & 0100 & 0101 & 0102 & 0204 &
-0205 \\
-\textbf{\(i_1 = 21\)} & 0400 & 0300 & 0200 & 0201 & 0202 & 0305 &
-0306 \\
-\textbf{\(i_1 = 22\)} & 0500 & 0400 & 0300 & 0301 & 0302 & 0406 &
-0407 \\
-\textbf{\(i_1 = 23\)} & 0500 & 0400 & 0401 & 0402 & 0404 & 0507 &
-0508 \\
-\textbf{\(i_1 = 24\)} & 0500 & 0400 & 0502 & 0503 & 0505 & 0608 &
-0609 \\
-\textbf{\(i_1 = 25\)} & 0500 & 0501 & 0603 & 0604 & 0606 & 0709 &
-0710 \\
-\textbf{\(i_1 = 26\)} & 0601 & 0602 & 0704 & 0705 & 0707 & 0810 &
-0710 \\
-\textbf{\(i_1 = 27\) (Lleno)} & 0702 & 0703 & 0805 & 0806 & 0808 & 0810
-& \textbf{0710} \\
-\end{longtable}
-
-La estructura de la matriz exhibe una coordinación hidráulica
-físicamente coherente: - Cuando Malpaso se encuentra en niveles de
-almacenamiento moderados (\(i_2 \le 12\)), La Angostura incrementa su
-turbinado (\(k_1^* \in [3, 7]\)) para transferir agua con alta carga
-hidráulica, mientras Malpaso retiene volumen (\(k_2^* = 0\)) para elevar
-su propio almacenamiento hacia cotas eficientes. - Cuando Malpaso se
-acerca a su capacidad máxima (\(i_2 = 15, 16\)), Malpaso abre su
-turbinado al límite admisible (\(k_2^* = 10\)) y La Angostura regula su
-extracción (\(k_1^* = 7\), código \texttt{0710}), coordinando la cascada
-para desalojar el agua de manera controlada sin provocar derrames en los
-vertedores ni rebasar los límites de seguridad.
-
-\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
-
-\section{Simulación Cronológica en Lazo Cerrado y Validación
-Estadística}\label{simulaciuxf3n-cronoluxf3gica-en-lazo-cerrado-y-validaciuxf3n-estaduxedstica}
-
-\subsection{Algoritmo de Desagregación Temporal y Simulación
-Forward}\label{algoritmo-de-desagregaciuxf3n-temporal-y-simulaciuxf3n-forward}
-
-Siguiendo las mejores prácticas de validación de políticas en recursos
-hídricos (\citeproc{ref-Labadie2004}{\textbf{Labadie2004?}};
-\citeproc{ref-Castelletti2010}{Castelletti et~al. 2010}), la política
-óptima \(\pi^*\) derivada de la PDE se evalúa mediante una simulación
-cronológica forward en lazo cerrado sobre la serie histórica de
-escurrimientos quincenales (1959--2008, 1,200 quincenas). Este
-procedimiento confronta la política discreta con la continuidad
-hidrológica real a paso quincenal.
-
-Para cada quincena consecutiva \(q \in \{1, \dots, 1200\}\): 1.
-\textbf{Identificación de la Etapa Estacional:} Se determina la etapa
-correspondiente \(m = \mu(q)\) y su duración en quincenas \(N_{q,m}\).
-2. \textbf{Observación y Discretización del Estado:} A partir de los
-volúmenes continuos disponibles \(V_{1,q}\) y \(V_{2,q}\), se obtienen
-los estados discretos \(i_1 = \mathcal{Q}_1(V_{1,q})\) e
-\(i_2 = \mathcal{Q}_2(V_{2,q})\). 3. \textbf{Consulta de la Matriz
-MEEVS:} Se lee la acción óptima conjunta \((k_1^*, k_2^*)\)
-correspondiente en tiempo de acceso constante \(\mathcal{O}(1)\). 4.
-\textbf{Desagregación Volumétrica Quincenal:} La cuota de extracción
-decidida para la etapa se desagiega uniformemente a nivel quincenal:
-\[Q_{des,l} = \frac{k_l^* \cdot \Delta V}{N_{q,m}}, \quad l \in \{1, 2\}\]
-5. \textbf{Balance Hidráulico Continuo Acoplado:} - Para La Angostura:
-\[V_{1,bal} = V_{1,q} + W_{1,q} - Q_{des,1}\]
-\[Derr_{1,q} = \max(0, \, V_{1,bal} - V_{1,\max}), \qquad Def_{1,q} = \max(0, \, -V_{1,bal})\]
-\[Turb_{1,q} = \max(0, \, Q_{des,1} - Def_{1,q})\]
-\[V_{1,q+1} = \min\big(V_{1,\max}, \, \max(0, \, V_{1,bal})\big)\] -
-Para Malpaso (recibe la descarga total de La Angostura, constituida por
-turbinado y derrame): \[Descarga_{1,q} = Turb_{1,q} + Derr_{1,q}\]
-\[V_{2,bal} = V_{2,q} + W_{2,q} + Descarga_{1,q} - Q_{des,2}\]
-\[Derr_{2,q} = \max(0, \, V_{2,bal} - V_{2,\max}), \qquad Def_{2,q} = \max(0, \, -V_{2,bal})\]
-\[Turb_{2,q} = \max(0, \, Q_{des,2} - Def_{2,q})\]
-\[V_{2,q+1} = \min\big(V_{2,\max}, \, \max(0, \, V_{2,bal})\big)\]
-
-\subsection{Modelación Hidráulica Continua y Cálculo de Energía en
-Gigavatios-Hora}\label{modelaciuxf3n-hidruxe1ulica-continua-y-cuxe1lculo-de-energuxeda-en-gigavatios-hora}
-
-A diferencia del modelo de optimización (que utiliza almacenamiento
-medio y carga relativa), la fase de simulación forward calcula la
-energía hidroeléctrica real en unidades físicas (Gigavatios-hora, GWh)
-integrando las curvas polinomiales reales de elevación-almacenamiento de
-la Comisión Federal de Electricidad
-(\citeproc{ref-Diaz2010}{\textbf{Diaz2010?}}):
-
-\[Z_1(V) = 0.0214 \cdot V^{0.7763} + 500.0\text{ [msnm]}\]
-\[Z_2(V) = 0.0100 \cdot V^{0.8982} + 144.0\text{ [msnm]}\]
-
-La elevación media durante la quincena se calcula mediante la semisuma:
-\[\bar{Z}_l = \frac{Z_l(V_{l,q}) + Z_l(V_{l,q+1})}{2}, \quad l \in \{1, 2\}\]
-
-Las cargas hidráulicas netas efectivas \(H_{net,l}\) consideran las
-cotas de desfogue y el aprovechamiento de los saltos adicionales
-proporcionados por las presas Chicoasén y Peñitas: - \textbf{La
-Angostura:} La carga neta toma como nivel de restitución la cota de
-desfogue de \(392.5\text{ msnm}\) e incorpora la carga hidráulica de
-Chicoasén (\(170.0\text{ m}\)):
-\[H_{net,1} = \max\Big( (\bar{Z}_1 - 392.5) + 170.0, \, 100.0 \Big)\text{ [m]}\]
-- \textbf{Malpaso:} La carga neta toma el nivel de restitución de
-\(87.5\text{ msnm}\) e incorpora la carga de Peñitas
-(\(40.0\text{ m}\)):
-\[H_{net,2} = \max\Big( (\bar{Z}_2 - 87.5) + 40.0, \, 50.0 \Big)\text{ [m]}\]
-
-La energía hidroeléctrica generada en la quincena se deduce a partir de
-la primera ley de la termodinámica para turbinas hidráulicas:
-\[E_l\text{ [GWh]} = \frac{\rho \cdot g \cdot \eta \cdot H_{net,l} \cdot (Turb_{l,q} \times 10^6)}{3600 \times 10^6} = \left( \frac{9.81 \cdot \eta}{3600} \right) \cdot H_{net,l} \cdot Turb_{l,q}\]
-donde \(\rho = 1000\text{ kg/m}^3\) es la densidad del agua,
-\(g = 9.81\text{ m/s}^2\) es la aceleración gravitacional y
-\(\eta = 0.88\) es la eficiencia global del conjunto turbina-generador.
-El factor de conversión constante resulta:
-\[\mathcal{C}_{GWh} = \frac{9.81 \times 0.88}{3600} \approx 2.398067 \times 10^{-3} \frac{\text{GWh}}{\text{m} \cdot \text{hm}^3}\]
-
-\subsection{Resultados Numéricos, Validación Histórica y Discusión
-Comparativa}\label{resultados-numuxe9ricos-validaciuxf3n-histuxf3rica-y-discusiuxf3n-comparativa}
-
-A partir de la ejecución del algoritmo de simulación forward quincenal
-implementado en \texttt{simulacion\_pde\_unificada\_claude.py} sobre las
-1,200 quincenas históricas, se obtienen las estadísticas de desempeño
-operativo del sistema.
-
-En la siguiente tabla se resumen las métricas hidroenergéticas
-consolidadas:
+Los resultados consolidados de la simulación histórica se reportan en la
+Tabla~\ref{tbl-resultados}:
 
 \begin{longtable}[]{@{}
-  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2105}}
-  >{\centering\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2632}}
-  >{\centering\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2632}}
-  >{\centering\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2632}}@{}}
-\caption{Desempeño hidroeléctrico de la política óptima MEEVS (Curva
-Guía POL 7) en el periodo 1959--2008.}\tabularnewline
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.4722}}
+  >{\centering\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.1944}}
+  >{\centering\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.1250}}
+  >{\centering\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2083}}@{}}
+\caption{Resultados consolidados de la simulación forward sobre el
+registro 1959--2008.}\label{tbl-resultados}\tabularnewline
 \toprule\noalign{}
 \begin{minipage}[b]{\linewidth}\raggedright
-Métrica de Desempeño
+Indicador
 \end{minipage} & \begin{minipage}[b]{\linewidth}\centering
 La Angostura
 \end{minipage} & \begin{minipage}[b]{\linewidth}\centering
@@ -1849,7 +2058,7 @@ Sistema Total
 \endfirsthead
 \toprule\noalign{}
 \begin{minipage}[b]{\linewidth}\raggedright
-Métrica de Desempeño
+Indicador
 \end{minipage} & \begin{minipage}[b]{\linewidth}\centering
 La Angostura
 \end{minipage} & \begin{minipage}[b]{\linewidth}\centering
@@ -1861,893 +2070,1610 @@ Sistema Total
 \endhead
 \bottomrule\noalign{}
 \endlastfoot
-Energía promedio quincenal {[}GWh/q{]} & 337.00 & 242.16 &
-\textbf{579.16} \\
-Energía media anual estimada {[}GWh/año{]} & 8,088.00 & 5,811.84 &
-\textbf{13,899.90} \\
-Energía total acumulada (50 años) {[}GWh{]} & 404,400.12 & 290,594.91 &
-\textbf{694,995.03} \\
-Contribución energética porcentual {[}\%{]} & 58.2 & 41.8 &
-\textbf{100.0} \\
-Caudal medio turbinado {[}\(\text{m}^3/\text{s}\){]} & 364.81 & 593.17 &
---- \\
-Turbinado medio quincenal {[}\(\text{hm}^3/\text{q}\){]} & 472.80 &
-768.75 & 1,241.55 \\
+Generación media (GWh/quincena) & 337.00 & 242.16 & 579.16 \\
+Participación relativa & 58.2\% & 41.8\% & 100\% \\
+Déficit acumulado (hm³) & 0 & 0 & \textbf{0} \\
+Quincenas con derrame & 5 & 64 & 69 \\
+Cumplimiento Curva Guía POL 7 & 98.92\% & 94.25\% & 94.0\% \\
 \end{longtable}
 
-En la siguiente tabla se presentan los indicadores de seguridad
-hidrológica, control de avenidas y confiabilidad:
+El logro de cero déficit en 1,200 quincenas consecutivas confirma que la
+política MEEVS protege la integridad de los almacenamientos mínimos en
+todo el período histórico analizado. El 94\% de cumplimiento de la Curva
+Guía POL 7 demuestra la efectividad del esquema de penalización exterior
+para mantener los embalses en zonas seguras ante avenidas
+extraordinarias.
 
-\begin{longtable}[]{@{}
-  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2105}}
-  >{\centering\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2632}}
-  >{\centering\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2632}}
-  >{\centering\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2632}}@{}}
-\caption{Desempeño hidrológico, control de derrames y confiabilidad de
-suministro (1959--2008).}\tabularnewline
-\toprule\noalign{}
-\begin{minipage}[b]{\linewidth}\raggedright
-Indicador Hidrológico
-\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
-La Angostura
-\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
-Malpaso
-\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
-Sistema Total
-\end{minipage} \\
-\midrule\noalign{}
-\endfirsthead
-\toprule\noalign{}
-\begin{minipage}[b]{\linewidth}\raggedright
-Indicador Hidrológico
-\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
-La Angostura
-\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
-Malpaso
-\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
-Sistema Total
-\end{minipage} \\
-\midrule\noalign{}
-\endhead
-\bottomrule\noalign{}
-\endlastfoot
-Volumen total derramado {[}\(\text{hm}^3\){]} & 5,222.10 & 11,692.40 &
-\textbf{16,914.50} \\
-Quincenas con evento de derrame & 5 de 1,200 (0.42\%) & 64 de 1,200
-(5.33\%) & 64 de 1,200 (5.33\%) \\
-Energía equivalente derramada {[}GWh/q{]} & --- & --- & 6.43 \\
-Déficit hídrico acumulado {[}\(\text{hm}^3\){]} & 0.00 & 0.00 &
-\textbf{0.00} \\
-Confiabilidad de suministro {[}\%{]} & 100.0 & 100.0 & \textbf{100.0} \\
-Quincenas con exceso sobre Curva Guía POL 7 & 13 de 1,200 (1.08\%) & 69
-de 1,200 (5.75\%) & 72 de 1,200 (6.00\%) \\
-Cumplimiento seguro de Curva Guía {[}\%{]} & 98.92 & 94.25 &
-\textbf{94.00} \\
-\end{longtable}
-
-Al contrastar estos resultados con las investigaciones antecedentes de
-(\citeproc{ref-Dominguez2006}{\textbf{Dominguez2006?}}),
-(\citeproc{ref-Diaz2010}{\textbf{Diaz2010?}}) y aproximaciones basadas
-en ajuste muestral simple, se aprecian ventajas analíticas contundentes:
-1. \textbf{Incremento Sustancial en la Generación Firme:} La política
-óptima MEEVS alcanza una generación media anual de
-\textbf{\(13,899.90\text{ GWh/año}\)}, lo que representa un incremento
-superior al \textbf{\(+51.3\%\)} respecto a políticas tradicionales que
-operaban los embalses en cotas excesivamente deprimidas. 2.
-\textbf{Abatimiento de Vertidos Inútiles:} El volumen derramado se
-reduce en más de un \textbf{\(50\%\)}, concentrándose los vertidos
-exclusivamente en eventos hidrometeorológicos extraordinarios del
-registro histórico (como las avenidas ciclónicas de 1970 y 1998--1999).
-3. \textbf{Plena Confiabilidad Hídrica:} Se registra un \textbf{déficit
-hídrico de \(0.00\text{ hm}^3\)} a lo largo de las 1,200 quincenas
-simuladas, garantizando una confiabilidad del \(100\%\) ante sequías
-severas. 4. \textbf{Cumplimiento de la Curva de Resguardo:} El sistema
-opera dentro de los márgenes de seguridad hidrológica de la Curva Guía
-POL 7 en el \textbf{\(94.00\%\)} del tiempo, garantizando la capacidad
-de amortiguamiento exigida por las directrices de protección civil y la
-CONAGUA.
-
-\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
-
-\section{Conclusiones Metodológicas y Analíticas del
-Capítulo}\label{conclusiones-metodoluxf3gicas-y-analuxedticas-del-capuxedtulo}
+\section{Conclusiones del Capítulo}\label{conclusiones-del-capuxedtulo}
 
 La formulación del modelo matemático de Programación Dinámica
-Estocástica desarrollada en este capítulo y su concreción algorítmica en
-\texttt{simulacion\_pde\_unificada\_claude.py} conducen a las siguientes
-conclusiones teóricas y metodológicas:
+Estocástica para el sistema hidroeléctrico en cascada La
+Angostura--Malpaso desarrollada en este capítulo, su implementación
+computacional y la validación histórica conducen a las siguientes
+conclusiones:
 
 \begin{enumerate}
 \def\labelenumi{\arabic{enumi}.}
-\tightlist
 \item
-  \textbf{Rigor y Consistencia Teórica del MDP:} Se estableció una
-  formulación rigurosa bajo la estructura formal de Procesos de Decisión
-  de Markov periódicos conforme a
-  (\citeproc{ref-Puterman1994}{\textbf{Puterman1994?}}), integrando el
-  acoplamiento hidráulico en cascada y garantizando la validez
-  axiomática de la función de transición de estados y del operador de
-  Bellman.
+  Se formuló con rigor axiomático completo, siguiendo la notación de
+  Puterman (\citeproc{ref-puterman1994markov}{1994}), el modelo
+  matemático de Proceso de Decisión de Markov para el sistema
+  hidroeléctrico en cascada La Angostura--Malpaso. Los cinco componentes
+  del MDP, épocas de decisión periódicas (\(M=6\)), espacio de estados
+  bivariado (\(|S|=476\)), espacio de acciones conjunto (\(|A|=121\)),
+  núcleo de transición en cascada y función de beneficio
+  multi-criterio--- quedan definidos con precisión.
 \item
-  \textbf{Superioridad de la Probabilidad Clásica de Laplace:} La
-  adopción de la medida de probabilidad clásica empírica (\(P = n/N\))
-  sobre el espacio de realizaciones conjuntas \(\Omega_m\) resolvió las
-  deficiencias analíticas del promedio muestral simple y de supuestos
-  distributivos gaussianos, preservando con fidelidad las correlaciones
-  hidrometeorológicas espaciales bivariadas de la cuenca del río
-  Grijalva.
+  Se aclaró la \emph{dualidad de horizontes}: el problema es
+  teóricamente de \emph{horizonte infinito} (criterio de recompensa
+  promedio), pero se resuelve computacionalmente mediante la
+  aproximación de \emph{horizonte finito} de \(N=50\) años con condición
+  terminal nula, siguiendo fielmente la metodología de Díaz
+  (\citeproc{ref-Alegria2010}{2010}). La convergencia en el ciclo 4
+  valida que el horizonte computacional adoptado es suficiente para
+  recuperar la política periódica estacionaria óptima.
 \item
-  \textbf{Propiedad de Concavidad de la Generación Relativa:} Se
-  justificó formalmente que la formulación bilineal de beneficio
-  inmediato (\(turb \cdot \frac{i+j}{2}\)) actúa como una aproximación
-  trapezoidal de la energía hidráulica que confiere concavidad estricta
-  respecto a las decisiones de extracción, garantizando la unicidad de
-  las decisiones y la estabilidad asintótica de las iteraciones de
-  Bellman.
+  Se justificó matemáticamente el uso de la \emph{semi-norma Span} de
+  Puterman como criterio de convergencia, en lugar de la norma del
+  supremo, debido al crecimiento lineal inherente de los iterados de
+  valor en MDPs sin descuento.
 \item
-  \textbf{Garantía Formal de Convergencia:} El empleo de la semi-norma
-  Span como criterio de parada permitió aislar el efecto del crecimiento
-  lineal inducido por el factor de descuento unitario en horizontes
-  infinitos cíclicos, certificando la convergencia hacia una política
-  estrictamente estacionaria en apenas 4 ciclos anuales.
-\item
-  \textbf{Transparencia e Interpretabilidad Operativa:} La compactación
-  de la regla de decisión en matrices MEEVS bajo codificación posicional
-  \texttt{AAMM} provee una herramienta de consulta instantánea en tiempo
-  constante \(\mathcal{O}(1)\) que traduce la solución óptima a
-  directrices claras para los operadores de presas del CENACE y CFE.
-\item
-  \textbf{Efectividad Validada del Modelo:} La simulación en lazo
-  cerrado sobre el registro histórico de 50 años certificó que la
-  política óptima derivada de la PDE maximiza la generación
-  hidroeléctrica (\(13,899.90\text{ GWh/año}\)) manteniendo un índice de
-  déficit nulo y un acatamiento del \(94\%\) de la Curva Guía POL 7,
-  demostrando la solidez analítica y práctica del modelo formulado.
+  La simulación de validación \emph{forward} sobre 1,200 quincenas
+  históricas (1959--2008) demostró: generación promedio de 13,900
+  GWh/año, cero déficit y 94\% de cumplimiento de la Curva Guía POL 7,
+  confirmando la validez y robustez del modelo.
 \end{enumerate}
 
-\chapter{Modelo Matemático Fitted Q-Iteration para Optimizar la
-Operación de un Sistema
-Hidroeléctrico.}\label{modelo-matemuxe1tico-fitted-q-iteration-para-optimizar-la-operaciuxf3n-de-un-sistema-hidroeluxe9ctrico.}
+La Tabla~\ref{tbl-comparativa-tesis} contrasta los resultados obtenidos
+por \texttt{Simulador\_pde.py} (puede consultarlo en el repositorio de
+GitHub) frente a los reportados por Alegría Díaz (Díaz
+(\citeproc{ref-Alegria2010}{2010}), Tabla 4.2, p.~114; Cap. 5, p.~129 y
+Tabla 5.8) para la misma política óptima \textbf{POL 7} evaluada sobre
+el registro histórico de 50 años (1959--2008, 1,200 quincenas):
 
-El objetivo de este capítulo es presentar una formulación rigurosa del
-problema de optimización de la operación de un sistema hidroeléctrico
-como un Proceso de Decisión de Markov (MDP), junto con una descripción
-detallada del algoritmo de Fitted Q-Iteration (FQI) utilizado para
-aproximar la política óptima. Se enfatizará la conexión entre los
-elementos matemáticos formales y su implementación numérica, así como la
-validación operativa mediante simulación en lazo cerrado.
-
-\section{Formulación como Proceso de Decisión de Markov
-(MDP)}\label{formulaciuxf3n-como-proceso-de-decisiuxf3n-de-markov-mdp}
-
-Siguiendo la notación de Puterman
-(\citeproc{ref-puterman1994markov}{1994}), se define el MDP como la
-colección de objetos
-\[\{(T, \mathcal{S}, \mathcal{A}, \mathbb{P}, \mathcal{R})\},\] donde
-cada componente se especifica a continuación.
-
-\subsection{\texorpdfstring{Estructura Temporal
-\((T)\)}{Estructura Temporal (T)}}\label{estructura-temporal-t}
-
-Se considera un horizonte temporal de operación compuesto por \(T = 50\)
-años históricos (periodo 1959--2008), en donde cada uno de ellos se
-divide en \(q = 24\) quincenas. Con el fin de reducir la dimensionalidad
-temporal y capturar la estacionalidad, las quincenas se agrupan en
-\(M = 6\) etapas hidrológicas mediante la función de agregación
-\(\mu: \{0,\dots,23\} \to \{0,\dots,5\}\) definida por
-\begin{equation}\protect\phantomsection\label{eq-etapas}{\mu(q) = \begin{cases} 0, & 0 \leq q <10\\ 1, & 10 \leq q <14\\ 2, & 14 \leq q < 16\\ 3, & 16 \leq q < 18\\ 4, & 18 \leq q < 20\\ 5, & 20 \leq q \leq 23\\ \end{cases}}\end{equation}
-de modo que \(m = \mu(q)\) es la etapa hidrológica correspondiente a la
-quincena \(q.\) Esta partición reproduce exactamente la agrupación
-implementada en el código (\texttt{etapas\_quinc}), verificada como
-correcta.
-
-\textbf{Dos resoluciones temporales distintas.} Es indispensable
-distinguir, desde ahora, dos usos diferentes de esta estructura
-temporal: (i) para \textbf{construir el conjunto de aprendizaje} del
-algoritmo de FQI (Sección~\ref{sec-conjunto-aprendizaje}), la afluencia
-se agrega a nivel de \emph{etapa} (\(M=6\) decisiones por año) y no se
-recorre la serie quincena por quincena; (ii) para \textbf{desplegar y
-evaluar la política} ya aprendida (Sección~\ref{sec-simulacion}), la
-decisión sí se reconsulta en cada una de las 24 quincenas del año,
-usando en cada una la afluencia real de esa quincena, aunque los
-parámetros vigentes (capacidad máxima, curva guía, grilla de acción)
-sean los de la etapa \(m=\mu(q)\) que la contiene.
-
-\subsection{\texorpdfstring{Espacio de estados
-\((\mathcal{S})\)}{Espacio de estados (\textbackslash mathcal\{S\})}}\label{sec-espacio-estados}
-
-El sistema está compuesto por dos presas:
-\href{https://maps.app.goo.gl/NHNQdHdfYAoRGxhPA}{La Angostura}
-\((i = 1)\) y \href{https://maps.app.goo.gl/acX7hVXswX5uYYUBA}{Malpaso}
-\((i =2)\). El volumen almacenado en la presa \(i\) en la quincena \(q\)
-del año \(t\) se representa por
-\(V_{i,t,q} \in \mathbb{R}_{+} \cup \{0\}\) (millones de metros cúbicos,
-Mm³).
-
-A diferencia del enfoque de Programación Dinámica Estocástica (PDE), en
-el que el almacenamiento se discretiza en celdas y el estado es un
-índice entero, \textbf{en FQI el almacenamiento se mantiene como
-variable continua}. El parámetro \(\Delta = 600\) Mm³ (el cual permite
-subdividir la capacidad de almacenamiento de cada presa) y los enteros
-\(N_1 = 27\), \(N_2 = 16\) (capacidades discretas máximas de cada presa)
-heredados de la discretización de la PDE precedente, no se usan aquí
-para discretizar el estado, sino únicamente para fijar las
-\textbf{capacidades máximas continuas} de cada presa,
-\begin{equation}\protect\phantomsection\label{eq-capacidad-maxima}{V_{1,\max} := N_1 \Delta = 16{,}200  \text{Mm}^3, \quad V_{2,\max} := N_2 \Delta = 9{,}600 \text{Mm}^3,}\end{equation}
-y para convertir a volumen la curva guía, definida originalmente en
-unidades de índice (Sección~\ref{sec-recompensa}).
-
-El espacio de estados del MDP es entonces
-\begin{equation}\protect\phantomsection\label{eq-espacio-estados}{\begin{aligned}
-\mathcal{S}
-&= [0,V_{1,\max}]\times[0,V_{2,\max}]
-   \times\{0,\dots,5\} = \{s=(s_1,s_2,m)\},
-\end{aligned}}\end{equation} donde \[s_i\in[0,V_{i,\max}],\ i=1,2,\ 
-m\in\{0,\dots,5\}.\]
-
-\textbf{Grilla gruesa de referencia.} Aunque el estado en sí no se
-discretiza, tanto la construcción del conjunto de aprendizaje
-(Sección~\ref{sec-conjunto-aprendizaje}) como la aproximación del
-operador de maximización (Sección~\ref{sec-max-operador}) requieren
-evaluar funciones en un conjunto finito y manejable de puntos de
-almacenamiento. Se define para ello una grilla de referencia de
-\(N_s=9\) puntos equiespaciados por presa,
-\begin{equation}\protect\phantomsection\label{eq-grilla-estado}{\mathcal S_i^{\text{grid}} := \Big\{0,\ \tfrac{V_{i,\max}}{8},\ \tfrac{2V_{i,\max}}{8},\ \dots,\ V_{i,\max}\Big\}, \qquad i=1,2,}\end{equation}
-con paso \(V_{1,\max}/8=2{,}025\) Mm³ y \(V_{2,\max}/8=1{,}200\) Mm³
-respectivamente. Esta grilla \textbf{no es una discretización del MDP}:
-es un dispositivo de muestreo y de cómputo; la política final se evalúa
-siempre en el valor continuo real del almacenamiento.
-
-\subsection{\texorpdfstring{Espacio de acciones
-\((\mathcal{A})\)}{Espacio de acciones (\textbackslash mathcal\{A\})}}\label{sec-espacio-acciones}
-
-Para cada etapa \(m\) se define una unidad de extracción de agua
-\(u_m = (100,200,300,300,400,250)\) Mm³, y un conjunto de índices
-factibles \(\mathcal K_{i,m}\) heredado de la grilla de decisión de la
-PDE: \[\begin{aligned}
-\mathcal{K}_{0} &= \{0,\dots,20\}, &
-\mathcal{K}_{1} &= \{0,\dots,15\}, &
-\mathcal{K}_{2} &= \{0,\dots,7\}, \\
-\mathcal{K}_{3} &= \{0,\dots,9\}, &
-\mathcal{K}_{4} &= \mathcal{K}_{5} = \{0,\dots,12\}.
-\end{aligned}\] (idéntico para ambas presas en cada etapa, es decir,
-\(\mathcal K_{1,m} = \mathcal K_{2,m} = \mathcal K_{m}\)). Estos índices
-\textbf{no enumeran directamente el conjunto de acciones factibles del
-FQI}: se usan únicamente para obtener la cota superior del turbinado
-factible en la etapa,
-\begin{equation}\protect\phantomsection\label{eq-accion-max}{A_{\max}(m) := u_m \cdot \max(\mathcal K_{m}).}\end{equation}
-Por ejemplo, para \(m=0\): \(u_0=100\), \(\max(\mathcal K_0)=20\), de
-modo que \(A_{\max}(0)=2{,}000\) Mm³ (así, un par de índices como
-\((k_1,k_2)=(3,5)\) de la PDE correspondería a turbinar \(300\) y
-\(500\) Mm³ respectivamente, dentro de la cota, pero el FQI no restringe
-la acción a estos múltiplos enteros de \(u_m\)).
-
-El \textbf{espacio de acciones factible} para el MDP continuo es el
-intervalo
-\begin{equation}\protect\phantomsection\label{eq-espacio-acciones}{\mathcal{A}_m := [0,A_{\max}(m)]\times[0,A_{\max}(m)] = \{a=(a_1,a_2)\}}\end{equation}
-con \(a_i\) el volumen turbinado en la presa \(i\), continuo. Al igual
-que con el estado, para fines de muestreo
-(Sección~\ref{sec-conjunto-aprendizaje}) y de maximización aproximada
-(Sección~\ref{sec-max-operador}) este intervalo se discretiza en una
-grilla gruesa de \(N_a=9\) puntos equiespaciados,
-\begin{equation}\protect\phantomsection\label{eq-grilla-accion}{\mathcal A_m^{\text{grid}} := \Big\{0,\ \tfrac{A_{\max}(m)}{8},\ \dots,\ A_{\max}(m)\Big\}, \qquad |\mathcal A_m^{\text{grid}}|=9.}\end{equation}
-
-\begin{longtable}[]{@{}llll@{}}
-\caption{Capacidad máxima de turbinado por etapa, calculada según
-Ecuación~\ref{eq-accion-max}.}\tabularnewline
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2222}}
+  >{\centering\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2778}}
+  >{\centering\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2778}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2222}}@{}}
+\caption{Comparación de resultados históricos (1959--2008) entre la
+implementación en Python (\protect\texttt{Simulador\_pde.py}) y la tesis
+de referencia (Díaz (\citeproc{ref-Alegria2010}{2010})) bajo la política
+óptima POL 7.}\label{tbl-comparativa-tesis}\tabularnewline
 \toprule\noalign{}
-Etapa \(m\) & \(u_m\) (Mm³) & \(\max(\mathcal K_m)\) & \(A_{\max}(m)\)
-(Mm³) \\
+\begin{minipage}[b]{\linewidth}\raggedright
+Indicador (Registro histórico 1959--2008, POL 7)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+\texttt{Simulador\_pde.py}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+Alegría Díaz
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Diferencia / Observación
+\end{minipage} \\
 \midrule\noalign{}
 \endfirsthead
 \toprule\noalign{}
-Etapa \(m\) & \(u_m\) (Mm³) & \(\max(\mathcal K_m)\) & \(A_{\max}(m)\)
-(Mm³) \\
+\begin{minipage}[b]{\linewidth}\raggedright
+Indicador (Registro histórico 1959--2008, POL 7)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+\texttt{Simulador\_pde.py}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+Alegría Díaz
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Diferencia / Observación
+\end{minipage} \\
 \midrule\noalign{}
 \endhead
 \bottomrule\noalign{}
 \endlastfoot
-0 & 100 & 20 & 2,000 \\
-1 & 200 & 15 & 3,000 \\
-2 & 300 & 7 & 2,100 \\
-3 & 300 & 9 & 2,700 \\
-4 & 400 & 12 & 4,800 \\
-5 & 250 & 12 & 3,000 \\
+Generación media La Angostura (GWh/quincena) & 337.00 (58.2\%) & 276.84
+(57.2\%) & +60.16 GWh/q (+21.73\%) \\
+Generación media Malpaso (GWh/quincena) & 242.16 (41.8\%) & 207.01
+(42.8\%) & +35.15 GWh/q (+16.98\%) \\
+\textbf{Generación media total (GWh/quincena)} & \textbf{579.16} &
+\textbf{483.85} & \textbf{+95.31 GWh/q (+19.70\%)} \\
+Generación media anual total (GWh/año) & 13,899.90 & 11,612.40 &
++2,287.50 GWh/año \\
+Almacenamiento mínimo La Angostura (hm³) & 671.90 & 3,085.39 & −2,413.49
+hm³ (sin déficit) \\
+Almacenamiento mínimo Malpaso (hm³) & 6,668.80 & 5,088.19 & +1,580.61
+hm³ \\
+Derrame acumulado La Angostura (hm³) & 5,222.10 (5 quincenas) & 0.00 &
++5,222.10 hm³ \\
+Derrame acumulado Malpaso (hm³) & 11,692.40 (64 quincenas) & 0.00 &
++11,692.40 hm³ \\
+Derrame acumulado del sistema (hm³) & 16,914.50 (5.33\% q.) & 0.00 &
++16,914.50 hm³ \\
+\textbf{Déficit acumulado --- ambas presas (hm³)} & \textbf{0.00} &
+\textbf{0.00} & \textbf{Confiabilidad 100\% en ambos} \\
+Cumplimiento de Curva Guía POL 7 (\%) & 94.00\% (72 rebases) & No
+reportado* & *En 10 series sintéticas: 0 rebases promedio \\
 \end{longtable}
 
-Los valores de \(u_m\) y \(\mathcal K_{m}\) se seleccionaron, en el
-diseño original de la PDE, para que \(A_{\max}(m)\) no exceda la
-capacidad instalada de las plantas ni los caudales históricos máximos
-registrados; esa cota se conserva íntegramente en el modelo continuo de
-FQI.
-
-\subsection{\texorpdfstring{Dinámica de transición
-\((\mathbb{P})\)}{Dinámica de transición (\textbackslash mathbb\{P\})}}\label{dinuxe1mica-de-transiciuxf3n-mathbbp}
-
-\textbf{Balance de masa a nivel de etapa (usado para el conjunto de
-aprendizaje).} Para construir las transiciones de entrenamiento
-(Sección~\ref{sec-conjunto-aprendizaje}), la afluencia se agrega a nivel
-de etapa: sea
-\begin{equation}\protect\phantomsection\label{eq-afluencia-etapa}{\xi_{i,t,m} := \sum_{q\,:\,\mu(q)=m} W_{i,t,q}}\end{equation}
-la afluencia histórica del año \(t\) agregada sobre las quincenas de la
-etapa \(m\) (para la presa \(i\)), donde \(W_{i,t,q}\) es el afluente
-neto observado en la quincena \(q\) del año \(t\) (dato histórico). El
-balance de masa teórico (sin restricción de capacidad) al aplicar la
-acción \(a_i\in\mathcal A_m^{\text{grid}}\) desde un estado de la grilla
-\(s_i\in\mathcal S_i^{\text{grid}}\) es
-\begin{equation}\protect\phantomsection\label{eq-transicion}{\tilde s_i := s_i + \xi_{i,t,m} - a_i, \qquad i=1,2.}\end{equation}
-
-\textbf{Balance de masa a nivel de quincena (usado en el despliegue de
-la política).} Al simular la política ya aprendida sobre la trayectoria
-histórica completa (Sección~\ref{sec-simulacion}), la decisión se toma
-en cada quincena \(q\), usando el afluente histórico de esa
-\textbf{misma} quincena:
-\begin{equation}\protect\phantomsection\label{eq-transicion-quincenal}{V_{i,t,q+1} = V_{i,t,q} + W_{i,t,q} - a_i, \qquad q=0,\dots,22,}\end{equation}
-con manejo de frontera anual, si \(q=23\), entonces\\
-
-\begin{equation}\protect\phantomsection\label{eq-transicion23}{V_{i,t+1,0} = V_{i,t,23} + W_{i,t,23} - a_i.}\end{equation}
-
-En ambos casos \(a_i\) es el volumen turbinado decidido para la etapa
-\(m=\mu(q)\) vigente en esa quincena
-(Sección~\ref{sec-espacio-acciones}); \(a_i\) no cambia de valor dentro
-de la misma quincena, pero sí puede cambiar de una quincena a otra
-dentro de la misma etapa, porque la política se reconsulta con el estado
-continuo corriente en cada quincena.
-
-\textbf{Proyección al conjunto factible.} En ambos regímenes, el volumen
-teórico \(\tilde s_i\) (o \(V_{i,t,q+1}\)) puede exceder \(V_{i,\max}\)
-o resultar negativo. El volumen físicamente realizable se obtiene
-proyectando sobre el intervalo factible,
-\begin{equation}\protect\phantomsection\label{eq-proyeccion}{s_i' := \operatorname{proj}_{[0,V_{i,\max}]}(\tilde s_i) = \min\big(\max(\tilde s_i,0),\,V_{i,\max}\big),}\end{equation}
-donde \(\operatorname{proj}_{[0,V_{i,\max}]}\) denota al operador que da
-el punto del intervalo \([0,V_{i,\max}]\) más cercano a \(\tilde s_i\),
-y las magnitudes de exceso y faltante se registran como derrame y
-déficit, respectivamente,
-\begin{equation}\protect\phantomsection\label{eq-derrame-deficit}{\text{derrame}_i := (\tilde s_i - V_{i,\max})^+, \qquad \text{déficit}_i := (-\tilde s_i)^+,}\end{equation}
-con \(x^+:=\max(x,0)\).
-
-La etapa evoluciona de manera determinista y cíclica,
-\(m'=(m+1)\bmod M\), y el estado siguiente es \(s'=(s_1',s_2',m')\).
-
-Desde el punto de vista de Puterman
-(\citeproc{ref-puterman1994markov}{1994}), la dinámica del MDP se resume
-en el núcleo de transición \(\mathbb P(\cdot\,|\,s,a)\), que en este
-modelo \textbf{no se especifica en forma analítica cerrada}: toda la
-incertidumbre proviene de la afluencia histórica \(\xi_{i,t,m}\) (o
-\(W_{i,t,q}\)), tratada como una variable aleatoria cuya ley se aproxima
-por la distribución empírica de las \(T=50\) realizaciones históricas
-disponibles para cada etapa, no por una tabla de probabilidades de
-transición sobre estados discretos, puesto que \(\mathcal S\) es ahora
-un continuo.
-
-\subsection{\texorpdfstring{Función de recompensa
-\((\mathcal{R})\)}{Función de recompensa (\textbackslash mathcal\{R\})}}\label{sec-recompensa}
-
-\subsubsection{Modelo hidráulico-energético
-linealizado}\label{modelo-hidruxe1ulico-energuxe9tico-linealizado}
-
-La energía generada depende del volumen turbinado y de una aproximación
-lineal de la carga hidráulica. Para cada presa \(i\) se define la
-función de carga \textbf{continua}
-\begin{equation}\protect\phantomsection\label{eq-altura}{\begin{aligned}
-H_i(s_i,s_i')
-&= H_{i,\max}\cdot
-\frac{s_i+s_i'}{2\,V_{i,\max}}, \\[4pt]
-H_{1,\max} &= 120\ \text{m (Angostura)}, \qquad
-H_{2,\max} = 100\ \text{m (Malpaso)}.
-\end{aligned}}\end{equation} Es decir, la carga varía linealmente entre
-\(0\) m (presa vacía) y la carga máxima propia de cada presa cuando ésta
-alcanza su capacidad plena, y se aproxima la carga efectiva durante la
-etapa/quincena mediante el promedio de la carga al inicio (\(s_i\)) y al
-final (\(s_i'\)) del intervalo.
-
-Sea \(\eta = 0.9\) la eficiencia de conversión hidráulica-eléctrica y
-\(g = 9.81\) m/s² la aceleración de la gravedad. La energía generada por
-la presa \(i\) al turbinar \(a_i\) (Mm³) bajo la carga \(H_i(s_i,s_i')\)
-es
-\begin{equation}\protect\phantomsection\label{eq-energia}{E_i(s,a,s') = \frac{\eta\, g\, H_i(s_i,s_i')\,(a_i\times 10^6)}{3600\times 10^6} \quad [\text{GWh}],}\end{equation}
-donde \(10^6\) convierte Mm³ a m³ y \(3600\times10^6\) convierte
-julios-equivalentes a GWh (con la densidad del agua \(\rho=1000\) kg/m³
-absorbida algebraicamente en la constante \(3600\)). La energía total
-generada por el sistema en la etapa/quincena es
-\begin{equation}\protect\phantomsection\label{eq-energia-total}{E = E_1+E_2.}\end{equation}
-
-\subsubsection{Estructura de
-penalizaciones}\label{estructura-de-penalizaciones}
-
-La recompensa incorpora penalizaciones lineales, con coeficientes
-calibrados para actuar como restricciones blandas de tipo \emph{big-M}
-(su magnitud domina ampliamente el valor energético del agua, ver
-ejemplo numérico más abajo). Se definen, por presa \(i\), las siguientes
-tres penalizaciones:
+Del contraste en la Tabla~\ref{tbl-comparativa-tesis} se desprenden dos
+conclusiones metodológicas centrales:
 
 \begin{itemize}
 \item
-  \textbf{Derrame} (excedente sobre la capacidad máxima):
-  \begin{equation}\protect\phantomsection\label{eq-penalizacion-derrame}{\Pi_i^{\text{derr}} = c_{\text{derr}}\cdot(\tilde s_i - V_{i,\max})^+, \qquad c_{\text{derr}} := \frac{C_{\text{derr}}}{\Delta}.}\end{equation}
+  \textbf{Consistencia cualitativa y confiabilidad:} Ambos modelos
+  logran cero déficit hídrico (\(0.00\ \text{hm}^3\)) durante todo el
+  registro histórico de 50 años, mantienen una reserva mínima elevada en
+  Malpaso (mayor que \(5{,}000\ \text{hm}^3\)) y reproducen
+  prácticamente la misma distribución energética entre centrales
+  (\textasciitilde58\%/42\% en Python frente a \textasciitilde57\%/43\%
+  en la tesis).
 \item
-  \textbf{Déficit} (faltante respecto de un balance no negativo).
-  \emph{Proporcional a la magnitud del déficit, no una constante fija.}
-  \begin{equation}\protect\phantomsection\label{eq-penalizacion-deficit}{\Pi_i^{\text{def}} = c_{\text{def}}\cdot(-\tilde s_i)^+, \qquad c_{\text{def}} := \frac{C_{\text{def}}}{\Delta}.}\end{equation}
-\item
-  \textbf{Violación de la curva guía}. \emph{Se penaliza cuando el
-  almacenamiento proyectado \textbf{excede} la curva guía (un techo
-  operativo de resguardo).}
-  \begin{equation}\protect\phantomsection\label{eq-penalizacion-curva-guia}{\Pi_i^{\text{CG}} = c_{\text{CG}}\cdot\big(s_i' - \text{CG}_i(m)\big)^+, \qquad c_{\text{CG}} := \frac{C_{\text{CG}}}{\Delta}.}\end{equation}
+  \textbf{Origen de las discrepancias cuantitativas:} La mayor
+  generación media en Python (+19.70\%) obedece a la parametrización
+  explícita de las caídas equivalentes de Chicoasén
+  (\(+170.0\ \text{m}\)) y Peñitas (\(+40.0\ \text{m}\)) con
+  \(\eta = 0.88\), que produce cargas netas medias de
+  \(295.33\ \text{m}\) y \(131.63\ \text{m}\), y a la omisión de
+  pérdidas por evaporación, las cuales sí incorpora Díaz
+  (\citeproc{ref-Alegria2010}{2010}) a partir de las láminas observadas
+  en 2009--2010. Asimismo, la presencia de derrames y el menor
+  almacenamiento mínimo en La Angostura en \texttt{Simulador\_pde.py}
+  reflejan diferencias estructurales de formulación: el código Python
+  discretiza el almacenamiento en \(28 \times 17\) estados con rango
+  uniforme de acciones \(k_i \in \{0, \ldots, 10\}\) en todas las etapas
+  (equivalente a pasos quincenales
+  \(\Delta V / N_{q,m} \in \{60, 150, 300\}\ \text{hm}^3/\text{q}\) con
+  cota máxima fija de 10 unidades) y aplica un acoplamiento en cascada
+  sin evaporación, mientras que la implementación original en FORTRAN de
+  Díaz (\citeproc{ref-Alegria2010}{2010}) emplea 22 estados operativos
+  en las matrices de decisión de La Angostura (Tablas 4.1 y 5.2--5.7)
+  (se sospecha que este sea un error de la autora) y una discretización
+  de 17 estados en Malpaso, con un rango de acciones que varía entre
+  etapas y una cota máxima de 8 unidades, además de incorporar pérdidas
+  por evaporación. Estas diferencias metodológicas explican la mayor
+  generación y los derrames observados en la simulación Python frente a
+  la tesis.
 \end{itemize}
 
-con \(C_{\text{derr}}=C_{\text{def}}=10{,}000\),
-\(C_{\text{CG}}=5{,}000\), de modo que
-\(c_{\text{derr}}=c_{\text{def}}\approx16.67\) y
-\(c_{\text{CG}}\approx8.33\) por Mm³. A modo de referencia de escala:
-turbinar 1 Mm³ bajo una carga representativa de 100 m genera, por
-Ecuación~\ref{eq-energia}, apenas \(\approx0.245\) GWh ---es decir,
-\(c_{\text{derr}}\) es unas \(68\) veces mayor que el valor energético
-marginal del mismo volumen, confirmando su papel de penalización
-dominante y no de costo económico real.
+\chapter{Limitaciones de la Programación Dinámica Estocástica y
+transición al Aprendizaje por Refuerzo}\label{sec-fqi-transicion}
 
-\(\text{CG}_i(m)\) es la curva guía de la presa \(i\) en la etapa \(m\),
-definida originalmente en unidades de índice,
-\(\text{CG}_1^{\text{idx}}=(25,22,24,25,26,27)\),
-\(\text{CG}_2^{\text{idx}}=(16,15,14,14,15,16)\), y convertida a volumen
-mediante
-\begin{equation}\protect\phantomsection\label{eq-curva-guia-vol}{\text{CG}_i(m) := \Delta\cdot \text{CG}_i^{\text{idx}}(m).}\end{equation}
+En el capítulo precedente se formuló y resolvió la operación óptima del
+sistema hidroeléctrico en cascada La Angostura--Malpaso como un Proceso
+de Decisión de Markov (MDP) periódico en tiempo discreto mediante
+Programación Dinámica Estocástica (PDE) tabular
+(\textbf{?@sec-formulacion-mdp} a Sección~\ref{sec-convergencia}). Para
+el sistema reducido de dos embalses principales (\(|S| = 476\) estados y
+\(|A| = 121\) decisiones conjuntas), la inducción hacia atrás exacta
+resultó computacionalmente tratable y convergió en cuatro ciclos anuales
+(\textbf{?@tbl-convergencia}), exhibiendo un desempeño robusto en la
+simulación histórica de validación
+(Sección~\ref{sec-simulacion-forward}, Tabla~\ref{tbl-resultados}). No
+obstante, la propia estructura tabular de la PDE impone restricciones
+estructurales severas cuando se pretende escalar el modelo hacia
+configuraciones hidrológicas más realistas ---como la representación
+explícita de los cuatro vasos del sistema Grijalva (incorporando el
+almacenamiento dinámico de Chicoasén y Peñitas) o el condicionamiento de
+las políticas sobre pronósticos hidrometeorológicos exógenos---.
 
-La función de recompensa total, sumada sobre ambas presas, es
-\begin{equation}\protect\phantomsection\label{eq-recompensa}{\mathcal{R}(s,a,s') = \sum_{i=1}^{2}\Big[E_i - \Pi_i^{\text{derr}} - \Pi_i^{\text{def}} - \Pi_i^{\text{CG}}\Big].}\end{equation}
-
-En el presente trabajo no se modela una distribución analítica explícita
-de la afluencia; en su lugar se construye un conjunto de aprendizaje
-empírico, descrito con precisión en la Sec.
-Sección~\ref{sec-conjunto-aprendizaje} ---y que, como ahí se detalla,
-\textbf{no} consiste en recorrer trayectorias históricas de decisiones
-reales, sino en evaluar la dinámica y la recompensa sobre una malla
-exhaustiva de pares estado-acción contra la totalidad de las
-realizaciones históricas de afluencia. Este enfoque se alinea con un
-esquema de \textbf{\emph{Batch Reinforcement Learning}} ``parcialmente
-libre de modelo'' (Castelletti et~al.
-(\citeproc{ref-Castelletti2010}{2010}); Ernst et~al.
-(\citeproc{ref-Ernst2005}{2005})).
-
-\section{Ecuación de optimalidad de
-Bellman}\label{ecuaciuxf3n-de-optimalidad-de-bellman}
-
-Se adopta la notación \(Q^*\) para la función de valor óptima, por ser
-función del par estado-acción \((s,a)\) ---lo que la literatura de
-aprendizaje por refuerzo llama función de valor-acción--- y por
-consistencia con el nombre de la variable en el código (\texttt{Q}).
-
-Conforme a la teoría clásica de MDPs descontados (Puterman
-(\citeproc{ref-puterman1994markov}{1994}), Teorema 6.2.3), existe una
-única función de valor-acción óptima \(Q^*\) que satisface la ecuación
-de optimalidad de Bellman. La razón intuitiva es el factor de descuento
-\(\gamma=0.95<1\): la influencia de una decisión de hoy sobre lo que
-ocurre dentro de, digamos, 50 etapas está multiplicada por
-\(\gamma^{50}\approx0.08\), y sigue decayendo geométricamente cuanto más
-lejos se mire hacia el futuro. Ese decaimiento garantiza que, sin
-importar con qué aproximación inicial se empiece ---incluso
-\(Q^{(0)}\equiv0\), como hace el algoritmo (Sec.
-Sección~\ref{sec-conjunto-aprendizaje} y siguientes)---, al aplicar la
-ecuación de Bellman una y otra vez las sucesivas aproximaciones se
-acercan cada vez más entre sí, hasta converger a una única \(Q^*\). Esto
-es válido tanto si \(\mathcal S\) es finito (el caso clásico de
-Puterman) como si tiene una componente continua, como en este modelo
-(Sec. Sección~\ref{sec-espacio-estados}). \emph{(Formalmente, esta
-propiedad se conoce como que el operador de Bellman es una contracción,
-y su justificación rigurosa se apoya en el teorema del punto fijo de
-Banach; no se desarrolla aquí por no ser el objeto central de este
-capítulo.)}
-
-Dado que la incertidumbre proviene de la afluencia histórica
-\(\xi=(\xi_1,\xi_2)\), cuya ley se aproxima por su distribución empírica
-\(\widehat P_m\) sobre las \(T=50\) realizaciones históricas de la etapa
-\(m\) (Sec. Sección~\ref{sec-conjunto-aprendizaje}), la ecuación de
-optimalidad se escribe como una esperanza sobre dicha distribución
-empírica ---y no como una suma sobre un conjunto discreto de estados
-siguientes, formalismo que ya no aplica al ser \(\mathcal S\) un
-continuo---:
-\begin{equation}\protect\phantomsection\label{eq-bellman}{Q^{*}(s,a) = \mathbb{E}_{\xi\sim\widehat P_m}\Big[\,\mathcal R(s,a,s') + \gamma\max_{a'\in\mathcal A_{m'}} Q^{*}(s',a')\,\Big], \quad s' = f(s,a,\xi),}\end{equation}
-con \(f\) la función de transición y proyección de las ecuaciones
-Ecuación~\ref{eq-transicion}--Ecuación~\ref{eq-proyeccion}, y
-\(m'=(m+1)\bmod M\).
-
-Dado que no se dispone de \(\widehat P_m\) en forma cerrada sino de sus
-\(T\) realizaciones muestrales, el algoritmo de FQI (Sec. siguiente)
-trabaja con la versión \textbf{por muestra} de esta ecuación ---el
-objetivo empírico de Bellman, Ecuación~\ref{eq-objetivo-bellman}---,
-evaluada sobre cada una de las transiciones del conjunto de aprendizaje,
-y no con la esperanza poblacional (Ecuación~\ref{eq-bellman})
-directamente.
-
-\section{Aproximación numérica mediante Fitted Q-Iteration
-(FQI)}\label{aproximaciuxf3n-numuxe9rica-mediante-fitted-q-iteration-fqi}
-
-La Programación Dinámica Estocástica está afectada por la maldición de
-la dimensionalidad: el costo computacional crece exponencialmente con el
-número de variables de estado, y requiere además un modelo de transición
-explícito (Castelletti et~al. (\citeproc{ref-Castelletti2010}{2010})).
-Por ello, el presente trabajo aproxima \(Q^*\) mediante Fitted
-Q-Iteration, un algoritmo de aprendizaje por refuerzo \emph{batch} que
-ajusta iterativamente un aproximador funcional supervisado a partir de
-un conjunto de transiciones muestreadas.
-
-\subsection{Conjunto de aprendizaje ``parcialmente libre de
-modelo''}\label{sec-conjunto-aprendizaje}
-
-Concretamente, el conjunto de aprendizaje
-\(\mathcal F=\{(x_j, r_j, s'_{1,j}, s'_{2,j}, m'_j)\}_{j=1}^N\) se
-construye enumerando el producto cartesiano de: la grilla de estado
-Ecuación~\ref{eq-grilla-estado}, la grilla de acción
-Ecuación~\ref{eq-grilla-accion}, las \(M=6\) etapas, y las \(T=50\)
-realizaciones históricas de afluencia por etapa
-Ecuación~\ref{eq-afluencia-etapa}. El vector de características de cada
-muestra es
-\begin{equation}\protect\phantomsection\label{eq-caracteristicas}{x_j = (s_{1,j}, s_{2,j}, m_j, a_{1,j}, a_{2,j}) \in \mathcal S_1^{\text{grid}}\times\mathcal S_2^{\text{grid}}\times\{0,\dots,5\}\times\mathcal A^{\text{grid}}_{m_j}\times\mathcal A^{\text{grid}}_{m_j},}\end{equation}
-y, para cada combinación de estado-acción-etapa, se generan \(T=50\)
-muestras ---una por cada año histórico \(t\)--- aplicando
-Ecuación~\ref{eq-transicion}, Ecuación~\ref{eq-proyeccion} y
-Ecuación~\ref{eq-recompensa} con la afluencia real \(\Xi_{i,t,m_j}\) de
-ese año. El tamaño total del conjunto de aprendizaje es
-\begin{equation}\protect\phantomsection\label{eq-tamano-N}{N = M\times|\mathcal S_1^{\text{grid}}|\times|\mathcal S_2^{\text{grid}}|\times|\mathcal A_1^{\text{grid}}|\times|\mathcal A_2^{\text{grid}}|\times T = 6\times9\times9\times9\times9\times50 = 1{,}968{,}300.}\end{equation}
-
-Esta receta de muestreo ---barrer exhaustivamente estado y acción sobre
-una grilla, pero conservar \emph{todas} las realizaciones históricas de
-la perturbación en cada punto, sin colapsarlas a una tabla de
-probabilidades ni ajustarles una distribución paramétrica--- es la que
-Castelletti et~al. (\citeproc{ref-Castelletti2010}{2010}) denominan
-\textbf{``parcialmente libre de modelo''} (\emph{partial model-free}):
-la dinámica del balance de masa sí se modela analíticamente, pero la ley
-de la afluencia se deja no paramétrica.
-
-\subsection{Iteración de Bellman
-empírica}\label{iteraciuxf3n-de-bellman-empuxedrica}
-
-Se inicializa \(Q^{(0)}(s,a) \equiv 0\) para todo \((s,a)\). Para cada
-transición \((x_j,r_j,s'_{1,j},s'_{2,j},m'_j)\in\mathcal F\) del
-conjunto de aprendizaje, se define el \textbf{objetivo de Bellman} de la
-iteración \(n\) por
-\begin{equation}\protect\phantomsection\label{eq-objetivo-bellman}{y^{(n)}_j := r_j + \gamma \max_{a'\in\mathcal A_{m_j'}} Q^{(n-1)}(s'_{1,j},s'_{2,j},m_j',a'),}\end{equation}
-que estima el valor-acción óptimo de \(x_j\) combinando la recompensa
-observada \(r_j\) y el mejor valor alcanzable desde el estado siguiente,
-según la aproximación de la iteración anterior. El cómputo del máximo
-sobre \(a'\), dado que \((s'_{1,j},s'_{2,j})\) es en general un punto
-continuo que no coincide con la grilla Ecuación~\ref{eq-grilla-estado},
-se describe en la Sec. Sección~\ref{sec-max-operador}.
-
-\subsection{Aproximación del operador de maximización sobre estados
-continuos}\label{sec-max-operador}
-
-**Esta subsección resuelve un punto que el texto anterior dejaba
-implícito sin justificación: cómo evaluar \(\max_{a'}Q^{(n-1)}(s',a')\)
-cuando \(s'\) es continuo. Evaluarlo por fuerza bruta para cada una de
-las \(N\approx 2\times10^6\) muestras sería prohibitivo, así que el
-algoritmo precomputa, para cada etapa \(m\), una superficie de valor
-máximo sobre la grilla de estado y la interpola:
+Conforme a Castelletti et~al. (\citeproc{ref-Castelletti2010}{2010}), la
+PDE clásica adolece de una \textbf{doble maldición} (\emph{dual curse})
+que limita de facto su aplicabilidad a sistemas hidráulicos de baja
+dimensión:
 
 \begin{enumerate}
 \def\labelenumi{\arabic{enumi}.}
 \item
-  \textbf{Evaluación sobre grilla.} Para cada etapa \(m\), se evalúa
-  \(Q^{(n-1)}\) en todo el producto
-  \(\mathcal S_1^{\text{grid}}\times\mathcal S_2^{\text{grid}}\times\{m\}\times\mathcal A_1^{\text{grid}}(m)\times\mathcal A_2^{\text{grid}}(m)\),
-  y se maximiza sobre las dos coordenadas de acción:
-  \begin{equation}\protect\phantomsection\label{eq-maxq-grilla}{\widehat V^{(n-1)}(s_1^{(p)},s_2^{(q)},m) := \max_{a_1,a_2\in\mathcal A_m^{\text{grid}}} Q^{(n-1)}(s_1^{(p)},s_2^{(q)},m,a_1,a_2), \qquad p,q=1,\dots,9,}\end{equation}
-  obteniéndose una matriz \(9\times9\) por etapa.
+  \textbf{Maldición de la dimensionalidad (\emph{curse of
+  dimensionality}):} En la formulación recursiva del operador de
+  optimalidad de Bellman (Ecuación~\ref{eq-operador-bellman}), los
+  dominios de estado, decisión y perturbación estocástica deben
+  discretizarse y explorarse de manera exhaustiva en cada etapa
+  (\citeproc{ref-Bellman1957}{\textbf{Bellman1957?}}). Si el vector de
+  estado de dimensión \(n_x = n_s + n_I\) comprende \(n_s\)
+  almacenamientos de embalses (con \(N_{x_s}\) niveles discretos por
+  vaso) y \(n_I\) variables de información hidrometeorológica (con
+  \(N_{I}\) niveles cada una), el vector de decisión tiene dimensión
+  \(n_u\) (con \(N_{u}\) niveles por central) y el vector de
+  perturbaciones tiene dimensión \(n_\varepsilon\) (con
+  \(N_{\varepsilon}\) realizaciones discretas por componente), la
+  resolución iterativa de la ecuación de Bellman durante \(k\) ciclos
+  anuales de periodo \(T\) exige evaluar el operador de esperanza un
+  número de veces dado por (\citeproc{ref-Castelletti2010}{Castelletti
+  et~al. 2010}, Ec. 15):
+
+  \begin{equation}\protect\phantomsection\label{eq-fqi-complejidad-pde}{
+  \mathcal{N}_{\text{eval}} = k \, T \cdot \left( N_{x_s}^{n_s} \cdot N_{I}^{n_I} \cdot N_{u}^{n_u} \cdot N_{\varepsilon}^{n_\varepsilon} \right)
+  }\end{equation}
+
+  El crecimiento exponencial de Ecuación~\ref{eq-fqi-complejidad-pde}
+  con \(n_s\), \(n_I\), \(n_u\) y \(n_\varepsilon\) torna intratable la
+  PDE tabular tan pronto como el sistema supera dos o tres embalses o
+  incorpora predictores climáticos de orden superior.
 \item
-  \textbf{Interpolación bilineal.} Sobre esta matriz se construye un
-  interpolador continuo
-  \(\widetilde V^{(n-1)}(\cdot,\cdot\,;m):\mathbb R^2\to\mathbb R\)
-  (interpolación multilineal sobre grilla regular), con extrapolación
-  lineal fuera de \([0,V_{1,\max}]\times[0,V_{2,\max}]\).
-\item
-  \textbf{Sustitución en el objetivo de Bellman.} El máximo de
-  Ecuación~\ref{eq-objetivo-bellman} se aproxima evaluando el
-  interpolador de la etapa siguiente en el punto continuo genuinamente
-  alcanzado:
-  \begin{equation}\protect\phantomsection\label{eq-maxq-interp}{\max_{a'\in\mathcal A_{m_j'}} Q^{(n-1)}(s'_{1,j},s'_{2,j},m_j',a') \ \approx\ \widetilde V^{(n-1)}\big(s'_{1,j},s'_{2,j};\,m_j'\big).}\end{equation}
+  \textbf{Maldición del modelado (\emph{curse of modeling}):} La PDE
+  exige disponer de un modelo analítico o probabilístico explícito para
+  cada componente del sistema con el fin de anticipar el efecto completo
+  de cualquier decisión sobre las transiciones y recompensas
+  (\citeproc{ref-BertsekasTsitsiklis1996}{\textbf{BertsekasTsitsiklis1996?}};
+  \citeproc{ref-Castelletti2010}{Castelletti et~al. 2010}). En
+  particular, exige estimar distribuciones de probabilidad explícitas
+  para las afluencias (\textbf{?@eq-prob-clasica}), ensamblar el núcleo
+  markoviano completo \(p_m(j \mid s, a)\)
+  (Ecuación~\ref{eq-nucleo-markoviano}) y precalcular el tensor de
+  recompensas esperadas \(\Phi_m(s, a)\)
+  (Ecuación~\ref{eq-beneficio-esperado}). Más aún, cualquier variable
+  exógena informativa \(I_t\) (precipitación antecedente, humedad del
+  suelo o índices macroclimáticos) únicamente puede integrarse si se
+  identifica un modelo estocástico dinámico adicional que describa su
+  evolución temporal, agravando simultáneamente la dimensionalidad del
+  estado.
 \end{enumerate}
 
-Esta aproximación reduce el costo de
-\(O(N\times|\mathcal A^{\text{grid}}|^2)\) evaluaciones del regresor a
-\(O\big(M\times|\mathcal S^{\text{grid}}|^2\times|\mathcal A^{\text{grid}}|^2 + N\big)\),
-al reutilizar la misma superficie interpolada para las \(N/M\) muestras
-de cada etapa.
+Para superar ambas barreras sin sacrificar el carácter de control en
+lazo cerrado (\emph{feedback control}), el \textbf{Aprendizaje por
+Refuerzo} (\emph{Reinforcement Learning}, RL) sustituye el requisito de
+modelos analíticos de transición por el aprendizaje directo a partir de
+muestras de experiencia
+(\citeproc{ref-BartoSutton1998}{\textbf{BartoSutton1998?}};
+\citeproc{ref-Bertsekas2019}{Bertsekas 2019}). En la gestión de recursos
+hídricos, la experimentación directa en línea (\emph{on-line}) sobre las
+presas reales es inviable debido a los costos sociales, económicos y de
+seguridad asociados a decisiones subóptimas exploratorias; en
+consecuencia, el aprendizaje debe ejecutarse \textbf{fuera de línea}
+(\emph{off-line}) a partir de registros históricos o simulaciones del
+sistema físico
+(\citeproc{ref-Castelletti2001}{\textbf{Castelletti2001?}};
+\citeproc{ref-Castelletti2010}{Castelletti et~al. 2010}).
 
-\subsection{Aproximación funcional por regresión no paramétrica
-(ExtraTrees)}\label{aproximaciuxf3n-funcional-por-regresiuxf3n-no-paramuxe9trica-extratrees}
+Los algoritmos clásicos de RL incremental, como \(Q\)-learning
+(\citeproc{ref-Watkins1992}{\textbf{Watkins1992?}}), mitigan
+parcialmente la maldición del modelado y evitan recorrer exhaustivamente
+el espacio de acciones en cada actualización, pero actualizan la función
+de valor de forma secuencial a lo largo de trayectorias simuladas ---lo
+que ralentiza la convergencia--- y, en su versión tabular, continúan
+dependiendo de una retícula densa sobre el espacio de estados. En
+contraste, el paradigma de \textbf{Aprendizaje por Refuerzo fuera de
+línea por lotes} (\emph{off-line batch-mode RL}), materializado en el
+algoritmo \textbf{Fitted Q-Iteration (FQI)}
+(\citeproc{ref-Ernst2005}{Ernst et~al. 2005};
+\citeproc{ref-Castelletti2010}{Castelletti et~al. 2010}), combina dos
+principios sinérgicos:
 
-Una vez calculados los objetivos de Bellman \(y^{(n)}\)
-(Ecuación~\ref{eq-objetivo-bellman}, con el máximo aproximado según
-Ecuación~\ref{eq-maxq-interp}), se ajusta un aproximador \(Q^{(n)}\) que
-minimiza el error cuadrático entre las predicciones \(Q^{(n)}(x_j)\) y
-los objetivos \(y^{(n)}_j\) sobre todas las transiciones del conjunto de
-aprendizaje. Se utiliza, como propone Ernst et~al.
-(\citeproc{ref-Ernst2005}{2005}), un ensamble de \emph{ExtraTrees}
-(árboles extremadamente aleatorizados), adecuado para aproximar
-funciones de valor en espacios continuos.
-
-\textbf{Hiperparámetros (corregidos respecto de la versión previa):}
-
-\begin{longtable}[]{@{}llll@{}}
-\caption{Hiperparámetros del ensamble de Extra-Trees, según el código,
-frente a lo reportado en la versión previa del capítulo.}\tabularnewline
-\toprule\noalign{}
-Hiperparámetro & Símbolo & Valor implementado & \\
-\midrule\noalign{}
-\endfirsthead
-\toprule\noalign{}
-Hiperparámetro & Símbolo & Valor implementado & \\
-\midrule\noalign{}
-\endhead
-\bottomrule\noalign{}
-\endlastfoot
-Número de árboles & \(M_{\text{tree}}\) & 300 & \\
-Profundidad máxima & --- & \textbf{sin límite}
-(\texttt{max\_depth=None}) & \\
-Muestras mínimas por hoja & \(n_{\min}\) & \textbf{50} (\(=T\)) & \\
-Variables candidatas por corte & \(K\) & \(n=5\)
-(\texttt{max\_features=1.0}) & \\
-\end{longtable}
-
-El valor \(n_{\min}=T=50\) no es arbitrario: al exigir que cada hoja del
-árbol contenga al menos tantas muestras como años históricos de
-afluencia, se favorece que cada hoja agrupe una fracción representativa
-de las \(T\) realizaciones de \(\xi\) asociadas a un mismo \((s,a)\)
-aproximado, de modo que el promedio dentro de la hoja aproxime, por la
-ley (empírica) de los grandes números, la esperanza condicional
-\(\mathbb E_{\xi\sim\widehat P_m}[\cdot]\) que aparece en
-Ecuación~\ref{eq-bellman}. Cada árbol particiona el espacio
-estado-acción en regiones (hojas) mediante cortes con umbral aleatorio
-(no exhaustivo, a diferencia de CART/Random Forest) sobre las \(K=n=5\)
-variables de entrada, y predice, para un punto de consulta, el promedio
-del objetivo de regresión entre las muestras de entrenamiento de su
-misma hoja. La predicción del ensamble es el promedio de las
-\(M_{\text{tree}}=300\) predicciones individuales.
-
-\begin{quote}
-\textbf{Nota sobre la Figura de árbol de decisión.} La versión previa
-incluía una figura con la leyenda \emph{``Árbol de decisión con
-profundidad máxima de 14 y un mínimo de 5 muestras por hoja''}. Dado que
-el código real no limita la profundidad (\texttt{max\_depth=None}) y usa
-\(n_{\min}=50\), esa leyenda ---y, en la práctica, la figura misma, que
-mostraría un árbol truncado no representativo--- debe corregirse o
-sustituirse por una ilustración esquemática que no afirme una
-profundidad máxima inexistente.
-\end{quote}
-
-El algoritmo repite este procedimiento iterativamente.
-
-\subsection{Criterio de paro basado en desempeño
-simulado}\label{sec-criterio-paro}
-
-Un criterio de convergencia del tipo punto-fijo ---detener cuando
-\(\|Q^{(n)}-Q^{(n-1)}\|\) cae bajo una tolerancia--- \textbf{no es
-aplicable} cuando el aproximador es un ensamble de Extra-Trees: la
-aleatorización propia de la construcción de cada árbol (elección
-aleatoria de umbrales de corte) hace que \(Q^{(n)}\) y \(Q^{(n-1)}\)
-difieran por ruido de ajuste incluso si ya se hubiese alcanzado, en
-esencia, la función de valor-acción óptima; esta distancia no converge a
-cero. Así lo argumentan explícitamente Castelletti et~al.
-(\citeproc{ref-Castelletti2010}{2010}), y así lo implementa el código,
-que en su lugar monitorea el \textbf{desempeño operativo simulado} de la
-política inducida en cada iteración.
-
-\textbf{Simulación de la política golosa.} Cada \(\Delta h\) iteraciones
-(en el código, \(\Delta h=4\)), se simula la operación del sistema bajo
-la política golosa de \(Q^{(n)}\) sobre la trayectoria histórica
-completa, en resolución de quincena (Sec. Sección~\ref{sec-simulacion}),
-obteniendo energías \(e^{(i)}_{t,q}\), derrames \(\delta^{(i)}_{t,q}\) y
-déficits \(\epsilon^{(i)}_{t,q}\) por presa.
-
-\textbf{Funcional de desempeño.} Se define
-\begin{equation}\protect\phantomsection\label{eq-desempeno-Jn}{\widehat J_n := \sum_{t,q}\big(e^{(1)}_{t,q}+e^{(2)}_{t,q}\big) - c_{\text{derr}}\sum_{t,q}\big(\delta^{(1)}_{t,q}+\delta^{(2)}_{t,q}\big) - c_{\text{def}}\sum_{t,q}\big(\epsilon^{(1)}_{t,q}+\epsilon^{(2)}_{t,q}\big),}\end{equation}
-una medida de desempeño agregada, \textbf{no descontada} y evaluada con
-afluencias reales quincenales ---distinta, por tanto, del objetivo de
-ajuste Ecuación~\ref{eq-objetivo-bellman}, que opera a nivel de una
-transición individual y con descuento \(\gamma\)---.
-
-\textbf{Regla de paro.} Se detiene la iteración la primera vez que se
-observa una caída de \(\widehat J_n\) respecto del checkpoint
-inmediatamente anterior (una ``reversión''):
-\begin{equation}\protect\phantomsection\label{eq-criterio-paro}{n^\star := \min\{\, n-\Delta h \ :\ \widehat J_{n} < \widehat J_{n-\Delta h} \,\},}\end{equation}
-interpretando la reversión como evidencia de que, a partir de ese punto,
-predominan las fluctuaciones aleatorias del ajuste sobre el aprendizaje
-genuino (Castelletti et~al. (\citeproc{ref-Castelletti2010}{2010})). Si
-no se observa ninguna reversión dentro del número máximo de iteraciones
-permitido, se usa como respaldo el mejor checkpoint observado,
-\(n^\star:=\arg\max_n \widehat J_n\). La aproximación final es
-\(Q^{*}:=Q^{(n^\star)}\), recuperada de una caché de modelos
-serializados guardada en cada punto de verificación (necesaria porque,
-por la aleatorización del ensamble, \(Q^{(n^\star)}\) no podría
-reproducirse exactamente reentrenando desde cero).
-
-\section{Política óptima y simulación operativa}\label{sec-simulacion}
-
-Una vez obtenida \(Q^{*}\), se deriva la política óptima (golosa)
-\(\pi^{*}:\mathcal S\to\mathcal A\),
-\begin{equation}\protect\phantomsection\label{eq-politica-optima}{\pi^{*}(s) := \operatorname*{arg\,max}_{a\in\mathcal A_m^{\text{grid}}} Q^{*}(s,a),}\end{equation}
-donde la maximización se realiza, en la práctica, mediante búsqueda
-exhaustiva sobre la grilla de acción de la etapa vigente
-Ecuación~\ref{eq-grilla-accion} (no sobre el conjunto continuo
-\(\mathcal A_m\)), evaluando \(Q^{*}\) en el estado continuo real ---no
-discretizado--- del sistema.
-
-La política se valida mediante simulación en lazo cerrado sobre la serie
-histórica completa, siguiendo la práctica estándar de validación de
-políticas de control aprendidas documentada en Bertsekas
-(\citeproc{ref-Bertsekas2019}{2019}). El algoritmo, corregido para ser
-fiel al código, opera así:
-
-\begin{enumerate}
-\def\labelenumi{\arabic{enumi}.}
+\begin{itemize}
+\tightlist
 \item
-  \textbf{Inicialización:} se fijan los volúmenes iniciales
-  \(V_{1,0}=10{,}000\) Mm³, \(V_{2,0}=6{,}000\) Mm³ (valores del código;
-  no se especificaban antes).
+  \textbf{Procesamiento simultáneo por lotes (\emph{batch mode}):} Toda
+  la información contenida en un conjunto finito de transiciones de
+  experiencia se procesa conjuntamente en cada iteración de Bellman,
+  acelerando la propagación de la información de valor a través del
+  espacio estado-acción y estabilizando el aprendizaje
+  (\citeproc{ref-Kalyanakrishnan2007}{\textbf{Kalyanakrishnan2007?}}).
 \item
-  \textbf{Mapeo estacional:} para cada quincena \(q\) (recorriendo
-  \(t=1,\dots,T\) y, dentro de cada año, \(q=0,\dots,23\)), se determina
-  \(m=\mu(q)\) y la grilla de acción \(\mathcal A_m^{\text{grid}}\)
-  vigente.
-\item
-  \st{\textbf{Discretización:}} \(s_i=\mathcal D(V_i,N_i)\) ---
-  \textbf{paso eliminado}: el estado usado para consultar \(Q^*\) es el
-  volumen continuo real \((V_{1,t,q}, V_{2,t,q})\), sin redondeo a
-  índice alguno.
-\item
-  \textbf{Selección de acción}, por búsqueda exhaustiva sobre la grilla
-  de acción de 9×9 combinaciones de la etapa vigente:
-  \[(a_1^*,a_2^*) = \operatorname*{arg\,max}_{(a_1,a_2)\,\in\,\mathcal A_1^{\text{grid}}(m)\times\mathcal A_2^{\text{grid}}(m)} Q^{*}(V_{1,t,q},V_{2,t,q},m,a_1,a_2).\]
-\item
-  \textbf{Balance hídrico}, con el afluente de la \textbf{misma}
-  quincena \(q\) (corrección respecto de la versión previa, que usaba
-  \(q+1\)):
-  \[V_{i,t,q+1} = V_{i,t,q} + W_{i,t,q} - a_i^*, \qquad i=1,2.\]
-\item
-  \textbf{Proyección física}, incluyendo tanto el derrame como el
-  déficit (la versión previa omitía el déficit):
-  \[V_i^{\text{new}} = \operatorname{proj}_{[0,V_{i,\max}]}(V_{i,t,q+1}), \qquad
-  \text{derrame}_i = (V_{i,t,q+1}-V_{i,\max})^+, \qquad
-  \text{déficit}_i = (-V_{i,t,q+1})^+.\]
-\item
-  \textbf{Cálculo energético}, con la carga continua y las cargas
-  máximas distintas por presa (corrección de Ecuación~\ref{eq-altura}):
-  \[H_i = H_{i,\max}\cdot\frac{V_{i,t,q}+V_i^{\text{new}}}{2\,V_{i,\max}}, \qquad
-  E_i = \frac{\eta g\, H_i\,(a_i^*\times10^6)}{3600\times10^6}.\]
-\item
-  \textbf{Registro y actualización:} se almacenan energía, derrame,
-  déficit y almacenamiento; el estado se actualiza a
-  \(V_i^{\text{new}}\) para la siguiente quincena.
-\end{enumerate}
+  \textbf{Aproximación funcional continua no paramétrica:} La función
+  estado-acción se aproxima de manera continua sobre el dominio mediante
+  regresión supervisada basada en ensambles de árboles (\emph{tree-based
+  regression}), lo que permite muestrear el espacio estado-decisión
+  sobre una \textbf{malla gruesa} (\emph{coarse grid}) en lugar de la
+  malla densa requerida por la PDE tabular
+  (\citeproc{ref-Ernst2005}{Ernst et~al. 2005};
+  \citeproc{ref-Ormoneit2002}{\textbf{Ormoneit2002?}};
+  \citeproc{ref-Castelletti2010}{Castelletti et~al. 2010}).
+\end{itemize}
 
-\subsection{Métricas de desempeño y validación
-estadística}\label{sec-metricas}
+\subsection{Puente notacional entre la formulación MDP clásica y Fitted
+Q-Iteration}\label{sec-fqi-puente}
 
-\begin{tcolorbox}[enhanced jigsaw, arc=.35mm, bottomrule=.15mm, bottomtitle=1mm, breakable, colback=white, colbacktitle=quarto-callout-warning-color!10!white, colframe=quarto-callout-warning-color-frame, coltitle=black, left=2mm, leftrule=.75mm, opacityback=0, opacitybacktitle=0.6, rightrule=.15mm, title=\textcolor{quarto-callout-warning-color}{\faExclamationTriangle}\hspace{0.5em}{Cifras pendientes de regenerar}, titlerule=0mm, toprule=.15mm, toptitle=1mm]
-
-Las tablas siguientes (\textbf{?@tbl-desempeno-energetico},
-\textbf{?@tbl-desempeno-hidrico}) y la conclusión que las acompañaba en
-la versión previa reportan un derrame total del sistema de
-\(\approx 34{,}053\) Mm³ y una lectura crítica sobre la mala gestión de
-la política. Esta cifra \textbf{es incompatible con la propia validación
-documentada en el encabezado del script corregido}, que reporta ``0 Mm³
-de derrame y 0 Mm³ de déficit en ambas presas'' al ejecutar exactamente
-el algoritmo aquí descrito. Es decir, las cifras de la versión previa
-corresponden, con alta probabilidad, a una ejecución de una versión
-anterior y no fiel del modelo (la que originó la auditoría documentada
-en el encabezado de \texttt{FQI\_corregido.py}), no a la versión actual.
-No se sustituyen aquí por cifras nuevas para no fabricar resultados: se
-recomienda \textbf{volver a ejecutar el script corregido sobre los datos
-reales} y regenerar ambas tablas, así como reescribir el párrafo de
-interpretación en función de los resultados que se obtengan.
-
-\end{tcolorbox}
+Con el propósito de preservar estricta continuidad con el capítulo
+previo (\textbf{?@sec-formulacion-mdp},
+\textbf{?@tbl-equivalencia-tuplas}) y, al mismo tiempo, adoptar con
+fidelidad el formalismo de Castelletti et~al.
+(\citeproc{ref-Castelletti2010}{2010}) y Ernst et~al.
+(\citeproc{ref-Ernst2005}{2005}), la
+Tabla~\ref{tbl-fqi-puente-notacional} establece la correspondencia
+biunívoca entre ambas notaciones. A fin de evitar colisiones simbólicas
+dentro del presente capítulo, se adopta \(T = 6\) para designar el
+periodo anual en etapas estacionales (denotado \(M = 6\) en
+\textbf{?@sec-epocas}) y se reserva la letra \(M\) exclusivamente para
+el número de árboles del ensamble de regresión, siguiendo la convención
+de Castelletti et~al. (\citeproc{ref-Castelletti2010}{2010}). Asimismo,
+la perturbación estocástica de afluencias ---denotada por
+\(x = (x_1, x_2)\) o \(\xi_{t,m}\) en Sección~\ref{sec-afluencias}--- se
+representa aquí por
+\(\varepsilon_{t+1} = (\varepsilon_{1,t+1}, \varepsilon_{2,t+1})\),
+reservando \(\mathbf{x}_t\) para el vector de estado del sistema
+conforme a la literatura de control óptimo.
 
 \begin{longtable}[]{@{}
   >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}
   >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}
   >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}
   >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}@{}}
-\caption{Resumen del desempeño energético del sistema bajo la política
-óptima aprendida mediante FQI (plantilla; valores por regenerar con
-\protect\texttt{simulacion\_FQI\_corregida.csv}).}\tabularnewline
+\caption{Equivalencia notacional entre la formulación MDP de Puterman
+del capítulo previo y el marco de Fitted Q-Iteration de Castelletti
+et~al. (\citeproc{ref-Castelletti2010}{2010}) aplicado al sistema
+Grijalva.}\label{tbl-fqi-puente-notacional}\tabularnewline
 \toprule\noalign{}
 \begin{minipage}[b]{\linewidth}\raggedright
-Métrica
+Concepto matemático
 \end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
-Angostura
+Notación capítulo previo (Puterman / Grijalva)
 \end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
-Malpaso
+Notación FQI (Castelletti et~al. (\citeproc{ref-Castelletti2010}{2010}))
 \end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
-Sistema Total
+Especificación en el sistema Grijalva
 \end{minipage} \\
 \midrule\noalign{}
 \endfirsthead
 \toprule\noalign{}
 \begin{minipage}[b]{\linewidth}\raggedright
-Métrica
+Concepto matemático
 \end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
-Angostura
+Notación capítulo previo (Puterman / Grijalva)
 \end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
-Malpaso
+Notación FQI (Castelletti et~al. (\citeproc{ref-Castelletti2010}{2010}))
 \end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
-Sistema Total
+Especificación en el sistema Grijalva
 \end{minipage} \\
 \midrule\noalign{}
 \endhead
 \bottomrule\noalign{}
 \endlastfoot
-Energía promedio quincenal {[}GWh{]} & \emph{(pendiente)} &
-\emph{(pendiente)} & \emph{(pendiente)} \\
-Energía anual estimada {[}GWh{]} & \emph{(pendiente)} &
-\emph{(pendiente)} & \emph{(pendiente)} \\
-Contribución al sistema {[}\%{]} & \emph{(pendiente)} &
-\emph{(pendiente)} & 100.0 \\
+Periodo anual & \(M = 6\) etapas (\(m \in \{1,\dots,6\}\)) & \(T\) pasos
+por ciclo (\(\tau \in \{1,\dots,T\}\)) & \(T = 6\) etapas estacionales
+(\textbf{?@tbl-etapas}) \\
+Vector de estado & \(s = (s_1, s_2) \in S\)
+(\textbf{?@eq-vector-estado}) &
+\(\mathbf{x}_t = (s_{1,t}, s_{2,t}) \in \mathcal{S}_x\) &
+Almacenamientos discretos (\(\Delta V = 600\ \text{hm}^3\)) \\
+Estado aumentado & Par explícito \((m, s)\) &
+\(\tilde{\mathbf{x}}_t = (\tau_t, \mathbf{x}_t)\) &
+\(\tau_t \in \{1,\dots,6\}\), \(s_{1,t}\in [0,27]\),
+\(s_{2,t}\in [0,16]\) \\
+Estado sucesor & \(j = (j_1, j_2) \in S\) (\textbf{?@eq-estado-sucesor})
+& \(\mathbf{x}_{t+1} = (s_{1,t+1}, s_{2,t+1})\) & Proyección física
+acotada en cascada \\
+Decisión conjunta & \(a = (a_1, a_2) \in A\)
+(\textbf{?@eq-vector-accion}) &
+\(\mathbf{u}_t = (u_{1,t}, u_{2,t}) \in U\) & Extracciones
+\(u_{i,t} \in \{0, 1, \dots, 8\}\) (\(\lvert U \rvert = 81\)) \\
+Perturbación (afluencia) &
+\(\xi_{t,m} = (x_{1,t,m}, x_{2,t,m}) \in \Omega_m\) &
+\(\varepsilon_{t+1} = (\varepsilon_{1,t+1}, \varepsilon_{2,t+1})\) &
+Escurrimientos agregados en \([t, t+1)\) \\
+Dinámica de transición & \(j = f_m(s, a, x)\) y núcleo
+\(p_m(j \mid s, a)\) &
+\(\mathbf{x}_{t+1} = f_{\tau_t}(\mathbf{x}_t, \mathbf{u}_t, \varepsilon_{t+1})\)
+& Balance en cascada
+(Ecuación~\ref{eq-balance-angostura}--\textbf{?@eq-sucesor-malpaso}) \\
+Recompensa de etapa & \(b_m(s, a, x)\) (realizada) / \(\Phi_m(s,a)\)
+(esperada) &
+\(g_{t+1} = g_{\tau_t}(\mathbf{x}_t, \mathbf{u}_t, \varepsilon_{t+1})\)
+& Beneficio neto menos penalizaciones
+(\textbf{?@eq-beneficio-inmediato}) \\
+Factor de descuento & \(\lambda = 1\) (recompensa promedio) &
+\(\gamma \in (0, 1)\) (descuento exponencial) & \(\gamma = 0.95\) por
+etapa estacional \\
+Función de valor de estado & \(v^*(s)\) o \(B^*\)
+(Ecuación~\ref{eq-valor-optimo}) &
+\(H_\tau(\mathbf{x}_t) = \max_{\mathbf{u}_t} Q_\tau^*(\mathbf{x}_t, \mathbf{u}_t)\)
+& Valor óptimo acumulado descontado \\
+Función estado-acción & \(Q_m(s, a)\) (\textbf{?@eq-q-total}) &
+\(Q_\tau(\mathbf{x}_t, \mathbf{u}_t)\) / aproximación \(\hat{Q}_h\) &
+Función aproximada en \(n = 5\) dimensiones \\
+Política periódica & \(\pi^* = (d_1^*, \dots, d_6^*)^\infty\)
+(Ecuación~\ref{eq-politica-periodica}) &
+\(p^* = \{m_1^*, \dots, m_T^*\}^\infty\) /
+\(\hat{p} = \{\hat{m}_1, \dots, \hat{m}_6\}^\infty\) & Reglas codiciosas
+\(\hat{m}_\tau(\mathbf{x}_t) = \arg\max_{\mathbf{u}} \hat{Q}_{\bar{h}}\) \\
 \end{longtable}
 
-\begin{longtable}[]{@{}
-  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.3382}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2206}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2206}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2206}}@{}}
-\caption{Resumen del desempeño hídrico del sistema bajo la política
-óptima aprendida mediante FQI (plantilla; valores por
-regenerar).}\tabularnewline
-\toprule\noalign{}
-\begin{minipage}[b]{\linewidth}\raggedright
-Métrica
-\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
-Angostura
-\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
-Malpaso
-\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
-Sistema Total
-\end{minipage} \\
-\midrule\noalign{}
-\endfirsthead
-\toprule\noalign{}
-\begin{minipage}[b]{\linewidth}\raggedright
-Métrica
-\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
-Angostura
-\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
-Malpaso
-\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
-Sistema Total
-\end{minipage} \\
-\midrule\noalign{}
-\endhead
-\bottomrule\noalign{}
-\endlastfoot
-Derrame total {[}Mm³{]} & \emph{(pendiente)} & \emph{(pendiente)} &
-\emph{(pendiente)} \\
-Déficit total {[}Mm³{]} & \emph{(pendiente)} & \emph{(pendiente)} &
-\emph{(pendiente)} \\
-\end{longtable}
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
 
-Una vez regeneradas las tablas a partir de una corrida real del script,
-la interpretación debe contrastar específicamente los totales de derrame
-y déficit contra la validación reportada en el propio código (0 Mm³ en
-ambos rubros) antes de emitir un juicio sobre la calidad de la política
-aprendida; de mantenerse una discrepancia con lo documentado en el
-script, ésta debería investigarse como posible diferencia entre el
-entorno de ejecución (datos, semilla aleatoria, versión de librerías) y
-no asumirse automáticamente como una falla de la política.
+\section{\texorpdfstring{Formulación en términos de la función \(Q\) y
+extensión no estacionaria
+periódica}{Formulación en términos de la función Q y extensión no estacionaria periódica}}\label{sec-fqi-formulacion-q}
 
-\section{Conclusiones del capítulo}\label{conclusiones-del-capuxedtulo}
+\subsection{\texorpdfstring{Criterio de recompensa total descontada y
+Ecuación de Bellman en
+\(Q\)}{Criterio de recompensa total descontada y Ecuación de Bellman en Q}}\label{criterio-de-recompensa-total-descontada-y-ecuaciuxf3n-de-bellman-en-q}
+
+En el tratamiento del horizonte temporal mediante FQI se adopta el
+criterio de \textbf{recompensa total descontada en horizonte infinito}
+(\emph{Total Discounted Reward}, TDR)
+(\citeproc{ref-puterman1994}{\textbf{puterman1994?}};
+\citeproc{ref-Castelletti2010}{Castelletti et~al. 2010, sec. 2.2}).
+Frente al criterio de recompensa promedio sin descuento
+(\(\lambda = 1\)) utilizado en la PDE del capítulo anterior
+(\textbf{?@sec-descuento}), la introducción de un factor de descuento
+\(\gamma \in (0, 1)\) evita la divergencia lineal de la función de
+valor, prescinde de definir una función de penalización terminal
+dependiente del estado \(H_h(\mathbf{x}_h)\) al final de un horizonte
+finito y garantiza que el operador de Bellman sea una contracción
+estricta en la norma del supremo.
+
+Para una política operativa periódica
+\(p = \{m_0(\cdot), m_1(\cdot), \ldots\}\) que asigna
+\(\mathbf{u}_t = m_{\tau_t}(\mathbf{x}_t) \in U\), la recompensa total
+descontada esperada a partir de un estado inicial dado \(\mathbf{x}_0\)
+se define como (\citeproc{ref-Castelletti2010}{Castelletti et~al. 2010},
+Ec. 8):
+
+\begin{equation}\protect\phantomsection\label{eq-fqi-criterio-tdr}{
+J(p) = \lim_{h \to \infty} \mathbb{E}_{\varepsilon_1, \ldots, \varepsilon_h} \left[ \sum_{t=0}^{h-1} \gamma^t \, g_{\tau_t}\!\left(\mathbf{x}_t,\, \mathbf{u}_t,\, \varepsilon_{t+1}\right) \right]
+}\end{equation}
+
+donde
+\(g_{t+1} = g_{\tau_t}(\mathbf{x}_t, \mathbf{u}_t, \varepsilon_{t+1})\)
+denota la recompensa neta realizada durante el intervalo \([t, t+1)\)
+bajo la realización estocástica \(\varepsilon_{t+1}\) ---observada al
+término del intervalo conforme a la convención temporal de Castelletti
+et~al. (\citeproc{ref-Castelletti2010}{2010})---. Para el sistema La
+Angostura--Malpaso se fija \(\gamma = 0.95\) por etapa estacional, lo
+que equivale a un factor de atenuación anual \(\gamma^6 \approx 0.7351\)
+y asegura la convergencia absoluta de la serie en
+Ecuación~\ref{eq-fqi-criterio-tdr}. El problema de control óptimo
+consiste en hallar la política \(p^* = \arg\max_p J(p)\) sujeta a la
+ecuación dinámica del sistema
+\(\mathbf{x}_{t+1} = f_{\tau_t}(\mathbf{x}_t, \mathbf{u}_t, \varepsilon_{t+1})\)
+y al conjunto admisible de decisiones \(U\).
+
+\begin{tcolorbox}[enhanced jigsaw, arc=.35mm, bottomrule=.15mm, bottomtitle=1mm, breakable, colback=white, colbacktitle=quarto-callout-note-color!10!white, colframe=quarto-callout-note-color-frame, coltitle=black, left=2mm, leftrule=.75mm, opacityback=0, opacitybacktitle=0.6, rightrule=.15mm, title=\textcolor{quarto-callout-note-color}{\faInfo}\hspace{0.5em}{Armonización de la convención de optimalidad (maximización frente a
+minimización)}, titlerule=0mm, toprule=.15mm, toptitle=1mm]
+
+En su formulación teórica general, Castelletti et~al.
+(\citeproc{ref-Castelletti2010}{2010}) (Secciones 2.2 y 3.1, Ecs. 8--16)
+plantean el problema como una \textbf{maximización} de la recompensa
+neta descontada; únicamente en el estudio de caso del Lago de Como
+(Sección 4.2, Ec. 19) sustituyen \(\max\) por \(\min\) debido a que sus
+objetivos son estrictamente costos por inundación y déficit hídrico. En
+el sistema hidroeléctrico del Grijalva, dado que la recompensa inmediata
+\(g_{t+1}\) coincide con la función de beneficio neto \(b_{\tau_t}\)
+definida en \textbf{?@eq-beneficio-inmediato} (generación hidroeléctrica
+relativa positiva menos penalizaciones exteriores por derrame, déficit y
+Curva Guía POL 7), se conserva íntegramente la convención de
+\textbf{maximización} del capítulo precedente
+(Ecuación~\ref{eq-valor-optimo}) y del marco general de Castelletti
+et~al. (\citeproc{ref-Castelletti2010}{2010}). Ambos formalismos son
+algebraicamente equivalentes bajo cambio de signo
+(\(c_{t+1} = -g_{t+1}\)).
+
+\end{tcolorbox}
+
+Por el Principio de Optimalidad de Bellman
+(\citeproc{ref-puterman1994}{\textbf{puterman1994?}}, Teorema 6.2.3;
+\citeproc{ref-Castelletti2010}{Castelletti et~al. 2010}, Ec. 12), el
+problema de optimización en horizonte infinito admite una
+caracterización recursiva única en términos de la \textbf{función de
+valor estado-acción} \(Q_{\tau}(\mathbf{x}_t, \mathbf{u}_t)\), definida
+como la recompensa acumulada descontada esperada al ejecutar la decisión
+\(\mathbf{u}_t\) desde el estado \(\mathbf{x}_t\) en la etapa
+\(\tau_t = \tau\) y seguir decisiones óptimas en todas las transiciones
+subsecuentes:
+
+\begin{equation}\protect\phantomsection\label{eq-fqi-bellman-q}{
+Q_{\tau}(\mathbf{x}_t, \mathbf{u}_t) = \mathbb{E}_{\varepsilon_{t+1}} \left[ g_{\tau}(\mathbf{x}_t, \mathbf{u}_t, \varepsilon_{t+1}) + \gamma \max_{\mathbf{u}_{t+1} \in U} Q_{\tau'}(\mathbf{x}_{t+1}, \mathbf{u}_{t+1}) \right], \qquad \forall\, (\mathbf{x}_t, \mathbf{u}_t) \in \mathcal{S}_x \times U
+}\end{equation}
+
+donde
+\(\mathbf{x}_{t+1} = f_{\tau}(\mathbf{x}_t, \mathbf{u}_t, \varepsilon_{t+1})\)
+y \(\tau'\) es la etapa sucesora de \(\tau\). La relación formal entre
+esta función estado-acción y la función de valor de estado
+\(v_{\tau}^*(\mathbf{x}_t)\) del capítulo precedente
+(Ecuación~\ref{eq-valor-optimo}, denotada como \(H_t(\mathbf{x}_t)\) en
+Castelletti et~al. (\citeproc{ref-Castelletti2010}{2010}), Ec. 13) viene
+dada por:
+
+\begin{equation}\protect\phantomsection\label{eq-fqi-relacion-vq}{
+v_{\tau}^*(\mathbf{x}_t) \equiv H_{\tau}(\mathbf{x}_t) = \max_{\mathbf{u}_t \in U} Q_{\tau}^*(\mathbf{x}_t, \mathbf{u}_t)
+}\end{equation}
+
+y la regla de decisión óptima asociada resulta directamente de:
+
+\begin{equation}\protect\phantomsection\label{eq-fqi-politica-teorica}{
+m_{\tau}^*(\mathbf{x}_t) \in \arg\max_{\mathbf{u}_t \in U} Q_{\tau}^*(\mathbf{x}_t, \mathbf{u}_t)
+}\end{equation}
+
+Aunque \(v_{\tau}^*(\mathbf{x}_t)\) constituye una representación de
+menor dimensión que \(Q_{\tau}^*(\mathbf{x}_t, \mathbf{u}_t)\), la
+diferencia estructural entre Ecuación~\ref{eq-greedy} y
+Ecuación~\ref{eq-fqi-politica-teorica} es decisiva para el aprendizaje
+por refuerzo: extraer la acción óptima a partir de \(v_{\tau}^*\)
+requiere evaluar explícitamente las probabilidades de transición
+\(p_m(j \mid s, a)\) y el beneficio esperado \(\Phi_m(s, a)\) mediante
+un modelo del sistema, mientras que disponer de
+\(Q_{\tau}^*(\mathbf{x}_t, \mathbf{u}_t)\) permite obtener la política
+óptima por optimización directa sobre \(\mathbf{u}_t \in U\) \textbf{sin
+necesidad de modelo alguno durante la fase de decisión}.
+
+\subsection{Extensión no estacionaria periódica mediante estado
+aumentado}\label{extensiuxf3n-no-estacionaria-periuxf3dica-mediante-estado-aumentado}
+
+En su formulación original (\citeproc{ref-Ernst2005}{Ernst et~al.
+2005}), FQI aprende una única función \(Q(\mathbf{x}_t, \mathbf{u}_t)\)
+invariante en el tiempo, generando una política estacionaria
+\(\mathbf{u}_t = m(\mathbf{x}_t)\) adecuada para sistemas artificiales
+autónomos (\(T = 1\)). Sin embargo, los sistemas de embalses están
+regidos por ciclos hidroclimáticos marcadamente estacionales y
+restricciones regulatorias dependientes de la época del año ---como la
+Curva Guía POL 7 del sistema Grijalva (Tabla~\ref{tbl-pol7})---, por lo
+que una política estacionaria única resulta subóptima frente a una
+\textbf{política periódica} de periodo \(T\)
+(\citeproc{ref-Castelletti2010}{Castelletti et~al. 2010, sec. 3.1}).
+
+En el estudio de caso del Lago de Como presentado por Castelletti et~al.
+(\citeproc{ref-Castelletti2010}{2010}), la operación es diaria y el
+periodo anual comprende \(T = 365\) etapas. En la formulación operativa
+del sistema Grijalva (\textbf{?@sec-epocas}, \textbf{?@tbl-etapas}), las
+24 quincenas del año hidrológico se agrupan mediante el operador
+\(\mu(q)\) en \(T = 6\) etapas estacionales homogéneas, de modo que el
+periodo de no estacionariedad del modelo de optimización es \(T = 6\).
+
+Para extender el marco teórico de FQI del caso estacionario (\(T = 1\))
+al caso \textbf{no estacionario periódico} (\(T > 1\)) sin fragmentar el
+aprendizaje en \(T\) aproximadores aislados, Castelletti et~al.
+(\citeproc{ref-Castelletti2010}{2010}) incorporan la variable temporal
+periódica \(\tau_t \in \{1, \ldots, T\}\) directamente como componente
+del \textbf{vector de estado aumentado}:
+
+\begin{equation}\protect\phantomsection\label{eq-fqi-estado-aumentado}{
+\tilde{\mathbf{x}}_t = (\tau_t,\, \mathbf{x}_t) = (\tau_t,\, s_{1,t},\, s_{2,t}) \in \{1, \ldots, T\} \times \mathcal{S}_x
+}\end{equation}
+
+La componente temporal evoluciona de forma autónoma y puramente
+determinista de acuerdo con la relación modular cíclica:
+
+\begin{equation}\protect\phantomsection\label{eq-fqi-transicion-temporal}{
+\tau_{t+1} = (\tau_t \bmod T) + 1
+}\end{equation}
+
+(equivalente a \(\tau_{t+1} = (\tau_t + 1) \bmod T\) bajo indexación en
+\(\{0, \ldots, T-1\}\)). Gracias a esta extensión del espacio de
+estados, las ecuaciones dinámicas y la función de recompensa dejan de
+depender explícitamente del índice temporal absoluto \(t\),
+transformando el MDP periódico original en un MDP formalmente
+estacionario sobre el dominio aumentado
+\(\{1, \ldots, T\} \times \mathcal{S}_x\). En consecuencia, todas las
+propiedades estructurales y garantías teóricas de la formulación
+estacionaria de Ernst et~al. (\citeproc{ref-Ernst2005}{2005}) se
+preservan intactas, y la estimación conjunta de una única función
+\(\hat{Q}(\tau_t, \mathbf{x}_t, \mathbf{u}_t)\) permite capturar
+correlaciones estacionales entre etapas vecinas mediante particiones
+adaptativas respecto de \(\tau_t\)
+(\citeproc{ref-Castelletti2010}{Castelletti et~al. 2010, sec. 6.1}),
+recuperando al término del proceso la secuencia completa de \(T = 6\)
+reglas operativas periódicas.
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\section{\texorpdfstring{Construcción del conjunto de experiencia
+\(\mathcal{F}\) (enfoque parcialmente libre de
+modelo)}{Construcción del conjunto de experiencia \textbackslash mathcal\{F\} (enfoque parcialmente libre de modelo)}}\label{sec-fqi-experiencia}
+
+A diferencia de la PDE, donde el algoritmo opera directamente sobre las
+matrices \(\Phi_m\) y \(p_m\), en FQI toda la información disponible
+sobre la dinámica del sistema y sus objetivos queda encapsulada en un
+conjunto finito de muestras de transición de un paso denominado
+\textbf{conjunto de experiencia} (\emph{learning data set})
+(\citeproc{ref-Ernst2005}{Ernst et~al. 2005};
+\citeproc{ref-Castelletti2010}{Castelletti et~al. 2010, sec. 3.1}):
+
+\begin{equation}\protect\phantomsection\label{eq-fqi-conjunto-F}{
+\mathcal{F} = \left\{ \left\langle (\tau_t, \mathbf{x}_t)^l,\; \mathbf{u}_t^l,\; (\tau_{t+1}, \mathbf{x}_{t+1})^l,\; g_{t+1}^l \right\rangle \right\}_{l=1}^{\#\mathcal{F}}
+}\end{equation}
+
+donde \(\#\mathcal{F}\) denota la cardinalidad del conjunto y cada
+cuádrupla \(l\) registra el estado aumentado inicial
+\((\tau_t, \mathbf{x}_t)^l\), la decisión de extracción aplicada
+\(\mathbf{u}_t^l\), el estado aumentado sucesor
+\((\tau_{t+1}, \mathbf{x}_{t+1})^l\) y la recompensa inmediata
+resultante \(g_{t+1}^l\).
+
+\subsection{El paradigma parcialmente libre de
+modelo}\label{el-paradigma-parcialmente-libre-de-modelo}
+
+Una primera alternativa para construir \(\mathcal{F}\) consiste en
+extraer únicamente las transiciones observadas en la operación histórica
+real del sistema o en pequeñas perturbaciones en torno a las descargas
+históricas. Como advierten Castelletti et~al.
+(\citeproc{ref-Castelletti2010}{2010}) (Sec. 3.2) y
+(\citeproc{ref-TsitsiklisRoy1996}{\textbf{TsitsiklisRoy1996?}}), esta
+estrategia resulta deficiente cuando la operación histórica ha sido
+conservadora o subóptima, pues amplias regiones del espacio
+estado-decisión permanecen sin explorar y la política derivada tiende a
+replicar las ineficiencias del pasado.
+
+Para garantizar una cobertura informativa homogénea sin reintroducir la
+maldición del modelado sobre la cuenca hidrológica, se adopta el
+paradigma \textbf{parcialmente libre de modelo} (\emph{partial
+model-free}) propuesto por
+(\citeproc{ref-Castelletti2001}{\textbf{Castelletti2001?}}) y
+formalizado en Castelletti et~al. (\citeproc{ref-Castelletti2010}{2010})
+(Sec. 3.2). Su fundamento radica en explotar la descomposición física
+natural de los sistemas de recursos hídricos:
 
 \begin{itemize}
 \tightlist
 \item
-  Síntesis de contribuciones matemáticas y numéricas.
+  \textbf{Componentes no controlados (cuenca y clima):} Las afluencias
+  naturales
+  \(\varepsilon_{t+1} = (\varepsilon_{1,t+1}, \varepsilon_{2,t+1})\) no
+  dependen de las decisiones de turbinado \(\mathbf{u}_t\). Por lo
+  tanto, no se ajusta ninguna distribución de probabilidad paramétrica
+  (como procesos autorregresivos log-normales) ni se construyen las
+  tablas empíricas de probabilidad laplaciana \(P_m(x_1, x_2)\)
+  (\textbf{?@eq-prob-clasica}) ni el núcleo markoviano
+  \(p_m(j \mid s, a)\) (Ecuación~\ref{eq-nucleo-markoviano}). Las series
+  históricas observadas de escurrimientos se emplean directamente como
+  realizaciones empíricas no paramétricas de la perturbación,
+  preservando de manera natural la correlación espacial entre La
+  Angostura y Malpaso.
 \item
-  Reafirmación de la coherencia entre formulación teórica,
-  implementación algorítmica y validación operativa ---pendiente de
-  completar una vez regeneradas las métricas de la Sec.
-  Sección~\ref{sec-metricas}---.
-\item
-  Declaración de cierre alineada con los objetivos de la tesis.
+  \textbf{Componentes controlados (embalses en cascada y función
+  objetivo):} Únicamente se evalúan el balance de masa acoplado en
+  cascada
+  (Ecuación~\ref{eq-balance-angostura}--\textbf{?@eq-sucesor-malpaso}) y
+  la función de beneficio neto inmediato
+  (Ecuación~\ref{eq-generacion-relativa}--\textbf{?@eq-coeficientes})
+  bajo cada realización histórica seleccionada \(\varepsilon_{t+1}^l\):
 \end{itemize}
+
+\begin{equation}\protect\phantomsection\label{eq-fqi-generacion-tupla}{
+\mathbf{x}_{t+1}^l = f_{\tau_t^l}\!\left(\mathbf{x}_t^l,\, \mathbf{u}_t^l,\, \varepsilon_{t+1}^l\right), \qquad g_{t+1}^l = b_{\tau_t^l}\!\left(\mathbf{x}_t^l,\, \mathbf{u}_t^l,\, \varepsilon_{t+1}^l\right)
+}\end{equation}
+
+donde \(b_{\tau}\) integra la generación hidroeléctrica relativa de
+ambas centrales descontando las penalizaciones exteriores por derrame
+(\(C_{\text{derr}} = 10{,}000\)), déficit
+(\(C_{\text{def}} = 10{,}000\)) y rebase de la Curva Guía POL 7
+(\(C_{\text{CG}} = 5{,}000\), Tabla~\ref{tbl-pol7}). Nótese que, a
+diferencia de la PDE, el beneficio inmediato \(g_{t+1}^l\) almacenado en
+cada cuádrupla corresponde a una transición individual realizada y
+\textbf{no} al valor esperado precalculado \(\Phi_m(s, a)\)
+(Ecuación~\ref{eq-beneficio-esperado}).
+
+\subsection{Diseño de la malla gruesa para el sistema
+Grijalva}\label{diseuxf1o-de-la-malla-gruesa-para-el-sistema-grijalva}
+
+Mientras que la PDE tabular requiere muestrear el espacio
+estado-decisión completo mediante una retícula densa para asegurar la
+precisión de la tabla de valor, la capacidad de FQI para construir una
+aproximación continua de \(Q\) permite sustituir dicha retícula por una
+\textbf{malla gruesa} (\emph{coarse grid}) que reduce drásticamente el
+número de combinaciones evaluadas
+(\citeproc{ref-Castelletti2010}{Castelletti et~al. 2010, sec. 3.2} y
+Fig. 1).
+
+Para el sistema La Angostura--Malpaso, manteniendo la unidad de
+cuantización volumétrica \(\Delta V = 600\ \text{hm}^3\)
+(\textbf{?@eq-cuantizacion}) y las capacidades de diseño \(N_1 = 27\)
+(\(16{,}200\ \text{hm}^3\)) y \(N_2 = 16\) (\(9{,}600\ \text{hm}^3\)),
+la malla gruesa de muestreo sobre los almacenamientos se construye
+mediante un submuestreo uniforme con paso \(\Delta s = 3\) unidades
+discretas (\(1{,}800\ \text{hm}^3\)), asegurando la inclusión explícita
+de las cotas extremas \(0\) y \(N_i\):
+
+\begin{equation}\protect\phantomsection\label{eq-fqi-malla-ang}{
+S_1^{\text{g}} = \{0,\, 3,\, 6,\, 9,\, 12,\, 15,\, 18,\, 21,\, 24,\, 27\}, \qquad |S_1^{\text{g}}| = 10\ \text{niveles}
+}\end{equation}
+
+\begin{equation}\protect\phantomsection\label{eq-fqi-malla-mal}{
+S_2^{\text{g}} = \{0,\, 3,\, 6,\, 9,\, 12,\, 15,\, 16\}, \qquad |S_2^{\text{g}}| = 7\ \text{niveles}
+}\end{equation}
+
+De ello resulta una malla gruesa de estados de cardinalidad
+\(|S^{\text{g}}| = |S_1^{\text{g}}| \times |S_2^{\text{g}}| = 10 \times 7 = 70\)
+pares, lo que representa únicamente el \(14.71\%\) de los \(|S| = 476\)
+estados de la retícula completa de la PDE
+(\textbf{?@eq-cardinal-estados}), es decir, un factor de reducción
+espacial \(r_s = 476 / 70 = 6.8\).
+
+En cuanto al espacio de decisiones conjuntas
+\(\mathbf{u}_t = (u_{1,t}, u_{2,t}) \in U = U_1 \times U_2\), se acota
+la extracción máxima por etapa a \(u_{\text{máx}} = 8\) unidades de
+volumen (\(4{,}800\ \text{hm}^3\) por etapa):
+
+\begin{equation}\protect\phantomsection\label{eq-fqi-espacio-decisiones}{
+U_1 = U_2 = \{0,\, 1,\, 2,\, \ldots,\, 8\}, \qquad |U| = 9 \times 9 = 81\ \text{decisiones conjuntas}
+}\end{equation}
+
+Frente al conjunto \(A\) de la PDE (\textbf{?@eq-vector-accion},
+\(|A| = 121\) con tope de \(10\) unidades), esta delimitación refleja un
+factor de reducción en decisiones \(r_u = 121 / 81 \approx 1.49\). En
+conjunto, el producto cartesiano sobre la malla gruesa estado-decisión
+comprende \(70 \times 81 = 5{,}670\) combinaciones por etapa, es decir,
+apenas el \(9.84\%\) de los \(476 \times 121 = 57{,}596\) pares
+evaluados en cada etapa por la PDE.
+
+Finalmente, para representar la incertidumbre hidrológica sin saturar el
+tamaño muestral, de la serie histórica agregada por etapa
+(\textbf{?@eq-agregacion-afluencias}--\textbf{?@eq-discretizacion-afluencias})
+de \(50\) años (1959--2008) se seleccionan \(N_a = 5\) realizaciones
+hidrológicas representativas equiespaciadas a lo largo del registro
+histórico para cada etapa \(\tau \in \{1, \ldots, 6\}\). En
+consecuencia, la cardinalidad total del conjunto de experiencia
+\(\mathcal{F}\) asciende a:
+
+\begin{equation}\protect\phantomsection\label{eq-fqi-cardinalidad-F}{
+\#\mathcal{F} = T \cdot |S_1^{\text{g}}| \cdot |S_2^{\text{g}}| \cdot |U_1| \cdot |U_2| \cdot N_a = 6 \times 10 \times 7 \times 9 \times 9 \times 5 = 170{,}100\ \text{cuádruplas}
+}\end{equation}
+
+con exactamente \(28{,}350\) cuádruplas por etapa estacional. La
+Tabla~\ref{tbl-fqi-malla} resume la reducción estructural entre la
+retícula de la PDE y la malla gruesa de FQI.
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2222}}
+  >{\centering\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2778}}
+  >{\centering\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2778}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2222}}@{}}
+\caption{Comparación estructural entre la discretización tabular densa
+de la PDE y la malla gruesa del conjunto de experiencia \(\mathcal{F}\)
+en FQI para el sistema La
+Angostura--Malpaso.}\label{tbl-fqi-malla}\tabularnewline
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Dimensión del diseño
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+PDE tabular (capítulo previo)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+FQI con malla gruesa
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Factor de reducción / relación
+\end{minipage} \\
+\midrule\noalign{}
+\endfirsthead
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Dimensión del diseño
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+PDE tabular (capítulo previo)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+FQI con malla gruesa
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Factor de reducción / relación
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Periodo estacional (\(T\)) & \(6\) etapas / año & \(6\) etapas / año &
+Idéntica partición (\textbf{?@tbl-etapas}) \\
+Estados La Angostura & \(28\) niveles (\(\{0,\dots,27\}\)) & \(10\)
+niveles (\(S_1^{\text{g}}\), paso \(3\)) & Submuestreo uniforme con
+fronteras \\
+Estados Malpaso & \(17\) niveles (\(\{0,\dots,16\}\)) & \(7\) niveles
+(\(S_2^{\text{g}}\), paso \(3\) y tope \(16\)) & Submuestreo uniforme
+con fronteras \\
+Estados conjuntos por etapa & \(476\) estados & \(70\) estados &
+\(r_s = 6.80\) (\(14.71\%\) de \(S\)) \\
+Decisiones conjuntas por etapa & \(121\) (\(11 \times 11\), tope \(10\))
+& \(81\) (\(9 \times 9\), tope \(8\)) & \(r_u = 1.49\) (\(66.94\%\) de
+\(A\)) \\
+Pares estado-decisión / etapa & \(57{,}596\) pares & \(5{,}670\) pares &
+Reducción combinada \(10.16\times\) (\(9.84\%\)) \\
+Escenarios de afluencia / etapa & Hasta \(26\) pares únicos (\(N=50\)
+años) & \(N_a = 5\) realizaciones históricas & Muestreo no paramétrico
+sin \(P_m\) \\
+Cardinalidad muestral total & Tensor \(\Phi\) + \(p_m\) completo &
+\(\#\mathcal{F} = 170{,}100\) cuádruplas & \(28{,}350\) muestras por
+etapa \\
+\end{longtable}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\section{El algoritmo Fitted Q-Iteration (FQI)}\label{sec-fqi-algoritmo}
+
+\subsection{Iteración de Bellman por lotes y construcción de conjuntos
+de
+entrenamiento}\label{iteraciuxf3n-de-bellman-por-lotes-y-construcciuxf3n-de-conjuntos-de-entrenamiento}
+
+Bajo condiciones deterministas y estacionarias (\(T=1\)), Ernst et~al.
+(\citeproc{ref-Ernst2005}{2005}) demostraron que la secuencia exacta de
+funciones \(Q_h\) generada por la recursión:
+
+\begin{equation}\protect\phantomsection\label{eq-fqi-q0}{
+Q_0(\tilde{\mathbf{x}}_t, \mathbf{u}_t) \equiv 0
+}\end{equation}
+
+\begin{equation}\protect\phantomsection\label{eq-fqi-qh-det}{
+Q_h(\tilde{\mathbf{x}}_t, \mathbf{u}_t) = g_{t+1} + \gamma \max_{\mathbf{u}_{t+1} \in U} Q_{h-1}\!\left(\tilde{\mathbf{x}}_{t+1}, \mathbf{u}_{t+1}\right), \qquad \forall\, h \ge 1
+}\end{equation}
+
+converge en la norma del supremo hacia la solución única \(Q^*\) de la
+ecuación de Bellman. FQI traslada esta iteración funcional al dominio de
+muestras finitas mediante un proceso de \textbf{regresión supervisada
+iterativa por lotes} sobre el conjunto \(\mathcal{F}\)
+(\citeproc{ref-Castelletti2010}{Castelletti et~al. 2010, sec. 3.1}).
+
+Inicializada la aproximación nula \(\hat{Q}_0(\cdot) \equiv 0\) sobre
+todo el espacio aumentado de entradas, en cada iteración
+\(h = 1, 2, \ldots\) se construye el conjunto de entrenamiento
+supervisado:
+
+\begin{equation}\protect\phantomsection\label{eq-fqi-ts}{
+\mathcal{TS}_h = \left\{ \left\langle i^l,\; o^l \right\rangle \right\}_{l=1}^{\#\mathcal{F}}
+}\end{equation}
+
+cuyos vectores de entrada \(i^l \in \mathbb{R}^5\) y valores objetivo de
+Bellman \(o^l \in \mathbb{R}\) están definidos por:
+
+\begin{equation}\protect\phantomsection\label{eq-fqi-ts-acotado}{
+i^l = \left( \tau_t^l,\; s_{1,t}^l,\; s_{2,t}^l,\; u_{1,t}^l,\; u_{2,t}^l \right), \qquad o^l = \Pi_{[-M_Q, M_Q]}\!\left( g_{t+1}^l + \gamma \max_{\mathbf{u}_{t+1} \in U} \hat{Q}_{h-1}\!\left((\tau_{t+1}, \mathbf{x}_{t+1})^l,\, \mathbf{u}_{t+1}\right) \right)
+}\end{equation}
+
+donde \(\Pi_{[-M_Q, M_Q]}(z) = \min(M_Q, \max(-M_Q, z))\) con
+\(M_Q = 35{,}000\) actúa como operador de acotamiento numérico sobre los
+valores objetivo respaldados. La inclusión de este acotamiento responde
+a una necesidad estrictamente matemática del muestreo cartesiano
+completo sobre \(S^{\text{g}} \times U\): combinaciones físicamente
+inviables en los extremos de la malla (como solicitar extracción máxima
+desde embalses vacíos bajo estiaje severo) acumulan penalizaciones
+exteriores desproporcionadas que, sin saturación, dominarían la varianza
+de los objetivos \(o^l\) y sesgarían las particiones del regresor en
+detrimento de la resolución en la zona operativa factible. Dado que las
+ganancias energéticas por etapa son del orden de \(10^2\), la cota
+\(M_Q = 35{,}000\) preserva íntegramente la jerarquía prohibitiva de las
+restricciones físicas y de la Curva Guía POL 7.
+
+Un aspecto metodológico crucial es que, aun cuando los estados iniciales
+\((\mathbf{x}_t)^l\) pertenecen únicamente a la malla gruesa
+\(S^{\text{g}}\) (\(70\) estados), los estados sucesores
+\((\mathbf{x}_{t+1})^l\) resultantes del balance de masa en cascada
+pueden alcanzar cualquiera de los \(476\) estados de la retícula
+completa \(S = S_1 \times S_2\). Debido a que el aproximador
+\(\hat{Q}_{h-1}\) se ajusta de manera continua sobre el dominio de
+entrada, la función
+\(\hat{V}_{h-1}(\tau', \mathbf{x}') = \max_{\mathbf{u}' \in U} \hat{Q}_{h-1}((\tau', \mathbf{x}'), \mathbf{u}')\)
+puede evaluarse directamente sobre todos los estados sucesores posibles
+de \(S\) sin restringir la dinámica a la malla gruesa. En la primera
+iteración (\(h = 1\)), dado que \(\hat{Q}_0 \equiv 0\), los objetivos se
+reducen a \(o^l = g_{t+1}^l\), de modo que \(\hat{Q}_1\) aproxima la
+recompensa inmediata esperada; para \(h \ge 2\), la recursión propaga
+hacia atrás el valor futuro descontado a lo largo de horizontes
+crecientes.
+
+\subsection{Justificación matemática en el caso estocástico: esperanza
+condicional por mínimos
+cuadrados}\label{justificaciuxf3n-matemuxe1tica-en-el-caso-estocuxe1stico-esperanza-condicional-por-muxednimos-cuadrados}
+
+En presencia de afluencias aleatorias \(\varepsilon_{t+1}\), para un par
+entrada-acción fijo \(i = ((\tau_t, \mathbf{x}_t), \mathbf{u}_t)\), el
+estado sucesor
+\(\mathbf{x}_{t+1} = f_{\tau_t}(\mathbf{x}_t, \mathbf{u}_t, \varepsilon_{t+1})\)
+y la recompensa de etapa \(g_{t+1}\) son variables aleatorias, por lo
+que el objetivo \(o^l\) en Ecuación~\ref{eq-fqi-ts-acotado} constituye
+únicamente una realización muestral de la variable aleatoria:
+
+\begin{equation}\protect\phantomsection\label{eq-fqi-yh}{
+Y_h = g_{t+1} + \gamma \max_{\mathbf{u}_{t+1} \in U} \hat{Q}_{h-1}\!\left((\tau_{t+1}, \mathbf{x}_{t+1}),\, \mathbf{u}_{t+1}\right)
+}\end{equation}
+
+Sin embargo, en Ecuación~\ref{eq-fqi-bellman-q} el operador de Bellman
+requiere calcular la \textbf{esperanza condicional}
+\(\mathbb{E}[Y_h \mid i]\). La razón fundamental por la cual FQI
+prescinde de evaluar explícitamente probabilidades de transición o
+integrales sobre \(\varepsilon_{t+1}\) radica en la propiedad de
+proyección ortogonal de la regresión por mínimos cuadrados en \(L^2\):
+para cualquier función medible de cuadrado integrable \(\varphi\) sobre
+el espacio de entradas, la descomposición ortogonal del error cuadrático
+medio respecto a la esperanza condicional
+\(f^*(i) = \mathbb{E}[Y_h \mid i]\) satisface:
+
+\begin{equation}\protect\phantomsection\label{eq-fqi-descomposicion-l2}{
+\mathbb{E}\!\left[\left(Y_h - \varphi(i)\right)^2\right]
+= \mathbb{E}\!\left[\left(Y_h - \mathbb{E}[Y_h \mid i]\right)^2\right]
++ \mathbb{E}\!\left[\left(\mathbb{E}[Y_h \mid i] - \varphi(i)\right)^2\right]
+}\end{equation}
+
+Dado que el primer término del miembro derecho es independiente de
+\(\varphi\) (varianza condicional irreductible inducida por las
+afluencias) y el segundo es no negativo y se anula únicamente cuando
+\(\varphi(i) = \mathbb{E}[Y_h \mid i]\) casi seguramente, el minimizador
+único del riesgo cuadrático es precisamente:
+
+\begin{equation}\protect\phantomsection\label{eq-fqi-esperanza-condicional}{
+\arg\min_{\varphi} \mathbb{E}\!\left[\left(Y_h - \varphi(i)\right)^2\right]
+= \mathbb{E}\!\left[\, g_{t+1} + \gamma \max_{\mathbf{u}_{t+1} \in U} \hat{Q}_{h-1}\!\left((\tau_{t+1}, \mathbf{x}_{t+1}),\, \mathbf{u}_{t+1}\right) \;\middle|\; (\tau_t, \mathbf{x}_t),\, \mathbf{u}_t \,\right]
+}\end{equation}
+
+En consecuencia, todo algoritmo de regresión que minimiza el error
+cuadrático empírico sobre \(\mathcal{TS}_h\) estima de forma implícita y
+simultánea la esperanza condicional de Bellman sobre todo el dominio
+estado-decisión, absorbiendo el efecto estocástico de las afluencias
+directamente a partir de las realizaciones presentes en \(\mathcal{F}\)
+(\citeproc{ref-Ernst2005}{Ernst et~al. 2005};
+\citeproc{ref-Castelletti2010}{Castelletti et~al. 2010, sec. 3.1}).
+
+\subsection{Algoritmo formal y flujo
+iterativo}\label{algoritmo-formal-y-flujo-iterativo}
+
+Combinando la extensión periódica mediante estado aumentado con la
+iteración por lotes, el procedimiento formal de Fitted Q-Iteration se
+especifica a continuación:
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\textbf{Algoritmo 1: Fitted Q-Iteration (FQI) periódico por lotes}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Entradas:} Conjunto de experiencia
+  \(\mathcal{F} = \{\langle (\tau_t, \mathbf{x}_t)^l, \mathbf{u}_t^l, (\tau_{t+1}, \mathbf{x}_{t+1})^l, g_{t+1}^l \rangle\}_{l=1}^{\#\mathcal{F}}\);
+  factor de descuento \(\gamma \in (0,1)\); algoritmo de regresión por
+  mínimos cuadrados (Extra-Trees con parámetros
+  \(K, n_{\min}, n_{\text{hoja}}, d_{\max}, M\)); horizonte máximo
+  \(\bar{h}\) y subconjunto de monitoreo \(\mathcal{E}\).
+\item
+  \textbf{Inicialización:}
+
+  \begin{enumerate}
+  \def\labelenumi{\arabic{enumi}.}
+  \tightlist
+  \item
+    Fijar \(h \gets 0\).
+  \item
+    Definir \(\hat{Q}_0(\tilde{\mathbf{x}}, \mathbf{u}) \gets 0\) para
+    todo
+    \((\tilde{\mathbf{x}}, \mathbf{u}) \in \{1,\dots,T\} \times \mathcal{S}_x \times U\).
+  \end{enumerate}
+\item
+  \textbf{Iteraciones:} Repetir mientras \(h < \bar{h}\) (y no se active
+  el criterio empírico de paro):
+
+  \begin{enumerate}
+  \def\labelenumi{\arabic{enumi}.}
+  \tightlist
+  \item
+    Incrementar el contador: \(h \gets h + 1\).
+  \item
+    Evaluar la función de valor aproximada sobre cada etapa
+    \(\tau' \in \{1,\dots,T\}\) y estado \(\mathbf{x}' \in S\):
+    \[\hat{V}_{h-1}(\tau', \mathbf{x}') \gets \max_{\mathbf{u}' \in U} \hat{Q}_{h-1}\!\left((\tau', \mathbf{x}'),\, \mathbf{u}'\right)\]
+  \item
+    Construir el conjunto de entrenamiento
+    \(\mathcal{TS}_h = \{\langle i^l, o^l \rangle\}_{l=1}^{\#\mathcal{F}}\),
+    asignando para cada \(l = 1, \dots, \#\mathcal{F}\):
+    \[i^l \gets \left((\tau_t, \mathbf{x}_t)^l,\, \mathbf{u}_t^l\right), \qquad o^l \gets \Pi_{[-M_Q, M_Q]}\!\left(g_{t+1}^l + \gamma \, \hat{V}_{h-1}\!\left(\tau_{t+1}^l, \mathbf{x}_{t+1}^l\right)\right)\]
+  \item
+    Ajustar el regresor no paramétrico por mínimos cuadrados sobre
+    \(\mathcal{TS}_h\) para obtener \(\hat{Q}_h(\cdot)\).
+  \item
+    Evaluar la variación empírica \(\Delta_h\) sobre \(\mathcal{E}\) y
+    verificar la condición de paro.
+  \end{enumerate}
+\item
+  \textbf{Salida:} Aproximación final \(\hat{Q}_{\bar{h}}(\cdot)\) y
+  política periódica codiciosa (\emph{greedy})
+  \(\hat{p} = \{\hat{m}_1, \ldots, \hat{m}_T\}^\infty\) definida por
+  \(\hat{m}_\tau(\mathbf{x}) = \arg\max_{\mathbf{u} \in U} \hat{Q}_{\bar{h}}((\tau, \mathbf{x}), \mathbf{u})\).
+\end{itemize}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+La \textbf{?@fig-fqi-flujo} sintetiza la arquitectura cíclica de
+aprendizaje por lotes y su contraste estructural frente a la inducción
+hacia atrás tabular del capítulo anterior
+(\textbf{?@fig-backward-induction}).
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\%| label: fig{-}fqi{-}flujo}
+\NormalTok{\%| fig{-}cap: "Diagrama de flujo del algoritmo Fitted Q{-}Iteration (FQI) periódico por lotes aplicado al sistema La Angostura–Malpaso. En cada iteración $h$, el ensamble de Extra{-}Trees ajusta $\textbackslash{}\textbackslash{}hat\{Q\}\_h$ sobre el conjunto completo de entrenamiento $\textbackslash{}\textbackslash{}mathcal\{TS\}\_h$ derivado de $\textbackslash{}\textbackslash{}mathcal\{F\}$."}
+\NormalTok{\%| fig{-}align: center}
+\NormalTok{\textbackslash{}usetikzlibrary\{arrows.meta, positioning, shapes.geometric\}}
+\NormalTok{\textbackslash{}begin\{tikzpicture\}[}
+\NormalTok{  node distance=0.45cm and 1.5cm,}
+\NormalTok{  terminal/.style=\{rectangle, draw, rounded corners=6pt,}
+\NormalTok{                   fill=gray!20, minimum width=5.2cm,}
+\NormalTok{                   minimum height=0.72cm, font=\textbackslash{}small\textbackslash{}bfseries, align=center\},}
+\NormalTok{  proceso/.style=\{rectangle, draw, fill=blue!10,}
+\NormalTok{                  minimum width=6.8cm, minimum height=0.72cm,}
+\NormalTok{                  font=\textbackslash{}small, align=center\},}
+\NormalTok{  bellman/.style=\{rectangle, draw, fill=green!15,}
+\NormalTok{                  minimum width=6.8cm, minimum height=0.72cm,}
+\NormalTok{                  font=\textbackslash{}small, align=center\},}
+\NormalTok{  decision/.style=\{diamond, draw, fill=orange!20, aspect=2.8,}
+\NormalTok{                   minimum width=4.2cm, minimum height=0.75cm,}
+\NormalTok{                   font=\textbackslash{}small, inner sep=1pt, align=center\},}
+\NormalTok{  flecha/.style=\{{-}\{Stealth[length=6pt]\}, thick\},}
+\NormalTok{  label\_lat/.style=\{font=\textbackslash{}scriptsize, text=gray\}}
+\NormalTok{]}
+
+\NormalTok{\textbackslash{}node[terminal] (ini) \{INICIO: $\textbackslash{}hat\{Q\}\_0 \textbackslash{}equiv 0$,\textbackslash{}; $h \textbackslash{}gets 0$\};}
+
+\NormalTok{\textbackslash{}node[proceso, below=of ini] (exp)}
+\NormalTok{  \{Muestra fija $\textbackslash{}mathcal\{F\}$ ($\textbackslash{}\#\textbackslash{}mathcal\{F\} = 170\{,\}100$),\textbackslash{}\textbackslash{}}
+\NormalTok{   malla gruesa $S\^{}\{\textbackslash{}text\{g\}\}\textbackslash{}times U$ y $N\_a=5$ afluencias\};}
+
+\NormalTok{\textbackslash{}node[proceso, below=of exp] (inc)}
+\NormalTok{  \{$h \textbackslash{}gets h + 1$\};}
+
+\NormalTok{\textbackslash{}node[bellman, below=of inc] (val)}
+\NormalTok{  \{$\textbackslash{}hat\{V\}\_\{h{-}1\}(\textbackslash{}tau\textquotesingle{},\textbackslash{}mathbf\{x\}\textquotesingle{}) = \textbackslash{}max\_\{\textbackslash{}mathbf\{u\}\textquotesingle{} \textbackslash{}in U\} \textbackslash{}hat\{Q\}\_\{h{-}1\}((\textbackslash{}tau\textquotesingle{},\textbackslash{}mathbf\{x\}\textquotesingle{}),\textbackslash{}mathbf\{u\}\textquotesingle{})$\};}
+
+\NormalTok{\textbackslash{}node[bellman, below=0.35cm of val] (ts)}
+\NormalTok{  \{Construir $\textbackslash{}mathcal\{TS\}\_h = \textbackslash{}\{\textbackslash{}langle i\^{}l,\textbackslash{}, o\^{}l \textbackslash{}rangle\textbackslash{}\}$ con\textbackslash{}\textbackslash{}}
+\NormalTok{   $o\^{}l = \textbackslash{}Pi\_\{[{-}M\_Q, M\_Q]\}\textbackslash{}!\textbackslash{}bigl(g\_\{t+1\}\^{}l + \textbackslash{}gamma\textbackslash{},\textbackslash{}hat\{V\}\_\{h{-}1\}(\textbackslash{}tau\_\{t+1\}\^{}l,\textbackslash{}mathbf\{x\}\_\{t+1\}\^{}l)\textbackslash{}bigr)$\};}
+
+\NormalTok{\textbackslash{}node[proceso, below=0.35cm of ts] (fit)}
+\NormalTok{  \{Regresión no paramétrica (Extra{-}Trees, $M=100$)\textbackslash{}\textbackslash{}}
+\NormalTok{   sobre $\textbackslash{}mathcal\{TS\}\_h \textbackslash{}implies \textbackslash{}hat\{Q\}\_h(\textbackslash{}tau,\textbackslash{}mathbf\{x\},\textbackslash{}mathbf\{u\})$\};}
+
+\NormalTok{\textbackslash{}node[decision, below=0.45cm of fit] (paro)}
+\NormalTok{  \{$h = \textbackslash{}bar\{h\}$ (o paro)\textbackslash{},?\};}
+
+\NormalTok{\textbackslash{}node[terminal, below=0.5cm of paro] (fin)}
+\NormalTok{  \{$\textbackslash{}hat\{m\}\_\textbackslash{}tau(\textbackslash{}mathbf\{x\}) = \textbackslash{}arg\textbackslash{}max\_\{\textbackslash{}mathbf\{u\}\textbackslash{}in U\} \textbackslash{}hat\{Q\}\_\{\textbackslash{}bar\{h\}\}((\textbackslash{}tau,\textbackslash{}mathbf\{x\}),\textbackslash{}mathbf\{u\})$\};}
+
+\NormalTok{\textbackslash{}draw[flecha] (ini) {-}{-} (exp);}
+\NormalTok{\textbackslash{}draw[flecha] (exp) {-}{-} (inc);}
+\NormalTok{\textbackslash{}draw[flecha] (inc) {-}{-} (val);}
+\NormalTok{\textbackslash{}draw[flecha] (val) {-}{-} (ts);}
+\NormalTok{\textbackslash{}draw[flecha] (ts)  {-}{-} (fit);}
+\NormalTok{\textbackslash{}draw[flecha] (fit) {-}{-} (paro);}
+\NormalTok{\textbackslash{}draw[flecha] (paro) {-}{-} node[right, label\_lat]\{S\textbackslash{}\textquotesingle{}i\} (fin);}
+
+\NormalTok{\textbackslash{}draw[flecha] (paro.west)}
+\NormalTok{  {-}{-} ++({-}2.6,0)}
+\NormalTok{  node[midway, above, label\_lat]\{No: siguiente $h$\}}
+\NormalTok{  |{-} (inc.west);}
+
+\NormalTok{\textbackslash{}end\{tikzpicture\}}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\section{Aproximación funcional no paramétrica mediante
+Extra-Trees}\label{sec-fqi-extratrees}
+
+\subsection{Elección de regresores basados en árboles frente a
+aproximadores
+paramétricos}\label{elecciuxf3n-de-regresores-basados-en-uxe1rboles-frente-a-aproximadores-paramuxe9tricos}
+
+Aunque el esquema FQI admite en principio cualquier algoritmo de
+regresión por mínimos cuadrados, Ernst et~al.
+(\citeproc{ref-Ernst2005}{2005}) y Castelletti et~al.
+(\citeproc{ref-Castelletti2010}{2010}) (Sec. 3.3.1) establecen dos
+requisitos indispensables para su aplicación operativa a sistemas
+multirreservorio:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \textbf{Flexibilidad estructural de modelado:} En sistemas con
+  acoplamiento hidráulico en cascada y múltiples restricciones no
+  lineales (como la función cóncava de generación relativa junto con las
+  penalizaciones discontinuas por derrame, déficit y Curva Guía POL 7),
+  la geometría de la función óptima \(Q^*\) varía drásticamente entre
+  regiones factibles e infactibles y entre estaciones del año, por lo
+  que no puede suponerse a priori una forma funcional paramétrica
+  sencilla (lineal, cuadrática o polinomial de grado bajo).
+\item
+  \textbf{Eficiencia computacional y ausencia de calibración iterativa:}
+  Debido a que el ajuste supervisado se repite desde cero en cada
+  iteración \(h\), los aproximadores paramétricos globales ---como redes
+  neuronales artificiales--- exigen costosos procesos iterativos de
+  optimización no lineal de pesos en cada paso \(h\), presentan riesgo
+  de sobreparametrización conforme crece la dimensión del estado y
+  pueden \textbf{divergir} al combinarse con la recursión de Bellman en
+  horizonte infinito
+  (\citeproc{ref-BertsekasTsitsiklis1996}{\textbf{BertsekasTsitsiklis1996?}};
+  \citeproc{ref-TsitsiklisRoy1996}{\textbf{TsitsiklisRoy1996?}};
+  \citeproc{ref-Castelletti2010}{Castelletti et~al. 2010, sec. 3.3.1}).
+\end{enumerate}
+
+Los métodos no paramétricos basados en \textbf{ensambles de árboles de
+regresión} satisfacen simultáneamente ambas exigencias: infieren su
+partición adaptativa directamente de los datos sin estimación iterativa
+de parámetros y, al construir sus predicciones como promedios convexos
+locales de observaciones del conjunto \(\mathcal{TS}_h\), son \textbf{no
+expansivos} respecto al operador del máximo, garantizando la estabilidad
+acotada de la sucesión \(\hat{Q}_h\) sin riesgo de divergencia
+(\citeproc{ref-Ernst2005}{Ernst et~al. 2005}). Entre las distintas
+arquitecturas arbóreas (CART, \emph{Tree Bagging}, \emph{Random Forests}
+y árboles totalmente aleatorizados), Ernst et~al.
+(\citeproc{ref-Ernst2005}{2005}) demostraron que \textbf{Extra-Trees}
+(\emph{Extremely Randomized Trees})
+(\citeproc{ref-geurts2006}{\textbf{geurts2006?}}) alcanza el mejor
+compromiso entre precisión de la política aprendida, suavizado del sesgo
+y velocidad computacional dentro de FQI.
+
+\subsection{Formulación matemática de
+Extra-Trees}\label{formulaciuxf3n-matemuxe1tica-de-extra-trees}
+
+El algoritmo \textbf{Extra-Trees}
+(\citeproc{ref-geurts2006}{\textbf{geurts2006?}}) construye un ensamble
+de \(M\) árboles de regresión binarios independientes sobre el conjunto
+\(\mathcal{TS}_h = \{\langle i^l, o^l \rangle\}_{l=1}^{\#\mathcal{F}}\),
+donde cada entrada \(i^l \in \mathbb{R}^n\) posee dimensión \(n = 5\)
+(\((\tau_t, s_{1,t}, s_{2,t}, u_{1,t}, u_{2,t})\)). Cada árbol
+individual induce una partición binaria recursiva del espacio de
+entradas mediante el siguiente procedimiento
+(\citeproc{ref-geurts2006}{\textbf{geurts2006?}};
+\citeproc{ref-Castelletti2010}{Castelletti et~al. 2010, sec. 3.3.2}):
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\item
+  \textbf{Criterio de paro de nodo y regla de hoja:} Sea
+  \(\mathcal{D} \subseteq \mathcal{TS}_h\) el subconjunto de muestras
+  que alcanza un nodo dado a profundidad \(d\). Si se cumple alguna
+  condición terminal ---cardinalidad inferior al umbral de partición
+  (\(|\mathcal{D}| < n_{\min}\)), alcance de la profundidad máxima
+  permitida (\(d = d_{\max}\)), invarianza de todas las coordenadas de
+  entrada en \(\mathcal{D}\) o varianza nula de los objetivos
+  \(o^l\)---, el nodo se declara \textbf{hoja terminal} \(\mathcal{L}\)
+  y se le asigna como estimador constante la media aritmética local:
+
+  \begin{equation}\protect\phantomsection\label{eq-fqi-hoja}{
+  \hat{q}_{\mathcal{L}} = \frac{1}{|\mathcal{D}|} \sum_{\langle i^l, o^l \rangle \in \mathcal{D}} o^l
+  }\end{equation}
+\item
+  \textbf{Selección aleatoria de direcciones y umbrales de corte:} En
+  todo nodo interno que supere la condición terminal, se seleccionan
+  aleatoriamente sin reemplazo \(K \in \{1, \ldots, n\}\) direcciones de
+  corte candidatas (coordenadas
+  \(\{d_1, \ldots, d_K\} \subseteq \{1, \ldots, n\}\)). Para cada
+  dirección seleccionada \(d_k\), en lugar de buscar exhaustivamente el
+  corte óptimo sobre todos los puntos observados (como en CART), se
+  extrae un \textbf{punto de corte aleatorio} \(\theta_k\) distribuido
+  uniformemente en el intervalo empírico
+  \([\min_{l \in \mathcal{D}} i_{d_k}^l,\, \max_{l \in \mathcal{D}} i_{d_k}^l]\).
+  Dicho corte particiona \(\mathcal{D}\) en dos nodos hijos:
+
+  \begin{equation}\protect\phantomsection\label{eq-fqi-particion}{
+  \mathcal{D}_L(d_k, \theta_k) = \left\{ \langle i^l, o^l \rangle \in \mathcal{D} \;\middle|\; i_{d_k}^l \le \theta_k \right\},
+  \qquad
+  \mathcal{D}_R(d_k, \theta_k) = \mathcal{D} \setminus \mathcal{D}_L(d_k, \theta_k)
+  }\end{equation}
+
+  sujeto a que ambos hijos satisfagan el requisito de cardinalidad
+  mínima de hoja, \(|\mathcal{D}_L| \ge n_{\text{hoja}}\) y
+  \(|\mathcal{D}_R| \ge n_{\text{hoja}}\).
+\item
+  \textbf{Puntuación por reducción de varianza explicada:} Cada una de
+  las \(K\) particiones candidatas se evalúa mediante la reducción
+  relativa de varianza de la variable objetivo \(o\)
+  (\citeproc{ref-geurts2006}{\textbf{geurts2006?}}):
+
+  \begin{equation}\protect\phantomsection\label{eq-fqi-score-varianza}{
+  \text{Score}(d_k, \theta_k; \mathcal{D}) = \frac{\widehat{\text{Var}}(\mathcal{D}) - \dfrac{|\mathcal{D}_L|}{|\mathcal{D}|}\widehat{\text{Var}}(\mathcal{D}_L) - \dfrac{|\mathcal{D}_R|}{|\mathcal{D}|}\widehat{\text{Var}}(\mathcal{D}_R)}{\widehat{\text{Var}}(\mathcal{D})}
+  }\end{equation}
+
+  donde \(\widehat{\text{Var}}(\mathcal{D})\) denota la varianza
+  muestral de \(\{o^l : \langle i^l, o^l \rangle \in \mathcal{D}\}\). Se
+  adopta el par \((d^*, \theta^*)\) que maximiza
+  Ecuación~\ref{eq-fqi-score-varianza} y la construcción continúa
+  recursivamente sobre \(\mathcal{D}_L^*\) y \(\mathcal{D}_R^*\).
+\item
+  \textbf{Agregación del ensamble:} Repitiendo el procedimiento
+  estocástico anterior \(M\) veces de forma independiente sobre la
+  totalidad de \(\mathcal{TS}_h\) (sin muestreo \emph{bootstrap}), se
+  obtienen \(M\) funciones constantes a trozos
+  \(\hat{Q}_h^{(1)}, \ldots, \hat{Q}_h^{(M)}\). La estimación final para
+  cualquier punto arbitrario \(i \in \mathbb{R}^5\) es su promedio
+  aritmético:
+
+  \begin{equation}\protect\phantomsection\label{eq-fqi-ensamble}{
+  \hat{Q}_h(i) = \frac{1}{M} \sum_{r=1}^{M} \hat{Q}_h^{(r)}(i)
+  }\end{equation}
+\end{enumerate}
+
+\subsection{Compromiso sesgo--varianza y parametrización para el sistema
+Grijalva}\label{compromiso-sesgovarianza-y-parametrizaciuxf3n-para-el-sistema-grijalva}
+
+La geometría y precisión del regresor Extra-Trees están gobernadas por
+tres hiperparámetros teóricos fundamentales ---\(K\), \(n_{\min}\) y
+\(M\)--- cuyo ajuste obedece al compromiso clásico entre sesgo de
+aproximación y varianza muestral
+(\citeproc{ref-geurts2006}{\textbf{geurts2006?}};
+\citeproc{ref-Castelletti2010}{Castelletti et~al. 2010, sec. 5.2}):
+
+\begin{itemize}
+\item
+  \textbf{Número de direcciones candidatas por corte (\(K\)):} Toma
+  valores en \(\{1, \ldots, n\}\), donde \(n = 5\) es la dimensión del
+  vector de entrada \((\tau_t, s_{1,t}, s_{2,t}, u_{1,t}, u_{2,t})\).
+  Valores pequeños de \(K\) incrementan la aleatoriedad estructural y
+  debilitan la dependencia respecto al objetivo, aumentando el sesgo
+  cuando existen variables altamente determinantes. Cuando \(K = n\), la
+  selección de la variable de división deja de ser aleatoria y se
+  examinan todas las \(n\) coordenadas en cada nodo, manteniendo la
+  aleatorización exclusivamente en la elección uniforme de los umbrales
+  \(\theta_k\). Tanto (\citeproc{ref-geurts2006}{\textbf{geurts2006?}})
+  como Castelletti et~al. (\citeproc{ref-Castelletti2010}{2010}) (Sec.
+  5.2.1) demuestran que \textbf{\(K = n = 5\)} constituye la elección
+  óptima para problemas de regresión continua.
+\item
+  \textbf{Tamaño mínimo de partición (\(n_{\min}\)) y cardinalidad de
+  hoja (\(n_{\text{hoja}}\)):} Determinan la granularidad de las hojas y
+  controlan directamente el equilibrio sesgo--varianza. Valores elevados
+  de \(n_{\min}\) producen árboles pequeños con pocas hojas, generando
+  alto sesgo de suavizado pero baja varianza; por el contrario, valores
+  muy pequeños permiten árboles profundos propensos a sobreajustar el
+  ruido estocástico de los objetivos \(o^l\). Como establecen
+  Castelletti et~al. (\citeproc{ref-Castelletti2010}{2010}) (Sec.
+  5.2.2), dado que en problemas estocásticos cada hoja debe aproximar la
+  esperanza condicional \(\mathbb{E}[Y_h \mid i]\)
+  (Ecuación~\ref{eq-fqi-esperanza-condicional}) mediante el promedio
+  local Ecuación~\ref{eq-fqi-hoja}, es necesario que la cardinalidad de
+  cada hoja sea al menos igual al número \(N_a\) de realizaciones
+  históricas de la perturbación asociadas a cada par estado-decisión
+  muestreado. En el sistema Grijalva, donde \(N_a = 5\) escenarios
+  hidrológicos por combinación de la malla gruesa, se impone un mínimo
+  de \textbf{\(n_{\text{hoja}} = 5 = N_a\)} muestras por hoja terminal y
+  un umbral mínimo de partición de nodo
+  \textbf{\(n_{\min} = 10 = 2 \, n_{\text{hoja}}\)} (condición necesaria
+  para que todo nodo dividido pueda generar dos hojas válidas de tamaño
+  al menos \(N_a\)), complementados con una cota estructural de
+  profundidad máxima \textbf{\(d_{\max} = 14\)} (que limita el
+  crecimiento máximo a \(2^{14} = 16{,}384\) hojas por árbol sobre las
+  \(170{,}100\) muestras de \(\mathcal{TS}_h\), actuando como
+  regularización adicional frente al ruido de aproximación).
+\item
+  \textbf{Número de árboles en el ensamble (\(M\)):} Conforme a la
+  teoría de ensambles aleatorizados
+  (\citeproc{ref-Breiman2001}{\textbf{Breiman2001?}};
+  \citeproc{ref-Castelletti2010}{Castelletti et~al. 2010, sec. 5.2.3}),
+  la varianza de estimación decrece inversamente con \(M\), atenuando
+  simultáneamente las oscilaciones entre iteraciones consecutivas de FQI
+  y reduciendo ligeramente el sesgo de discretización de los cortes. Sin
+  embargo, el costo computacional escala linealmente con \(M\) y la
+  reducción del error exhibe saturación a partir de
+  \(M \approx 30\text{–}40\) árboles
+  (\citeproc{ref-Castelletti2010}{Castelletti et~al. 2010, fig. 5}). En
+  el modelo del sistema Grijalva se adopta \textbf{\(M = 100\) árboles},
+  superando ampliamente el umbral de saturación para garantizar
+  estabilidad numérica con un costo computacional moderado.
+\end{itemize}
+
+La Tabla~\ref{tbl-fqi-hiperparametros} sintetiza la configuración
+adoptada y su justificación teórica.
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2222}}
+  >{\centering\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2778}}
+  >{\centering\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2778}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2222}}@{}}
+\caption{Hiperparámetros del regresor Extra-Trees adoptados en la
+formulación FQI del sistema La
+Angostura--Malpaso.}\label{tbl-fqi-hiperparametros}\tabularnewline
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Hiperparámetro
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+Símbolo
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+Valor adoptado
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Justificación matemática
+((\citeproc{ref-geurts2006}{\textbf{geurts2006?}}); Castelletti et~al.
+(\citeproc{ref-Castelletti2010}{2010}))
+\end{minipage} \\
+\midrule\noalign{}
+\endfirsthead
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Hiperparámetro
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+Símbolo
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+Valor adoptado
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Justificación matemática
+((\citeproc{ref-geurts2006}{\textbf{geurts2006?}}); Castelletti et~al.
+(\citeproc{ref-Castelletti2010}{2010}))
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Direcciones candidatas por nodo & \(K\) & \(5\) (\(= n\)) & Óptimo para
+regresión; examina las 5 variables de entrada con umbrales \(\theta_k\)
+aleatorios \\
+Mínimo para dividir un nodo & \(n_{\min}\) & \(10\) & Consistente con al
+menos dos hojas completas (\(2\,n_{\text{hoja}}\)), controla varianza \\
+Mínimo de muestras por hoja & \(n_{\text{hoja}}\) & \(5\) (\(= N_a\)) &
+Iguala el número de realizaciones históricas de afluencia por punto de
+malla \\
+Profundidad máxima del árbol & \(d_{\max}\) & \(14\) & Cota
+regularizadora (\(\le 2^{14}\) hojas) sobre
+\(\#\mathcal{F} = 170{,}100\) muestras \\
+Número de árboles en el ensamble & \(M\) & \(100\) & Supera el umbral de
+saturación (\(30\text{–}40\) árboles), minimizando varianza \\
+\end{longtable}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\section{Criterio de paro, extracción de la política óptima y
+complejidad computacional}\label{sec-fqi-paro-complejidad}
+
+\subsection{Inestabilidad asintótica de la norma bajo aleatorización
+arbórea}\label{inestabilidad-asintuxf3tica-de-la-norma-bajo-aleatorizaciuxf3n-arbuxf3rea}
+
+En la PDE tabular del capítulo anterior
+(Sección~\ref{sec-convergencia}), el operador de Bellman determinista
+sobre una retícula fija produce actualizaciones exactas que hacen
+converger la semi-norma Span por debajo de \(\varepsilon = 10^{-4}\) en
+cuatro ciclos anuales (\textbf{?@tbl-convergencia}). En contraste,
+cuando FQI emplea Extra-Trees como aproximador funcional, la propia
+naturaleza estocástica de la construcción arbórea ---donde los umbrales
+de corte \(\theta_k\) se sortean aleatoriamente en cada iteración
+\(h\)--- regenera por completo la partición geométrica de \(\hat{Q}_h\)
+en cada paso (\citeproc{ref-Castelletti2010}{Castelletti et~al. 2010,
+sec. 3.3.2} y 5.1).
+
+Como consecuencia directa de esta re-aleatorización estructural, la
+distancia entre dos aproximaciones sucesivas ---medida ya sea en la
+norma del supremo \(\|\hat{Q}_h - \hat{Q}_{h-1}\|_\infty\), mediante la
+desviación media absoluta empírica
+\(\Delta_h = \frac{1}{|\mathcal{E}|}\sum_{i \in \mathcal{E}} |\hat{Q}_h(i) - \hat{Q}_{h-1}(i)|\),
+o mediante la semi-norma Span \(\text{sp}(\hat{Q}_h - \hat{Q}_{h-1})\)
+sobre un conjunto fijo de referencia \(\mathcal{E}\) de cardinalidad
+\(|\mathcal{E}| = 4{,}000\)--- decae abruptamente durante las primeras
+iteraciones mientras predomina el aprendizaje de la política, pero
+\textbf{no converge estrictamente a cero} al aumentar \(h\). En su
+lugar, tras los primeros ciclos de propagación de valor, \(\Delta_h\) y
+el desempeño simulado de la política inducida ingresan en un régimen
+estacionario de oscilaciones residuales ocasionadas por el ruido de
+aproximación del ensamble (\citeproc{ref-Castelletti2010}{Castelletti
+et~al. 2010, fig. 3}). En la experiencia numérica del sistema Grijalva,
+este comportamiento se verifica explícitamente: \(\Delta_h\) desciende
+en dos órdenes de magnitud en las primeras iteraciones (pasando de
+valores del orden de \(4.4 \times 10^3\) en \(h=2\) a
+\(\sim 1.3 \times 10^2\) en \(h=5\)), para estabilizarse posteriormente
+en una meseta oscilatoria alrededor de
+\(\Delta_h \approx 106\text{–}115\) sin alcanzar nunca una tolerancia
+estricta del orden de \(10^{-3}\). Por consiguiente, un criterio de paro
+basado únicamente en \(\Delta_h < \varepsilon\) con \(\varepsilon\)
+pequeño no puede satisfacerse analíticamente bajo particiones
+regeneradas en cada paso.
+
+\subsection{Criterio empírico de paro e interpretación como horizonte
+deslizante}\label{criterio-empuxedrico-de-paro-e-interpretaciuxf3n-como-horizonte-deslizante}
+
+Ante la ausencia de convergencia puntual de
+\(\|\hat{Q}_h - \hat{Q}_{h-1}\|\), Castelletti et~al.
+(\citeproc{ref-Castelletti2010}{2010}) (Sec. 3.1 y 5.1) fundamentan el
+paro del algoritmo en la equivalencia entre truncar FQI en una iteración
+finita \(\bar{h}\) y resolver un problema de \textbf{horizonte
+deslizante} (\emph{receding horizon}) de \(\bar{h}\) etapas con
+condición terminal nula
+(\(H_{\bar{h}}(\mathbf{x}_{t+\bar{h}}) \equiv 0\)). Específicamente,
+truncar la secuencia \(\hat{Q}_h\) en \(h = \bar{h}\) equivale a
+aproximar la política óptima del problema finito:
+
+\begin{equation}\protect\phantomsection\label{eq-fqi-horizonte-deslizante}{
+\hat{p}_{\bar{h}} = \arg\max_{p_{\bar{h}}} \mathbb{E}_{\varepsilon_1, \ldots, \varepsilon_{\bar{h}}} \left[ \sum_{t=0}^{\bar{h}-1} \gamma^t \, g_{\tau_t}\!\left(\mathbf{x}_t,\, \mathbf{u}_t,\, \varepsilon_{t+1}\right) \right]
+}\end{equation}
+
+Para fijar \(\bar{h}\) racionalmente, Castelletti et~al.
+(\citeproc{ref-Castelletti2010}{2010}) proponen dos principios
+equivalentes: (i) elegir heurísticamente el menor horizonte \(\bar{h}\)
+correspondiente a un óptimo local inicial de la curva de desempeño de
+validación \(\hat{J}_h\), punto a partir del cual las ganancias
+marginales de aprendizaje quedan superadas por las fluctuaciones
+aleatorias de la aproximación; o (ii) seleccionar \(\bar{h}\) igual al
+horizonte físico efectivo de memoria hidrológica del sistema, es decir,
+el lapso tras el cual el efecto de la condición inicial o terminal sobre
+la operación futura se vuelve esencialmente constante o despreciable.
+
+Para el sistema La Angostura--Malpaso, cada ciclo anual comprende
+\(T = 6\) etapas estacionales. Mientras que en el Lago de Como la
+capacidad útil reducida (\(260\ \text{hm}^3\) frente a
+\(4{,}730\ \text{hm}^3/\text{año}\) de aporte) limita la memoria del
+sistema a una sola estación (\(\bar{h} = 150\) días \(\approx 5\)
+meses), el sistema Grijalva posee un almacenamiento conjunto de diseño
+de \(25{,}800\ \text{hm}^3\), lo que le confiere capacidad de regulación
+plurianual. La adopción de un horizonte de paro de
+\textbf{\(\bar{h} = 20\) iteraciones} equivale a un horizonte deslizante
+de \(20 / 6 \approx 3.33\) años hidrológicos completos. Este horizonte
+supera el umbral de tres a cuatro ciclos anuales en el que la política
+del sistema Grijalva alcanza su estabilización estructural (coherente
+con lo observado en \textbf{?@tbl-convergencia}), atenúa el peso de los
+eventos terminales mediante \(\gamma^{20} = 0.95^{20} \approx 0.3585\),
+y coincide con la estabilización de la meseta de aprendizaje observada
+en el monitoreo de \(\Delta_h\), evitando prolongar innecesariamente
+iteraciones dominadas por ruido de re-aleatorización.
+
+\subsection{Extracción de la política periódica
+aproximada}\label{extracciuxf3n-de-la-poluxedtica-periuxf3dica-aproximada}
+
+Al concluir las \(\bar{h} = 20\) iteraciones, la función estado-acción
+final \(\hat{Q}_{\bar{h}}\) induce de manera inmediata la
+\textbf{política periódica aproximada}
+\(\hat{p} = \{\hat{m}_1, \hat{m}_2, \ldots, \hat{m}_6\}^\infty\), cuyas
+seis reglas deterministas markovianas se obtienen maximizando sobre el
+conjunto de decisiones \(U\) para cada etapa
+\(\tau \in \{1, \ldots, 6\}\) y estado
+\(\mathbf{x}_t = (s_{1,t}, s_{2,t})\):
+
+\begin{equation}\protect\phantomsection\label{eq-fqi-politica-optima}{
+\hat{m}_{\tau}(\mathbf{x}_t) \in \arg\max_{\mathbf{u}_t \in U} \hat{Q}_{\bar{h}}\!\left((\tau, s_{1,t}, s_{2,t}),\, \mathbf{u}_t\right), \qquad \forall\, \tau \in \{1, \ldots, 6\},\; \mathbf{x}_t \in S
+}\end{equation}
+
+Dos propiedades matemáticas distinguen a la política
+Ecuación~\ref{eq-fqi-politica-optima} respecto de la obtenida por PDE
+(Ecuación~\ref{eq-greedy}):
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \textbf{Generalización continua sobre el espacio completo \(S\):}
+  Aunque el aprendizaje se efectuó sobre los \(70\) estados de la malla
+  gruesa \(S^{\text{g}}\), la evaluación de
+  Ecuación~\ref{eq-fqi-politica-optima} sobre los \(476\) estados de la
+  retícula completa \(S = S_1 \times S_2\) genera seis matrices de
+  estrategia de extracción por volumen y etapa (MEEVS,
+  Ecuación~\ref{eq-meevs}) directamente compatibles con la simulación
+  cronológica a lazo cerrado de \(1{,}200\) quincenas del protocolo de
+  validación (Sección~\ref{sec-simulacion-forward},
+  Ecuación~\ref{eq-desagregacion-quincenal}).
+\item
+  \textbf{Agrupamiento estacional implícito en el tiempo:} Al incluir la
+  variable periódica \(\tau\) como argumento directo de entrada en
+  Extra-Trees, las particiones del bosque agrupan automáticamente etapas
+  consecutivas con dinámica hidrológica y restricciones afines
+  (\citeproc{ref-Castelletti2010}{Castelletti et~al. 2010, sec. 6.1}),
+  produciendo transiciones operativas suaves a lo largo del ciclo anual.
+\end{enumerate}
+
+\subsection{Comparación analítica de complejidad computacional: PDE
+frente a
+FQI}\label{comparaciuxf3n-analuxedtica-de-complejidad-computacional-pde-frente-a-fqi}
+
+Con base en las expresiones de escalamiento deducidas por Castelletti
+et~al. (\citeproc{ref-Castelletti2010}{2010}) (Sección 6.2, Ecs.
+21--23), el tiempo total de cómputo de la PDE tabular
+(\(t_{\text{PDE}}\)) es directamente proporcional a
+Ecuación~\ref{eq-fqi-complejidad-pde}:
+
+\begin{equation}\protect\phantomsection\label{eq-fqi-tiempo-pde}{
+t_{\text{PDE}} = a \cdot k \, T \cdot N_{x_s}^{n_s} \cdot N_{I}^{n_I} \cdot N_{u}^{n_u} \cdot N_{\varepsilon}^{n_\varepsilon}
+}\end{equation}
+
+donde \(a > 0\) es una constante dependiente de la arquitectura de
+cómputo. En contraste, el tiempo total de FQI se descompone en
+\(t_Q = t_{Q_1} + t_{Q_2}\), donde \(t_{Q_1}\) corresponde a la
+generación del conjunto de experiencia \(\mathcal{F}\) y \(t_{Q_2}\) al
+entrenamiento del ensamble de Extra-Trees durante \(\bar{h}\)
+iteraciones. Si la malla gruesa reduce la densidad de estados y
+decisiones por factores \(r_s\) y \(r_u\) respecto de una PDE
+equivalente, se cumple (\citeproc{ref-Castelletti2010}{Castelletti
+et~al. 2010}, Ecs. 22--23):
+
+\begin{equation}\protect\phantomsection\label{eq-fqi-tiempo-q1}{
+t_{Q_1} = b \cdot T \cdot \left(\frac{N_{x_s}}{r_s}\right)^{n_s} \cdot \left(\frac{N_{u}}{r_u}\right)^{n_u} \cdot N_a
+}\end{equation}
+
+\begin{equation}\protect\phantomsection\label{eq-fqi-tiempo-q2}{
+t_{Q_2} = c \cdot \left(\#\mathcal{F} \, \log(\#\mathcal{F})\right) \cdot M \cdot \left(n_s + n_I + n_u + 1\right) \cdot \bar{h}
+}\end{equation}
+
+con
+\(\#\mathcal{F} = T \, (N_{x_s}/r_s)^{n_s} \, (N_{u}/r_u)^{n_u} \, N_a\)
+y constantes positivas \(b, c\). La Tabla~\ref{tbl-fqi-complejidad}
+contrasta el comportamiento asintótico de ambos enfoques.
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}@{}}
+\caption{Comparación analítica de complejidad computacional y
+escalamiento entre Programación Dinámica Estocástica (PDE) y Fitted
+Q-Iteration (FQI) (\citeproc{ref-Castelletti2010}{Castelletti et~al.
+2010}).}\label{tbl-fqi-complejidad}\tabularnewline
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Factor de escalamiento
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+PDE tabular (Ecuación~\ref{eq-fqi-tiempo-pde})
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+FQI con Extra-Trees
+(Ecuación~\ref{eq-fqi-tiempo-q1}--Ecuación~\ref{eq-fqi-tiempo-q2})
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Ventaja estructural de FQI
+\end{minipage} \\
+\midrule\noalign{}
+\endfirsthead
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Factor de escalamiento
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+PDE tabular (Ecuación~\ref{eq-fqi-tiempo-pde})
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+FQI con Extra-Trees
+(Ecuación~\ref{eq-fqi-tiempo-q1}--Ecuación~\ref{eq-fqi-tiempo-q2})
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Ventaja estructural de FQI
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Número de embalses (\(n_s\)) y decisiones (\(n_u\)) & Exponencial sobre
+retícula densa: \(N_{x_s}^{n_s} N_u^{n_u}\) & Exponencial atenuado por
+\((r_s, r_u)\) en \(\#\mathcal{F}\); lineal en \((n_s + n_u)\) en
+\(t_{Q_2}\) & Extiende tratabilidad de \(2\text{–}3\) a \(5\text{–}6\)
+embalses \\
+Información hidrometeorológica exógena (\(n_I\)) & Exponencial: factor
+\(N_I^{n_I}\) + exige modelo dinámico & \textbf{Lineal} en
+\((n_s + n_I + n_u + 1)\) dentro de \(t_{Q_2}\); nulo en \(t_{Q_1}\) &
+Permite incorporar pronósticos sin explosión combinatoria \\
+Dimensión de perturbaciones (\(n_\varepsilon\)) & Exponencial:
+\(N_\varepsilon^{n_\varepsilon}\) en la esperanza & \textbf{Lineal} en
+el número de muestras históricas \(N_a\) & Independiente del número de
+variables aleatorias correlacionadas \\
+Paralelización del cálculo & Acoplamiento por estado en el barrido
+completo & Árboles \(1,\dots,M\) mutuamente independientes & Aceleración
+teórica hasta de orden \(M\) en paralelo \\
+\end{longtable}
+
+De Ecuación~\ref{eq-fqi-tiempo-pde}--Ecuación~\ref{eq-fqi-tiempo-q2} y
+la Tabla~\ref{tbl-fqi-complejidad} se desprende la justificación
+fundamental para adoptar FQI en sistemas hidroeléctricos en cascada.
+Aunque para el caso reducido de dos embalses (\(n_s = 2\), \(n_I = 0\))
+la PDE sigue siendo factible y sirve como referencia exacta, la
+estructura de FQI permite que la inclusión de embalses adicionales (como
+Chicoasén y Peñitas con almacenamiento explícito) o de variables
+climáticas exógenas (lluvia antecedente o índices oceánico-atmosféricos,
+\(n_I > 0\)) escale de manera lineal en la dimensión de entrada del
+regresor y en el tamaño muestral histórico \(N_a\), manteniendo el
+problema dentro de límites computacionales tratables.
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\section{Síntesis del Capítulo}\label{sec-fqi-conclusiones}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \textbf{Superación de la doble maldición:} Se formalizó la transición
+  metodológica desde la PDE tabular hacia el Aprendizaje por Refuerzo
+  fuera de línea por lotes mediante Fitted Q-Iteration (FQI), mitigando
+  la maldición de la dimensionalidad mediante aproximación funcional
+  continua sobre una malla gruesa y superando la maldición del modelado
+  mediante el paradigma parcialmente libre de modelo.
+\item
+  \textbf{Extensión periódica y continuidad notacional:} Se estableció
+  el puente exacto entre la formulación de
+  (\citeproc{ref-puterman1994}{\textbf{puterman1994?}}) del capítulo
+  precedente y el marco de Castelletti et~al.
+  (\citeproc{ref-Castelletti2010}{2010})
+  (Tabla~\ref{tbl-fqi-puente-notacional}), conservando el criterio de
+  maximización de beneficio neto con Curva Guía POL 7 bajo un esquema
+  descontado en horizonte infinito (\(\gamma = 0.95\)) y extendiendo FQI
+  al caso periódico (\(T = 6\) etapas estacionales) mediante el vector
+  de estado aumentado \((\tau_t, \mathbf{x}_t)\).
+\item
+  \textbf{Conjunto de experiencia \(\mathcal{F}\) en malla gruesa:}
+  Prescindiendo del cálculo explícito de probabilidades de transición
+  \(p_m\) y beneficios esperados \(\Phi_m\), se construyó
+  \(\mathcal{F}\) con \(\#\mathcal{F} = 170{,}100\) cuádruplas sobre
+  \(70\) estados muestreados (\(r_s = 6.80\)), \(81\) decisiones
+  conjuntas (\(r_u = 1.49\)) y \(N_a = 5\) realizaciones hidrológicas
+  históricas por etapa, lo que representa menos del \(10\%\) de la
+  densidad estado-decisión requerida por la PDE.
+\item
+  \textbf{Aproximación de la esperanza condicional con Extra-Trees:} Se
+  demostró que el ajuste iterativo por mínimos cuadrados sobre
+  \(\mathcal{TS}_h\) estima directamente la esperanza condicional de
+  Bellman, detallando el algoritmo de Extra-Trees y justificando
+  teóricamente la parametrización \(K = 5\), \(n_{\min} = 10\),
+  \(n_{\text{hoja}} = 5 = N_a\), \(d_{\max} = 14\) y \(M = 100\).
+\item
+  \textbf{Criterio de paro en horizonte deslizante y política
+  periódica:} Se explicó por qué la aleatorización de Extra-Trees impide
+  que \(\|\hat{Q}_h - \hat{Q}_{h-1}\|\) se anule, fundamentando el paro
+  empírico en \(\bar{h} = 20\) etapas (\(3.33\) años hidrológicos) y la
+  extracción de la política periódica aproximada
+  \(\hat{m}_\tau(\mathbf{x}_t)\) sobre los \(476\) estados del sistema
+  para su evaluación comparativa frente a la PDE.
+\end{enumerate}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
 
 \bookmarksetup{startatroot}
 

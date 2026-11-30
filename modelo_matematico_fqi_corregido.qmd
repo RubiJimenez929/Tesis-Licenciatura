@@ -82,7 +82,7 @@ La etapa evoluciona de manera determinista y cíclica, $m'=(m+1)\bmod M$, y el e
 Desde el punto de vista de @puterman1994markov, la dinámica del MDP se resume en el núcleo de transición $\mathbb P(\cdot\,|\,s,a)$, que en este modelo **no se especifica en forma analítica cerrada**: toda la incertidumbre proviene de la afluencia histórica $\xi_{i,t,m}$ (o $W_{i,t,q}$), tratada como una variable aleatoria cuya ley se aproxima por la distribución empírica de las $T=50$ realizaciones históricas disponibles para cada etapa, no por una tabla de probabilidades de transición sobre estados discretos, puesto que $\mathcal S$ es ahora un continuo.
 :::
 
-### Función de recompensa $(\mathcal{R})$ {#sec-recompensa}
+### Función de recompensa $(\mathcal{R})$ 
 
 #### Modelo hidráulico-energético linealizado
 

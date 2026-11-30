@@ -569,12 +569,12 @@ donde $\Delta d^{(c)}$ contabiliza los cambios en la política entre ciclos cons
 
 La @tbl-convergencia documenta la trayectoria de convergencia del algoritmo:
 
-| Ciclo $c$ | $\text{sp}(d^{(c)})$ | $\Delta B_{\max}$ | Cambios de política $\Delta d^{(c)}$ | ¿Convergió? |
+| Ciclo $c$ | $\text{sp}(d^{(c)})$ | Cambios de política $\Delta d^{(c)}$ | ¿Convergió? |
 |:-------------:|:-------------:|:-------------:|:-------------:|:-------------:|
-| 1 | 1,047.5921 | 8,921.45 | 2,856 | No |
-| 2 | 5.9814 | 1,215.30 | 810 | No |
-| 3 | 0.0241 | 1,175.22 | 0 | Política estable |
-| **4** | $7.57 \times 10^{-5}$ | 1,174.95 | 0 | **Sí** ✓ |
+| 1 | 1,047.5921 | 2,856 | No |
+| 2 | 5.9814 | 810 | No |
+| 3 | 0.0241 | 0 | Política estable |
+| **4** | $7.57 \times 10^{-5}$ | 0 | **Sí** ✓ |
 
 : Historial de convergencia del algoritmo de inducción hacia atrás.
 
