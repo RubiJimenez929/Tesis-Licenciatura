@@ -858,9 +858,9 @@ ciclo anual.
 
 El ciclo anual de operación del río Grijalva comprende \(24\) quincenas
 operativas \(q \in \{0, \dots, 23\}\). La fuerte estacionalidad
-climática de la cuenca del sureste mexicano ---caracterizada por un
+climática de la cuenca del sureste mexicano, caracterizada por un
 periodo de estiaje prolongado (enero a mayo) seguido de temporadas de
-lluvias intensas y actividad ciclónica (junio a diciembre)--- induce un
+lluvias intensas y actividad ciclónica (junio a diciembre), induce un
 régimen hidrológico marcadamente no estacionario con estructura
 periódica anual.
 
@@ -870,7 +870,7 @@ agrupan en \(M = 6\) etapas hidrológicas homogéneas (indexadas por
 \(m \in \{0,1,2,3,4,5\}\)) mediante la función de agregación
 \(\mu : \{0, \dots, 23\} \to \{0, \dots, 5\}\) definida por:
 
-\begin{equation}\protect\phantomsection\label{eq-etapas}{\mu(q) = \begin{cases} 0, & 0 \leq q < 10, \quad {\scriptscriptstyle (\text{Ene-May, } N_{q,0} = 10 \text{ quincenas})} \\ 1, & 10 \leq q < 14, \quad {\scriptscriptstyle (\text{Jun-Jul, } N_{q,1} = 4 \text{ quincenas})} \\ 2, & 14 \leq q < 16, \quad {\scriptscriptstyle (\text{Ago, } N_{q,2} = 2 \text{ quincenas})} \\ 3, & 16 \leq q < 18, \quad {\scriptscriptstyle (\text{Sep, } N_{q,3} = 2 \text{ quincenas})} \\ 4, & 18 \leq q < 20, \quad {\scriptscriptstyle (\text{Oct, } N_{q,4} = 2 \text{ quincenas})} \\ 5, & 20 \leq q \leq 23, \quad {\scriptscriptstyle (\text{Nov--Dic, } N_{q,5} = 4 \text{ quincenas})} \end{cases}}\end{equation}
+\begin{equation}\protect\phantomsection\label{eq-etapas}{\mu(q) := \begin{cases} 0, & 0 \leq q < 10, \quad {\scriptscriptstyle (\text{Ene-May, } N_{q,0} = 10 \text{ quincenas})} \\ 1, & 10 \leq q < 14, \quad {\scriptscriptstyle (\text{Jun-Jul, } N_{q,1} = 4 \text{ quincenas})} \\ 2, & 14 \leq q < 16, \quad {\scriptscriptstyle (\text{Ago, } N_{q,2} = 2 \text{ quincenas})} \\ 3, & 16 \leq q < 18, \quad {\scriptscriptstyle (\text{Sep, } N_{q,3} = 2 \text{ quincenas})} \\ 4, & 18 \leq q < 20, \quad {\scriptscriptstyle (\text{Oct, } N_{q,4} = 2 \text{ quincenas})} \\ 5, & 20 \leq q \leq 23, \quad {\scriptscriptstyle (\text{Nov--Dic, } N_{q,5} = 4 \text{ quincenas})} \end{cases}}\end{equation}
 
 Así, la variable \(m = \mu(q)\) representa la etapa hidrológica
 correspondiente a la quincena \(q\) y \(N_{q,m}\) denota el número de
@@ -934,7 +934,6 @@ cada presa:
 \[\mathcal{S} = \mathcal{S}_1 \times \mathcal{S}_2 = \big\{ s = (s_1, s_2) \mid s_1 \in \{0, 1, \dots, 27\}, \, s_2 \in \{0, 1, \dots, 16\} \big\},\]
 
 cuya cardinalidad es:
-
 \[|\mathcal{S}| = (N_1 + 1) \times (N_2 + 1) = 28 \times 17 = 476\text{ estados discretos conjuntos}.\]
 
 Al incorporar explícitamente la etapa estacional
@@ -1056,20 +1055,20 @@ Dentro de esta muestra de \(N = 50\) realizaciones pueden existir pares
 repetidos. Identificando los valores distintos se obtiene el
 \textbf{espacio muestral de pares únicos} de la etapa \(m\):
 
-\[\Omega_m = \bigl\{(x_1, x_2) \in \mathbb{Z}_{\ge 0}^2 \;\big|\; \exists\, \tau \in \{0,\dots,N-1\} : \xi_{\tau,m} = (x_1, x_2)\bigr\}
-\quad \text{con cardinalidad}\quad S_m = |\Omega_m|.\]
+\[\Omega_m = \bigl\{(x_1, x_2) \in \mathbb{Z}_{\ge 0}^2 \;\big|\; \exists\, \tau \in \{0,\dots,N-1\} : \xi_{\tau,m} = (x_1, x_2)\bigr\}\]
 
-En la etapa \(m\), el vector aleatorio de afluencias conjuntas se denota
-por \(\Xi_m\), el cual toma valores \(x = (x_1, x_2) \in \Omega_m\).
+con cardinalidad \(S_m = |\Omega_m|.\) En la etapa \(m\), el vector
+aleatorio de afluencias conjuntas se denota por \(\Xi_m\), el cual toma
+valores \(x = (x_1, x_2) \in \Omega_m\).
 
-\textbf{Probabilidad clásica.} Con el espacio muestral \(\Omega_m\)
-construido, se aplica la \textbf{definición clásica (laplaciana) de
-probabilidad}: la probabilidad de un evento es el cociente entre el
-número de casos favorables y el número de casos posibles (igualmente
-probables). Dado que cada año del registro es un caso posible con la
-misma verosimilitud \emph{a priori}, y que el número de años en que se
-observó exactamente el par \((x_1, x_2)\) es el número de casos
-favorables, la probabilidad clásica empírica del par
+\textbf{Uso de Probabilidad clásica.} Con el espacio muestral
+\(\Omega_m\) construido, se aplica la \textbf{definición clásica
+(laplaciana) de probabilidad}: la probabilidad de un evento es el
+cociente entre el número de casos favorables y el número de casos
+posibles (igualmente probables). Dado que cada año del registro es un
+caso posible con la misma verosimilitud \emph{a priori}, y que el número
+de años en que se observó exactamente el par \((x_1, x_2)\) es el número
+de casos favorables, la probabilidad clásica empírica del par
 \((x_1, x_2) \in \Omega_m\) en la etapa \(m\) es:
 
 \begin{equation}\protect\phantomsection\label{eq-probabilidad-clasica}{P_m(x_1, x_2) = \frac{n_m(x_1, x_2)}{N},}\end{equation}
@@ -1096,11 +1095,14 @@ La coherencia probabilística de la distribución estimada se verifica
 comprobando que la suma de todas las probabilidades asignadas a los
 pares únicos de cada etapa es exactamente la unidad:
 
-\[\sum_{(x_1, x_2) \in \Omega_m} P_m(x_1, x_2)
-= \sum_{(x_1, x_2) \in \Omega_m} \frac{n_m(x_1, x_2)}{N}
-= \frac{1}{N} \sum_{(x_1, x_2) \in \Omega_m} n_m(x_1, x_2)
-= \frac{N}{N} = 1
-\quad \forall\, m \in \{0,\dots,5\}.\]
+\begin{align*}
+\sum_{(x_1, x_2) \in \Omega_m} P_m(x_1, x_2)
+&= \sum_{(x_1, x_2) \in \Omega_m} \frac{n_m(x_1, x_2)}{N}\\
+&= \frac{1}{N} \sum_{(x_1, x_2) \in \Omega_m} n_m(x_1, x_2)\\
+&= \frac{N}{N}\\ 
+&= 1
+\quad \forall\, m \in \{0,\dots,5\}.
+\end{align*}
 
 La última igualdad se cumple porque las frecuencias absolutas de todos
 los pares únicos de la etapa \(m\) suman exactamente \(N\) (cada año
@@ -1194,7 +1196,7 @@ ecuaciones de balance de masa en unidades discretas son las siguientes:
 \textbf{1. Balance en el Embalse Superior (La Angostura):} El balance
 hidráulico potencial al cierre de la etapa es:
 
-\[v_1 = s_1 + x_1 - k_1.\]
+\[v_1 := s_1 + x_1 - k_1.\]
 
 Debido a que el volumen físico de almacenamiento está acotado por la
 capacidad máxima \(N_1\) y el fondo muerto (\(0\)), se presentan dos
@@ -1204,17 +1206,18 @@ condiciones de frontera física:
 \item
   \textbf{Derrame volumétrico (}\(derr_1\)): Si el balance potencial
   excede la capacidad máxima de la presa (\(v_1 > N_1\)), el excedente
-  se derrama por vertedor: \[derr_1 = \max(0, \, v_1 - N_1).\]
+  se derrama por vertedor: \[derr_1 := \max(0, \, v_1 - N_1).\]
 \item
   \textbf{Déficit de extracción (}\(def_1\)): Si la extracción decidida
   supera el agua disponible en la presa (\(v_1 < 0\)), se incurre en una
-  insatisfacción de la meta de extracción: \[def_1 = \max(0, \, -v_1).\]
+  insatisfacción de la meta de extracción:
+  \[def_1 := \max(0, \, -v_1).\]
 \end{itemize}
 
 El estado discreto final efectivo \(s_1'\) de La Angostura queda
 proyectado dentro del intervalo admisible:
 
-\begin{equation}\protect\phantomsection\label{eq-balance-angostura}{s_{1}' = \min\big(N_1, \, \max(0, \, v_1)\big).}\end{equation}
+\begin{equation}\protect\phantomsection\label{eq-balance-angostura}{s_{1}' := \min\big(N_1, \, \max(0, \, v_1)\big).}\end{equation}
 
 \textbf{2. Balance en Cascada en el Embalse Inferior (Malpaso):} El
 embalse de Malpaso recibe sus aportaciones naturales por cuenca propia
@@ -1222,16 +1225,16 @@ embalse de Malpaso recibe sus aportaciones naturales por cuenca propia
 La Angostura (\(k_1\)), de modo que la continuidad física en cascada
 establece:
 
-\[v_2 = s_2 + x_2 - k_2 + k_1.\]
+\[v_2 := s_2 + x_2 - k_2 + k_1.\]
 
 De forma análoga, se cuantifican el derrame y el déficit en Malpaso
 mediante:
 
-\[derr_2 = \max(0, \, v_2 - N_2),\] \[def_2 = \max(0, \, -v_2).\]
+\[derr_2 := \max(0, \, v_2 - N_2),\] \[def_2 := \max(0, \, -v_2).\]
 
 El estado discreto final efectivo \(s_2'\) se obtiene como:
 
-\begin{equation}\protect\phantomsection\label{eq-balance-malp}{s_{2}' = \min\big(N_2, \, \max(0, \, v_2)\big).}\end{equation}
+\begin{equation}\protect\phantomsection\label{eq-balance-malp}{s_{2}' := \min\big(N_2, \, \max(0, \, v_2)\big).}\end{equation}
 
 Este acoplamiento en serie asegura que el volumen turbinado en la presa
 alta sea aprovechado en la presa baja para generación hidroeléctrica,
@@ -1242,7 +1245,7 @@ determinista \(f_m(s, a, x)\) que mapea el estado actual, la acción y la
 realización de afluencias \(x = (x_1, x_2) \in \Omega_m\) al estado
 sucesor:
 
-\begin{equation}\protect\phantomsection\label{eq-mapeo-transicion}{s' = (s_1', s_2') = f_m\bigl(s,\, a,\, x \bigr).}\end{equation}
+\begin{equation}\protect\phantomsection\label{eq-mapeo-transicion}{s' = (s_1', s_2') := f_m\bigl(s,\, a,\, x \bigr).}\end{equation}
 
 \textbf{Construcción del núcleo de transición markoviano.} De acuerdo
 con Puterman (\citeproc{ref-puterman1994markov}{1994}), la probabilidad
@@ -1255,8 +1258,8 @@ el núcleo estocástico:
 
 donde \(\mathbf{1}[\cdot]\) es la función indicadora. Por construcción,
 para cada par \((s, a) \in \mathcal{S} \times \mathcal{A}\) y cada etapa
-\(m \in \{0, \dots, 5\}\), este operador satisface los axiomas
-fundacionales de Puterman:
+\(m \in \{0, \dots, 5\}\), este operador satisface las propiedades de
+probabilidad condicional, es decir:
 
 \begin{equation}\protect\phantomsection\label{eq-axiomas-puterman-prob}{p_m(s' \mid s, a) \ge 0 \quad \forall\, s' \in \mathcal{S}, \qquad \sum_{s' \in \mathcal{S}} p_m(s' \mid s, a) = 1.}\end{equation}
 
@@ -1295,7 +1298,7 @@ inmediata ante una realización de afluencia
 \(x = (x_1, x_2) \in \Omega_m\) en la etapa \(m = m(t)\) integra tres
 componentes: la generación relativa de energía eléctrica y dos
 estructuras de penalización exterior por violaciones físicas (derrame y
-déficit) y normativas (Curva Guía POL 7).
+déficit) y restrictivas (Curva Guía POL 7).
 
 \textbf{Modelo hidráulico-energético relativo y concavidad.} La
 generación de energía en un embalse hidroeléctrico depende del caudal
@@ -1309,8 +1312,8 @@ En primer lugar, se define el \textbf{turbinado efectivo} de la presa
 \(i \in \{1, 2\}\), que descuenta el déficit de almacenamiento \(def_i\)
 que impide turbinar el volumen planificado \(k_i\):
 
-\[turb_1 = \max(0, \, k_1 - def_1),\]
-\[turb_2 = \max(0, \, k_2 - def_2).\]
+\[turb_1 := \max(0, \, k_1 - def_1),\]
+\[turb_2 := \max(0, \, k_2 - def_2).\]
 
 Conforme a la formulación teórica de Díaz
 (\citeproc{ref-Alegria2010}{2010}), la potencia hidroeléctrica
@@ -1320,14 +1323,14 @@ hidráulica efectiva media durante la etapa estacional se modela en
 función del almacenamiento promedio entre el inicio y el final de la
 etapa:
 
-\[\bar{s}_i = \frac{s_i + s_{i}'}{2}, \quad i \in \{1, 2\}.\]
+\[\bar{s}_i := \frac{s_i + s_{i}'}{2}, \quad i \in \{1, 2\}.\]
 
-La generación relativa se define entonces como el producto del turbinado
-efectivo y el almacenamiento medio:
+La \textbf{generación relativa} se define entonces como el producto del
+turbinado efectivo y el almacenamiento medio:
 
-\begin{equation}\protect\phantomsection\label{eq-generacion-relativa}{ge_1(s_1, k_1, x_1) = turb_1 \cdot \left( \frac{s_1 + s_{1}'}{2} \right),}\end{equation}
+\begin{equation}\protect\phantomsection\label{eq-generacion-relativa}{ge_1(s_1, k_1, x_1) := turb_1 \cdot \left( \frac{s_1 + s_{1}'}{2} \right),}\end{equation}
 
-\[ge_2(s_2, k_2, x_2, k_1) = turb_2 \cdot \left( \frac{s_2 + s_{2}'}{2} \right),\]
+\[ge_2(s_2, k_2, x_2, k_1) := turb_2 \cdot \left( \frac{s_2 + s_{2}'}{2} \right),\]
 
 \[GE_{rel}(s, a, x) = ge_1(s_1, k_1, x_1) + ge_2(s_2, k_2, x_2, k_1).\]
 
@@ -1409,7 +1412,7 @@ Vol. equiv. (\(\text{hm}^3\))
 El rebase de la Curva Guía en la presa \(i \in \{1, 2\}\) durante la
 etapa \(m\) se cuantifica al cierre de la etapa como:
 
-\[\text{rebaseCG}_i = \max\bigl(0,\; s_i' - s_i^{\text{CG}}(m)\bigr), \quad i \in \{1, 2\}.\]
+\[\text{rebaseCG}_i := \max\bigl(0,\; s_i' - s_i^{\text{CG}}(m)\bigr), \quad i \in \{1, 2\}.\]
 
 La incorporación explícita de esta restricción en la función de
 recompensa, mediante una penalización proporcional al rebase, permite
@@ -1428,12 +1431,12 @@ integrando tres términos lineales a tramos:
   \textbf{Penalización por derrame.} El agua que se vierte por vertedor
   no genera energía eléctrica y representa un riesgo potencial de
   inundación aguas abajo:
-  \[\Pi_{derr} = C_{derr} \cdot (derr_1 + derr_2), \quad C_{derr} = 10{,}000.\]
+  \[\Pi_{derr} := C_{derr} \cdot (derr_1 + derr_2), \quad C_{derr} = 10{,}000.\]
 \item
   \textbf{Penalización por déficit hídrico.} La incapacidad de
   satisfacer las demandas de extracción compromete la confiabilidad
   energética y el abastecimiento de agua:
-  \[\Pi_{def} = C_{def} \cdot (def_1 + def_2), \quad C_{def} = 10{,}000.\]
+  \[\Pi_{def} := C_{def} \cdot (def_1 + def_2), \quad C_{def} = 10{,}000.\]
 \item
   \textbf{Penalización por violación de Curva Guía (POL 7).} Para
   preservar la capacidad de regulación ante avenidas hidrológicas
@@ -1441,22 +1444,22 @@ integrando tres términos lineales a tramos:
   estacional detallados en la Tabla~\ref{tbl-pol7}. Cualquier
   almacenamiento final \(s_i'\) que supere dicho umbral es fuertemente
   castigado mediante:
-  \[\Pi_{CG} = C_{CG} \cdot (\text{rebaseCG}_1 + \text{rebaseCG}_2), \quad C_{CG} = 5{,}000.\]
+  \[\Pi_{CG} := C_{CG} \cdot (\text{rebaseCG}_1 + \text{rebaseCG}_2), \quad C_{CG} = 5{,}000.\]
 \end{itemize}
 
 Con base en la generación relativa y las tres penalizaciones anteriores,
-la función de beneficio inmediato determinista \(b_m(s, a, x)\) ante una
-realización de afluencias \(x = (x_1, x_2) \in \Omega_m\) queda
+la función de \textbf{beneficio inmediato determinista} \(b_m(s, a, x)\)
+ante una realización de afluencias \(x = (x_1, x_2) \in \Omega_m\) queda
 formalizada como:
 
-\[b_m(s, a, x) = \big(ge_1 + ge_2\big) - \Pi_{derr} - \Pi_{def} - \Pi_{CG}.\]
+\[b_m(s, a, x) := \big(ge_1 + ge_2\big) - \Pi_{derr} - \Pi_{def} - \Pi_{CG}.\]
 
 La magnitud de los coeficientes (\(C_{derr} = 10^4\),
-\(C_{def} = 10^4\), \(C_{CG} = 5 \times 10^3\)) es órdenes de magnitud
-superior a la generación relativa máxima (\(\sim 10^2\)), lo que
-convierte a estas penalizaciones en barreras casi exactas que fuerzan a
-la política óptima a permanecer dentro del dominio físicamente admisible
-y normativamente seguro.
+\(C_{def} = 10^4\), \(C_{CG} = 5 \times 10^3\)) es órdenes superior a la
+generación relativa máxima (\(\approx 10^2\)), lo que convierte a estas
+penalizaciones en barreras casi exactas que fuerzan a la política óptima
+a permanecer dentro del dominio físicamente admisible y normativamente
+seguro.
 
 Finalmente, conforme a la Ecuación (2.1.1) de Puterman
 (\citeproc{ref-puterman1994markov}{1994}) (Capítulo 2, Sección 2.1.3) y
@@ -1701,7 +1704,8 @@ de beneficio inmediato esperado; (ii) la ejecución iterativa de la
 inducción hacia atrás (\emph{Backward Induction}) sobre ciclos anuales;
 (iii) la verificación de convergencia mediante la semi-norma Span y la
 normalización relativa; y (iv) la compilación de la política óptima en
-tablas operativas MEEVS.
+tablas operativas: **matrices de estrategia de extracción por volumen y
+etapa** ESMVS (por sus siglas en ingles).
 
 \subsection{Descomposición y Precálculo del Beneficio Inmediato
 Esperado}\label{sec-recompensa-esperada}
@@ -1734,9 +1738,9 @@ Induction})}{Algoritmo de Inducción hacia Atrás (Backward Induction)}}\label{a
 
 El Algoritmo de Inducción hacia Atrás (\emph{Backward Induction} /
 \emph{Value Iteration}) parte de la condición terminal
-\(v^{(0)}(s) = 0\) para todo \(s \in \mathcal{S}\) ---ausencia de
-beneficio más allá del horizonte de planificación--- y procede mediante
-la aplicación iterativa del operador de Bellman de la
+\(v^{(0)}(s) = 0\) para todo \(s \in \mathcal{S}\), ausencia de
+beneficio más allá del horizonte de planificación, y procede mediante la
+aplicación iterativa del operador de Bellman de la
 Ecuación~\ref{eq-operador-bellman}, utilizando el tensor precalculado
 \(\Phi_m(s,a) \equiv r_m(s,a)\).
 
@@ -1810,45 +1814,65 @@ Atrás}\vspace{3mm}
 
 \begin{enumerate}
 \def\labelenumi{\arabic{enumi}.}
-\tightlist
 \item
   \textbf{Respaldo de la función de valor previa y enlace intercíclico:}
   Fijar (Ecuación~\ref{eq-enlace-ciclico}):
   \[u_M^{(c)}(s) \gets v^{(c-1)}(s) \qquad \forall\, s \in \mathcal{S}.\]
+\item
+  \textbf{Barrido inverso por etapas:} Para
+  \(m = M - 1, M - 2, \ldots, 0\): - Para cada estado
+  \(s \in \mathcal{S}\), evaluar la Ecuación de Optimalidad de Bellman
+  sumando el beneficio inmediato esperado más el valor futuro esperado,
+  actualizar la función de valor mediante maximización
+  (Ecuación~\ref{eq-operador-bellman},
+  Ecuación~\ref{eq-induccion-ciclo}) y seleccionar la decisión óptima
+  (Ecuación~\ref{eq-greedy}):
 
-  \begin{enumerate}
-  \def\labelenumii{\arabic{enumii}.}
-  \setcounter{enumii}{1}
-  \tightlist
-  \item
-    \textbf{Barrido inverso por etapas:} Para
-    \(m = M - 1, M - 2, \ldots, 0\): - Para cada estado
-    \(s \in \mathcal{S}\), evaluar la Ecuación de Optimalidad de Bellman
-    sumando el beneficio inmediato esperado más el valor futuro
-    esperado, actualizar la función de valor mediante maximización
-    (Ecuación~\ref{eq-operador-bellman},
-    Ecuación~\ref{eq-induccion-ciclo}) y seleccionar la decisión óptima
-    (Ecuación~\ref{eq-greedy}):
-    \[u_m^{(c)}(s) \gets \max_{a \in \mathcal{A}} \left\{ \Phi_m(s, a) + \sum_{(x_1, x_2) \in \Omega_m} P_m(x_1, x_2) \cdot u_{m+1}^{(c)}\!\bigl(f_m(s, a, (x_1, x_2))\bigr) \right\},\]
-    \[\pi_m^{(c)}(s) \in \arg\max_{a \in \mathcal{A}} \left\{ \Phi_m(s, a) + \sum_{(x_1, x_2) \in \Omega_m} P_m(x_1, x_2) \cdot u_{m+1}^{(c)}\!\bigl(f_m(s, a, (x_1, x_2))\bigr) \right\}.\]
-  \item
-    \textbf{Actualización anual y normalización relativa:} Asignar
-    \(v^{(c)}(s) \gets u_0^{(c)}(s)\)
-    (Ecuación~\ref{eq-iteracion-valor}) y calcular la función de valor
-    normalizada respecto al mínimo (Sección~\ref{sec-convergencia}):
-    \[\tilde{v}^{(c)}(s) \gets v^{(c)}(s) - \min_{s' \in \mathcal{S}} v^{(c)}(s') \qquad \forall\, s \in \mathcal{S}.\]
-  \item
-    \textbf{Evaluación del criterio de convergencia interanual:}
-    Calcular los incrementos anuales
-    \(d^{(c)}(s) = v^{(c)}(s) - v^{(c-1)}(s)\)
-    (Ecuación~\ref{eq-incrementos-convergen}) y verificar el criterio
-    dual (Ecuación~\ref{eq-span}, Ecuación~\ref{eq-criterio-parada}):
-    \[\text{sp}\!\bigl(d^{(c)}\bigr) = \text{sp}\!\bigl(v^{(c)} - v^{(c-1)}\bigr) < \varepsilon \quad \text{y} \quad \Delta d^{(c)} = \sum_{m=0}^{5} \sum_{s \in \mathcal{S}} \mathbf{1}\!\left[\pi_m^{(c)}(s) \neq \pi_m^{(c-1)}(s)\right] = 0.\]
-    Si ambas condiciones se satisfacen simultáneamente (con
-    \(c \ge 4\)), asignar \(\pi_m^*(s) \gets \pi_m^{(c)}(s)\) para todo
-    \(m \in \{0, \ldots, 5\}\) y \(s \in \mathcal{S}\), y detener
-    anticipadamente el ciclo iterativo (o al concluir \(c = N\)).
-  \end{enumerate}
+  \[
+  \begin{aligned}
+  u_m^{(c)}(s)
+  &\gets \max_{a \in \mathcal{A}}
+  \left\{
+  \begin{aligned}
+  &\Phi_m(s,a)\\
+  &+\sum_{(x_1,x_2)\in\Omega_m}
+  P_m(x_1,x_2)\\
+  &\qquad\cdot u_{m+1}^{(c)}
+  \!\left(f_m(s,a,(x_1,x_2))\right)
+  \end{aligned}
+  \right\},
+  \\[8pt]
+  \pi_m^{(c)}(s)
+  &\in \arg\max_{a \in \mathcal{A}}
+  \left\{
+  \begin{aligned}
+  &\Phi_m(s,a)\\
+  &+\sum_{(x_1,x_2)\in\Omega_m}
+  P_m(x_1,x_2)\\
+  &\qquad\cdot u_{m+1}^{(c)}
+  \!\left(f_m(s,a,(x_1,x_2))\right)
+  \end{aligned}
+  \right\}.
+  \end{aligned}
+  \]
+\item
+  \textbf{Actualización anual y normalización relativa:} Asignar
+  \(v^{(c)}(s) \gets u_0^{(c)}(s)\) (Ecuación~\ref{eq-iteracion-valor})
+  y calcular la función de valor normalizada respecto al mínimo
+  (Sección~\ref{sec-convergencia}):
+  \[\tilde{v}^{(c)}(s) \gets v^{(c)}(s) - \min_{s' \in \mathcal{S}} v^{(c)}(s') \qquad \forall\, s \in \mathcal{S}.\]
+\item
+  \textbf{Evaluación del criterio de convergencia interanual:} Calcular
+  los incrementos anuales \(d^{(c)}(s) = v^{(c)}(s) - v^{(c-1)}(s)\)
+  (Ecuación~\ref{eq-incrementos-convergen}) y verificar el criterio dual
+  (Ecuación~\ref{eq-span}, Ecuación~\ref{eq-criterio-parada}):
+  \[\text{sp}\!\bigl(d^{(c)}\bigr) = \text{sp}\!\bigl(v^{(c)} - v^{(c-1)}\bigr) < \varepsilon\]
+  y
+  \[\Delta d^{(c)} = \sum_{m=0}^{5} \sum_{s \in \mathcal{S}} \mathbf{1}\!\left[\pi_m^{(c)}(s) \neq \pi_m^{(c-1)}(s)\right] = 0.\]
+  Si ambas condiciones se satisfacen simultáneamente (con \(c \ge 4\)),
+  asignar \(\pi_m^*(s) \gets \pi_m^{(c)}(s)\) para todo
+  \(m \in \{0, \ldots, 5\}\) y \(s \in \mathcal{S}\), y detener
+  anticipadamente el ciclo iterativo (o al concluir \(c = N\)).
 \end{enumerate}
 
 \begin{itemize}
@@ -1984,30 +2008,30 @@ periódica estacionaria óptima \(\pi^*\) del problema de horizonte
 infinito teórico.
 
 \subsection{Representación Computacional de la Política Óptima: Matrices
-MEEVS}\label{representaciuxf3n-computacional-de-la-poluxedtica-uxf3ptima-matrices-meevs}
+ESMVS}\label{representaciuxf3n-computacional-de-la-poluxedtica-uxf3ptima-matrices-esmvs}
 
 Una vez alcanzada la convergencia en la Sección~\ref{sec-convergencia},
 la política periódica estacionaria óptima
 \(\pi^* = (\pi_0^*, \pi_1^*, \pi_2^*, \pi_3^*, \pi_4^*, \pi_5^*)^\infty\)
 se compila en seis matrices de estrategia de extracción por volumen y
-etapa (MEEVS), de dimensión \(28 \times 17\) cada una. Para cada etapa
+etapa (ESMVS), de dimensión \(28 \times 17\) cada una. Para cada etapa
 \(m \in \{0, \dots, 5\}\) y estado \(s = (s_1, s_2) \in \mathcal{S}\),
 la regla de decisión óptima \(\pi_m^*(s) = (k_1^*, k_2^*)\) se codifica
 en un entero de cuatro dígitos en formato posicional AAMM:
 
-\begin{equation}\protect\phantomsection\label{eq-meevs}{\text{MEEVS}_m(s_1, s_2) = 100 \cdot k_1^*(s_1, s_2, m) + k_2^*(s_1, s_2, m).}\end{equation}
+\begin{equation}\protect\phantomsection\label{eq-esmvs}{\text{ESMVS}_m(s_1, s_2) = 100 \cdot k_1^*(s_1, s_2, m) + k_2^*(s_1, s_2, m).}\end{equation}
 
 Esta codificación permite recuperar las extracciones óptimas para ambas
 presas en tiempo \(O(1)\) durante la operación en línea o la simulación
 histórica mediante:
 
-\begin{equation}\protect\phantomsection\label{eq-decodificacion-meevs}{k_1^* = \left\lfloor \frac{\text{MEEVS}_m(s_1, s_2)}{100} \right\rfloor, \qquad k_2^* = \text{MEEVS}_m(s_1, s_2) \bmod 100.}\end{equation}
+\begin{equation}\protect\phantomsection\label{eq-decodificacion-esmvs}{k_1^* = \left\lfloor \frac{\text{ESMVS}_m(s_1, s_2)}{100} \right\rfloor, \qquad k_2^* = \text{ESMVS}_m(s_1, s_2) \bmod 100.}\end{equation}
 
 \section{\texorpdfstring{Simulación de Validación
 (\emph{Forward})}{Simulación de Validación (Forward)}}\label{sec-simulacion-forward}
 
 Una vez obtenida la política óptima
-\(\pi^* = \{\text{MEEVS}_m\}_{m=0}^5\), su desempeño se evalúa mediante
+\(\pi^* = \{\text{ESMVS}_m\}_{m=0}^5\), su desempeño se evalúa mediante
 una simulación cronológica quincenal a lazo cerrado sobre el registro
 histórico completo de 50 años (1,200 quincenas), sin discretizar las
 afluencias, es decir, utilizando los volúmenes físicos continuos
@@ -2195,7 +2219,7 @@ se ejecutan las operaciones siguientes:
   Ecuación~\ref{eq-operador-discretizacion}.
 \item
   Se consulta la política óptima periódica mediante la
-  Ecuación~\ref{eq-decodificacion-meevs}:
+  \textbf{?@eq-decodificacion-meevs}:
   \((k_1^*, k_2^*) \gets \text{MEEVS}_{m=\mu(q)}(s_1, s_2)\).
 \item
   Se desagrega la extracción programada por quincena:
@@ -3467,10 +3491,9 @@ gruesa \(S^{\text{g}}\), la evaluación de la
 Ecuación~\ref{eq-fqi-politica-optima} sobre los \(476\) estados de la
 retícula completa \(\mathcal{S}\) aprovecha la interpolación no
 paramétrica de Extra-Trees y permite definir directamente las seis
-matrices operativas de política periódica (MEEVS,
-Ecuación~\ref{eq-meevs}) para su evaluación comparativa bajo el
-protocolo cronológico quincenal de la
-Sección~\ref{sec-simulacion-forward}
+matrices operativas de política periódica (MEEVS, \textbf{?@eq-meevs})
+para su evaluación comparativa bajo el protocolo cronológico quincenal
+de la Sección~\ref{sec-simulacion-forward}
 (Ecuación~\ref{eq-desagregacion-quincenal}). Además, al ser \(t\)
 argumento explícito de los árboles, las particiones agrupan de manera
 natural etapas consecutivas con régimen hidrológico similar
