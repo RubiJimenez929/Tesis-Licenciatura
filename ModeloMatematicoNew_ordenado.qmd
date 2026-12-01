@@ -332,7 +332,7 @@ La @tbl-afluencias reporta el número de pares únicos $S_m$ identificados en ca
 | 4 | Oct | 2 | 26 | Recesión de avenidas (alta variabilidad) |
 | 5 | Nov–Dic | 4 | 21 | Frentes fríos (alta variabilidad) |
 
-: Cardinalidad del espacio muestral de afluencias conjuntas por etapa.
+: Cardinalidad del espacio muestral de afluencias conjuntas por etapa. {#tbl-afluencias}
 
 La etapa 0 presenta la menor diversidad de pares ($S_0 = 8$), consistente con el comportamiento hidrológico predecible y de baja varianza del estiaje prolongado. Las etapas de mayor actividad convectiva y ciclónica (3 y 4) alcanzan los valores más altos de $S_m$ (21 y 26), lo que refleja la alta irregularidad interanual de los escurrimientos durante los meses de máximas avenidas. La cardinalidad máxima posible es $N = 50$ pares únicos (un par distinto por año); en ninguna etapa se alcanza este límite, lo que indica la presencia de realizaciones repetidas que concentran la masa de probabilidad en los escenarios hidrológicos más frecuentes.
 :::
@@ -437,7 +437,7 @@ Los niveles máximos de almacenamiento seguro $s_i^{\text{CG}}(m)$ en la etapa $
 | 4 | 22 | 13,200 | 16 | 9,600 |
 | 5 | 20 | 12,000 | 15 | 9,000 |
 
-: Niveles máximos de almacenamiento seguro según Curva Guía POL 7.
+: Niveles máximos de almacenamiento seguro según Curva Guía POL 7. {#tbl-pol7}
 
 El rebase de la Curva Guía en la presa $i \in \{1, 2\}$ durante la etapa $m$ se cuantifica al cierre de la etapa como:
 
@@ -586,7 +586,7 @@ Este tensor tridimensional $\Phi_m(s, a)$ se precalcula íntegramente antes de i
 
 ### Algoritmo de Inducción hacia Atrás (*Backward Induction*)
 
-::: {style="text-align: justify"}
+:::: {style="text-align: justify"}
 El Algoritmo de Inducción hacia Atrás (*Backward Induction* / *Value Iteration*) parte de la condición terminal $v^{(0)}(s) = 0$ para todo $s \in \mathcal{S}$ —ausencia de beneficio más allá del horizonte de planificación— y procede mediante la aplicación iterativa del operador de Bellman de la @eq-operador-bellman, utilizando el tensor precalculado $\Phi_m(s,a) \equiv r_m(s,a)$.
 
 Dentro de cada ciclo anual $c = 1, 2, \ldots, N$, la inducción hacia atrás aplica el operador de Bellman retrocediendo desde la última etapa del año ($m = 5$) hasta la primera ($m = 0$):
@@ -601,26 +601,27 @@ De forma compacta, definiendo $v^{(c)} \equiv u_0^{(c)}$ al término de cada bar
 
 $$v^{(c)} = L\bigl(v^{(c-1)}\bigr) = L^c\bigl(v^{(0)}\bigr) \quad \forall\, c = 1, 2, 3, \ldots$$ {#eq-iteracion-valor}
 
-En cada etapa $m$ del ciclo $c$, la regla de decisión codiciosa $\pi_m^{(c)}(s)$ se actualiza simultáneamente mediante la @eq-greedy aplicada sobre $u_{m+1}^{(c)}$. El proceso iterativo continúa retrocediendo por ciclos hasta que la función de valor relativa y la política periódica $\{\pi_m^{(c)}\}_{m=0}^5$ convergen conforme al criterio formal establecido en la @sec-convergencia.
+funcionnEn cada etapa $m$ del ciclo $c$, la regla de decisión codiciosa $\pi_m^{(c)}(s)$ se actualiza simultáneamente mediante la @eq-greedy aplicada sobre $u_{m+1}^{(c)}$. El proceso iterativo continúa retrocediendo por ciclos hasta que la función de valor relativa y la política periódica $\{\pi_m^{(c)}\}_{m=0}^5$ convergen conforme al criterio formal establecido en la @sec-convergencia.
 
-El procedimiento integral de resolución mediante Programación Dinámica Estocástica se formaliza en el siguiente algoritmo: 
+El procedimiento integral de resolución mediante Programación Dinámica Estocástica se formaliza en el siguiente algoritmo:
 
-::: {#algoritmo-pde .callout-note appearance="simple" icon=false title="Algoritmo 1: Programación Dinámica Estocástica (PDE) por Inducción hacia Atrás"}
-- **Entradas:** Etapas periódicas $m \in \{0, 1, \ldots, M - 1\}$ con $M = 6$ (@eq-etapas); espacio de estados discretos $\mathcal{S} = \mathcal{S}_1 \times \mathcal{S}_2$; espacio de acciones admisibles uniforme $\mathcal{A} = \mathcal{K}_1 \times \mathcal{K}_2$ ($\mathcal{A}_s \equiv \mathcal{A}$); espacios muestrales de afluencias $\Omega_m$ con probabilidades empíricas $P_m(x_1, x_2)$ (@eq-probabilidad-clasica); función de transición determinista en cascada $f_m(s, a, x)$ (@eq-mapeo-transicion) asociada al núcleo $p_m(s' \mid s, a)$ (@eq-nucleo-markoviano); función de beneficio inmediato $b_m(s, a, x)$ con penalizaciones exteriores y Curva Guía POL 7 $s_i^{\text{CG}}(m)$ (@tbl-pol7); horizonte máximo $N = 50$ ciclos anuales, factor de descuento $\lambda = 1$ y tolerancia $\varepsilon = 10^{-4}$. 
+::: {#algoritmo-pde .callout-note appearance="simple" icon="false" title="Algoritmo 1: Programación Dinámica Estocástica (PDE) por Inducción hacia Atrás"}
+- **Entradas:** Etapas periódicas $m \in \{0, 1, \ldots, M - 1\}$ con $M = 6$ (@eq-etapas); espacio de estados discretos $\mathcal{S} = \mathcal{S}_1 \times \mathcal{S}_2$; espacio de acciones admisibles uniforme $\mathcal{A} = \mathcal{K}_1 \times \mathcal{K}_2$ ($\mathcal{A}_s \equiv \mathcal{A}$); espacios muestrales de afluencias $\Omega_m$ con probabilidades empíricas $P_m(x_1, x_2)$ (@eq-probabilidad-clasica); función de transición determinista en cascada $f_m(s, a, x)$ (@eq-mapeo-transicion) asociada al núcleo $p_m(s' \mid s, a)$ (@eq-nucleo-markoviano); función de beneficio inmediato $b_m(s, a, x)$ con penalizaciones exteriores y Curva Guía POL 7 $s_i^{\text{CG}}(m)$ (@tbl-pol7); horizonte máximo $N = 50$ ciclos anuales, factor de descuento $\lambda = 1$ y tolerancia $\varepsilon = 10^{-4}$.
 
-- **Paso 1 (Precálculo del beneficio inmediato esperado):** Para cada etapa $m \in \{0, \ldots, M-1\}$, cada estado $s \in \mathcal{S}$ y cada acción $a \in \mathcal{A}$, evaluar la esperanza sobre los escenarios de afluencia (@eq-beneficio-esperado): $$\Phi_m(s, a) \gets \sum_{(x_1, x_2) \in \Omega_m} P_m(x_1, x_2) \cdot b_m\bigl(s, a, (x_1, x_2)\bigr).$$ 
+- **Paso 1 (Precálculo del beneficio inmediato esperado):** Para cada etapa $m \in \{0, \ldots, M-1\}$, cada estado $s \in \mathcal{S}$ y cada acción $a \in \mathcal{A}$, evaluar la esperanza sobre los escenarios de afluencia (@eq-beneficio-esperado): $$\Phi_m(s, a) \gets \sum_{(x_1, x_2) \in \Omega_m} P_m(x_1, x_2) \cdot b_m\bigl(s, a, (x_1, x_2)\bigr).$$
 
-- **Paso 2 (Inicialización):** Imponer la condición terminal nula al final del horizonte de planificación: $$v^{(0)}(s) \gets 0, \qquad \tilde{v}^{(0)}(s) \gets 0 \qquad \forall\, s \in \mathcal{S}.$$ 
+- **Paso 2 (Inicialización):** Imponer la condición terminal nula al final del horizonte de planificación: $$v^{(0)}(s) \gets 0, \qquad \tilde{v}^{(0)}(s) \gets 0 \qquad \forall\, s \in \mathcal{S}.$$
 
-- **Paso 3 (Ciclo iterativo de inducción hacia atrás):** Para $c = 1, 2, \ldots, N$: 
-1. **Respaldo de la función de valor previa y enlace intercíclico:** Fijar (@eq-enlace-ciclico): $$u_M^{(c)}(s) \gets v^{(c-1)}(s) \qquad \forall\, s \in \mathcal{S}.$$ 
-    2. **Barrido inverso por etapas:** Para $m = M - 1, M - 2, \ldots, 0$: - Para cada estado $s \in \mathcal{S}$, evaluar la Ecuación de Optimalidad de Bellman sumando el beneficio inmediato esperado más el valor futuro esperado, actualizar la función de valor mediante maximización (@eq-operador-bellman, @eq-induccion-ciclo) y seleccionar la decisión óptima (@eq-greedy): $$u_m^{(c)}(s) \gets \max_{a \in \mathcal{A}} \left\{ \Phi_m(s, a) + \sum_{(x_1, x_2) \in \Omega_m} P_m(x_1, x_2) \cdot u_{m+1}^{(c)}\!\bigl(f_m(s, a, (x_1, x_2))\bigr) \right\},$$ $$\pi_m^{(c)}(s) \in \arg\max_{a \in \mathcal{A}} \left\{ \Phi_m(s, a) + \sum_{(x_1, x_2) \in \Omega_m} P_m(x_1, x_2) \cdot u_{m+1}^{(c)}\!\bigl(f_m(s, a, (x_1, x_2))\bigr) \right\}.$$ 
-    3. **Actualización anual y normalización relativa:** Asignar $v^{(c)}(s) \gets u_0^{(c)}(s)$ (@eq-iteracion-valor) y calcular la función de valor normalizada respecto al mínimo (@sec-convergencia): $$\tilde{v}^{(c)}(s) \gets v^{(c)}(s) - \min_{s' \in \mathcal{S}} v^{(c)}(s') \qquad \forall\, s \in \mathcal{S}.$$ 
-    4. **Evaluación del criterio de convergencia interanual:** Calcular los incrementos anuales $d^{(c)}(s) = v^{(c)}(s) - v^{(c-1)}(s)$ (@eq-incrementos-convergen) y verificar el criterio dual (@eq-span, @eq-criterio-parada): $$\text{sp}\!\bigl(d^{(c)}\bigr) = \text{sp}\!\bigl(v^{(c)} - v^{(c-1)}\bigr) < \varepsilon \quad \text{y} \quad \Delta d^{(c)} = \sum_{m=0}^{5} \sum_{s \in \mathcal{S}} \mathbf{1}\!\left[\pi_m^{(c)}(s) \neq \pi_m^{(c-1)}(s)\right] = 0.$$ Si ambas condiciones se satisfacen simultáneamente (con $c \ge 4$), asignar $\pi_m^*(s) \gets \pi_m^{(c)}(s)$ para todo $m \in \{0, \ldots, 5\}$ y $s \in \mathcal{S}$, y detener anticipadamente el ciclo iterativo (o al concluir $c = N$). 
-- **Salida:** Política periódica estacionaria óptima $\pi^* = (\pi_0^*, \pi_1^*, \ldots, \pi_5^*)^\infty$ y función de valor estacionaria relativa $\tilde{v}^{(c)}(s)$ (junto con la función de valor acumulada $V^*(s) \equiv v^{(c)}(s)$ en el ciclo de detención $c$) para todo 
-$s \in \mathcal{S}.$
+- **Paso 3 (Ciclo iterativo de inducción hacia atrás):** Para $c = 1, 2, \ldots, N$:
+
+1.  **Respaldo de la función de valor previa y enlace intercíclico:** Fijar (@eq-enlace-ciclico): $$u_M^{(c)}(s) \gets v^{(c-1)}(s) \qquad \forall\, s \in \mathcal{S}.$$
+    2.  **Barrido inverso por etapas:** Para $m = M - 1, M - 2, \ldots, 0$: - Para cada estado $s \in \mathcal{S}$, evaluar la Ecuación de Optimalidad de Bellman sumando el beneficio inmediato esperado más el valor futuro esperado, actualizar la función de valor mediante maximización (@eq-operador-bellman, @eq-induccion-ciclo) y seleccionar la decisión óptima (@eq-greedy): $$u_m^{(c)}(s) \gets \max_{a \in \mathcal{A}} \left\{ \Phi_m(s, a) + \sum_{(x_1, x_2) \in \Omega_m} P_m(x_1, x_2) \cdot u_{m+1}^{(c)}\!\bigl(f_m(s, a, (x_1, x_2))\bigr) \right\},$$ $$\pi_m^{(c)}(s) \in \arg\max_{a \in \mathcal{A}} \left\{ \Phi_m(s, a) + \sum_{(x_1, x_2) \in \Omega_m} P_m(x_1, x_2) \cdot u_{m+1}^{(c)}\!\bigl(f_m(s, a, (x_1, x_2))\bigr) \right\}.$$
+    3.  **Actualización anual y normalización relativa:** Asignar $v^{(c)}(s) \gets u_0^{(c)}(s)$ (@eq-iteracion-valor) y calcular la función de valor normalizada respecto al mínimo (@sec-convergencia): $$\tilde{v}^{(c)}(s) \gets v^{(c)}(s) - \min_{s' \in \mathcal{S}} v^{(c)}(s') \qquad \forall\, s \in \mathcal{S}.$$
+    4.  **Evaluación del criterio de convergencia interanual:** Calcular los incrementos anuales $d^{(c)}(s) = v^{(c)}(s) - v^{(c-1)}(s)$ (@eq-incrementos-convergen) y verificar el criterio dual (@eq-span, @eq-criterio-parada): $$\text{sp}\!\bigl(d^{(c)}\bigr) = \text{sp}\!\bigl(v^{(c)} - v^{(c-1)}\bigr) < \varepsilon \quad \text{y} \quad \Delta d^{(c)} = \sum_{m=0}^{5} \sum_{s \in \mathcal{S}} \mathbf{1}\!\left[\pi_m^{(c)}(s) \neq \pi_m^{(c-1)}(s)\right] = 0.$$ Si ambas condiciones se satisfacen simultáneamente (con $c \ge 4$), asignar $\pi_m^*(s) \gets \pi_m^{(c)}(s)$ para todo $m \in \{0, \ldots, 5\}$ y $s \in \mathcal{S}$, y detener anticipadamente el ciclo iterativo (o al concluir $c = N$).
+
+- **Salida:** Política periódica estacionaria óptima $\pi^* = (\pi_0^*, \pi_1^*, \ldots, \pi_5^*)^\infty$ y función de valor estacionaria relativa $\tilde{v}^{(c)}(s)$ (junto con la función de valor acumulada $V^*(s) \equiv v^{(c)}(s)$ en el ciclo de detención $c$) para todo $s \in \mathcal{S}.$
 :::
-:::
+::::
 
 ### Convergencia, Normalización Relativa y Semi-norma Span {#sec-convergencia}
 
@@ -669,7 +670,7 @@ La @tbl-convergencia documenta la trayectoria de convergencia del algoritmo:
 | 3 | 0.0241 | 0 | Política estable |
 | **4** | $7.57 \times 10^{-5}$ | 0 | $\checkmark$ |
 
-: Historial de convergencia del algoritmo de inducción hacia atrás.
+: Historial de convergencia del algoritmo de inducción hacia atrás. {#tbl-convergencia}
 
 La convergencia alcanzada en el ciclo 4, muy por debajo del máximo de $N = 50$ ciclos configurados, confirma empíricamente que el horizonte finito aproximado es más que suficiente para recuperar la política periódica estacionaria óptima $\pi^*$ del problema de horizonte infinito teórico.
 :::
@@ -784,7 +785,7 @@ Los resultados consolidados de la simulación histórica se reportan en la @tbl-
 | Quincenas con derrame             |      5       |   64    |      69       |
 | Cumplimiento Curva Guía POL 7     |    98.92%    | 94.25%  |     94.0%     |
 
-: Resultados consolidados de la simulación *forward* sobre el registro 1959–2008.
+: Resultados consolidados de la simulación *forward* sobre el registro 1959–2008. {#tbl-resultados}
 
 El logro de cero déficit en 1,200 quincenas consecutivas confirma que la política MEEVS protege la integridad de los almacenamientos mínimos en todo el período histórico analizado. El 94% de cumplimiento de la Curva Guía POL 7 demuestra la efectividad del esquema de penalización exterior para mantener los embalses en zonas seguras ante avenidas extraordinarias.
 :::
@@ -818,7 +819,7 @@ La @tbl-comparativa-tesis contrasta los resultados obtenidos por la formulación
 | **Déficit acumulado — ambas presas (**$\text{hm}^3$) | **0.00** | **0.00** | **Confiabilidad 100% en ambos** |
 | Cumplimiento de Curva Guía POL 7 (%) | 94.00% (72 rebases) | No reportado\* | \*En 10 series sintéticas: 0 rebases promedio |
 
-: Comparación de resultados históricos (1959–2008) entre la formulación computacional propuesta y la tesis de referencia (@Alegria2010) bajo la política óptima POL 7.
+: Comparación de resultados históricos (1959–2008) entre la formulación computacional propuesta y la tesis de referencia (@Alegria2010) bajo la política óptima POL 7. {#tbl-comparativa-tesis}
 
 Del contraste en la @tbl-comparativa-tesis se desprenden dos conclusiones metodológicas centrales:
 

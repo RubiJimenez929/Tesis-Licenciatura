@@ -1109,7 +1109,7 @@ numéricamente para las seis etapas antes de iniciar el algoritmo de
 optimización, garantizando que la distribución satisface los axiomas de
 Kolmogorov.
 
-La \textbf{?@tbl-afluencias} reporta el número de pares únicos \(S_m\)
+La Tabla~\ref{tbl-afluencias} reporta el número de pares únicos \(S_m\)
 identificados en cada etapa tras procesar los 50 años del registro:
 
 \begin{longtable}[]{@{}
@@ -1119,7 +1119,7 @@ identificados en cada etapa tras procesar los 50 años del registro:
   >{\centering\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2000}}
   >{\centering\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2000}}@{}}
 \caption{Cardinalidad del espacio muestral de afluencias conjuntas por
-etapa.}\tabularnewline
+etapa.}\label{tbl-afluencias}\tabularnewline
 \toprule\noalign{}
 \begin{minipage}[b]{\linewidth}\centering
 Etapa \(m\)
@@ -1358,7 +1358,7 @@ control de avenidas durante la temporada de lluvias.
 
 Los niveles máximos de almacenamiento seguro \(s_i^{\text{CG}}(m)\) en
 la etapa \(m \in \{0, \dots, 5\}\), expresados en unidades discretas y
-su volumen equivalente, se muestran en la \textbf{?@tbl-pol7}:
+su volumen equivalente, se muestran en la Tabla~\ref{tbl-pol7}:
 
 \begin{longtable}[]{@{}
   >{\centering\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2000}}
@@ -1367,7 +1367,7 @@ su volumen equivalente, se muestran en la \textbf{?@tbl-pol7}:
   >{\centering\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2000}}
   >{\centering\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2000}}@{}}
 \caption{Niveles máximos de almacenamiento seguro según Curva Guía POL
-7.}\tabularnewline
+7.}\label{tbl-pol7}\tabularnewline
 \toprule\noalign{}
 \begin{minipage}[b]{\linewidth}\centering
 Etapa \(m\)
@@ -1438,7 +1438,7 @@ integrando tres términos lineales a tramos:
   \textbf{Penalización por violación de Curva Guía (POL 7).} Para
   preservar la capacidad de regulación ante avenidas hidrológicas
   extremas, la CONAGUA fija los niveles máximos de almacenamiento seguro
-  estacional detallados en la \textbf{?@tbl-pol7}. Cualquier
+  estacional detallados en la Tabla~\ref{tbl-pol7}. Cualquier
   almacenamiento final \(s_i'\) que supere dicho umbral es fuertemente
   castigado mediante:
   \[\Pi_{CG} = C_{CG} \cdot (\text{rebaseCG}_1 + \text{rebaseCG}_2), \quad C_{CG} = 5{,}000.\]
@@ -1759,8 +1759,8 @@ funciones de valor por ciclo:
 
 \begin{equation}\protect\phantomsection\label{eq-iteracion-valor}{v^{(c)} = L\bigl(v^{(c-1)}\bigr) = L^c\bigl(v^{(0)}\bigr) \quad \forall\, c = 1, 2, 3, \ldots}\end{equation}
 
-En cada etapa \(m\) del ciclo \(c\), la regla de decisión codiciosa
-\(\pi_m^{(c)}(s)\) se actualiza simultáneamente mediante la
+funcionnEn cada etapa \(m\) del ciclo \(c\), la regla de decisión
+codiciosa \(\pi_m^{(c)}(s)\) se actualiza simultáneamente mediante la
 Ecuación~\ref{eq-greedy} aplicada sobre \(u_{m+1}^{(c)}\). El proceso
 iterativo continúa retrocediendo por ciclos hasta que la función de
 valor relativa y la política periódica \(\{\pi_m^{(c)}\}_{m=0}^5\)
@@ -1789,7 +1789,7 @@ Atrás}\vspace{3mm}
   (Ecuación~\ref{eq-mapeo-transicion}) asociada al núcleo
   \(p_m(s' \mid s, a)\) (Ecuación~\ref{eq-nucleo-markoviano}); función
   de beneficio inmediato \(b_m(s, a, x)\) con penalizaciones exteriores
-  y Curva Guía POL 7 \(s_i^{\text{CG}}(m)\) (\textbf{?@tbl-pol7});
+  y Curva Guía POL 7 \(s_i^{\text{CG}}(m)\) (Tabla~\ref{tbl-pol7});
   horizonte máximo \(N = 50\) ciclos anuales, factor de descuento
   \(\lambda = 1\) y tolerancia \(\varepsilon = 10^{-4}\).
 \item
@@ -1935,7 +1935,7 @@ política determinista \(\pi_m^{(c)}\) entre ciclos consecutivos. Ambas
 condiciones deben satisfacerse simultáneamente a partir del ciclo
 \(c \geq 4\).
 
-La \textbf{?@tbl-convergencia} documenta la trayectoria de convergencia
+La Tabla~\ref{tbl-convergencia} documenta la trayectoria de convergencia
 del algoritmo:
 
 \begin{longtable}[]{@{}
@@ -1944,7 +1944,7 @@ del algoritmo:
   >{\centering\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}
   >{\centering\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}@{}}
 \caption{Historial de convergencia del algoritmo de inducción hacia
-atrás.}\tabularnewline
+atrás.}\label{tbl-convergencia}\tabularnewline
 \toprule\noalign{}
 \begin{minipage}[b]{\linewidth}\centering
 Ciclo \(c\)
@@ -2243,7 +2243,7 @@ se ejecutan las operaciones siguientes:
 \end{enumerate}
 
 Los resultados consolidados de la simulación histórica se reportan en la
-\textbf{?@tbl-resultados}:
+Tabla~\ref{tbl-resultados}:
 
 \begin{longtable}[]{@{}
   >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.4795}}
@@ -2251,7 +2251,7 @@ Los resultados consolidados de la simulación histórica se reportan en la
   >{\centering\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.1233}}
   >{\centering\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2055}}@{}}
 \caption{Resultados consolidados de la simulación \emph{forward} sobre
-el registro 1959--2008.}\tabularnewline
+el registro 1959--2008.}\label{tbl-resultados}\tabularnewline
 \toprule\noalign{}
 \begin{minipage}[b]{\linewidth}\raggedright
 Indicador
@@ -2333,7 +2333,7 @@ y la validación histórica conducen a las siguientes conclusiones:
   confirmando la validez y robustez del modelo.
 \end{enumerate}
 
-La \textbf{?@tbl-comparativa-tesis} contrasta los resultados obtenidos
+La Tabla~\ref{tbl-comparativa-tesis} contrasta los resultados obtenidos
 por la formulación computacional propuesta frente a los reportados por
 Alegría Díaz (Díaz (\citeproc{ref-Alegria2010}{2010}), Tabla 4.2,
 p.~114; Cap. 5, p.~129 y Tabla 5.8) para la misma política óptima
@@ -2348,7 +2348,7 @@ p.~114; Cap. 5, p.~129 y Tabla 5.8) para la misma política óptima
 \caption{Comparación de resultados históricos (1959--2008) entre la
 formulación computacional propuesta y la tesis de referencia (Díaz
 (\citeproc{ref-Alegria2010}{2010})) bajo la política óptima POL
-7.}\tabularnewline
+7.}\label{tbl-comparativa-tesis}\tabularnewline
 \toprule\noalign{}
 \begin{minipage}[b]{\linewidth}\raggedright
 Indicador (Registro histórico 1959--2008, POL 7)
@@ -2399,7 +2399,7 @@ Cumplimiento de Curva Guía POL 7 (\%) & 94.00\% (72 rebases) & No
 reportado* & *En 10 series sintéticas: 0 rebases promedio \\
 \end{longtable}
 
-Del contraste en la \textbf{?@tbl-comparativa-tesis} se desprenden dos
+Del contraste en la Tabla~\ref{tbl-comparativa-tesis} se desprenden dos
 conclusiones metodológicas centrales:
 
 \begin{itemize}
@@ -2485,9 +2485,9 @@ discreto
 \(M = (\mathcal{T}, \mathcal{S}, \mathcal{A}, \mathbb{P}, \mathcal{R})\)
 (Sección~\ref{sec-mdp}) mediante inducción hacia atrás
 (Sección~\ref{sec-resolucion-pde}), alcanzando convergencia en cuatro
-ciclos anuales (\textbf{?@tbl-convergencia}) y validación consistente
+ciclos anuales (Tabla~\ref{tbl-convergencia}) y validación consistente
 sobre el registro histórico (Sección~\ref{sec-simulacion-forward},
-\textbf{?@tbl-resultados}) para la configuración bivariada de La
+Tabla~\ref{tbl-resultados}) para la configuración bivariada de La
 Angostura (\(i = 1\)) y Malpaso (\(i = 2\)), con \(|\mathcal{S}| = 476\)
 estados y \(|\mathcal{A}| = 121\) decisiones conjuntas. No obstante, el
 esquema de representación explícita en tablas discretas ---donde la
@@ -2630,7 +2630,7 @@ su estructura multicriterio:
   penalizaciones exteriores por derrame
   (\(C_{\text{derr}} = 10{,}000\)), déficit
   (\(C_{\text{def}} = 10{,}000\)) y rebase de la Curva Guía \textbf{POL
-  7} (\(C_{\text{CG}} = 5{,}000\), \textbf{?@tbl-pol7}). En coherencia
+  7} (\(C_{\text{CG}} = 5{,}000\), Tabla~\ref{tbl-pol7}). En coherencia
   con la cota operativa adoptada por Díaz
   (\citeproc{ref-Alegria2010}{2010}), el conjunto de extracciones
   admisibles en FQI se acota uniformemente a
@@ -2851,7 +2851,7 @@ El algoritmo FQI original (\citeproc{ref-Ernst2005}{Ernst et~al. 2005})
 está formulado para sistemas estacionarios (\(T = 1\)) con política
 invariante en el tiempo. Ante la estacionalidad hidroclimática del río
 Grijalva y las cotas periódicas de la Curva Guía POL 7
-(\textbf{?@tbl-pol7}), la operación óptima requiere una política
+(Tabla~\ref{tbl-pol7}), la operación óptima requiere una política
 periódica de \(T = 6\) etapas anuales
 (\citeproc{ref-Castelletti2010}{Castelletti et~al. 2010, sec. 3.1}).
 
@@ -2934,7 +2934,7 @@ libre de modelo} (\emph{partial model-free})
   (Ecuación~\ref{eq-balance-angostura}--Ecuación~\ref{eq-mapeo-transicion})
   y la función de beneficio neto \(b_m\) de la
   Sección~\ref{sec-recompensa} (Ecuación~\ref{eq-generacion-relativa},
-  \textbf{?@tbl-pol7}):
+  Tabla~\ref{tbl-pol7}):
 \end{itemize}
 
 \begin{equation}\protect\phantomsection\label{eq-fqi-generacion-tupla}{\mathbf{x}_{t+1}^l = f_{t^l}\!\left(\mathbf{x}_t^l,\, \mathbf{u}_t^l,\, \varepsilon_{t+1}^l\right), \qquad g_{t+1}^l = b_{t^l}\!\left(\mathbf{x}_t^l,\, \mathbf{u}_t^l,\, \varepsilon_{t+1}^l\right).}\end{equation}
@@ -3401,7 +3401,7 @@ En la PDE discreta del capítulo anterior
 (Sección~\ref{sec-convergencia}), la retícula inmutable y determinista
 asegura la convergencia exacta de la semi-norma Span por debajo de
 \(\varepsilon = 10^{-4}\) en cuatro ciclos anuales
-(\textbf{?@tbl-convergencia}). Por el contrario, cuando FQI utiliza
+(Tabla~\ref{tbl-convergencia}). Por el contrario, cuando FQI utiliza
 Extra-Trees, el sorteo aleatorio de los umbrales \(\theta_k\) regenera
 en cada iteración \(h\) la estructura geométrica de particiones del
 bosque (\citeproc{ref-Castelletti2010}{Castelletti et~al. 2010, sec.
@@ -3444,7 +3444,7 @@ relativa como el Lago de Como requieren un horizonte estacional
 regulación plurianual. Establecer \(\bar{h} = 20\) iteraciones equivale
 a un horizonte deslizante de \(20 / 6 \approx 3.33\) años hidrológicos
 completos, coherente con el lapso de estabilización en \(3\text{–}4\)
-ciclos del sistema Grijalva (\textbf{?@tbl-convergencia}), suficiente
+ciclos del sistema Grijalva (Tabla~\ref{tbl-convergencia}), suficiente
 para atenuar el peso terminal
 (\(\gamma^{20} = 0.95^{20} \approx 0.3585\)) y apropiado para concluir
 antes de acumular ruido de re-aleatorización.
@@ -3672,7 +3672,7 @@ Extensión periódica estacionaria mediante estado aumentado
 \textbf{Convergencia y criterio de paro} & Convergencia monótona exacta
 en semi-norma Span (\(< 10^{-4}\)) y estabilización total de política en
 4 ciclos (Ecuación~\ref{eq-criterio-parada},
-\textbf{?@tbl-convergencia}). & Sin convergencia a cero de \(\Delta_h\)
+Tabla~\ref{tbl-convergencia}). & Sin convergencia a cero de \(\Delta_h\)
 por re-aleatorización de cortes \(\theta_k\); paro empírico en horizonte
 deslizante \(\bar{h} = 20\) etapas (\(3.33\) años). \\
 \textbf{Escalabilidad (}\(n_s\) y \(n_I\)) & Explosión combinatoria
@@ -3694,10 +3694,10 @@ Histórico
 (1959--2008)}\label{comparaciuxf3n-cuantitativa-de-resultados-sobre-el-registro-histuxf3rico-19592008}
 
 Al evaluar las políticas periódicas MEEVS inducidas por PDE
-(\textbf{?@tbl-resultados}, \textbf{?@tbl-comparativa-tesis}) y por FQI
-bajo exactamente el mismo protocolo cronológico quincenal a lazo cerrado
-sobre el registro histórico de \(50\) años (\(1{,}200\) quincenas,
-partiendo al \(70\%\) de capacidad útil conforme a la
+(Tabla~\ref{tbl-resultados}, Tabla~\ref{tbl-comparativa-tesis}) y por
+FQI bajo exactamente el mismo protocolo cronológico quincenal a lazo
+cerrado sobre el registro histórico de \(50\) años (\(1{,}200\)
+quincenas, partiendo al \(70\%\) de capacidad útil conforme a la
 Sección~\ref{sec-simulacion-forward}), se obtienen los indicadores
 operativos y energéticos reportados en la
 \textbf{?@tbl-fqi-resultados-comparados}.
