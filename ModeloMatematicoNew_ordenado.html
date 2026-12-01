@@ -644,9 +644,14 @@ Figura&nbsp;3.2: Diagrama de componentes del Proceso de Decisión de Markov.
 = \frac{N}{N} = 1
 \quad \forall\, m \in \{0,\dots,5\}.\]</span></p>
 <p>La última igualdad se cumple porque las frecuencias absolutas de todos los pares únicos de la etapa <span class="math inline">\(m\)</span> suman exactamente <span class="math inline">\(N\)</span> (cada año contribuye a exactamente un par de la etapa). Este resultado se verifica numéricamente para las seis etapas antes de iniciar el algoritmo de optimización, garantizando que la distribución satisface los axiomas de Kolmogorov.</p>
-<p>La <span class="quarto-unresolved-ref">?tbl-afluencias</span> reporta el número de pares únicos <span class="math inline">\(S_m\)</span> identificados en cada etapa tras procesar los 50 años del registro:</p>
+<p>La <a href="#tbl-afluencias" class="quarto-xref">Tabla&nbsp;<span>3.1</span></a> reporta el número de pares únicos <span class="math inline">\(S_m\)</span> identificados en cada etapa tras procesar los 50 años del registro:</p>
+<div id="tbl-afluencias" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-afluencias-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Tabla&nbsp;3.1: Cardinalidad del espacio muestral de afluencias conjuntas por etapa.
+</figcaption>
+<div aria-describedby="tbl-afluencias-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <table class="caption-top table">
-<caption>Cardinalidad del espacio muestral de afluencias conjuntas por etapa.</caption>
 <colgroup>
 <col style="width: 20%">
 <col style="width: 20%">
@@ -708,6 +713,9 @@ Figura&nbsp;3.2: Diagrama de componentes del Proceso de Decisión de Markov.
 </tr>
 </tbody>
 </table>
+</div>
+</figure>
+</div>
 <p>La etapa 0 presenta la menor diversidad de pares (<span class="math inline">\(S_0 = 8\)</span>), consistente con el comportamiento hidrológico predecible y de baja varianza del estiaje prolongado. Las etapas de mayor actividad convectiva y ciclónica (3 y 4) alcanzan los valores más altos de <span class="math inline">\(S_m\)</span> (21 y 26), lo que refleja la alta irregularidad interanual de los escurrimientos durante los meses de máximas avenidas. La cardinalidad máxima posible es <span class="math inline">\(N = 50\)</span> pares únicos (un par distinto por año); en ninguna etapa se alcanza este límite, lo que indica la presencia de realizaciones repetidas que concentran la masa de probabilidad en los escenarios hidrológicos más frecuentes.</p>
 </div>
 </section>
@@ -762,9 +770,14 @@ Figura&nbsp;3.2: Diagrama de componentes del Proceso de Decisión de Markov.
 <p><span class="math display">\[\frac{\partial^2 ge_i}{\partial k_i^2} = -1 &lt; 0.\]</span></p>
 <p>Esta concavidad asegura que el problema de maximización posea rendimientos marginales decrecientes respecto a la extracción, evitando comportamientos oscilatorios y garantizando estabilidad numérica en el algoritmo de resolución.</p>
 <p><strong>Restricciones de Curva Guía (POL 7).</strong> La Curva Guía POL 7 representa el instrumento normativo que establece los niveles máximos de almacenamiento seguro para cada embalse y cada etapa del año hidrológico. Esta restricción surge del conflicto operativo entre la Comisión Federal de Electricidad (CFE), que tiene incentivos para mantener los embalses lo más llenos posible con el fin de maximizar la generación, y la Comisión Nacional del Agua (CONAGUA), que exige niveles de almacenamiento suficientemente bajos para garantizar la capacidad de control de avenidas durante la temporada de lluvias.</p>
-<p>Los niveles máximos de almacenamiento seguro <span class="math inline">\(s_i^{\text{CG}}(m)\)</span> en la etapa <span class="math inline">\(m \in \{0, \dots, 5\}\)</span>, expresados en unidades discretas y su volumen equivalente, se muestran en la <span class="quarto-unresolved-ref">?tbl-pol7</span>:</p>
+<p>Los niveles máximos de almacenamiento seguro <span class="math inline">\(s_i^{\text{CG}}(m)\)</span> en la etapa <span class="math inline">\(m \in \{0, \dots, 5\}\)</span>, expresados en unidades discretas y su volumen equivalente, se muestran en la <a href="#tbl-pol7" class="quarto-xref">Tabla&nbsp;<span>3.2</span></a>:</p>
+<div id="tbl-pol7" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-pol7-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Tabla&nbsp;3.2: Niveles máximos de almacenamiento seguro según Curva Guía POL 7.
+</figcaption>
+<div aria-describedby="tbl-pol7-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <table class="caption-top table">
-<caption>Niveles máximos de almacenamiento seguro según Curva Guía POL 7.</caption>
 <colgroup>
 <col style="width: 20%">
 <col style="width: 20%">
@@ -826,6 +839,9 @@ Figura&nbsp;3.2: Diagrama de componentes del Proceso de Decisión de Markov.
 </tr>
 </tbody>
 </table>
+</div>
+</figure>
+</div>
 <p>El rebase de la Curva Guía en la presa <span class="math inline">\(i \in \{1, 2\}\)</span> durante la etapa <span class="math inline">\(m\)</span> se cuantifica al cierre de la etapa como:</p>
 <p><span class="math display">\[\text{rebaseCG}_i = \max\bigl(0,\; s_i' - s_i^{\text{CG}}(m)\bigr), \quad i \in \{1, 2\}.\]</span></p>
 <p>La incorporación explícita de esta restricción en la función de recompensa, mediante una penalización proporcional al rebase, permite que la política óptima aprenda a respetar la Curva Guía sin necesidad de imponer restricciones duras dependientes del estado y la etapa que complicarían la estructura del conjunto <span class="math inline">\(\mathcal{A}\)</span>.</p>
@@ -833,7 +849,7 @@ Figura&nbsp;3.2: Diagrama de componentes del Proceso de Decisión de Markov.
 <ul>
 <li><p><strong>Penalización por derrame.</strong> El agua que se vierte por vertedor no genera energía eléctrica y representa un riesgo potencial de inundación aguas abajo: <span class="math display">\[\Pi_{derr} = C_{derr} \cdot (derr_1 + derr_2), \quad C_{derr} = 10{,}000.\]</span></p></li>
 <li><p><strong>Penalización por déficit hídrico.</strong> La incapacidad de satisfacer las demandas de extracción compromete la confiabilidad energética y el abastecimiento de agua: <span class="math display">\[\Pi_{def} = C_{def} \cdot (def_1 + def_2), \quad C_{def} = 10{,}000.\]</span></p></li>
-<li><p><strong>Penalización por violación de Curva Guía (POL 7).</strong> Para preservar la capacidad de regulación ante avenidas hidrológicas extremas, la CONAGUA fija los niveles máximos de almacenamiento seguro estacional detallados en la <span class="quarto-unresolved-ref">?tbl-pol7</span>. Cualquier almacenamiento final <span class="math inline">\(s_i'\)</span> que supere dicho umbral es fuertemente castigado mediante: <span class="math display">\[\Pi_{CG} = C_{CG} \cdot (\text{rebaseCG}_1 + \text{rebaseCG}_2), \quad C_{CG} = 5{,}000.\]</span></p></li>
+<li><p><strong>Penalización por violación de Curva Guía (POL 7).</strong> Para preservar la capacidad de regulación ante avenidas hidrológicas extremas, la CONAGUA fija los niveles máximos de almacenamiento seguro estacional detallados en la <a href="#tbl-pol7" class="quarto-xref">Tabla&nbsp;<span>3.2</span></a>. Cualquier almacenamiento final <span class="math inline">\(s_i'\)</span> que supere dicho umbral es fuertemente castigado mediante: <span class="math display">\[\Pi_{CG} = C_{CG} \cdot (\text{rebaseCG}_1 + \text{rebaseCG}_2), \quad C_{CG} = 5{,}000.\]</span></p></li>
 </ul>
 <p>Con base en la generación relativa y las tres penalizaciones anteriores, la función de beneficio inmediato determinista <span class="math inline">\(b_m(s, a, x)\)</span> ante una realización de afluencias <span class="math inline">\(x = (x_1, x_2) \in \Omega_m\)</span> queda formalizada como:</p>
 <p><span class="math display">\[b_m(s, a, x) = \big(ge_1 + ge_2\big) - \Pi_{derr} - \Pi_{def} - \Pi_{CG}.\]</span></p>
@@ -945,7 +961,7 @@ Figura&nbsp;3.2: Diagrama de componentes del Proceso de Decisión de Markov.
 <p><span id="eq-enlace-ciclico"><span class="math display">\[u_{M}^{(c)}(s) \equiv v^{(c-1)}(s) \quad \forall\, s \in \mathcal{S}, \quad \text{con } v^{(0)}(s) = 0. \tag{3.25}\]</span></span></p>
 <p>De forma compacta, definiendo <span class="math inline">\(v^{(c)} \equiv u_0^{(c)}\)</span> al término de cada barrido anual, la iteración del operador anual compuesto <span class="math inline">\(L = L_0 \circ L_1 \circ \cdots \circ L_5\)</span> genera la sucesión de funciones de valor por ciclo:</p>
 <p><span id="eq-iteracion-valor"><span class="math display">\[v^{(c)} = L\bigl(v^{(c-1)}\bigr) = L^c\bigl(v^{(0)}\bigr) \quad \forall\, c = 1, 2, 3, \ldots \tag{3.26}\]</span></span></p>
-<p>En cada etapa <span class="math inline">\(m\)</span> del ciclo <span class="math inline">\(c\)</span>, la regla de decisión codiciosa <span class="math inline">\(\pi_m^{(c)}(s)\)</span> se actualiza simultáneamente mediante la <a href="#eq-greedy" class="quarto-xref">Ecuación&nbsp;<span>3.20</span></a> aplicada sobre <span class="math inline">\(u_{m+1}^{(c)}\)</span>. El proceso iterativo continúa retrocediendo por ciclos hasta que la función de valor relativa y la política periódica <span class="math inline">\(\{\pi_m^{(c)}\}_{m=0}^5\)</span> convergen conforme al criterio formal establecido en la <a href="#sec-convergencia" class="quarto-xref"><span>Sección 3.4.3</span></a>.</p>
+<p>funcionnEn cada etapa <span class="math inline">\(m\)</span> del ciclo <span class="math inline">\(c\)</span>, la regla de decisión codiciosa <span class="math inline">\(\pi_m^{(c)}(s)\)</span> se actualiza simultáneamente mediante la <a href="#eq-greedy" class="quarto-xref">Ecuación&nbsp;<span>3.20</span></a> aplicada sobre <span class="math inline">\(u_{m+1}^{(c)}\)</span>. El proceso iterativo continúa retrocediendo por ciclos hasta que la función de valor relativa y la política periódica <span class="math inline">\(\{\pi_m^{(c)}\}_{m=0}^5\)</span> convergen conforme al criterio formal establecido en la <a href="#sec-convergencia" class="quarto-xref"><span>Sección 3.4.3</span></a>.</p>
 <p>El procedimiento integral de resolución mediante Programación Dinámica Estocástica se formaliza en el siguiente algoritmo:</p>
 <div id="algoritmo-pde" class="callout callout-style-simple callout-note no-icon callout-titled" title="Algoritmo 1: Programación Dinámica Estocástica (PDE) por Inducción hacia Atrás">
 <div class="callout-header d-flex align-content-center">
@@ -958,7 +974,7 @@ Figura&nbsp;3.2: Diagrama de componentes del Proceso de Decisión de Markov.
 </div>
 <div class="callout-body-container callout-body">
 <ul>
-<li><p><strong>Entradas:</strong> Etapas periódicas <span class="math inline">\(m \in \{0, 1, \ldots, M - 1\}\)</span> con <span class="math inline">\(M = 6\)</span> (<a href="#eq-etapas" class="quarto-xref">Ecuación&nbsp;<span>3.1</span></a>); espacio de estados discretos <span class="math inline">\(\mathcal{S} = \mathcal{S}_1 \times \mathcal{S}_2\)</span>; espacio de acciones admisibles uniforme <span class="math inline">\(\mathcal{A} = \mathcal{K}_1 \times \mathcal{K}_2\)</span> (<span class="math inline">\(\mathcal{A}_s \equiv \mathcal{A}\)</span>); espacios muestrales de afluencias <span class="math inline">\(\Omega_m\)</span> con probabilidades empíricas <span class="math inline">\(P_m(x_1, x_2)\)</span> (<a href="#eq-probabilidad-clasica" class="quarto-xref">Ecuación&nbsp;<span>3.5</span></a>); función de transición determinista en cascada <span class="math inline">\(f_m(s, a, x)\)</span> (<a href="#eq-mapeo-transicion" class="quarto-xref">Ecuación&nbsp;<span>3.8</span></a>) asociada al núcleo <span class="math inline">\(p_m(s' \mid s, a)\)</span> (<a href="#eq-nucleo-markoviano" class="quarto-xref">Ecuación&nbsp;<span>3.9</span></a>); función de beneficio inmediato <span class="math inline">\(b_m(s, a, x)\)</span> con penalizaciones exteriores y Curva Guía POL 7 <span class="math inline">\(s_i^{\text{CG}}(m)\)</span> (<span class="quarto-unresolved-ref">?tbl-pol7</span>); horizonte máximo <span class="math inline">\(N = 50\)</span> ciclos anuales, factor de descuento <span class="math inline">\(\lambda = 1\)</span> y tolerancia <span class="math inline">\(\varepsilon = 10^{-4}\)</span>.</p></li>
+<li><p><strong>Entradas:</strong> Etapas periódicas <span class="math inline">\(m \in \{0, 1, \ldots, M - 1\}\)</span> con <span class="math inline">\(M = 6\)</span> (<a href="#eq-etapas" class="quarto-xref">Ecuación&nbsp;<span>3.1</span></a>); espacio de estados discretos <span class="math inline">\(\mathcal{S} = \mathcal{S}_1 \times \mathcal{S}_2\)</span>; espacio de acciones admisibles uniforme <span class="math inline">\(\mathcal{A} = \mathcal{K}_1 \times \mathcal{K}_2\)</span> (<span class="math inline">\(\mathcal{A}_s \equiv \mathcal{A}\)</span>); espacios muestrales de afluencias <span class="math inline">\(\Omega_m\)</span> con probabilidades empíricas <span class="math inline">\(P_m(x_1, x_2)\)</span> (<a href="#eq-probabilidad-clasica" class="quarto-xref">Ecuación&nbsp;<span>3.5</span></a>); función de transición determinista en cascada <span class="math inline">\(f_m(s, a, x)\)</span> (<a href="#eq-mapeo-transicion" class="quarto-xref">Ecuación&nbsp;<span>3.8</span></a>) asociada al núcleo <span class="math inline">\(p_m(s' \mid s, a)\)</span> (<a href="#eq-nucleo-markoviano" class="quarto-xref">Ecuación&nbsp;<span>3.9</span></a>); función de beneficio inmediato <span class="math inline">\(b_m(s, a, x)\)</span> con penalizaciones exteriores y Curva Guía POL 7 <span class="math inline">\(s_i^{\text{CG}}(m)\)</span> (<a href="#tbl-pol7" class="quarto-xref">Tabla&nbsp;<span>3.2</span></a>); horizonte máximo <span class="math inline">\(N = 50\)</span> ciclos anuales, factor de descuento <span class="math inline">\(\lambda = 1\)</span> y tolerancia <span class="math inline">\(\varepsilon = 10^{-4}\)</span>.</p></li>
 <li><p><strong>Paso 1 (Precálculo del beneficio inmediato esperado):</strong> Para cada etapa <span class="math inline">\(m \in \{0, \ldots, M-1\}\)</span>, cada estado <span class="math inline">\(s \in \mathcal{S}\)</span> y cada acción <span class="math inline">\(a \in \mathcal{A}\)</span>, evaluar la esperanza sobre los escenarios de afluencia (<a href="#eq-beneficio-esperado" class="quarto-xref">Ecuación&nbsp;<span>3.14</span></a>): <span class="math display">\[\Phi_m(s, a) \gets \sum_{(x_1, x_2) \in \Omega_m} P_m(x_1, x_2) \cdot b_m\bigl(s, a, (x_1, x_2)\bigr).\]</span></p></li>
 <li><p><strong>Paso 2 (Inicialización):</strong> Imponer la condición terminal nula al final del horizonte de planificación: <span class="math display">\[v^{(0)}(s) \gets 0, \qquad \tilde{v}^{(0)}(s) \gets 0 \qquad \forall\, s \in \mathcal{S}.\]</span></p></li>
 <li><p><strong>Paso 3 (Ciclo iterativo de inducción hacia atrás):</strong> Para <span class="math inline">\(c = 1, 2, \ldots, N\)</span>:</p></li>
@@ -1000,9 +1016,14 @@ Figura&nbsp;3.2: Diagrama de componentes del Proceso de Decisión de Markov.
 \quad \text{y} \quad
 \Delta d^{(c)} = \sum_{m=0}^{5} \sum_{s \in \mathcal{S}} \mathbf{1}\!\left[\pi_m^{(c)}(s) \neq \pi_m^{(c-1)}(s)\right] = 0, \tag{3.32}\]</span></span></p>
 <p>donde <span class="math inline">\(\Delta d^{(c)}\)</span> contabiliza el número total de cambios en la política determinista <span class="math inline">\(\pi_m^{(c)}\)</span> entre ciclos consecutivos. Ambas condiciones deben satisfacerse simultáneamente a partir del ciclo <span class="math inline">\(c \geq 4\)</span>.</p>
-<p>La <span class="quarto-unresolved-ref">?tbl-convergencia</span> documenta la trayectoria de convergencia del algoritmo:</p>
+<p>La <a href="#tbl-convergencia" class="quarto-xref">Tabla&nbsp;<span>3.3</span></a> documenta la trayectoria de convergencia del algoritmo:</p>
+<div id="tbl-convergencia" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-convergencia-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Tabla&nbsp;3.3: Historial de convergencia del algoritmo de inducción hacia atrás.
+</figcaption>
+<div aria-describedby="tbl-convergencia-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <table class="caption-top table">
-<caption>Historial de convergencia del algoritmo de inducción hacia atrás.</caption>
 <colgroup>
 <col style="width: 25%">
 <col style="width: 25%">
@@ -1044,6 +1065,9 @@ Figura&nbsp;3.2: Diagrama de componentes del Proceso de Decisión de Markov.
 </tr>
 </tbody>
 </table>
+</div>
+</figure>
+</div>
 <p>La convergencia alcanzada en el ciclo 4, muy por debajo del máximo de <span class="math inline">\(N = 50\)</span> ciclos configurados, confirma empíricamente que el horizonte finito aproximado es más que suficiente para recuperar la política periódica estacionaria óptima <span class="math inline">\(\pi^*\)</span> del problema de horizonte infinito teórico.</p>
 </div>
 </section>
@@ -1179,9 +1203,14 @@ Figura&nbsp;3.2: Diagrama de componentes del Proceso de Decisión de Markov.
 <li><p>Se calcula la carga hidráulica neta <span class="math inline">\(H_{\text{net},i}\)</span> mediante la <a href="#eq-carga-angostura" class="quarto-xref">Ecuación&nbsp;<span>3.40</span></a> y la <a href="#eq-carga-malpaso" class="quarto-xref">Ecuación&nbsp;<span>3.41</span></a>.</p></li>
 <li><p>Se convierte el turbinado efectivo <span class="math inline">\(\text{Turb}_i\)</span> a energía eléctrica <span class="math inline">\(E_i\)</span> (en <span class="math inline">\(\text{GWh}\)</span>) mediante la <a href="#eq-energia-gwh" class="quarto-xref">Ecuación&nbsp;<span>3.42</span></a>.</p></li>
 </ol>
-<p>Los resultados consolidados de la simulación histórica se reportan en la <span class="quarto-unresolved-ref">?tbl-resultados</span>:</p>
+<p>Los resultados consolidados de la simulación histórica se reportan en la <a href="#tbl-resultados" class="quarto-xref">Tabla&nbsp;<span>3.4</span></a>:</p>
+<div id="tbl-resultados" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-resultados-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Tabla&nbsp;3.4: Resultados consolidados de la simulación <em>forward</em> sobre el registro 1959–2008.
+</figcaption>
+<div aria-describedby="tbl-resultados-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <table class="caption-top table">
-<caption>Resultados consolidados de la simulación <em>forward</em> sobre el registro 1959–2008.</caption>
 <colgroup>
 <col style="width: 47%">
 <col style="width: 19%">
@@ -1229,6 +1258,9 @@ Figura&nbsp;3.2: Diagrama de componentes del Proceso de Decisión de Markov.
 </tr>
 </tbody>
 </table>
+</div>
+</figure>
+</div>
 <p>El logro de cero déficit en 1,200 quincenas consecutivas confirma que la política MEEVS protege la integridad de los almacenamientos mínimos en todo el período histórico analizado. El 94% de cumplimiento de la Curva Guía POL 7 demuestra la efectividad del esquema de penalización exterior para mantener los embalses en zonas seguras ante avenidas extraordinarias.</p>
 </div>
 </section>
@@ -1243,9 +1275,14 @@ Figura&nbsp;3.2: Diagrama de componentes del Proceso de Decisión de Markov.
 <li><p>Se justificó matemáticamente el uso de la <em>semi-norma Span</em> de Puterman como criterio de convergencia, en lugar de la norma del supremo, debido al crecimiento lineal inherente de los iterados de valor en MDPs sin descuento, estableciendo su equivalencia algebraica con la normalización relativa respecto al valor mínimo.</p></li>
 <li><p>La simulación de validación <em>forward</em> sobre 1,200 quincenas históricas (1959–2008) demostró una generación promedio de 13,900 GWh/año, cero déficit y 94% de cumplimiento de la Curva Guía POL 7, confirmando la validez y robustez del modelo.</p></li>
 </ol>
-<p>La <span class="quarto-unresolved-ref">?tbl-comparativa-tesis</span> contrasta los resultados obtenidos por la formulación computacional propuesta frente a los reportados por Alegría Díaz (<span class="citation" data-cites="Alegria2010">Díaz (<a href="references.html#ref-Alegria2010" role="doc-biblioref">2010</a>)</span>, Tabla 4.2, p.&nbsp;114; Cap. 5, p.&nbsp;129 y Tabla 5.8) para la misma política óptima <strong>POL 7</strong> evaluada sobre el registro histórico de 50 años (1959–2008, 1,200 quincenas):</p>
+<p>La <a href="#tbl-comparativa-tesis" class="quarto-xref">Tabla&nbsp;<span>3.5</span></a> contrasta los resultados obtenidos por la formulación computacional propuesta frente a los reportados por Alegría Díaz (<span class="citation" data-cites="Alegria2010">Díaz (<a href="references.html#ref-Alegria2010" role="doc-biblioref">2010</a>)</span>, Tabla 4.2, p.&nbsp;114; Cap. 5, p.&nbsp;129 y Tabla 5.8) para la misma política óptima <strong>POL 7</strong> evaluada sobre el registro histórico de 50 años (1959–2008, 1,200 quincenas):</p>
+<div id="tbl-comparativa-tesis" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-comparativa-tesis-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Tabla&nbsp;3.5: Comparación de resultados históricos (1959–2008) entre la formulación computacional propuesta y la tesis de referencia (<span class="citation" data-cites="Alegria2010">Díaz (<a href="references.html#ref-Alegria2010" role="doc-biblioref">2010</a>)</span>) bajo la política óptima POL 7.
+</figcaption>
+<div aria-describedby="tbl-comparativa-tesis-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <table class="caption-top table">
-<caption>Comparación de resultados históricos (1959–2008) entre la formulación computacional propuesta y la tesis de referencia (<span class="citation" data-cites="Alegria2010">Díaz (<a href="references.html#ref-Alegria2010" role="doc-biblioref">2010</a>)</span>) bajo la política óptima POL 7.</caption>
 <colgroup>
 <col style="width: 25%">
 <col style="width: 25%">
@@ -1329,7 +1366,10 @@ Figura&nbsp;3.2: Diagrama de componentes del Proceso de Decisión de Markov.
 </tr>
 </tbody>
 </table>
-<p>Del contraste en la <span class="quarto-unresolved-ref">?tbl-comparativa-tesis</span> se desprenden dos conclusiones metodológicas centrales:</p>
+</div>
+</figure>
+</div>
+<p>Del contraste en la <a href="#tbl-comparativa-tesis" class="quarto-xref">Tabla&nbsp;<span>3.5</span></a> se desprenden dos conclusiones metodológicas centrales:</p>
 <ul>
 <li><p><strong>Consistencia cualitativa y confiabilidad:</strong> Ambos modelos logran cero déficit hídrico (<span class="math inline">\(0.00\ \text{hm}^3\)</span>) durante todo el registro histórico de 50 años, mantienen una reserva mínima elevada en Malpaso (mayor que <span class="math inline">\(5{,}000\ \text{hm}^3\)</span>) y reproducen prácticamente la misma distribución energética entre centrales (~58%/42% en el modelo propuesto frente a ~57%/43% en la tesis de referencia).</p></li>
 <li><p><strong>Origen de las discrepancias cuantitativas:</strong> La mayor generación media en la formulación propuesta (+19.70%) obedece a la parametrización explícita de las caídas equivalentes de Chicoasén (<span class="math inline">\(+170.0\ \text{m}\)</span>) y Peñitas (<span class="math inline">\(+40.0\ \text{m}\)</span>) con <span class="math inline">\(\eta = 0.88\)</span>, que produce cargas netas medias de <span class="math inline">\(295.33\ \text{m}\)</span> y <span class="math inline">\(131.63\ \text{m}\)</span>, y a la omisión de pérdidas por evaporación, las cuales sí incorpora <span class="citation" data-cites="Alegria2010">Díaz (<a href="references.html#ref-Alegria2010" role="doc-biblioref">2010</a>)</span> a partir de las láminas observadas en 2009–2010. Asimismo, la presencia de derrames y el menor almacenamiento mínimo en La Angostura reflejan diferencias estructurales de formulación: el modelo discreto aquí desarrollado particiona el almacenamiento en <span class="math inline">\(28 \times 17\)</span> estados con un rango uniforme de acciones <span class="math inline">\(k_i \in \{0, \ldots, 10\}\)</span> en todas las etapas (equivalente a pasos quincenales <span class="math inline">\(\Delta V / N_{q,m} \in \{60, 150, 300\}\ \text{hm}^3/\text{q}\)</span> con cota máxima fija de 10 unidades) y aplica un acoplamiento en cascada sin evaporación, mientras que la formulación original de <span class="citation" data-cites="Alegria2010">Díaz (<a href="references.html#ref-Alegria2010" role="doc-biblioref">2010</a>)</span> emplea 22 estados operativos en las matrices de decisión de La Angostura (Tablas 4.1 y 5.2–5.7) —lo cual sugiere una discrepancia numérica en la referencia original— y una discretización de 17 estados en Malpaso, con un rango de acciones que varía entre etapas y una cota máxima de 8 unidades, además de incorporar pérdidas por evaporación. Estas diferencias metodológicas explican la mayor generación y los derrames observados en la simulación propuesta frente a la tesis de referencia.</p></li>
