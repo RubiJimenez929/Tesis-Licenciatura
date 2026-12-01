@@ -1218,7 +1218,7 @@ Tabla&nbsp;3.3: Historial de convergencia del algoritmo de inducción hacia atr�
 <p>Partiendo al inicio de 1959 con el 70% de la capacidad máxima de diseño del modelo (<span class="math inline">\(V_{1,\text{ini}} = 11{,}340\ \text{hm}^3\)</span>, <span class="math inline">\(V_{2,\text{ini}} = 6{,}720\ \text{hm}^3\)</span>), y actualizando al cierre de cada paso <span class="math inline">\(V_{i,\text{ini}} \gets V_{i,\text{fin}}\)</span>, en cada quincena <span class="math inline">\(q \in \{0, \ldots, 23\}\)</span> de cada año histórico <span class="math inline">\(\tau \in \{0, \ldots, N-1\}\)</span> (correspondiente al periodo 1959–2008) se ejecutan las operaciones siguientes:</p>
 <ol type="1">
 <li><p>Se cuantiza el almacenamiento continuo actual: <span class="math inline">\(s_i = \mathcal{D}(V_{i,\text{ini}})\)</span> mediante la <a href="#eq-operador-discretizacion" class="quarto-xref">Ecuación&nbsp;<span>3.2</span></a>.</p></li>
-<li><p>Se consulta la política óptima periódica mediante la <span class="quarto-unresolved-ref">?eq-decodificacion-meevs</span>: <span class="math inline">\((k_1^*, k_2^*) \gets \text{MEEVS}_{m=\mu(q)}(s_1, s_2)\)</span>.</p></li>
+<li><p>Se consulta la política óptima periódica mediante la <a href="#eq-decodificacion-esmvs" class="quarto-xref">Ecuación&nbsp;<span>3.34</span></a>: <span class="math inline">\((k_1^*, k_2^*) \gets \text{ESMVS}_{m=\mu(q)}(s_1, s_2)\)</span>.</p></li>
 <li><p>Se desagrega la extracción programada por quincena: <span class="math inline">\(k_i^* \cdot \Delta V / N_{q,m}\)</span> (<a href="#eq-desagregacion-quincenal" class="quarto-xref">Ecuación&nbsp;<span>3.3</span></a>), en <span class="math inline">\(\text{hm}^3\)</span>.</p></li>
 <li><p>Se ejecuta el balance físico continuo acoplado en cascada (en <span class="math inline">\(\text{hm}^3\)</span>) con la afluencia histórica observada <span class="math inline">\(W_{i,\tau,q}\)</span>:</p>
 <ul>
@@ -1287,7 +1287,7 @@ Tabla&nbsp;3.4: Resultados consolidados de la simulación <em>forward</em> sobre
 </div>
 </figure>
 </div>
-<p>El logro de cero déficit en 1,200 quincenas consecutivas confirma que la política MEEVS protege la integridad de los almacenamientos mínimos en todo el período histórico analizado. El 94% de cumplimiento de la Curva Guía POL 7 demuestra la efectividad del esquema de penalización exterior para mantener los embalses en zonas seguras ante avenidas extraordinarias.</p>
+<p>El logro de cero déficit en 1,200 quincenas consecutivas confirma que la política ESMVS protege la integridad de los almacenamientos mínimos en todo el período histórico analizado. El 94% de cumplimiento de la Curva Guía POL 7 demuestra la efectividad del esquema de penalización exterior para mantener los embalses en zonas seguras ante avenidas extraordinarias.</p>
 </div>
 </section>
 </section>

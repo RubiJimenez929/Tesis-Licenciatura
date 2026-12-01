@@ -789,7 +789,7 @@ Partiendo al inicio de 1959 con el 70% de la capacidad máxima de diseño del mo
 
 1.  Se cuantiza el almacenamiento continuo actual: $s_i = \mathcal{D}(V_{i,\text{ini}})$ mediante la @eq-operador-discretizacion.
 
-2.  Se consulta la política óptima periódica mediante la @eq-decodificacion-meevs: $(k_1^*, k_2^*) \gets \text{MEEVS}_{m=\mu(q)}(s_1, s_2)$.
+2.  Se consulta la política óptima periódica mediante la @eq-decodificacion-esmvs: $(k_1^*, k_2^*) \gets \text{ESMVS}_{m=\mu(q)}(s_1, s_2)$.
 
 3.  Se desagrega la extracción programada por quincena: $k_i^* \cdot \Delta V / N_{q,m}$ (@eq-desagregacion-quincenal), en $\text{hm}^3$.
 
@@ -817,7 +817,7 @@ Los resultados consolidados de la simulación histórica se reportan en la @tbl-
 
 : Resultados consolidados de la simulación *forward* sobre el registro 1959–2008. {#tbl-resultados}
 
-El logro de cero déficit en 1,200 quincenas consecutivas confirma que la política MEEVS protege la integridad de los almacenamientos mínimos en todo el período histórico analizado. El 94% de cumplimiento de la Curva Guía POL 7 demuestra la efectividad del esquema de penalización exterior para mantener los embalses en zonas seguras ante avenidas extraordinarias.
+El logro de cero déficit en 1,200 quincenas consecutivas confirma que la política ESMVS protege la integridad de los almacenamientos mínimos en todo el período histórico analizado. El 94% de cumplimiento de la Curva Guía POL 7 demuestra la efectividad del esquema de penalización exterior para mantener los embalses en zonas seguras ante avenidas extraordinarias.
 :::
 
 ## Conclusiones del Capítulo
