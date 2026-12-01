@@ -571,7 +571,7 @@ $$\max_{\pi \in \Pi^{MD}} V_N^\pi(s), \quad N = 50 \text{ ciclos anuales}.$$ {#e
 ## Resolución mediante Programación Dinámica Estocástica (PDE) {#sec-resolucion-pde}
 
 ::: {style="text-align: justify"}
-Para resolver el problema de optimización global formulado en la @sec-optimizacion, se aplica el algoritmo exacto de Programación Dinámica Estocástica (PDE). La estrategia computacional consta de cuatro etapas: (i) el precálculo y descomposición del tensor de beneficio inmediato esperado; (ii) la ejecución iterativa de la inducción hacia atrás (*Backward Induction*) sobre ciclos anuales; (iii) la verificación de convergencia mediante la semi-norma Span y la normalización relativa; y (iv) la compilación de la política óptima en tablas operativas: \*\*matrices de estrategia de extracción por volumen y etapa\*\* ESMVS (por sus siglas en ingles).
+Para resolver el problema de optimización global formulado en la @sec-optimizacion, se aplica el algoritmo exacto de Programación Dinámica Estocástica (PDE). La estrategia computacional consta de cuatro etapas: (i) el precálculo y descomposición del tensor de beneficio inmediato esperado; (ii) la ejecución iterativa de la inducción hacia atrás (*Backward Induction*) sobre ciclos anuales; (iii) la verificación de convergencia mediante la semi-norma Span y la normalización relativa; y (iv) la compilación de la política óptima en tablas operativas: **matrices de estrategia de extracción por volumen y etapa** ESMVS (por sus siglas en ingles).
 :::
 
 ### Descomposición y Precálculo del Beneficio Inmediato Esperado {#sec-recompensa-esperada}
@@ -681,7 +681,7 @@ Aplicando esta propiedad al vector de incrementos anuales $d^{(c)}$ de la @eq-in
 $$\text{sp}\bigl(d^{(c)}\bigr) = \text{sp}\!\left(g^* \cdot \mathbf{e} + \varepsilon^{(c)} - \varepsilon^{(c-1)}\right)
 = \text{sp}\!\left(\varepsilon^{(c)} - \varepsilon^{(c-1)}\right) \xrightarrow{c \to \infty} 0.$$ {#eq-span-convergencia}
 
-La conexión con la metodología clásica de @Alegria2010 es directa mediante la **normalización relativa** de la función de valor: al definir en cada ciclo la función de valor relativa $\tilde{v}^{(c)}(s) = v^{(c)}(s) - \min_{s' \in \mathcal{S}} v^{(c)}(s')$, el criterio utilizado en dicha tesis de referencia —comparar los resultados normalizados $V^*(s) - V^*_{\text{mín}}$ entre ciclos consecutivos hasta que no exista variación— es algebraicamente equivalente a controlar el Span de las diferencias sucesivas, ya que sustraer el mínimo de un vector constituye una traslación uniforme que elimina la deriva $c \cdot g^*$ sin alterar las diferencias relativas ni las decisiones óptimas en la @eq-greedy.
+La conexión con la metodología clásica de @Alegria2010 es directa mediante la **normalización relativa** de la función de valor: al definir en cada ciclo la función de valor relativa $\tilde{v}^{(c)}(s) = v^{(c)}(s) - \min_{s' \in \mathcal{S}} v^{(c)}(s')$, el criterio utilizado en dicha tesis de referencia, comparar los resultados normalizados $V^*(s) - V^*_{\text{mín}}$ entre ciclos consecutivos hasta que no exista variación, es algebraicamente equivalente a controlar el Span de las diferencias sucesivas, ya que sustraer el mínimo de un vector constituye una traslación uniforme que elimina la deriva $c \cdot g^*$ sin alterar las diferencias relativas ni las decisiones óptimas en la @eq-greedy.
 
 **Criterio de parada dual.** Conforme a los Teoremas 8.5.6 y 8.5.7 de @puterman1994markov, el modelo implementa el siguiente *criterio de parada dual*:
 
