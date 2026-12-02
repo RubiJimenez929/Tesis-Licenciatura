@@ -52,7 +52,7 @@ book:
     - part: "Preliminares"
       chapters:
         - capitulo_1_fundamentos_matematicos.qmd
-        - capitulo_2_fundamentos_hidraulicos.qmd
+        - capitulo_2_fundamentos_sistema_hidroelectrico.qmd
         - Fundamentos_Matematicos.qmd
         - Fundamentos_Hidraulicos.qmd
       
