@@ -12,18 +12,38 @@ El capítulo progresa deductivamente en siete secciones: primero se formalizan l
 
 ## Limitaciones de la PDE y Transición al Aprendizaje por Refuerzo {#sec-fqi-motivacion}
 
-### Limitaciones Estructurales de la PDE Discreta: La Doble Maldición
+### Limitaciones Estructurales de la PDE
 
 ::: {style="text-align: justify"}
-En el capítulo anterior se resolvió exactamente el MDP periódico discreto $M = (\mathcal{T}, \mathcal{S}, \mathcal{A}, \mathbb{P}, \mathcal{R})$ (@sec-mdp) mediante inducción hacia atrás (@sec-resolucion-pde), alcanzando convergencia en cuatro ciclos anuales (@tbl-convergencia) y validación consistente sobre el registro histórico (@sec-simulacion-forward, @tbl-resultados) para la configuración bivariada de La Angostura ($i = 1$) y Malpaso ($i = 2$), con $|\mathcal{S}| = 476$ estados y $|\mathcal{A}| = 121$ decisiones conjuntas. No obstante, el esquema de representación explícita en tablas discretas —donde la función de valor se evalúa y almacena celda por celda sobre una malla densa, sin interpolación— impide extender la metodología hacia sistemas hidráulicos de mayor dimensión (por ejemplo, modelando explícitamente los almacenamientos dinámicos de Chicoasén y Peñitas) o condicionar la operación sobre pronósticos hidrometeorológicos exógenos.
+En el capítulo anterior se resolvió exactamente el MDP periódico discreto ($(\mathcal{T}, \mathcal{S}, \mathcal{A}, \mathbb{P}, \mathcal{R})$, @sec-mdp) mediante inducción hacia atrás (@sec-resolucion-pde), alcanzando convergencia en cuatro ciclos anuales (@tbl-convergencia) y validación consistente sobre el registro histórico (@sec-simulacion-forward, @tbl-resultados) para la configuración bivariada de La Angostura ($i = 1$) y Malpaso ($i = 2$), con $|\mathcal{S}| = 476$ estados y $|\mathcal{A}| = 121$ decisiones conjuntas. No obstante, el esquema de representación explícita en tablas discretas, donde la función de valor se evalúa y almacena celda por celda sobre una malla densa, sin interpolación, impide extender la metodología hacia sistemas hidráulicos de mayor dimensión (por ejemplo, modelando explícitamente los almacenamientos dinámicos de Chicoasén y Peñitas) o condicionar la operación sobre pronósticos hidrometeorológicos exógenos.
 
-Conforme formalizan @Castelletti2010, la PDE clásica adolece de una **doble maldición** (*dual curse*) que restringe su aplicabilidad a sistemas de baja dimensión:
+Conforme formalizan @Castelletti2010, la PDE clásica adolece de una **doble maldición** que restringe su aplicabilidad a sistemas de baja dimensión:
 
-**Maldición de la dimensionalidad.** Para evaluar el operador de optimalidad de Bellman (@eq-operador-bellman), los dominios de estado, decisión y perturbación deben discretizarse y explorarse exhaustivamente en cada etapa [@Bellman1957]. Considérese una red de $n_s \in \mathbb{N}$ embalses (con $N_{x_s}$ niveles discretos por vaso) acompañada de un vector opcional $I_t \in \mathbb{R}^{n_I}$ de $n_I \in \mathbb{Z}_{\ge 0}$ variables exógenas de información hidrometeorológica —como precipitación antecedente o caudales previos— discretizadas en $N_I$ niveles cada una, conformando un estado de dimensión $n_x = n_s + n_I$. Si la decisión conjunta tiene dimensión $n_u \in \mathbb{N}$ (con $N_u$ niveles por central) y las perturbaciones estocásticas tienen dimensión $n_\varepsilon \in \mathbb{N}$ (con $N_\varepsilon$ realizaciones discretas por componente), resolver iterativamente la ecuación de Bellman durante $k \in \mathbb{N}$ ciclos anuales de periodo $T \in \mathbb{N}$ (con $T = 6$ etapas en el sistema Grijalva, denotado $M = 6$ en la @eq-etapas) exige un número de evaluaciones del operador de esperanza dado por [@Castelletti2010, Ec. 15]:
+**Maldición de la dimensionalidad.** Para evaluar el operador de optimalidad de Bellman (@eq-operador-bellman), los dominios de estado, decisión y perturbación deben discretizarse y explorarse exhaustivamente en cada etapa (@Bellman1957). Considérese una red de $n_s \in \mathbb{N}$ embalses (con $N_{x_s}$ niveles discretos por vaso) acompañada de un vector opcional $I_t \in \mathbb{R}^{n_I}$ de $n_I \in \mathbb{Z}_{\ge 0}$ variables exógenas de información hidrometeorológica, como precipitación antecedente o caudales previos, discretizadas en $N_I$ niveles cada una, conformando un estado de dimensión $n_x = n_s + n_I$. Si la decisión conjunta tiene dimensión $n_u \in \mathbb{N}$ (con $N_u$ niveles por central) y las perturbaciones estocásticas tienen dimensión $n_\varepsilon \in \mathbb{N}$ (con $N_\varepsilon$ realizaciones discretas por componente), resolver iterativamente la ecuación de Bellman durante $k \in \mathbb{N}$ ciclos anuales de periodo $T \in \mathbb{N}$ (con $T = 6$ etapas en el sistema Grijalva, denotado $M = 6$ en la @eq-etapas) exige un número de evaluaciones del operador de esperanza dado por [@Castelletti2010, Ec. 15]:
 
 $$\mathcal{N}_{\text{eval}} = k \, T \cdot \left( N_{x_s}^{n_s} \cdot N_{I}^{n_I} \cdot N_{u}^{n_u} \cdot N_{\varepsilon}^{n_\varepsilon} \right),$$ {#eq-fqi-complejidad-pde}
 
 donde $N_I^{n_I} = 1$ por convención cuando $n_I = 0$. El crecimiento exponencial de la @eq-fqi-complejidad-pde en $n_s$, $n_I$, $n_u$ y $n_\varepsilon$ vuelve intratable la PDE sobre malla discreta al superar dos o tres vasos o incorporar predictores climáticos multivariados.
+
+**Interpretación Variable por Variable en La Angostura–Malpaso**
+::: {style="text-align: justify"}
+Cada parámetro de la @eq-fqi-complejidad-pde corresponde a una dimensión física, temporal o estocástica del Problema de Decisión de Markov (MDP) formulado para el sistema en cascada:
+
+| Símbolo | Significado teórico | Valor en Grijalva | Interpretación física y operativa |
+|:---:|:------------------|:-----------------:|:---------------------------------------|
+| $n_s$ | Dimensión de almacenamientos | $2$ | Dos embalses: La Angostura ($i=1$) y Malpaso ($i=2$). |
+| $N_{x_s}$ | Niveles discretos por presa | $28$ y $17$ *(media geom. $\approx 21.82$)* | Con $\Delta V = 600\ \text{hm}^3$, La Angostura usa $28$ niveles ($\{0,\dots,27\}$) y Malpaso $17$ ($\{0,\dots,16\}$), generando $28 \times 17 = 476$ estados conjuntos. |
+| $n_I$ | Variables exógenas en $I_t$ | $0$ | En el modelo base no se condicionan las decisiones sobre pronósticos climáticos o caudales antecedentes ($I_t$ omitido). |
+| $N_I$ | Niveles por variable exógena | — ($N_I^0 = 1$) | Al ser $n_I = 0$, el factor $N_I^{n_I}$ vale $1$ y no expande el estado ($n_x = n_s + n_I = 2 + 0 = 2$). |
+| $n_u$ | Dimensión de decisiones | $2$ | Dos controles por etapa: turbinado en La Angostura ($k_1$) y en Malpaso ($k_2$). |
+| $N_u$ | Niveles de decisión por central | $11$ | Cada central admite $k_i \in \{0, \dots, 10\}$ unidades de $\Delta V$, originando $N_u^{n_u} = 11^2 = 121$ combinaciones de extracción. |
+| $n_\varepsilon$ | Dimensión de perturbaciones | $2$ | Dos afluencias aleatorias: entrada natural a La Angostura ($x_1$) y cuenca propia de Malpaso ($x_2$). |
+| $N_\varepsilon$ | Realizaciones por componente | $\approx 4.2$ *(pares $|\Omega_m| \in [8, 26]$)* | En $50$ años históricos (1959–2008), las parejas empíricas suman $106$ en el año (media $17.67$/etapa $\approx 4.20^2$; cota homogénea $N_\varepsilon = 5 \implies 25$). |
+| $T$ | Etapas estacionales / año | $6$ | Partición del año hidrológico en $6$ etapas ($M=6$ en el capítulo de PDE: Ene–May, Jun–Jul, Ago, Sep, Oct, Nov–Dic). |
+| $k$ | Ciclos anuales a convergencia | $4$ | La inducción hacia atrás converge en el $4.\!^\circ$ ciclo anual (semi-norma Span $= 7.57 \times 10^{-5}$, $0$ cambios de política). |
+
+: Interpretación de los parámetros de la @eq-fqi-complejidad-pde en el caso de estudio La Angostura–Malpaso. {#tbl-fqi-variables-pde}
+:::
 
 **Maldición del modelado.** La PDE exige identificar modelos analíticos y probabilísticos explícitos para cada componente del sistema con el fin de anticipar el efecto esperado de cada decisión [@BertsekasTsitsiklis1996; @Castelletti2010]. En el capítulo previo, este requisito demandó estimar la distribución empírica conjunta $P_m(x_1, x_2)$ (@eq-probabilidad-clasica), ensamblar el núcleo markoviano completo $p_m(s' \mid s, a)$ (@eq-nucleo-markoviano) y precalcular el tensor de recompensas esperadas $\Phi_m(s, a)$ (@sec-recompensa-esperada). Más aún, toda variable exógena $I_t$ solo puede integrarse en la PDE mediante un modelo estocástico dinámico adicional que gobierne su evolución temporal, exacerbando simultáneamente la dimensión del espacio de estados.
 :::
@@ -31,12 +51,12 @@ donde $N_I^{n_I} = 1$ por convención cuando $n_I = 0$. El crecimiento exponenci
 ### Aprendizaje por Refuerzo Fuera de Línea por Lotes como Alternativa Operativa
 
 ::: {style="text-align: justify"}
-Frente a la doble maldición, el **Aprendizaje por Refuerzo** (*Reinforcement Learning*, RL) reemplaza el requisito de un modelo probabilístico cerrado de transiciones por la estimación directa de la política óptima a partir de muestras de experiencia [@BartoSutton1998; @Bertsekas2019]. En sistemas de presas reales, el aprendizaje en línea (*on-line*) por ensayo y error resulta inviable por los riesgos de inundación, déficit de suministro y escalas temporales de décadas; en consecuencia, el diseño debe realizarse **fuera de línea** (*off-line*) sobre registros hidrológicos acoplados a las ecuaciones de balance físico [@Castelletti2001; @Castelletti2010].
+Frente a la doble maldición, el **Aprendizaje por Refuerzo** (*Reinforcement Learning*, RL) reemplaza el requisito de un modelo probabilístico cerrado de transiciones por la estimación directa de la política óptima a partir de muestras de experiencia (@BartoSutton1998; @Bertsekas2019). En sistemas de presas reales, el aprendizaje en línea (*on-line*) por ensayo y error resulta inviable por los riesgos de inundación, déficit de suministro y escalas temporales de décadas; en consecuencia, el diseño debe realizarse **fuera de línea** (*off-line*) sobre registros hidrológicos acoplados a las ecuaciones de balance físico (@Castelletti2001; @Castelletti2010).
 
-Los esquemas de RL incremental, como $Q$-learning [@Watkins1992], evitan enumerar las transiciones probabilísticas en cada actualización, pero propagan la información de valor secuencialmente trayectoria por trayectoria y, en su variante discreta, permanecen ligados a retículas densas [@Castelletti2010]. En contraste, el **Aprendizaje por Refuerzo fuera de línea por lotes** (*off-line batch-mode RL*) mediante **Fitted Q-Iteration (FQI)** [@Ernst2005; @Castelletti2010] supera ambas limitaciones mediante dos principios complementarios:
+Los esquemas de RL incremental, como $Q$-learning (@Watkins1992), evitan enumerar las transiciones probabilísticas en cada actualización, pero propagan la información de valor secuencialmente trayectoria por trayectoria y, en su variante discreta, permanecen ligados a retículas densas (@Castelletti2010). En contraste, el **Aprendizaje por Refuerzo fuera de línea por lotes** (*off-line batch-mode RL*) mediante **Fitted Q-Iteration (FQI)** (@Ernst2005; @Castelletti2010) supera ambas limitaciones mediante dos principios complementarios:
 
-1.  **Procesamiento simultáneo por lotes (*batch mode*):** La información completa de un conjunto finito de transiciones de un paso se procesa conjuntamente en cada iteración de Bellman, acelerando la convergencia empírica [@Kalyanakrishnan2007].
-2.  **Aproximación funcional continua no paramétrica:** La función de valor estado-acción se ajusta de manera continua mediante regresión basada en ensambles de árboles [@Ernst2005; @Ormoneit2002], permitiendo muestrear una **malla gruesa** (*coarse grid*) y generalizar la política hacia todo el dominio operativo.
+1.  **Procesamiento simultáneo por lotes (*batch mode*):** La información completa de un conjunto finito de transiciones de un paso se procesa conjuntamente en cada iteración de Bellman, acelerando la convergencia empírica (@Kalyanakrishnan2007).
+2.  **Aproximación funcional continua no paramétrica:** La función de valor estado-acción se ajusta de manera continua mediante regresión basada en ensambles de árboles (@Ernst2005; @Ormoneit2002), permitiendo muestrear una **malla gruesa** y generalizar la política hacia todo el dominio operativo.
 :::
 
 ## Sustento en el Proceso de Decisión de Markov y Formulación mediante la Función $Q$ {#sec-fqi-mdp-q}
@@ -44,7 +64,7 @@ Los esquemas de RL incremental, como $Q$-learning [@Watkins1992], evitan enumera
 ### Herencia del MDP Subyacente y Cambios Estructurales en FQI
 
 ::: {style="text-align: justify"}
-Para garantizar una comparación metodológica rigurosa dentro de la tesis, **FQI se formula exactamente sobre el mismo Proceso de Decisión de Markov físico subyacente** $M = (\mathcal{T}, \mathcal{S}, \mathcal{A}, \mathbb{P}, \mathcal{R})$ establecido en el capítulo anterior (@sec-mdp), conservando sin rederivaciones su física hidráulica, su discretización volumétrica y su estructura multicriterio:
+Para garantizar una comparación metodológica rigurosa dentro de la tesis, **FQI se formula exactamente sobre el mismo Proceso de Decisión de Markov físico subyacente** $(\mathcal{T}, \mathcal{S}, \mathcal{A}, \mathbb{P}, \mathcal{R})$ establecido en el capítulo anterior (@sec-mdp), conservando sin rederivaciones su física hidráulica, su discretización volumétrica y su estructura multicriterio:
 
 - **Espacio de estados y dinámica en cascada:** Los almacenamientos de La Angostura ($i = 1$) y Malpaso ($i = 2$) conservan el paso volumétrico $\Delta V = 600\ \text{hm}^3$ (@eq-operador-discretizacion), las cotas máximas $N_1 = 27$ ($16{,}200\ \text{hm}^3$) y $N_2 = 16$ ($9{,}600\ \text{hm}^3$) y la retícula completa $\mathcal{S} = \{0, \dots, 27\} \times \{0, \dots, 16\}$ ($|\mathcal{S}| = 476$ estados). La evolución entre etapas obedece exactamente al balance de masa acoplado en cascada (@eq-balance-angostura–@eq-mapeo-transicion).
 - **Recompensa inmediata y Curva Guía POL 7:** El desempeño por etapa conserva la función de beneficio neto inmediato $b_m(s, a, x)$ de la @sec-recompensa: generación hidroeléctrica relativa positiva (@eq-generacion-relativa) menos las penalizaciones exteriores por derrame ($C_{\text{derr}} = 10{,}000$), déficit ($C_{\text{def}} = 10{,}000$) y rebase de la Curva Guía **POL 7** ($C_{\text{CG}} = 5{,}000$, @tbl-pol7). En coherencia con la cota operativa adoptada por @Alegria2010, el conjunto de extracciones admisibles en FQI se acota uniformemente a $U = U_1 \times U_2 = \{0, \dots, 8\}^2 \subset \mathcal{A}$ ($|U| = 81$ decisiones frente a $|\mathcal{A}| = 121$ en la PDE).
@@ -52,11 +72,11 @@ Para garantizar una comparación metodológica rigurosa dentro de la tesis, **FQ
 Sobre este mismo sustento físico del MDP, las transformaciones matemáticas introducidas por FQI respecto de la PDE discreta se reducen estrictamente a tres aspectos:
 
 1.  **Reemplazo de la función iterada (**$V^*$ / $B^*$ frente a $Q_t$): En lugar de iterar la función de valor de estado $v^{(k)}(s)$ hacia $V^*(s)$ (con condición terminal nula $v^{(0)}(s) = 0$, denotada como $B^* = 0$ en @Alegria2010; @sec-horizonte-intro, @eq-valor-optimo, @eq-iteracion-valor), FQI reformula la ecuación de Bellman en términos de la **función de valor estado-acción** $Q_t(\mathbf{x}_t, \mathbf{u}_t)$, desacoplando la extracción de la política respecto del modelo de transición.
-2.  **Sustitución del núcleo explícito** $\mathbb{P}$ por trayectorias muestrales: Se prescinde de estimar $P_m(x_1, x_2)$ (@eq-probabilidad-clasica), construir $p_m(s' \mid s, a)$ (@eq-nucleo-markoviano) y precalcular $\Phi_m(s, a)$ (@sec-recompensa-esperada), reemplazándolos por aproximación supervisada sobre realizaciones históricas individuales.
+2.  **Sustitución del núcleo explícito** $\mathbb{P}$ por trayectorias muestrales: Se omite estimar $P_m(x_1, x_2)$ (@eq-probabilidad-clasica), construir $p_m(s' \mid s, a)$ (@eq-nucleo-markoviano) y precalcular $\Phi_m(s, a)$ (@sec-recompensa-esperada), reemplazándolos por aproximación supervisada sobre realizaciones históricas individuales.
 3.  **Criterio descontado en horizonte infinito:** Se adopta el criterio de recompensa total descontada con factor $\gamma \in (0, 1)$ ($\gamma = 0.95$) en lugar del criterio promedio sin descuento de horizonte finito aproximado ($\lambda = 1$, $N = 50$; @sec-optimizacion), asegurando contractividad geométrica estricta sin penalización terminal.
 :::
 
-### Puente Notacional entre el MDP Clásico y el Formalismo $Q$
+### Equivalencia Notacional entre el MDP Clásico y el Formalismo $Q$
 
 ::: {style="text-align: justify"}
 La @tbl-fqi-puente-notacional establece la correspondencia simbólica directa entre la formulación MDP clásica del capítulo precedente [@puterman1994markov; @Alegria2010] y el marco FQI de @Castelletti2010 y @Ernst2005 aplicado al sistema La Angostura–Malpaso (manteniendo $\tau \in \{0, \dots, N-1\}$ exclusivamente para los $N = 50$ años históricos de la @sec-afluencias y reservando $M$ para el tamaño del ensamble arbóreo).
@@ -75,7 +95,7 @@ La @tbl-fqi-puente-notacional establece la correspondencia simbólica directa en
 | Función estado-acción | Implícita en $\max_{a \in \mathcal{A}}$ (@eq-operador-bellman) | $Q_t(\mathbf{x}_t, \mathbf{u}_t)$ / aproximada $\hat{Q}_h$ | Función continua aproximada de $\mathbb{R}^5$ en $\mathbb{R}$ ($h \ge 0$) |
 | Política periódica | $\pi^* = (\pi_0^*, \dots, \pi_5^*)^\infty$ (@eq-politica-periodica) | $p^* = \{m_0^*, \dots, m_{T-1}^*\}^\infty$ / $\hat{p}_h$ | Reglas aproximadas $\hat{p}_h = \{\hat{m}_0, \dots, \hat{m}_{T-1}\}^\infty$ |
 
-: Correspondencia notacional entre la formulación MDP clásica del capítulo precedente y el marco FQI de @Castelletti2010 para el sistema La Angostura–Malpaso.
+: Correspondencia notacional entre la formulación MDP clásica del capítulo precedente y el marco FQI de @Castelletti2010 para el sistema La Angostura–Malpaso. {#tbl-fqi-puente-notacional}
 :::
 
 ### Criterio Descontado y Ecuación de Bellman en $Q$

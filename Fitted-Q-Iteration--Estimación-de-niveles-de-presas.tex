@@ -1828,8 +1828,7 @@ Atrás}\vspace{3mm}
   Ecuación~\ref{eq-induccion-ciclo}) y seleccionar la decisión óptima
   (Ecuación~\ref{eq-greedy}):
 
-  \[
-  \begin{aligned}
+  \[\begin{aligned}
   u_m^{(c)}(s)
   &\gets \max_{a \in \mathcal{A}}
   \left\{
@@ -1853,8 +1852,7 @@ Atrás}\vspace{3mm}
   \!\left(f_m(s,a,(x_1,x_2))\right)
   \end{aligned}
   \right\}.
-  \end{aligned}
-  \]
+  \end{aligned}\]
 \item
   \textbf{Actualización anual y normalización relativa:} Asignar
   \(v^{(c)}(s) \gets u_0^{(c)}(s)\) (Ecuación~\ref{eq-iteracion-valor})
@@ -1868,9 +1866,10 @@ Atrás}\vspace{3mm}
   (Ecuación~\ref{eq-span}, Ecuación~\ref{eq-criterio-parada}):
   \[\text{sp}\!\bigl(d^{(c)}\bigr) = \text{sp}\!\bigl(v^{(c)} - v^{(c-1)}\bigr) < \varepsilon\]
   y
-  \[\Delta d^{(c)} = \sum_{m=0}^{5} \sum_{s \in \mathcal{S}} \mathbf{1}\!\left[\pi_m^{(c)}(s) \neq \pi_m^{(c-1)}(s)\right] = 0.\]
-  Si ambas condiciones se satisfacen simultáneamente (con \(c \ge 4\)),
-  asignar \(\pi_m^*(s) \gets \pi_m^{(c)}(s)\) para todo
+  \[\Delta d^{(c)} = \sum_{m=0}^{5} \sum_{s \in \mathcal{S}} \mathbf{1}\!\left[\pi_m^{(c)}(s) \neq \pi_m^{(c-1)}(s)\right] = 0,\]
+  donde \(sp(\cdot)\) es la \textbf{semi-norma Span}. Si ambas
+  condiciones se satisfacen simultáneamente (con \(c \ge 4\)), asignar
+  \(\pi_m^*(s) \gets \pi_m^{(c)}(s)\) para todo
   \(m \in \{0, \ldots, 5\}\) y \(s \in \mathcal{S}\), y detener
   anticipadamente el ciclo iterativo (o al concluir \(c = N\)).
 \end{enumerate}
@@ -2316,153 +2315,6 @@ Guía POL 7 demuestra la efectividad del esquema de penalización exterior
 para mantener los embalses en zonas seguras ante avenidas
 extraordinarias.
 
-\section{Conclusiones del Capítulo}\label{conclusiones-del-capuxedtulo}
-
-La formulación del modelo matemático de Programación Dinámica
-Estocástica para el sistema hidroeléctrico en cascada La
-Angostura--Malpaso desarrollada en este capítulo, su resolución numérica
-y la validación histórica conducen a las siguientes conclusiones:
-
-\begin{enumerate}
-\def\labelenumi{\arabic{enumi}.}
-\item
-  Se formuló con rigor axiomático completo, siguiendo la notación de
-  Puterman (\citeproc{ref-puterman1994markov}{1994}), el modelo
-  matemático de Proceso de Decisión de Markov para el sistema
-  hidroeléctrico en cascada La Angostura--Malpaso. Los componentes
-  estructurales del MDP ---épocas de decisión periódicas (\(M = 6\)),
-  espacio de estados bivariado (\(|\mathcal{S}| = 476\)), espacio de
-  acciones conjunto (\(|\mathcal{A}| = 121\)), núcleo de transición en
-  cascada y función de beneficio multicriterio--- quedan definidos con
-  precisión.
-\item
-  Se aclaró la \emph{dualidad de horizontes}: el problema es
-  teóricamente de \emph{horizonte infinito} (criterio de recompensa
-  promedio), pero se resuelve computacionalmente mediante la
-  aproximación de \emph{horizonte finito} de \(N = 50\) años con
-  condición terminal nula, siguiendo fielmente la metodología de Díaz
-  (\citeproc{ref-Alegria2010}{2010}). La convergencia en el ciclo 4
-  valida que el horizonte computacional adoptado es suficiente para
-  recuperar la política periódica estacionaria óptima.
-\item
-  Se justificó matemáticamente el uso de la \emph{semi-norma Span} de
-  Puterman como criterio de convergencia, en lugar de la norma del
-  supremo, debido al crecimiento lineal inherente de los iterados de
-  valor en MDPs sin descuento, estableciendo su equivalencia algebraica
-  con la normalización relativa respecto al valor mínimo.
-\item
-  La simulación de validación \emph{forward} sobre 1,200 quincenas
-  históricas (1959--2008) demostró una generación promedio de 13,900
-  GWh/año, cero déficit y 94\% de cumplimiento de la Curva Guía POL 7,
-  confirmando la validez y robustez del modelo.
-\end{enumerate}
-
-La Tabla~\ref{tbl-comparativa-tesis} contrasta los resultados obtenidos
-por la formulación computacional propuesta frente a los reportados por
-Alegría Díaz (Díaz (\citeproc{ref-Alegria2010}{2010}), Tabla 4.2,
-p.~114; Cap. 5, p.~129 y Tabla 5.8) para la misma política óptima
-\textbf{POL 7} evaluada sobre el registro histórico de 50 años
-(1959--2008, 1,200 quincenas):
-
-\begin{longtable}[]{@{}
-  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}
-  >{\centering\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}
-  >{\centering\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}@{}}
-\caption{Comparación de resultados históricos (1959--2008) entre la
-formulación computacional propuesta y la tesis de referencia (Díaz
-(\citeproc{ref-Alegria2010}{2010})) bajo la política óptima POL
-7.}\label{tbl-comparativa-tesis}\tabularnewline
-\toprule\noalign{}
-\begin{minipage}[b]{\linewidth}\raggedright
-Indicador (Registro histórico 1959--2008, POL 7)
-\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
-Modelo propuesto
-\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
-Alegría Díaz
-\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
-Diferencia / Observación
-\end{minipage} \\
-\midrule\noalign{}
-\endfirsthead
-\toprule\noalign{}
-\begin{minipage}[b]{\linewidth}\raggedright
-Indicador (Registro histórico 1959--2008, POL 7)
-\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
-Modelo propuesto
-\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
-Alegría Díaz
-\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
-Diferencia / Observación
-\end{minipage} \\
-\midrule\noalign{}
-\endhead
-\bottomrule\noalign{}
-\endlastfoot
-Generación media La Angostura (GWh/quincena) & 337.00 (58.2\%) & 276.84
-(57.2\%) & +60.16 GWh/q (+21.73\%) \\
-Generación media Malpaso (GWh/quincena) & 242.16 (41.8\%) & 207.01
-(42.8\%) & +35.15 GWh/q (+16.98\%) \\
-\textbf{Generación media total (GWh/quincena)} & \textbf{579.16} &
-\textbf{483.85} & \textbf{+95.31 GWh/q (+19.70\%)} \\
-Generación media anual total (GWh/año) & 13,899.90 & 11,612.40 &
-+2,287.50 GWh/año \\
-Almacenamiento mínimo La Angostura (\(\text{hm}^3\)) & 671.90 & 3,085.39
-& −2,413.49 \(\text{hm}^3\) (sin déficit) \\
-Almacenamiento mínimo Malpaso (\(\text{hm}^3\)) & 6,668.80 & 5,088.19 &
-+1,580.61 \(\text{hm}^3\) \\
-Derrame acumulado La Angostura (\(\text{hm}^3\)) & 5,222.10 (5
-quincenas) & 0.00 & +5,222.10 \(\text{hm}^3\) \\
-Derrame acumulado Malpaso (\(\text{hm}^3\)) & 11,692.40 (64 quincenas) &
-0.00 & +11,692.40 \(\text{hm}^3\) \\
-Derrame acumulado del sistema (\(\text{hm}^3\)) & 16,914.50 (5.33\% q.)
-& 0.00 & +16,914.50 \(\text{hm}^3\) \\
-\textbf{Déficit acumulado --- ambas presas (}\(\text{hm}^3\)) &
-\textbf{0.00} & \textbf{0.00} & \textbf{Confiabilidad 100\% en ambos} \\
-Cumplimiento de Curva Guía POL 7 (\%) & 94.00\% (72 rebases) & No
-reportado* & *En 10 series sintéticas: 0 rebases promedio \\
-\end{longtable}
-
-Del contraste en la Tabla~\ref{tbl-comparativa-tesis} se desprenden dos
-conclusiones metodológicas centrales:
-
-\begin{itemize}
-\item
-  \textbf{Consistencia cualitativa y confiabilidad:} Ambos modelos
-  logran cero déficit hídrico (\(0.00\ \text{hm}^3\)) durante todo el
-  registro histórico de 50 años, mantienen una reserva mínima elevada en
-  Malpaso (mayor que \(5{,}000\ \text{hm}^3\)) y reproducen
-  prácticamente la misma distribución energética entre centrales
-  (\textasciitilde58\%/42\% en el modelo propuesto frente a
-  \textasciitilde57\%/43\% en la tesis de referencia).
-\item
-  \textbf{Origen de las discrepancias cuantitativas:} La mayor
-  generación media en la formulación propuesta (+19.70\%) obedece a la
-  parametrización explícita de las caídas equivalentes de Chicoasén
-  (\(+170.0\ \text{m}\)) y Peñitas (\(+40.0\ \text{m}\)) con
-  \(\eta = 0.88\), que produce cargas netas medias de
-  \(295.33\ \text{m}\) y \(131.63\ \text{m}\), y a la omisión de
-  pérdidas por evaporación, las cuales sí incorpora Díaz
-  (\citeproc{ref-Alegria2010}{2010}) a partir de las láminas observadas
-  en 2009--2010. Asimismo, la presencia de derrames y el menor
-  almacenamiento mínimo en La Angostura reflejan diferencias
-  estructurales de formulación: el modelo discreto aquí desarrollado
-  particiona el almacenamiento en \(28 \times 17\) estados con un rango
-  uniforme de acciones \(k_i \in \{0, \ldots, 10\}\) en todas las etapas
-  (equivalente a pasos quincenales
-  \(\Delta V / N_{q,m} \in \{60, 150, 300\}\ \text{hm}^3/\text{q}\) con
-  cota máxima fija de 10 unidades) y aplica un acoplamiento en cascada
-  sin evaporación, mientras que la formulación original de Díaz
-  (\citeproc{ref-Alegria2010}{2010}) emplea 22 estados operativos en las
-  matrices de decisión de La Angostura (Tablas 4.1 y 5.2--5.7) ---lo
-  cual sugiere una discrepancia numérica en la referencia original--- y
-  una discretización de 17 estados en Malpaso, con un rango de acciones
-  que varía entre etapas y una cota máxima de 8 unidades, además de
-  incorporar pérdidas por evaporación. Estas diferencias metodológicas
-  explican la mayor generación y los derrames observados en la
-  simulación propuesta frente a la tesis de referencia.
-\end{itemize}
-
 \chapter{Modelo Matemático de Fitted Q-Iteration para la Operación
 Óptima del Sistema de Presas en Cascada La
 Angostura--Malpaso}\label{modelo-matemuxe1tico-de-fitted-q-iteration-para-la-operaciuxf3n-uxf3ptima-del-sistema-de-presas-en-cascada-la-angosturamalpaso}
@@ -2501,43 +2353,43 @@ FQI sobre el registro histórico de validación.
 \section{Limitaciones de la PDE y Transición al Aprendizaje por
 Refuerzo}\label{sec-fqi-motivacion}
 
-\subsection{Limitaciones Estructurales de la PDE Discreta: La Doble
-Maldición}\label{limitaciones-estructurales-de-la-pde-discreta-la-doble-maldiciuxf3n}
+\subsection{Limitaciones Estructurales de la
+PDE}\label{limitaciones-estructurales-de-la-pde}
 
 En el capítulo anterior se resolvió exactamente el MDP periódico
 discreto
-\(M = (\mathcal{T}, \mathcal{S}, \mathcal{A}, \mathbb{P}, \mathcal{R})\)
-(Sección~\ref{sec-mdp}) mediante inducción hacia atrás
+(\((\mathcal{T}, \mathcal{S}, \mathcal{A}, \mathbb{P}, \mathcal{R})\),
+Sección~\ref{sec-mdp}) mediante inducción hacia atrás
 (Sección~\ref{sec-resolucion-pde}), alcanzando convergencia en cuatro
 ciclos anuales (Tabla~\ref{tbl-convergencia}) y validación consistente
 sobre el registro histórico (Sección~\ref{sec-simulacion-forward},
 Tabla~\ref{tbl-resultados}) para la configuración bivariada de La
 Angostura (\(i = 1\)) y Malpaso (\(i = 2\)), con \(|\mathcal{S}| = 476\)
 estados y \(|\mathcal{A}| = 121\) decisiones conjuntas. No obstante, el
-esquema de representación explícita en tablas discretas ---donde la
+esquema de representación explícita en tablas discretas, donde la
 función de valor se evalúa y almacena celda por celda sobre una malla
-densa, sin interpolación--- impide extender la metodología hacia
-sistemas hidráulicos de mayor dimensión (por ejemplo, modelando
-explícitamente los almacenamientos dinámicos de Chicoasén y Peñitas) o
-condicionar la operación sobre pronósticos hidrometeorológicos exógenos.
+densa, sin interpolación, impide extender la metodología hacia sistemas
+hidráulicos de mayor dimensión (por ejemplo, modelando explícitamente
+los almacenamientos dinámicos de Chicoasén y Peñitas) o condicionar la
+operación sobre pronósticos hidrometeorológicos exógenos.
 
 Conforme formalizan Castelletti et~al.
 (\citeproc{ref-Castelletti2010}{2010}), la PDE clásica adolece de una
-\textbf{doble maldición} (\emph{dual curse}) que restringe su
-aplicabilidad a sistemas de baja dimensión:
+\textbf{doble maldición} que restringe su aplicabilidad a sistemas de
+baja dimensión:
 
 \textbf{Maldición de la dimensionalidad.} Para evaluar el operador de
 optimalidad de Bellman (Ecuación~\ref{eq-operador-bellman}), los
 dominios de estado, decisión y perturbación deben discretizarse y
-explorarse exhaustivamente en cada etapa
-(\citeproc{ref-Bellman1957}{\textbf{Bellman1957?}}). Considérese una red
-de \(n_s \in \mathbb{N}\) embalses (con \(N_{x_s}\) niveles discretos
-por vaso) acompañada de un vector opcional \(I_t \in \mathbb{R}^{n_I}\)
-de \(n_I \in \mathbb{Z}_{\ge 0}\) variables exógenas de información
-hidrometeorológica ---como precipitación antecedente o caudales
-previos--- discretizadas en \(N_I\) niveles cada una, conformando un
-estado de dimensión \(n_x = n_s + n_I\). Si la decisión conjunta tiene
-dimensión \(n_u \in \mathbb{N}\) (con \(N_u\) niveles por central) y las
+explorarse exhaustivamente en cada etapa (Bellman
+(\citeproc{ref-Bellman1957}{1957})). Considérese una red de
+\(n_s \in \mathbb{N}\) embalses (con \(N_{x_s}\) niveles discretos por
+vaso) acompañada de un vector opcional \(I_t \in \mathbb{R}^{n_I}\) de
+\(n_I \in \mathbb{Z}_{\ge 0}\) variables exógenas de información
+hidrometeorológica, como precipitación antecedente o caudales previos,
+discretizadas en \(N_I\) niveles cada una, conformando un estado de
+dimensión \(n_x = n_s + n_I\). Si la decisión conjunta tiene dimensión
+\(n_u \in \mathbb{N}\) (con \(N_u\) niveles por central) y las
 perturbaciones estocásticas tienen dimensión
 \(n_\varepsilon \in \mathbb{N}\) (con \(N_\varepsilon\) realizaciones
 discretas por componente), resolver iterativamente la ecuación de
@@ -2555,10 +2407,84 @@ crecimiento exponencial de la Ecuación~\ref{eq-fqi-complejidad-pde} en
 sobre malla discreta al superar dos o tres vasos o incorporar
 predictores climáticos multivariados.
 
+\textbf{Interpretación Variable por Variable en La Angostura--Malpaso}
+::: \{style=``text-align: justify''\} Cada parámetro de la
+Ecuación~\ref{eq-fqi-complejidad-pde} corresponde a una dimensión
+física, temporal o estocástica del Problema de Decisión de Markov (MDP)
+formulado para el sistema en cascada:
+
+\begin{longtable}[]{@{}
+  >{\centering\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.0602}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2289}}
+  >{\centering\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2289}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.4819}}@{}}
+\caption{Interpretación de los parámetros de la
+Ecuación~\ref{eq-fqi-complejidad-pde} en el caso de estudio La
+Angostura--Malpaso.}\label{tbl-fqi-variables-pde}\tabularnewline
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\centering
+Símbolo
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Significado teórico
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+Valor en Grijalva
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Interpretación física y operativa
+\end{minipage} \\
+\midrule\noalign{}
+\endfirsthead
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\centering
+Símbolo
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Significado teórico
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+Valor en Grijalva
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Interpretación física y operativa
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\(n_s\) & Dimensión de almacenamientos & \(2\) & Dos embalses: La
+Angostura (\(i=1\)) y Malpaso (\(i=2\)). \\
+\(N_{x_s}\) & Niveles discretos por presa & \(28\) y \(17\) \emph{(media
+geom. \(\approx 21.82\))} & Con \(\Delta V = 600\ \text{hm}^3\), La
+Angostura usa \(28\) niveles (\(\{0,\dots,27\}\)) y Malpaso \(17\)
+(\(\{0,\dots,16\}\)), generando \(28 \times 17 = 476\) estados
+conjuntos. \\
+\(n_I\) & Variables exógenas en \(I_t\) & \(0\) & En el modelo base no
+se condicionan las decisiones sobre pronósticos climáticos o caudales
+antecedentes (\(I_t\) omitido). \\
+\(N_I\) & Niveles por variable exógena & --- (\(N_I^0 = 1\)) & Al ser
+\(n_I = 0\), el factor \(N_I^{n_I}\) vale \(1\) y no expande el estado
+(\(n_x = n_s + n_I = 2 + 0 = 2\)). \\
+\(n_u\) & Dimensión de decisiones & \(2\) & Dos controles por etapa:
+turbinado en La Angostura (\(k_1\)) y en Malpaso (\(k_2\)). \\
+\(N_u\) & Niveles de decisión por central & \(11\) & Cada central admite
+\(k_i \in \{0, \dots, 10\}\) unidades de \(\Delta V\), originando
+\(N_u^{n_u} = 11^2 = 121\) combinaciones de extracción. \\
+\(n_\varepsilon\) & Dimensión de perturbaciones & \(2\) & Dos afluencias
+aleatorias: entrada natural a La Angostura (\(x_1\)) y cuenca propia de
+Malpaso (\(x_2\)). \\
+\(N_\varepsilon\) & Realizaciones por componente & \(\approx 4.2\)
+\emph{(pares \(|\Omega_m| \in [8, 26]\))} & En \(50\) años históricos
+(1959--2008), las parejas empíricas suman \(106\) en el año (media
+\(17.67\)/etapa \(\approx 4.20^2\); cota homogénea
+\(N_\varepsilon = 5 \implies 25\)). \\
+\(T\) & Etapas estacionales / año & \(6\) & Partición del año
+hidrológico en \(6\) etapas (\(M=6\) en el capítulo de PDE: Ene--May,
+Jun--Jul, Ago, Sep, Oct, Nov--Dic). \\
+\(k\) & Ciclos anuales a convergencia & \(4\) & La inducción hacia atrás
+converge en el \(4.\!^\circ\) ciclo anual (semi-norma Span
+\(= 7.57 \times 10^{-5}\), \(0\) cambios de política). \\
+\end{longtable}
+
 \textbf{Maldición del modelado.} La PDE exige identificar modelos
 analíticos y probabilísticos explícitos para cada componente del sistema
 con el fin de anticipar el efecto esperado de cada decisión
-(\citeproc{ref-BertsekasTsitsiklis1996}{\textbf{BertsekasTsitsiklis1996?}};
+(\citeproc{ref-BertsekasTsitsiklis1996}{Bertsekas y Tsitsiklis 1996};
 \citeproc{ref-Castelletti2010}{Castelletti et~al. 2010}). En el capítulo
 previo, este requisito demandó estimar la distribución empírica conjunta
 \(P_m(x_1, x_2)\) (Ecuación~\ref{eq-probabilidad-clasica}), ensamblar el
@@ -2568,7 +2494,7 @@ recompensas esperadas \(\Phi_m(s, a)\)
 (Sección~\ref{sec-recompensa-esperada}). Más aún, toda variable exógena
 \(I_t\) solo puede integrarse en la PDE mediante un modelo estocástico
 dinámico adicional que gobierne su evolución temporal, exacerbando
-simultáneamente la dimensión del espacio de estados.
+simultáneamente la dimensión del espacio de estados. :::
 
 \subsection{Aprendizaje por Refuerzo Fuera de Línea por Lotes como
 Alternativa
@@ -2577,28 +2503,28 @@ Operativa}\label{aprendizaje-por-refuerzo-fuera-de-luxednea-por-lotes-como-alter
 Frente a la doble maldición, el \textbf{Aprendizaje por Refuerzo}
 (\emph{Reinforcement Learning}, RL) reemplaza el requisito de un modelo
 probabilístico cerrado de transiciones por la estimación directa de la
-política óptima a partir de muestras de experiencia
-(\citeproc{ref-BartoSutton1998}{\textbf{BartoSutton1998?}};
-\citeproc{ref-Bertsekas2019}{Bertsekas 2019}). En sistemas de presas
-reales, el aprendizaje en línea (\emph{on-line}) por ensayo y error
-resulta inviable por los riesgos de inundación, déficit de suministro y
-escalas temporales de décadas; en consecuencia, el diseño debe
-realizarse \textbf{fuera de línea} (\emph{off-line}) sobre registros
-hidrológicos acoplados a las ecuaciones de balance físico
-(\citeproc{ref-Castelletti2001}{\textbf{Castelletti2001?}};
-\citeproc{ref-Castelletti2010}{Castelletti et~al. 2010}).
+política óptima a partir de muestras de experiencia (Sutton y Barto
+(\citeproc{ref-BartoSutton1998}{1998}); Bertsekas
+(\citeproc{ref-Bertsekas2019}{2019})). En sistemas de presas reales, el
+aprendizaje en línea (\emph{on-line}) por ensayo y error resulta
+inviable por los riesgos de inundación, déficit de suministro y escalas
+temporales de décadas; en consecuencia, el diseño debe realizarse
+\textbf{fuera de línea} (\emph{off-line}) sobre registros hidrológicos
+acoplados a las ecuaciones de balance físico (Castelletti et~al.
+(\citeproc{ref-Castelletti2001}{2001}); Castelletti et~al.
+(\citeproc{ref-Castelletti2010}{2010})).
 
-Los esquemas de RL incremental, como \(Q\)-learning
-(\citeproc{ref-Watkins1992}{\textbf{Watkins1992?}}), evitan enumerar las
-transiciones probabilísticas en cada actualización, pero propagan la
-información de valor secuencialmente trayectoria por trayectoria y, en
-su variante discreta, permanecen ligados a retículas densas
-(\citeproc{ref-Castelletti2010}{Castelletti et~al. 2010}). En contraste,
-el \textbf{Aprendizaje por Refuerzo fuera de línea por lotes}
+Los esquemas de RL incremental, como \(Q\)-learning (Watkins y Dayan
+(\citeproc{ref-Watkins1992}{1992})), evitan enumerar las transiciones
+probabilísticas en cada actualización, pero propagan la información de
+valor secuencialmente trayectoria por trayectoria y, en su variante
+discreta, permanecen ligados a retículas densas (Castelletti et~al.
+(\citeproc{ref-Castelletti2010}{2010})). En contraste, el
+\textbf{Aprendizaje por Refuerzo fuera de línea por lotes}
 (\emph{off-line batch-mode RL}) mediante \textbf{Fitted Q-Iteration
-(FQI)} (\citeproc{ref-Ernst2005}{Ernst et~al. 2005};
-\citeproc{ref-Castelletti2010}{Castelletti et~al. 2010}) supera ambas
-limitaciones mediante dos principios complementarios:
+(FQI)} (Ernst et~al. (\citeproc{ref-Ernst2005}{2005}); Castelletti
+et~al. (\citeproc{ref-Castelletti2010}{2010})) supera ambas limitaciones
+mediante dos principios complementarios:
 
 \begin{enumerate}
 \def\labelenumi{\arabic{enumi}.}
@@ -2607,15 +2533,16 @@ limitaciones mediante dos principios complementarios:
   \textbf{Procesamiento simultáneo por lotes (\emph{batch mode}):} La
   información completa de un conjunto finito de transiciones de un paso
   se procesa conjuntamente en cada iteración de Bellman, acelerando la
-  convergencia empírica
-  (\citeproc{ref-Kalyanakrishnan2007}{\textbf{Kalyanakrishnan2007?}}).
+  convergencia empírica (Kalyanakrishnan y Stone
+  (\citeproc{ref-Kalyanakrishnan2007}{2007})).
 \item
   \textbf{Aproximación funcional continua no paramétrica:} La función de
   valor estado-acción se ajusta de manera continua mediante regresión
-  basada en ensambles de árboles (\citeproc{ref-Ernst2005}{Ernst et~al.
-  2005}; \citeproc{ref-Ormoneit2002}{\textbf{Ormoneit2002?}}),
-  permitiendo muestrear una \textbf{malla gruesa} (\emph{coarse grid}) y
-  generalizar la política hacia todo el dominio operativo.
+  basada en ensambles de árboles (Ernst et~al.
+  (\citeproc{ref-Ernst2005}{2005}); Ormoneit y Sen
+  (\citeproc{ref-Ormoneit2002}{2002})), permitiendo muestrear una
+  \textbf{malla gruesa} y generalizar la política hacia todo el dominio
+  operativo.
 \end{enumerate}
 
 \section{\texorpdfstring{Sustento en el Proceso de Decisión de Markov y
@@ -2628,7 +2555,7 @@ FQI}\label{herencia-del-mdp-subyacente-y-cambios-estructurales-en-fqi}
 Para garantizar una comparación metodológica rigurosa dentro de la
 tesis, \textbf{FQI se formula exactamente sobre el mismo Proceso de
 Decisión de Markov físico subyacente}
-\(M = (\mathcal{T}, \mathcal{S}, \mathcal{A}, \mathbb{P}, \mathcal{R})\)
+\((\mathcal{T}, \mathcal{S}, \mathcal{A}, \mathbb{P}, \mathcal{R})\)
 establecido en el capítulo anterior (Sección~\ref{sec-mdp}), conservando
 sin rederivaciones su física hidráulica, su discretización volumétrica y
 su estructura multicriterio:
@@ -2682,7 +2609,7 @@ estrictamente a tres aspectos:
   transición.
 \item
   \textbf{Sustitución del núcleo explícito} \(\mathbb{P}\) por
-  trayectorias muestrales: Se prescinde de estimar \(P_m(x_1, x_2)\)
+  trayectorias muestrales: Se omite estimar \(P_m(x_1, x_2)\)
   (Ecuación~\ref{eq-probabilidad-clasica}), construir
   \(p_m(s' \mid s, a)\) (Ecuación~\ref{eq-nucleo-markoviano}) y
   precalcular \(\Phi_m(s, a)\) (Sección~\ref{sec-recompensa-esperada}),
@@ -2698,11 +2625,11 @@ estrictamente a tres aspectos:
   terminal.
 \end{enumerate}
 
-\subsection{\texorpdfstring{Puente Notacional entre el MDP Clásico y el
-Formalismo
-\(Q\)}{Puente Notacional entre el MDP Clásico y el Formalismo Q}}\label{puente-notacional-entre-el-mdp-cluxe1sico-y-el-formalismo-q}
+\subsection{\texorpdfstring{Equivalencia Notacional entre el MDP Clásico
+y el Formalismo
+\(Q\)}{Equivalencia Notacional entre el MDP Clásico y el Formalismo Q}}\label{equivalencia-notacional-entre-el-mdp-cluxe1sico-y-el-formalismo-q}
 
-La \textbf{?@tbl-fqi-puente-notacional} establece la correspondencia
+La Tabla~\ref{tbl-fqi-puente-notacional} establece la correspondencia
 simbólica directa entre la formulación MDP clásica del capítulo
 precedente (\citeproc{ref-puterman1994markov}{Puterman 1994};
 \citeproc{ref-Alegria2010}{Díaz 2010}) y el marco FQI de Castelletti
@@ -2721,7 +2648,7 @@ ensamble arbóreo).
 \caption{Correspondencia notacional entre la formulación MDP clásica del
 capítulo precedente y el marco FQI de Castelletti et~al.
 (\citeproc{ref-Castelletti2010}{2010}) para el sistema La
-Angostura--Malpaso.}\tabularnewline
+Angostura--Malpaso.}\label{tbl-fqi-puente-notacional}\tabularnewline
 \toprule\noalign{}
 \begin{minipage}[b]{\linewidth}\raggedright
 Elemento matemático
@@ -2932,7 +2859,7 @@ dicha operación fue conservadora
 garantizar cobertura uniforme del espacio sin reintroducir la maldición
 del modelado hidrológico, se adopta el esquema \textbf{parcialmente
 libre de modelo} (\emph{partial model-free})
-(\citeproc{ref-Castelletti2001}{\textbf{Castelletti2001?}};
+(\citeproc{ref-Castelletti2001}{Castelletti et~al. 2001};
 \citeproc{ref-Castelletti2010}{Castelletti et~al. 2010, sec. 3.2}):
 
 \begin{itemize}
@@ -3234,7 +3161,7 @@ ejecutarse la regresión desde cero en cada iteración \(h\), los
 aproximadores paramétricos globales ---como redes neuronales
 artificiales--- exigen optimizaciones iterativas costosas en cada paso y
 pueden divergir al acoplarse con el operador de Bellman
-(\citeproc{ref-BertsekasTsitsiklis1996}{\textbf{BertsekasTsitsiklis1996?}};
+(\citeproc{ref-BertsekasTsitsiklis1996}{Bertsekas y Tsitsiklis 1996};
 \citeproc{ref-TsitsiklisRoy1996}{\textbf{TsitsiklisRoy1996?}}). Por el
 contrario, los ensambles de árboles de regresión generan estimaciones
 mediante promedios convexos locales de observaciones en
@@ -3843,11 +3770,156 @@ cascada:
 
 \bookmarksetup{startatroot}
 
-\chapter{}\label{section}
+\chapter{Conclusiones del Capítulo}\label{conclusiones-del-capuxedtulo}
+
+La formulación del modelo matemático de Programación Dinámica
+Estocástica para el sistema hidroeléctrico en cascada La
+Angostura--Malpaso desarrollada en este capítulo, su resolución numérica
+y la validación histórica conducen a las siguientes conclusiones:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\item
+  Se formuló con rigor axiomático completo, siguiendo la notación de
+  Puterman (\citeproc{ref-puterman1994markov}{1994}), el modelo
+  matemático de Proceso de Decisión de Markov para el sistema
+  hidroeléctrico en cascada La Angostura--Malpaso. Los componentes
+  estructurales del MDP ---épocas de decisión periódicas (\(M = 6\)),
+  espacio de estados bivariado (\(|\mathcal{S}| = 476\)), espacio de
+  acciones conjunto (\(|\mathcal{A}| = 121\)), núcleo de transición en
+  cascada y función de beneficio multicriterio--- quedan definidos con
+  precisión.
+\item
+  Se aclaró la \emph{dualidad de horizontes}: el problema es
+  teóricamente de \emph{horizonte infinito} (criterio de recompensa
+  promedio), pero se resuelve computacionalmente mediante la
+  aproximación de \emph{horizonte finito} de \(N = 50\) años con
+  condición terminal nula, siguiendo fielmente la metodología de Díaz
+  (\citeproc{ref-Alegria2010}{2010}). La convergencia en el ciclo 4
+  valida que el horizonte computacional adoptado es suficiente para
+  recuperar la política periódica estacionaria óptima.
+\item
+  Se justificó matemáticamente el uso de la \emph{semi-norma Span} de
+  Puterman como criterio de convergencia, en lugar de la norma del
+  supremo, debido al crecimiento lineal inherente de los iterados de
+  valor en MDPs sin descuento, estableciendo su equivalencia algebraica
+  con la normalización relativa respecto al valor mínimo.
+\item
+  La simulación de validación \emph{forward} sobre 1,200 quincenas
+  históricas (1959--2008) demostró una generación promedio de 13,900
+  GWh/año, cero déficit y 94\% de cumplimiento de la Curva Guía POL 7,
+  confirmando la validez y robustez del modelo.
+\end{enumerate}
+
+La Tabla~\ref{tbl-comparativa-tesis} contrasta los resultados obtenidos
+por la formulación computacional propuesta frente a los reportados por
+Alegría Díaz (Díaz (\citeproc{ref-Alegria2010}{2010}), Tabla 4.2,
+p.~114; Cap. 5, p.~129 y Tabla 5.8) para la misma política óptima
+\textbf{POL 7} evaluada sobre el registro histórico de 50 años
+(1959--2008, 1,200 quincenas):
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}
+  >{\centering\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}
+  >{\centering\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}@{}}
+\caption{Comparación de resultados históricos (1959--2008) entre la
+formulación computacional propuesta y la tesis de referencia (Díaz
+(\citeproc{ref-Alegria2010}{2010})) bajo la política óptima POL
+7.}\label{tbl-comparativa-tesis}\tabularnewline
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Indicador (Registro histórico 1959--2008, POL 7)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+Modelo propuesto
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+Alegría Díaz
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Diferencia / Observación
+\end{minipage} \\
+\midrule\noalign{}
+\endfirsthead
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Indicador (Registro histórico 1959--2008, POL 7)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+Modelo propuesto
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+Alegría Díaz
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Diferencia / Observación
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Generación media La Angostura (GWh/quincena) & 337.00 (58.2\%) & 276.84
+(57.2\%) & +60.16 GWh/q (+21.73\%) \\
+Generación media Malpaso (GWh/quincena) & 242.16 (41.8\%) & 207.01
+(42.8\%) & +35.15 GWh/q (+16.98\%) \\
+\textbf{Generación media total (GWh/quincena)} & \textbf{579.16} &
+\textbf{483.85} & \textbf{+95.31 GWh/q (+19.70\%)} \\
+Generación media anual total (GWh/año) & 13,899.90 & 11,612.40 &
++2,287.50 GWh/año \\
+Almacenamiento mínimo La Angostura (\(\text{hm}^3\)) & 671.90 & 3,085.39
+& −2,413.49 \(\text{hm}^3\) (sin déficit) \\
+Almacenamiento mínimo Malpaso (\(\text{hm}^3\)) & 6,668.80 & 5,088.19 &
++1,580.61 \(\text{hm}^3\) \\
+Derrame acumulado La Angostura (\(\text{hm}^3\)) & 5,222.10 (5
+quincenas) & 0.00 & +5,222.10 \(\text{hm}^3\) \\
+Derrame acumulado Malpaso (\(\text{hm}^3\)) & 11,692.40 (64 quincenas) &
+0.00 & +11,692.40 \(\text{hm}^3\) \\
+Derrame acumulado del sistema (\(\text{hm}^3\)) & 16,914.50 (5.33\% q.)
+& 0.00 & +16,914.50 \(\text{hm}^3\) \\
+\textbf{Déficit acumulado --- ambas presas (}\(\text{hm}^3\)) &
+\textbf{0.00} & \textbf{0.00} & \textbf{Confiabilidad 100\% en ambos} \\
+Cumplimiento de Curva Guía POL 7 (\%) & 94.00\% (72 rebases) & No
+reportado* & *En 10 series sintéticas: 0 rebases promedio \\
+\end{longtable}
+
+Del contraste en la Tabla~\ref{tbl-comparativa-tesis} se desprenden dos
+conclusiones metodológicas centrales:
+
+\begin{itemize}
+\item
+  \textbf{Consistencia cualitativa y confiabilidad:} Ambos modelos
+  logran cero déficit hídrico (\(0.00\ \text{hm}^3\)) durante todo el
+  registro histórico de 50 años, mantienen una reserva mínima elevada en
+  Malpaso (mayor que \(5{,}000\ \text{hm}^3\)) y reproducen
+  prácticamente la misma distribución energética entre centrales
+  (\textasciitilde58\%/42\% en el modelo propuesto frente a
+  \textasciitilde57\%/43\% en la tesis de referencia).
+\item
+  \textbf{Origen de las discrepancias cuantitativas:} La mayor
+  generación media en la formulación propuesta (+19.70\%) obedece a la
+  parametrización explícita de las caídas equivalentes de Chicoasén
+  (\(+170.0\ \text{m}\)) y Peñitas (\(+40.0\ \text{m}\)) con
+  \(\eta = 0.88\), que produce cargas netas medias de
+  \(295.33\ \text{m}\) y \(131.63\ \text{m}\), y a la omisión de
+  pérdidas por evaporación, las cuales sí incorpora Díaz
+  (\citeproc{ref-Alegria2010}{2010}) a partir de las láminas observadas
+  en 2009--2010. Asimismo, la presencia de derrames y el menor
+  almacenamiento mínimo en La Angostura reflejan diferencias
+  estructurales de formulación: el modelo discreto aquí desarrollado
+  particiona el almacenamiento en \(28 \times 17\) estados con un rango
+  uniforme de acciones \(k_i \in \{0, \ldots, 10\}\) en todas las etapas
+  (equivalente a pasos quincenales
+  \(\Delta V / N_{q,m} \in \{60, 150, 300\}\ \text{hm}^3/\text{q}\) con
+  cota máxima fija de 10 unidades) y aplica un acoplamiento en cascada
+  sin evaporación, mientras que la formulación original de Díaz
+  (\citeproc{ref-Alegria2010}{2010}) emplea 22 estados operativos en las
+  matrices de decisión de La Angostura (Tablas 4.1 y 5.2--5.7) ---lo
+  cual sugiere una discrepancia numérica en la referencia original--- y
+  una discretización de 17 estados en Malpaso, con un rango de acciones
+  que varía entre etapas y una cota máxima de 8 unidades, además de
+  incorporar pérdidas por evaporación. Estas diferencias metodológicas
+  explican la mayor generación y los derrames observados en la
+  simulación propuesta frente a la tesis de referencia.
+\end{itemize}
 
 \bookmarksetup{startatroot}
 
-\chapter{}\label{section-1}
+\chapter{}\label{section}
 
 \bookmarksetup{startatroot}
 
@@ -3858,15 +3930,30 @@ cascada:
 
 \protect\phantomsection\label{refs}
 \begin{CSLReferences}{1}{1}
+\bibitem[\citeproctext]{ref-Bellman1957}
+Bellman, Richard. 1957. \emph{Dynamic Programming}. Princeton University
+Press.
+
 \bibitem[\citeproctext]{ref-Bertsekas2019}
 Bertsekas, Dimitri P. 2019. \emph{Reinforcement Learning and Optimal
 Control}. Athena Scientific.
+
+\bibitem[\citeproctext]{ref-BertsekasTsitsiklis1996}
+Bertsekas, Dimitri P., y John N. Tsitsiklis. 1996. \emph{Neuro-Dynamic
+Programming}. Athena Scientific.
 
 \bibitem[\citeproctext]{ref-Castelletti2010}
 Castelletti, A., S. Galelli, M. Restelli, y R. Soncini-Sessa. 2010.
 {«Tree-based reinforcement learning for optimal water reservoir
 operation»}. \emph{Water Resources Research} 46: W09507.
 \url{https://doi.org/10.1029/2009WR008898}.
+
+\bibitem[\citeproctext]{ref-Castelletti2001}
+Castelletti, Andrea, Giorgio Corani, Andrea Emilio Rizzoli, Rodolfo
+Soncini-Sessa, y Enrico Weber. 2001. {«A reinforcement learning approach
+for the operational management of a water system»}. \emph{Proceedings of
+the IFAC Workshop on Modelling and Control in Environmental Issues}
+(Yokohama, Japan).
 
 \bibitem[\citeproctext]{ref-Alegria2010}
 Díaz, Arallely Alegría. 2010. {«Política de operación óptima del sistema
@@ -3884,11 +3971,29 @@ Research} 6: 503-56.
 IBM. 2025. {«¿Qué es el aprendizaje por refuerzo?»} IBM.
 \url{https://www.ibm.com/mx-es/think/topics/reinforcement-learning?mhsrc=ibmsearch_a&mhq=aprendizaje\%20por\%20refuerzo}.
 
+\bibitem[\citeproctext]{ref-Kalyanakrishnan2007}
+Kalyanakrishnan, Shivaram, y Peter Stone. 2007. {«Batch reinforcement
+learning in a complex domain»}. \emph{Proceedings of the 6th
+International Conference on Autonomous Agents and Multiagent Systems
+(AAMAS)} (Honolulu, HI).
+
+\bibitem[\citeproctext]{ref-Ormoneit2002}
+Ormoneit, Dirk, y Śaunak Sen. 2002. {«Kernel-based reinforcement
+learning»}. \emph{Machine Learning} 49 (2--3): 161-78.
+
 \bibitem[\citeproctext]{ref-puterman1994markov}
 Puterman, Martin L. 1994. \emph{Markov Decision Processes: Discrete
 Stochastic Dynamic Programming}. Wiley Series en Probability y
 Statistics. John Wiley \& Sons.
 \url{https://doi.org/10.1002/9780470316887}.
+
+\bibitem[\citeproctext]{ref-BartoSutton1998}
+Sutton, Richard S., y Andrew G. Barto. 1998. \emph{Reinforcement
+Learning: An Introduction}. MIT Press.
+
+\bibitem[\citeproctext]{ref-Watkins1992}
+Watkins, Christopher J. C. H., y Peter Dayan. 1992. {«{Q}-learning»}.
+\emph{Machine Learning} 8 (3--4): 279-92.
 
 \end{CSLReferences}
 

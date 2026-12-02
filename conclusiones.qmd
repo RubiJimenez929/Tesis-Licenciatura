@@ -1,0 +1,37 @@
+## Conclusiones del Capítulo
+
+::: {style="text-align: justify"}
+La formulación del modelo matemático de Programación Dinámica Estocástica para el sistema hidroeléctrico en cascada La Angostura–Malpaso desarrollada en este capítulo, su resolución numérica y la validación histórica conducen a las siguientes conclusiones:
+
+1.  Se formuló con rigor axiomático completo, siguiendo la notación de @puterman1994markov, el modelo matemático de Proceso de Decisión de Markov para el sistema hidroeléctrico en cascada La Angostura–Malpaso. Los componentes estructurales del MDP —épocas de decisión periódicas ($M = 6$), espacio de estados bivariado ($|\mathcal{S}| = 476$), espacio de acciones conjunto ($|\mathcal{A}| = 121$), núcleo de transición en cascada y función de beneficio multicriterio— quedan definidos con precisión.
+
+2.  Se aclaró la *dualidad de horizontes*: el problema es teóricamente de *horizonte infinito* (criterio de recompensa promedio), pero se resuelve computacionalmente mediante la aproximación de *horizonte finito* de $N = 50$ años con condición terminal nula, siguiendo fielmente la metodología de @Alegria2010. La convergencia en el ciclo 4 valida que el horizonte computacional adoptado es suficiente para recuperar la política periódica estacionaria óptima.
+
+3.  Se justificó matemáticamente el uso de la *semi-norma Span* de Puterman como criterio de convergencia, en lugar de la norma del supremo, debido al crecimiento lineal inherente de los iterados de valor en MDPs sin descuento, estableciendo su equivalencia algebraica con la normalización relativa respecto al valor mínimo.
+
+4.  La simulación de validación *forward* sobre 1,200 quincenas históricas (1959–2008) demostró una generación promedio de 13,900 GWh/año, cero déficit y 94% de cumplimiento de la Curva Guía POL 7, confirmando la validez y robustez del modelo.
+
+La @tbl-comparativa-tesis contrasta los resultados obtenidos por la formulación computacional propuesta frente a los reportados por Alegría Díaz (@Alegria2010, Tabla 4.2, p. 114; Cap. 5, p. 129 y Tabla 5.8) para la misma política óptima **POL 7** evaluada sobre el registro histórico de 50 años (1959–2008, 1,200 quincenas):
+
+| Indicador (Registro histórico 1959–2008, POL 7) | Modelo propuesto | Alegría Díaz | Diferencia / Observación |
+|:-----------------|:----------------:|:----------------:|:-----------------|
+| Generación media La Angostura (GWh/quincena) | 337.00 (58.2%) | 276.84 (57.2%) | +60.16 GWh/q (+21.73%) |
+| Generación media Malpaso (GWh/quincena) | 242.16 (41.8%) | 207.01 (42.8%) | +35.15 GWh/q (+16.98%) |
+| **Generación media total (GWh/quincena)** | **579.16** | **483.85** | **+95.31 GWh/q (+19.70%)** |
+| Generación media anual total (GWh/año) | 13,899.90 | 11,612.40 | +2,287.50 GWh/año |
+| Almacenamiento mínimo La Angostura ($\text{hm}^3$) | 671.90 | 3,085.39 | −2,413.49 $\text{hm}^3$ (sin déficit) |
+| Almacenamiento mínimo Malpaso ($\text{hm}^3$) | 6,668.80 | 5,088.19 | +1,580.61 $\text{hm}^3$ |
+| Derrame acumulado La Angostura ($\text{hm}^3$) | 5,222.10 (5 quincenas) | 0.00 | +5,222.10 $\text{hm}^3$ |
+| Derrame acumulado Malpaso ($\text{hm}^3$) | 11,692.40 (64 quincenas) | 0.00 | +11,692.40 $\text{hm}^3$ |
+| Derrame acumulado del sistema ($\text{hm}^3$) | 16,914.50 (5.33% q.) | 0.00 | +16,914.50 $\text{hm}^3$ |
+| **Déficit acumulado — ambas presas (**$\text{hm}^3$) | **0.00** | **0.00** | **Confiabilidad 100% en ambos** |
+| Cumplimiento de Curva Guía POL 7 (%) | 94.00% (72 rebases) | No reportado\* | \*En 10 series sintéticas: 0 rebases promedio |
+
+: Comparación de resultados históricos (1959–2008) entre la formulación computacional propuesta y la tesis de referencia (@Alegria2010) bajo la política óptima POL 7. {#tbl-comparativa-tesis}
+
+Del contraste en la @tbl-comparativa-tesis se desprenden dos conclusiones metodológicas centrales:
+
+- **Consistencia cualitativa y confiabilidad:** Ambos modelos logran cero déficit hídrico ($0.00\ \text{hm}^3$) durante todo el registro histórico de 50 años, mantienen una reserva mínima elevada en Malpaso (mayor que $5{,}000\ \text{hm}^3$) y reproducen prácticamente la misma distribución energética entre centrales (\~58%/42% en el modelo propuesto frente a \~57%/43% en la tesis de referencia).
+
+- **Origen de las discrepancias cuantitativas:** La mayor generación media en la formulación propuesta (+19.70%) obedece a la parametrización explícita de las caídas equivalentes de Chicoasén ($+170.0\ \text{m}$) y Peñitas ($+40.0\ \text{m}$) con $\eta = 0.88$, que produce cargas netas medias de $295.33\ \text{m}$ y $131.63\ \text{m}$, y a la omisión de pérdidas por evaporación, las cuales sí incorpora @Alegria2010 a partir de las láminas observadas en 2009–2010. Asimismo, la presencia de derrames y el menor almacenamiento mínimo en La Angostura reflejan diferencias estructurales de formulación: el modelo discreto aquí desarrollado particiona el almacenamiento en $28 \times 17$ estados con un rango uniforme de acciones $k_i \in \{0, \ldots, 10\}$ en todas las etapas (equivalente a pasos quincenales $\Delta V / N_{q,m} \in \{60, 150, 300\}\ \text{hm}^3/\text{q}$ con cota máxima fija de 10 unidades) y aplica un acoplamiento en cascada sin evaporación, mientras que la formulación original de @Alegria2010 emplea 22 estados operativos en las matrices de decisión de La Angostura (Tablas 4.1 y 5.2–5.7) —lo cual sugiere una discrepancia numérica en la referencia original— y una discretización de 17 estados en Malpaso, con un rango de acciones que varía entre etapas y una cota máxima de 8 unidades, además de incorporar pérdidas por evaporación. Estas diferencias metodológicas explican la mayor generación y los derrames observados en la simulación propuesta frente a la tesis de referencia.
+:::

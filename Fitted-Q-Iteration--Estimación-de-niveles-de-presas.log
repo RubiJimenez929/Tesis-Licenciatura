@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.28 (MiKTeX 25.12) (preloaded format=pdflatex 2026.11.25)  30 NOV 2026 03:11
+This is pdfTeX, Version 3.141592653-2.6-1.40.28 (MiKTeX 25.12) (preloaded format=pdflatex 2026.11.25)  1 DEC 2026 23:58
 entering extended mode
  restricted \write18 enabled.
  file:line:error style messages enabled.
@@ -301,92 +301,76 @@ Package microtype Info: Loading configuration file microtype.cfg.
 File: microtype.cfg 2026/03/01 v3.2d microtype main configuration file (RS)
 )
 LaTeX Info: Redefining \microtypesetup on input line 3065.
-) (C:\Users\rubi_\AppData\Local\Programs\MiKTeX\tex/latex/fancyvrb\fancyvrb.sty
-Package: fancyvrb 2026/10/20 4.8 verbatim text (tvz,hv)
-\c@FV@Env=\count300
-\FV@CodeLineNo=\count301
-\FV@InFile=\read2
-\FV@TabBox=\box58
-\c@FancyVerbLine=\count302
-\FV@StepNumber=\count303
-\FV@OutFile=\write3
-) (C:\Users\rubi_\AppData\Local\Programs\MiKTeX\tex/latex/framed\framed.sty
-Package: framed 2011/10/22 v 0.96: framed or shaded text with page breaks
-\OuterFrameSep=\skip70
-\fb@frw=\dimen159
-\fb@frh=\dimen160
-\FrameRule=\dimen161
-\FrameSep=\dimen162
 ) (C:\Users\rubi_\AppData\Local\Programs\MiKTeX\tex/latex/tools\longtable.sty
 Package: longtable 2025-10-13 v4.24 Multi-page Table package (DPC)
-\LTleft=\skip71
-\LTright=\skip72
-\LTpre=\skip73
-\LTpost=\skip74
-\LTchunksize=\count304
-\LTcapwidth=\dimen163
-\LT@head=\box59
-\LT@firsthead=\box60
-\LT@foot=\box61
-\LT@lastfoot=\box62
-\LT@gbox=\box63
-\LT@cols=\count305
-\LT@rows=\count306
-\c@LT@tables=\count307
-\c@LT@chunks=\count308
+\LTleft=\skip70
+\LTright=\skip71
+\LTpre=\skip72
+\LTpost=\skip73
+\LTchunksize=\count300
+\LTcapwidth=\dimen159
+\LT@head=\box58
+\LT@firsthead=\box59
+\LT@foot=\box60
+\LT@lastfoot=\box61
+\LT@gbox=\box62
+\LT@cols=\count301
+\LT@rows=\count302
+\c@LT@tables=\count303
+\c@LT@chunks=\count304
 \LT@p@ftn=\toks27
 )
-Class scrreprt Info: longtable captions redefined on input line 110.
+Class scrreprt Info: longtable captions redefined on input line 70.
  (C:\Users\rubi_\AppData\Local\Programs\MiKTeX\tex/latex/booktabs\booktabs.sty
 Package: booktabs 2020/01/12 v1.61803398 Publication quality tables
-\heavyrulewidth=\dimen164
-\lightrulewidth=\dimen165
-\cmidrulewidth=\dimen166
-\belowrulesep=\dimen167
-\belowbottomsep=\dimen168
-\aboverulesep=\dimen169
-\abovetopsep=\dimen170
-\cmidrulesep=\dimen171
-\cmidrulekern=\dimen172
-\defaultaddspace=\dimen173
-\@cmidla=\count309
-\@cmidlb=\count310
-\@aboverulesep=\dimen174
-\@belowrulesep=\dimen175
-\@thisruleclass=\count311
-\@lastruleclass=\count312
-\@thisrulewidth=\dimen176
+\heavyrulewidth=\dimen160
+\lightrulewidth=\dimen161
+\cmidrulewidth=\dimen162
+\belowrulesep=\dimen163
+\belowbottomsep=\dimen164
+\aboverulesep=\dimen165
+\abovetopsep=\dimen166
+\cmidrulesep=\dimen167
+\cmidrulekern=\dimen168
+\defaultaddspace=\dimen169
+\@cmidla=\count305
+\@cmidlb=\count306
+\@aboverulesep=\dimen170
+\@belowrulesep=\dimen171
+\@thisruleclass=\count307
+\@lastruleclass=\count308
+\@thisrulewidth=\dimen172
 ) (C:\Users\rubi_\AppData\Local\Programs\MiKTeX\tex/latex/tools\array.sty
 Package: array 2025/09/25 v2.6n Tabular extension package (FMi)
-\col@sep=\dimen177
-\ar@mcellbox=\box64
-\extrarowheight=\dimen178
+\col@sep=\dimen173
+\ar@mcellbox=\box63
+\extrarowheight=\dimen174
 \NC@list=\toks28
-\extratabsurround=\skip75
-\backup@length=\skip76
-\ar@cellbox=\box65
+\extratabsurround=\skip74
+\backup@length=\skip75
+\ar@cellbox=\box64
 )
-\c@none=\count313
+\c@none=\count309
  (C:\Users\rubi_\AppData\Local\Programs\MiKTeX\tex/latex/tools\calc.sty
 Package: calc 2025/03/01 v4.3b Infix arithmetic (KKT,FJ)
-\calc@Acount=\count314
-\calc@Bcount=\count315
-\calc@Adimen=\dimen179
-\calc@Bdimen=\dimen180
-\calc@Askip=\skip77
-\calc@Bskip=\skip78
+\calc@Acount=\count310
+\calc@Bcount=\count311
+\calc@Adimen=\dimen175
+\calc@Bdimen=\dimen176
+\calc@Askip=\skip76
+\calc@Bskip=\skip77
 LaTeX Info: Redefining \setlength on input line 86.
 LaTeX Info: Redefining \addtolength on input line 87.
-\calc@Ccount=\count316
-\calc@Cskip=\skip79
+\calc@Ccount=\count312
+\calc@Cskip=\skip78
 ) (C:\Users\rubi_\AppData\Local\Programs\MiKTeX\tex/latex/footnotehyper\footnotehyper.sty
 
 LaTeX Warning: You have requested release `2026/11/01' of LaTeX,
                but only release `2025-11-01' is available.
 
 Package: footnotehyper 2026/11/12 v2.0 hyperref aware footnote.sty (JFB)
-\FNH@notes=\box66
-\FNH@width=\dimen181
+\FNH@notes=\box65
+\FNH@width=\dimen177
 \FNH@toks=\toks29
 ) (C:\Users\rubi_\AppData\Local\Programs\MiKTeX\tex/latex/graphics\graphicx.sty
 Package: graphicx 2024/12/31 v1.2e Enhanced LaTeX Graphics (DPC,SPQR)
@@ -399,15 +383,15 @@ File: graphics.cfg 2016/06/04 v1.11 sample graphics configuration
 )
 Package graphics Info: Driver file: pdftex.def on input line 106.
 )
-\Gin@req@height=\dimen182
-\Gin@req@width=\dimen183
+\Gin@req@height=\dimen178
+\Gin@req@width=\dimen179
 )
-\pandoc@box=\box67
-\cslhangindent=\skip80
-\csllabelwidth=\skip81
+\pandoc@box=\box66
+\cslhangindent=\skip79
+\csllabelwidth=\skip80
  (C:\Users\rubi_\AppData\Local\Programs\MiKTeX\tex/generic/babel\babel.sty
 Package: babel 2025/12/11 v25.17 The multilingual framework for LuaLaTeX, pdfLaTeX and XeLaTeX
-\babel@savecnt=\count317
+\babel@savecnt=\count313
 LaTeX Encoding Info:    Redeclaring text command \ij (encoding OT1) on input line 2068.
 LaTeX Encoding Info:    Redeclaring text command \IJ (encoding OT1) on input line 2070.
 LaTeX Encoding Info:    Redeclaring text command \ij (encoding T1) on input line 2072.
@@ -415,11 +399,11 @@ LaTeX Encoding Info:    Redeclaring text command \IJ (encoding T1) on input line
 LaTeX Encoding Info:    Ignoring declaration for text command \ij (encoding ?) on input line 2074.
 LaTeX Encoding Info:    Ignoring declaration for text command \IJ (encoding ?) on input line 2076.
 LaTeX Encoding Info:    Ignoring declaration for text command \SS (encoding ?) on input line 2101.
-\U@D=\dimen184
+\U@D=\dimen180
 \l@unhyphenated=\language79
  (C:\Users\rubi_\AppData\Local\Programs\MiKTeX\tex/generic/babel\txtbabel.def)
-\bbl@readstream=\read3
-\bbl@dirlevel=\count318
+\bbl@readstream=\read2
+\bbl@dirlevel=\count314
 Package babel Info: Configuration files are deprecated, as
 (babel)             they can break document portability.
 (babel)             Reported on input line 4196.
@@ -435,16 +419,16 @@ Package babel Info: Importing font and identification data for spanish
  (C:\Users\rubi_\AppData\Local\Programs\MiKTeX\tex/latex/babel-spanish\spanish.ldf
 Language: spanish.ldf 2021/05/27 v5.0q Spanish support from the babel system
 \es@quottoks=\toks30
-\es@quotdepth=\count319
+\es@quotdepth=\count315
 ))
-LaTeX Encoding Info:    Redeclaring text command \guillemotleft (encoding OT1) on input line 175.
-LaTeX Encoding Info:    Redeclaring text command \guillemotright (encoding OT1) on input line 175.
+LaTeX Encoding Info:    Redeclaring text command \guillemotleft (encoding OT1) on input line 135.
+LaTeX Encoding Info:    Redeclaring text command \guillemotright (encoding OT1) on input line 135.
  (C:\Users\rubi_\AppData\Local\Programs\MiKTeX\tex/latex/pgf/frontendlayer\tikz.sty (C:\Users\rubi_\AppData\Local\Programs\MiKTeX\tex/latex/pgf/basiclayer\pgf.sty (C:\Users\rubi_\AppData\Local\Programs\MiKTeX\tex/latex/pgf/utilities\pgfrcs.sty (C:\Users\rubi_\AppData\Local\Programs\MiKTeX\tex/generic/pgf/utilities\pgfutil-common.tex
 \pgfutil@everybye=\toks31
-\pgfutil@tempdima=\dimen185
-\pgfutil@tempdimb=\dimen186
+\pgfutil@tempdima=\dimen181
+\pgfutil@tempdimb=\dimen182
 ) (C:\Users\rubi_\AppData\Local\Programs\MiKTeX\tex/generic/pgf/utilities\pgfutil-latex.def
-\pgfutil@abb=\box68
+\pgfutil@abb=\box67
 ) (C:\Users\rubi_\AppData\Local\Programs\MiKTeX\tex/generic/pgf/utilities\pgfrcs.code.tex (C:\Users\rubi_\AppData\Local\Programs\MiKTeX\tex/generic/pgf\pgf.revision.tex)
 Package: pgfrcs 2025-08-29 v3.1.11a (3.1.11a)
 ))
@@ -457,26 +441,26 @@ Package: pgfsys 2025-08-29 v3.1.11a (3.1.11a)
  (C:\Users\rubi_\AppData\Local\Programs\MiKTeX\tex/generic/pgf/utilities\pgfkeyslibraryfiltered.code.tex
 \pgfkeys@tmptoks=\toks34
 ))
-\pgf@x=\dimen187
-\pgf@y=\dimen188
-\pgf@xa=\dimen189
-\pgf@ya=\dimen190
-\pgf@xb=\dimen191
-\pgf@yb=\dimen192
-\pgf@xc=\dimen193
-\pgf@yc=\dimen194
-\pgf@xd=\dimen195
-\pgf@yd=\dimen196
-\w@pgf@writea=\write4
-\r@pgf@reada=\read4
-\c@pgf@counta=\count320
-\c@pgf@countb=\count321
-\c@pgf@countc=\count322
-\c@pgf@countd=\count323
+\pgf@x=\dimen183
+\pgf@y=\dimen184
+\pgf@xa=\dimen185
+\pgf@ya=\dimen186
+\pgf@xb=\dimen187
+\pgf@yb=\dimen188
+\pgf@xc=\dimen189
+\pgf@yc=\dimen190
+\pgf@xd=\dimen191
+\pgf@yd=\dimen192
+\w@pgf@writea=\write3
+\r@pgf@reada=\read3
+\c@pgf@counta=\count316
+\c@pgf@countb=\count317
+\c@pgf@countc=\count318
+\c@pgf@countd=\count319
 \t@pgf@toka=\toks35
 \t@pgf@tokb=\toks36
 \t@pgf@tokc=\toks37
-\pgf@sys@id@count=\count324
+\pgf@sys@id@count=\count320
  (C:\Users\rubi_\AppData\Local\Programs\MiKTeX\tex/generic/pgf/systemlayer\pgf.cfg
 File: pgf.cfg 2025-08-29 v3.1.11a (3.1.11a)
 )
@@ -487,59 +471,59 @@ File: pgfsys-pdftex.def 2025-08-29 v3.1.11a (3.1.11a)
 File: pgfsys-common-pdf.def 2025-08-29 v3.1.11a (3.1.11a)
 ))) (C:\Users\rubi_\AppData\Local\Programs\MiKTeX\tex/generic/pgf/systemlayer\pgfsyssoftpath.code.tex
 File: pgfsyssoftpath.code.tex 2025-08-29 v3.1.11a (3.1.11a)
-\pgfsyssoftpath@smallbuffer@items=\count325
-\pgfsyssoftpath@bigbuffer@items=\count326
+\pgfsyssoftpath@smallbuffer@items=\count321
+\pgfsyssoftpath@bigbuffer@items=\count322
 ) (C:\Users\rubi_\AppData\Local\Programs\MiKTeX\tex/generic/pgf/systemlayer\pgfsysprotocol.code.tex
 File: pgfsysprotocol.code.tex 2025-08-29 v3.1.11a (3.1.11a)
 )) (C:\Users\rubi_\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfcore.code.tex
 Package: pgfcore 2025-08-29 v3.1.11a (3.1.11a)
  (C:\Users\rubi_\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmath.code.tex (C:\Users\rubi_\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmathutil.code.tex) (C:\Users\rubi_\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmathparser.code.tex
-\pgfmath@dimen=\dimen197
-\pgfmath@count=\count327
-\pgfmath@box=\box69
+\pgfmath@dimen=\dimen193
+\pgfmath@count=\count323
+\pgfmath@box=\box68
 \pgfmath@toks=\toks38
 \pgfmath@stack@operand=\toks39
 \pgfmath@stack@operation=\toks40
 ) (C:\Users\rubi_\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmathfunctions.code.tex) (C:\Users\rubi_\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmathfunctions.basic.code.tex) (C:\Users\rubi_\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmathfunctions.trigonometric.code.tex) (C:\Users\rubi_\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmathfunctions.random.code.tex) (C:\Users\rubi_\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmathfunctions.comparison.code.tex) (C:\Users\rubi_\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmathfunctions.base.code.tex) (C:\Users\rubi_\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmathfunctions.round.code.tex) (C:\Users\rubi_\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmathfunctions.misc.code.tex) (C:\Users\rubi_\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmathfunctions.integerarithmetics.code.tex) (C:\Users\rubi_\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmathcalc.code.tex) (C:\Users\rubi_\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmathfloat.code.tex
-\c@pgfmathroundto@lastzeros=\count328
+\c@pgfmathroundto@lastzeros=\count324
 )) (C:\Users\rubi_\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfint.code.tex) (C:\Users\rubi_\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfcorepoints.code.tex
 File: pgfcorepoints.code.tex 2025-08-29 v3.1.11a (3.1.11a)
-\pgf@picminx=\dimen198
-\pgf@picmaxx=\dimen199
-\pgf@picminy=\dimen256
-\pgf@picmaxy=\dimen257
-\pgf@pathminx=\dimen258
-\pgf@pathmaxx=\dimen259
-\pgf@pathminy=\dimen260
-\pgf@pathmaxy=\dimen261
-\pgf@xx=\dimen262
-\pgf@xy=\dimen263
-\pgf@yx=\dimen264
-\pgf@yy=\dimen265
-\pgf@zx=\dimen266
-\pgf@zy=\dimen267
+\pgf@picminx=\dimen194
+\pgf@picmaxx=\dimen195
+\pgf@picminy=\dimen196
+\pgf@picmaxy=\dimen197
+\pgf@pathminx=\dimen198
+\pgf@pathmaxx=\dimen199
+\pgf@pathminy=\dimen256
+\pgf@pathmaxy=\dimen257
+\pgf@xx=\dimen258
+\pgf@xy=\dimen259
+\pgf@yx=\dimen260
+\pgf@yy=\dimen261
+\pgf@zx=\dimen262
+\pgf@zy=\dimen263
 ) (C:\Users\rubi_\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfcorepathconstruct.code.tex
 File: pgfcorepathconstruct.code.tex 2025-08-29 v3.1.11a (3.1.11a)
-\pgf@path@lastx=\dimen268
-\pgf@path@lasty=\dimen269
+\pgf@path@lastx=\dimen264
+\pgf@path@lasty=\dimen265
 ) (C:\Users\rubi_\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfcorepathusage.code.tex
 File: pgfcorepathusage.code.tex 2025-08-29 v3.1.11a (3.1.11a)
-\pgf@shorten@end@additional=\dimen270
-\pgf@shorten@start@additional=\dimen271
+\pgf@shorten@end@additional=\dimen266
+\pgf@shorten@start@additional=\dimen267
 ) (C:\Users\rubi_\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfcorescopes.code.tex
 File: pgfcorescopes.code.tex 2025-08-29 v3.1.11a (3.1.11a)
-\pgfpic=\box70
-\pgf@hbox=\box71
-\pgf@layerbox@main=\box72
-\pgf@picture@serial@count=\count329
+\pgfpic=\box69
+\pgf@hbox=\box70
+\pgf@layerbox@main=\box71
+\pgf@picture@serial@count=\count325
 ) (C:\Users\rubi_\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfcoregraphicstate.code.tex
 File: pgfcoregraphicstate.code.tex 2025-08-29 v3.1.11a (3.1.11a)
-\pgflinewidth=\dimen272
+\pgflinewidth=\dimen268
 ) (C:\Users\rubi_\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfcoretransformations.code.tex
 File: pgfcoretransformations.code.tex 2025-08-29 v3.1.11a (3.1.11a)
-\pgf@pt@x=\dimen273
-\pgf@pt@y=\dimen274
-\pgf@pt@temp=\dimen275
+\pgf@pt@x=\dimen269
+\pgf@pt@y=\dimen270
+\pgf@pt@temp=\dimen271
 ) (C:\Users\rubi_\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfcorequick.code.tex
 File: pgfcorequick.code.tex 2025-08-29 v3.1.11a (3.1.11a)
 ) (C:\Users\rubi_\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfcoreobjects.code.tex
@@ -548,17 +532,17 @@ File: pgfcoreobjects.code.tex 2025-08-29 v3.1.11a (3.1.11a)
 File: pgfcorepathprocessing.code.tex 2025-08-29 v3.1.11a (3.1.11a)
 ) (C:\Users\rubi_\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfcorearrows.code.tex
 File: pgfcorearrows.code.tex 2025-08-29 v3.1.11a (3.1.11a)
-\pgfarrowsep=\dimen276
+\pgfarrowsep=\dimen272
 ) (C:\Users\rubi_\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfcoreshade.code.tex
 File: pgfcoreshade.code.tex 2025-08-29 v3.1.11a (3.1.11a)
-\pgf@max=\dimen277
-\pgf@sys@shading@range@num=\count330
-\pgf@shadingcount=\count331
+\pgf@max=\dimen273
+\pgf@sys@shading@range@num=\count326
+\pgf@shadingcount=\count327
 ) (C:\Users\rubi_\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfcoreimage.code.tex
 File: pgfcoreimage.code.tex 2025-08-29 v3.1.11a (3.1.11a)
 ) (C:\Users\rubi_\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfcoreexternal.code.tex
 File: pgfcoreexternal.code.tex 2025-08-29 v3.1.11a (3.1.11a)
-\pgfexternal@startupbox=\box73
+\pgfexternal@startupbox=\box72
 ) (C:\Users\rubi_\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfcorelayers.code.tex
 File: pgfcorelayers.code.tex 2025-08-29 v3.1.11a (3.1.11a)
 ) (C:\Users\rubi_\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfcoretransparency.code.tex
@@ -569,59 +553,59 @@ File: pgfcorepatterns.code.tex 2025-08-29 v3.1.11a (3.1.11a)
 File: pgfcorerdf.code.tex 2025-08-29 v3.1.11a (3.1.11a)
 ))) (C:\Users\rubi_\AppData\Local\Programs\MiKTeX\tex/generic/pgf/modules\pgfmoduleshapes.code.tex
 File: pgfmoduleshapes.code.tex 2025-08-29 v3.1.11a (3.1.11a)
-\pgfnodeparttextbox=\box74
+\pgfnodeparttextbox=\box73
 ) (C:\Users\rubi_\AppData\Local\Programs\MiKTeX\tex/generic/pgf/modules\pgfmoduleplot.code.tex
 File: pgfmoduleplot.code.tex 2025-08-29 v3.1.11a (3.1.11a)
 ) (C:\Users\rubi_\AppData\Local\Programs\MiKTeX\tex/latex/pgf/compatibility\pgfcomp-version-0-65.sty
 Package: pgfcomp-version-0-65 2025-08-29 v3.1.11a (3.1.11a)
-\pgf@nodesepstart=\dimen278
-\pgf@nodesepend=\dimen279
+\pgf@nodesepstart=\dimen274
+\pgf@nodesepend=\dimen275
 ) (C:\Users\rubi_\AppData\Local\Programs\MiKTeX\tex/latex/pgf/compatibility\pgfcomp-version-1-18.sty
 Package: pgfcomp-version-1-18 2025-08-29 v3.1.11a (3.1.11a)
 )) (C:\Users\rubi_\AppData\Local\Programs\MiKTeX\tex/latex/pgf/utilities\pgffor.sty (C:\Users\rubi_\AppData\Local\Programs\MiKTeX\tex/latex/pgf/utilities\pgfkeys.sty (C:\Users\rubi_\AppData\Local\Programs\MiKTeX\tex/generic/pgf/utilities\pgfkeys.code.tex)) (C:\Users\rubi_\AppData\Local\Programs\MiKTeX\tex/latex/pgf/math\pgfmath.sty (C:\Users\rubi_\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmath.code.tex)) (C:\Users\rubi_\AppData\Local\Programs\MiKTeX\tex/generic/pgf/utilities\pgffor.code.tex
 Package: pgffor 2025-08-29 v3.1.11a (3.1.11a)
-\pgffor@iter=\dimen280
-\pgffor@skip=\dimen281
+\pgffor@iter=\dimen276
+\pgffor@skip=\dimen277
 \pgffor@stack=\toks41
 \pgffor@toks=\toks42
 )) (C:\Users\rubi_\AppData\Local\Programs\MiKTeX\tex/generic/pgf/frontendlayer/tikz\tikz.code.tex
 Package: tikz 2025-08-29 v3.1.11a (3.1.11a)
  (C:\Users\rubi_\AppData\Local\Programs\MiKTeX\tex/generic/pgf/libraries\pgflibraryplothandlers.code.tex
 File: pgflibraryplothandlers.code.tex 2025-08-29 v3.1.11a (3.1.11a)
-\pgf@plot@mark@count=\count332
-\pgfplotmarksize=\dimen282
+\pgf@plot@mark@count=\count328
+\pgfplotmarksize=\dimen278
 )
-\tikz@lastx=\dimen283
-\tikz@lasty=\dimen284
-\tikz@lastxsaved=\dimen285
-\tikz@lastysaved=\dimen286
-\tikz@lastmovetox=\dimen287
-\tikz@lastmovetoy=\dimen288
-\tikzleveldistance=\dimen289
-\tikzsiblingdistance=\dimen290
-\tikz@figbox=\box75
-\tikz@figbox@bg=\box76
-\tikz@tempbox=\box77
-\tikz@tempbox@bg=\box78
-\tikztreelevel=\count333
-\tikznumberofchildren=\count334
-\tikznumberofcurrentchild=\count335
-\tikz@fig@count=\count336
+\tikz@lastx=\dimen279
+\tikz@lasty=\dimen280
+\tikz@lastxsaved=\dimen281
+\tikz@lastysaved=\dimen282
+\tikz@lastmovetox=\dimen283
+\tikz@lastmovetoy=\dimen284
+\tikzleveldistance=\dimen285
+\tikzsiblingdistance=\dimen286
+\tikz@figbox=\box74
+\tikz@figbox@bg=\box75
+\tikz@tempbox=\box76
+\tikz@tempbox@bg=\box77
+\tikztreelevel=\count329
+\tikznumberofchildren=\count330
+\tikznumberofcurrentchild=\count331
+\tikz@fig@count=\count332
  (C:\Users\rubi_\AppData\Local\Programs\MiKTeX\tex/generic/pgf/modules\pgfmodulematrix.code.tex
 File: pgfmodulematrix.code.tex 2025-08-29 v3.1.11a (3.1.11a)
-\pgfmatrixcurrentrow=\count337
-\pgfmatrixcurrentcolumn=\count338
-\pgf@matrix@numberofcolumns=\count339
+\pgfmatrixcurrentrow=\count333
+\pgfmatrixcurrentcolumn=\count334
+\pgf@matrix@numberofcolumns=\count335
 )
-\tikz@expandcount=\count340
+\tikz@expandcount=\count336
  (C:\Users\rubi_\AppData\Local\Programs\MiKTeX\tex/generic/pgf/frontendlayer/tikz/libraries\tikzlibrarytopaths.code.tex
 File: tikzlibrarytopaths.code.tex 2025-08-29 v3.1.11a (3.1.11a)
 ))) (C:\Users\rubi_\AppData\Local\Programs\MiKTeX\tex/generic/pgf/libraries\pgflibraryarrows.meta.code.tex
 File: pgflibraryarrows.meta.code.tex 2025-08-29 v3.1.11a (3.1.11a)
-\pgfarrowinset=\dimen291
-\pgfarrowlength=\dimen292
-\pgfarrowwidth=\dimen293
-\pgfarrowlinewidth=\dimen294
+\pgfarrowinset=\dimen287
+\pgfarrowlength=\dimen288
+\pgfarrowwidth=\dimen289
+\pgfarrowlinewidth=\dimen290
 ) (C:\Users\rubi_\AppData\Local\Programs\MiKTeX\tex/generic/pgf/frontendlayer/tikz/libraries\tikzlibrarypositioning.code.tex
 File: tikzlibrarypositioning.code.tex 2025-08-29 v3.1.11a (3.1.11a)
 ) (C:\Users\rubi_\AppData\Local\Programs\MiKTeX\tex/generic/pgf/frontendlayer/tikz/libraries\tikzlibrarycalc.code.tex
@@ -632,34 +616,34 @@ Package: tcolorbox 2025/11/28 version 6.9.0 text color boxes
 Package: verbatim 2024-01-22 v1.5x LaTeX2e package for verbatim enhancements
 \every@verbatim=\toks43
 \verbatim@line=\toks44
-\verbatim@in@stream=\read5
+\verbatim@in@stream=\read4
 ) (C:\Users\rubi_\AppData\Local\Programs\MiKTeX\tex/latex/environ\environ.sty
 Package: environ 2014/05/04 v0.3 A new way to define environments
  (C:\Users\rubi_\AppData\Local\Programs\MiKTeX\tex/latex/trimspaces\trimspaces.sty
 Package: trimspaces 2009/09/17 v1.1 Trim spaces around a token list
 ))
-\tcb@titlebox=\box79
-\tcb@upperbox=\box80
-\tcb@lowerbox=\box81
-\tcb@phantombox=\box82
-\c@tcbbreakpart=\count341
-\c@tcblayer=\count342
-\c@tcolorbox@number=\count343
-\l__tcobox_tmpa_box=\box83
-\l__tcobox_tmpa_dim=\dimen295
+\tcb@titlebox=\box78
+\tcb@upperbox=\box79
+\tcb@lowerbox=\box80
+\tcb@phantombox=\box81
+\c@tcbbreakpart=\count337
+\c@tcblayer=\count338
+\c@tcolorbox@number=\count339
+\l__tcobox_tmpa_box=\box82
+\l__tcobox_tmpa_dim=\dimen291
+\tcb@temp=\box83
 \tcb@temp=\box84
 \tcb@temp=\box85
 \tcb@temp=\box86
-\tcb@temp=\box87
  (C:\Users\rubi_\AppData\Local\Programs\MiKTeX\tex/latex/tcolorbox\tcbskins.code.tex
 Library (tcolorbox): 'tcbskins.code.tex' version '6.9.0'
 (C:\Users\rubi_\AppData\Local\Programs\MiKTeX\tex/latex/tikzfill\tikzfill.image.sty
 Package: tikzfill.image 2026/04/23 v1.2.0 Image filling library for TikZ
  (C:\Users\rubi_\AppData\Local\Programs\MiKTeX\tex/latex/tikzfill\tikzlibraryfill.image.code.tex
 File: tikzlibraryfill.image.code.tex 2026/04/23 v1.2.0 Image filling library
-\l__tikzfill_tmpa_dim=\dimen296
-\l__tikzfill_tmpb_dim=\dimen297
-\l__tikzfill_img_box=\box88
+\l__tikzfill_tmpa_dim=\dimen292
+\l__tikzfill_tmpb_dim=\dimen293
+\l__tikzfill_img_box=\box87
 )) (C:\Users\rubi_\AppData\Local\Programs\MiKTeX\tex/latex/tcolorbox\tcbskinsjigsaw.code.tex
 Library (tcolorbox): 'tcbskinsjigsaw.code.tex' version '6.9.0'
 )) (C:\Users\rubi_\AppData\Local\Programs\MiKTeX\tex/latex/tcolorbox\tcbbreakable.code.tex
@@ -672,14 +656,14 @@ Package: ltxcmds 2023-12-04 v1.26 LaTeX kernel commands for general use (HO)
 Package: infwarerr 2019/12/03 v1.5 Providing info/warning/error messages (HO)
 ))
 Package pdfcol Info: New color stack `tcb@breakable' = 1 on input line 23.
-\tcb@testbox=\box89
-\tcb@totalupperbox=\box90
-\tcb@totallowerbox=\box91
+\tcb@testbox=\box88
+\tcb@totalupperbox=\box89
+\tcb@totallowerbox=\box90
 )) (C:\Users\rubi_\AppData\Local\Programs\MiKTeX\tex/latex/fontawesome5\fontawesome5.sty (C:\Users\rubi_\AppData\Local\Programs\MiKTeX\tex/latex/l3kernel\expl3.sty
 Package: expl3 2025-12-24 L3 programming layer (loader) 
  (C:\Users\rubi_\AppData\Local\Programs\MiKTeX\tex/latex/l3backend\l3backend-pdftex.def
 File: l3backend-pdftex.def 2025-10-09 L3 backend support: PDF output (pdfTeX)
-\l__color_backend_stack_int=\count344
+\l__color_backend_stack_int=\count340
 ))
 Package: fontawesome5 2022/05/02 v5.15.4 Font Awesome 5
  (C:\Users\rubi_\AppData\Local\Programs\MiKTeX\tex/latex/l3packages/l3keys2e\l3keys2e.sty
@@ -714,13 +698,13 @@ Package: gettitlestring 2019/12/15 v1.6 Cleanup title references (HO)
  (C:\Users\rubi_\AppData\Local\Programs\MiKTeX\tex/latex/kvoptions\kvoptions.sty
 Package: kvoptions 2022-06-15 v3.15 Key value format for package options (HO)
 ))
-\c@section@level=\count345
+\c@section@level=\count341
 ) (C:\Users\rubi_\AppData\Local\Programs\MiKTeX\tex/generic/stringenc\stringenc.sty
 Package: stringenc 2019/11/29 v1.12 Convert strings between diff. encodings (HO)
 )
-\@linkdim=\dimen298
-\Hy@linkcounter=\count346
-\Hy@pagecounter=\count347
+\@linkdim=\dimen294
+\Hy@linkcounter=\count342
+\Hy@pagecounter=\count343
  (C:\Users\rubi_\AppData\Local\Programs\MiKTeX\tex/latex/hyperref\pd1enc.def
 File: pd1enc.def 2025-07-12 v7.01o Hyperref: PDFDocEncoding definition (HO)
 Now handling font encoding PD1 ...
@@ -728,7 +712,7 @@ Now handling font encoding PD1 ...
 ) (C:\Users\rubi_\AppData\Local\Programs\MiKTeX\tex/generic/intcalc\intcalc.sty
 Package: intcalc 2019/12/15 v1.3 Expandable calculations with integers (HO)
 )
-\Hy@SavedSpaceFactor=\count348
+\Hy@SavedSpaceFactor=\count344
  (C:\Users\rubi_\AppData\Local\Programs\MiKTeX\tex/latex/hyperref\puenc.def
 File: puenc.def 2025-07-12 v7.01o Hyperref: PDF Unicode definition (HO)
 Now handling font encoding PU ...
@@ -742,21 +726,21 @@ Package hyperref Info: Plain pages OFF on input line 4210.
 Package hyperref Info: Backreferencing OFF on input line 4215.
 Package hyperref Info: Implicit mode ON; LaTeX internals redefined.
 Package hyperref Info: Bookmarks ON on input line 4462.
-\c@Hy@tempcnt=\count349
+\c@Hy@tempcnt=\count345
  (C:\Users\rubi_\AppData\Local\Programs\MiKTeX\tex/latex/url\url.sty
 \Urlmuskip=\muskip18
 Package: url 2013/09/16  ver 3.4  Verb mode for urls, etc.
 )
 LaTeX Info: Redefining \url on input line 4801.
-\XeTeXLinkMargin=\dimen299
+\XeTeXLinkMargin=\dimen295
  (C:\Users\rubi_\AppData\Local\Programs\MiKTeX\tex/generic/bitset\bitset.sty
 Package: bitset 2019/12/09 v1.3 Handle bit-vector datatype (HO)
  (C:\Users\rubi_\AppData\Local\Programs\MiKTeX\tex/generic/bigintcalc\bigintcalc.sty
 Package: bigintcalc 2019/12/15 v1.5 Expandable calculations on big integers (HO)
 ))
-\Fld@menulength=\count350
-\Field@Width=\dimen300
-\Fld@charsize=\dimen301
+\Fld@menulength=\count346
+\Field@Width=\dimen296
+\Fld@charsize=\dimen297
 Package hyperref Info: Hyper figures OFF on input line 6078.
 Package hyperref Info: Link nesting OFF on input line 6083.
 Package hyperref Info: Hyper index ON on input line 6086.
@@ -764,15 +748,15 @@ Package hyperref Info: backreferencing OFF on input line 6093.
 Package hyperref Info: Link coloring OFF on input line 6098.
 Package hyperref Info: Link coloring with OCG OFF on input line 6103.
 Package hyperref Info: PDF/A mode OFF on input line 6108.
-\Hy@abspage=\count351
-\c@Item=\count352
-\c@Hfootnote=\count353
+\Hy@abspage=\count347
+\c@Item=\count348
+\c@Hfootnote=\count349
 )
 Package hyperref Info: Driver (autodetected): hpdftex.
  (C:\Users\rubi_\AppData\Local\Programs\MiKTeX\tex/latex/hyperref\hpdftex.def
 File: hpdftex.def 2025-07-12 v7.01o Hyperref driver for pdfTeX
-\Fld@listcount=\count354
-\c@bookmark@seq@number=\count355
+\Fld@listcount=\count350
+\c@bookmark@seq@number=\count351
  (C:\Users\rubi_\AppData\Local\Programs\MiKTeX\tex/latex/rerunfilecheck\rerunfilecheck.sty
 Package: rerunfilecheck 2025-06-21 v1.11 Rerun checks for auxiliary files (HO)
  (C:\Users\rubi_\AppData\Local\Programs\MiKTeX\tex/generic/uniquecounter\uniquecounter.sty
@@ -780,10 +764,10 @@ Package: uniquecounter 2019/12/15 v1.4 Provide unlimited unique counter (HO)
 )
 Package uniquecounter Info: New unique counter `rerunfilecheck' on input line 284.
 )
-\Hy@SectionHShift=\skip82
+\Hy@SectionHShift=\skip81
 ) (C:\Users\rubi_\AppData\Local\Programs\MiKTeX\tex/latex/bookmark\bkm-pdftex.def
 File: bkm-pdftex.def 2026-10-17 v1.33 bookmark driver for pdfTeX (HO)
-\BKM@id=\count356
+\BKM@id=\count352
 )) (C:\Users\rubi_\AppData\Local\Programs\MiKTeX\tex/latex/caption\caption.sty
 Package: caption 2023/08/05 v3.6o Customizing captions (AR)
 
@@ -792,31 +776,31 @@ Package tocbasic Info: Loading of class-dependent code for package caption3
 
  (C:\Users\rubi_\AppData\Local\Programs\MiKTeX\tex/latex/caption\caption3.sty
 Package: caption3 2023/07/31 v2.4d caption3 kernel (AR)
-\caption@tempdima=\dimen302
-\captionmargin=\dimen303
-\caption@leftmargin=\dimen304
-\caption@rightmargin=\dimen305
-\caption@width=\dimen306
-\caption@indent=\dimen307
-\caption@parindent=\dimen308
-\caption@hangindent=\dimen309
+\caption@tempdima=\dimen298
+\captionmargin=\dimen299
+\caption@leftmargin=\dimen300
+\caption@rightmargin=\dimen301
+\caption@width=\dimen302
+\caption@indent=\dimen303
+\caption@parindent=\dimen304
+\caption@hangindent=\dimen305
 )
-\c@caption@flags=\count357
-\c@continuedfloat=\count358
+\c@caption@flags=\count353
+\c@continuedfloat=\count354
 Package caption Info: hyperref package is loaded.
 Package caption Info: longtable package is loaded.
  (C:\Users\rubi_\AppData\Local\Programs\MiKTeX\tex/latex/caption\ltcaption.sty
 Package: ltcaption 2021/01/08 v1.4c longtable captions (AR)
 )) (C:\Users\rubi_\AppData\Local\Programs\MiKTeX\tex/latex/float\float.sty
 Package: float 2001/11/08 v1.3d Float enhancements (AL)
-\c@float@type=\count359
+\c@float@type=\count355
 \float@exts=\toks45
-\float@box=\box92
+\float@box=\box91
 \@float@everytoks=\toks46
-\@floatcapt=\box93
+\@floatcapt=\box92
 )
 \@float@every@codelisting=\toks47
-\c@codelisting=\count360
+\c@codelisting=\count356
  (C:\Users\rubi_\AppData\Local\Programs\MiKTeX\tex/latex/amscls\amsthm.sty
 Package: amsthm 2020/05/29 v2.20.6
 \thm@style=\toks48
@@ -824,63 +808,63 @@ Package: amsthm 2020/05/29 v2.20.6
 \thm@headfont=\toks50
 \thm@notefont=\toks51
 \thm@headpunct=\toks52
-\thm@preskip=\skip83
-\thm@postskip=\skip84
-\thm@headsep=\skip85
+\thm@preskip=\skip82
+\thm@postskip=\skip83
+\thm@headsep=\skip84
 \dth@everypar=\toks53
 ) (C:\Users\rubi_\AppData\Local\Programs\MiKTeX\tex/latex/xpatch\xpatch.sty
 Package: xpatch 2020/03/25 v0.3a Extending etoolbox patching commands
 )
 Class scrreprt Info: amsthm's \deferred@thm@head patched.
-\c@definition=\count361
-\c@refremark=\count362
-\c@refsolution=\count363
+\c@definition=\count357
+\c@refremark=\count358
+\c@refsolution=\count359
  (C:\Users\rubi_\AppData\Local\Programs\MiKTeX\tex/latex/caption\subcaption.sty
 Package: subcaption 2023/07/28 v1.6b Sub-captions (AR)
 Package caption Info: New subtype `subfigure' on input line 238.
-\c@subfigure=\count364
+\c@subfigure=\count360
 Package caption Info: New subtype `subtable' on input line 238.
-\c@subtable=\count365
+\c@subtable=\count361
 ) (C:\Users\rubi_\AppData\Local\Programs\MiKTeX\tex/latex/xurl\xurl.sty
 Package: xurl 2022/01/09 v 0.10 modify URL breaks
 )
-Package hyperref Info: Option `colorlinks' set `true' on input line 274.
-LaTeX Font Info:    Trying to load font information for T1+lmr on input line 281.
+Package hyperref Info: Option `colorlinks' set `true' on input line 234.
+LaTeX Font Info:    Trying to load font information for T1+lmr on input line 241.
  (C:\Users\rubi_\AppData\Local\Programs\MiKTeX\tex/latex/lm\t1lmr.fd
 File: t1lmr.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
 ) (Fitted-Q-Iteration--Estimación-de-niveles-de-presas.aux)
 \openout1 = `Fitted-Q-Iteration--Estimación-de-niveles-de-presas.aux'.
 
-LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 281.
-LaTeX Font Info:    ... okay on input line 281.
-LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 281.
-LaTeX Font Info:    ... okay on input line 281.
-LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 281.
-LaTeX Font Info:    ... okay on input line 281.
-LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 281.
-LaTeX Font Info:    ... okay on input line 281.
-LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 281.
-LaTeX Font Info:    ... okay on input line 281.
-LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 281.
-LaTeX Font Info:    ... okay on input line 281.
-LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 281.
-LaTeX Font Info:    ... okay on input line 281.
-LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 281.
-LaTeX Font Info:    ... okay on input line 281.
-LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 281.
-LaTeX Font Info:    ... okay on input line 281.
+LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 241.
+LaTeX Font Info:    ... okay on input line 241.
+LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 241.
+LaTeX Font Info:    ... okay on input line 241.
+LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 241.
+LaTeX Font Info:    ... okay on input line 241.
+LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 241.
+LaTeX Font Info:    ... okay on input line 241.
+LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 241.
+LaTeX Font Info:    ... okay on input line 241.
+LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 241.
+LaTeX Font Info:    ... okay on input line 241.
+LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 241.
+LaTeX Font Info:    ... okay on input line 241.
+LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 241.
+LaTeX Font Info:    ... okay on input line 241.
+LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 241.
+LaTeX Font Info:    ... okay on input line 241.
  (C:\Users\rubi_\AppData\Local\Programs\MiKTeX\tex/context/base/mkii\supp-pdf.mkii
 [Loading MPS to PDF converter (version 2006.09.02).]
-\scratchcounter=\count366
-\scratchdimen=\dimen310
-\scratchbox=\box94
-\nofMPsegments=\count367
-\nofMParguments=\count368
+\scratchcounter=\count362
+\scratchdimen=\dimen306
+\scratchbox=\box93
+\nofMPsegments=\count363
+\nofMParguments=\count364
 \everyMPshowfont=\toks54
-\MPscratchCnt=\count369
-\MPscratchDim=\dimen311
-\MPnumerator=\count370
-\makeMPintoPDFobject=\count371
+\MPscratchCnt=\count365
+\MPscratchDim=\dimen307
+\MPnumerator=\count366
+\makeMPintoPDFobject=\count367
 \everyMPtoPDFconversion=\toks55
 ) (C:\Users\rubi_\AppData\Local\Programs\MiKTeX\tex/latex/epstopdf-pkg\epstopdf-base.sty
 Package: epstopdf-base 2020-01-24 v2.11 Base part for package epstopdf
@@ -888,13 +872,13 @@ Package epstopdf-base Info: Redefining graphics rule for `.eps' on input line 48
  (C:\Users\rubi_\AppData\Local\Programs\MiKTeX\tex/latex/00miktex\epstopdf-sys.cfg
 File: epstopdf-sys.cfg 2021/03/18 v2.0 Configuration of epstopdf for MiKTeX
 ))
-LaTeX Info: Redefining \microtypecontext on input line 281.
-Package microtype Info: Applying patch `item' on input line 281.
-Package microtype Info: Applying patch `toc' on input line 281.
-Package microtype Info: Applying patch `eqnum' on input line 281.
-Package microtype Info: Applying patch `footnote' on input line 281.
-Package microtype Info: Applying patch `verbatim' on input line 281.
-LaTeX Info: Redefining \microtypesetup on input line 281.
+LaTeX Info: Redefining \microtypecontext on input line 241.
+Package microtype Info: Applying patch `item' on input line 241.
+Package microtype Info: Applying patch `toc' on input line 241.
+Package microtype Info: Applying patch `eqnum' on input line 241.
+Package microtype Info: Applying patch `footnote' on input line 241.
+Package microtype Info: Applying patch `verbatim' on input line 241.
+LaTeX Info: Redefining \microtypesetup on input line 241.
 Package microtype Info: Generating PDF output.
 Package microtype Info: Character protrusion enabled (level 2).
 Package microtype Info: Using protrusion set `basicmath'.
@@ -908,21 +892,21 @@ Package microtype Info: No adjustment of character kerning.
  (C:\Users\rubi_\AppData\Local\Programs\MiKTeX\tex/latex/microtype\mt-cmr.cfg
 File: mt-cmr.cfg 2013/05/19 v2.2 microtype config. file: Computer Modern Roman (RS)
 )
-LaTeX Info: Redefining \. on input line 281.
-LaTeX Info: Redefining \% on input line 281.
+LaTeX Info: Redefining \. on input line 241.
+LaTeX Info: Redefining \% on input line 241.
 Package babel Info: 'spanish' activates 'spanish' shorthands.
-(babel)             Reported on input line 281.
-Package hyperref Info: Link coloring ON on input line 281.
+(babel)             Reported on input line 241.
+Package hyperref Info: Link coloring ON on input line 241.
 Package caption Info: Begin \AtBeginDocument code.
 Package caption Info: float package is loaded.
 Package caption Info: End \AtBeginDocument code.
 <Imagenes/logo-unach.png, id=6, 688.5725pt x 770.88pt>
 File: Imagenes/logo-unach.png Graphic file (type png)
 <use Imagenes/logo-unach.png>
-Package pdftex.def Info: Imagenes/logo-unach.png  used on input line 286.
+Package pdftex.def Info: Imagenes/logo-unach.png  used on input line 246.
 (pdftex.def)             Requested size: 105.2751pt x 117.85014pt.
 
-Overfull \hbox (28.04903pt too wide) in paragraph at lines 286--287
+Overfull \hbox (28.04903pt too wide) in paragraph at lines 246--247
 [][] 
  []
 
@@ -932,22 +916,22 @@ Package microtype Info: Character `029' is missing
 <Imagenes/FCFMLOGO.png, id=8, 125.46875pt x 105.39375pt>
 File: Imagenes/FCFMLOGO.png Graphic file (type png)
 <use Imagenes/FCFMLOGO.png>
-Package pdftex.def Info: Imagenes/FCFMLOGO.png  used on input line 299.
+Package pdftex.def Info: Imagenes/FCFMLOGO.png  used on input line 259.
 (pdftex.def)             Requested size: 76.82234pt x 64.53452pt.
 
-Overfull \hbox (6.61827pt too wide) in paragraph at lines 299--300
+Overfull \hbox (6.61827pt too wide) in paragraph at lines 259--260
 [][] 
  []
 
 
 LaTeX Font Warning: Font shape `T1/lmr/bx/sc' undefined
-(Font)              using `T1/lmr/bx/n' instead on input line 317.
+(Font)              using `T1/lmr/bx/n' instead on input line 277.
 
 Package microtype Info: Character `029' is missing
 (microtype)             in font `T1/lmr/m/sc/12'.
 (microtype)             Ignoring protrusion settings for this character.
 
-Overfull \hbox (28.8412pt too wide) in paragraph at lines 283--328
+Overfull \hbox (28.8412pt too wide) in paragraph at lines 243--288
 []  []  []  [] 
  []
 
@@ -957,7 +941,7 @@ Overfull \hbox (28.8412pt too wide) in paragraph at lines 283--328
 
 {C:/Users/rubi_/AppData/Local/MiKTeX/fonts/map/pdftex/pdftex.map}{C:/Users/rubi_/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/lm/lm-ec.enc} <./Imagenes/logo-unach.png> <./Imagenes/FCFMLOGO.png>]
 chapter without number
-LaTeX Font Info:    Trying to load font information for T1+lmss on input line 332.
+LaTeX Font Info:    Trying to load font information for T1+lmss on input line 292.
 (C:\Users\rubi_\AppData\Local\Programs\MiKTeX\tex/latex/lm\t1lmss.fd
 File: t1lmss.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
 )
@@ -973,10 +957,10 @@ chapter without number
 
 ] [4]
 chapter without number
-Package tocbasic Info: character protrusion at toc deactivated on input line 350.
+Package tocbasic Info: character protrusion at toc deactivated on input line 310.
 No file Fitted-Q-Iteration--Estimación-de-niveles-de-presas.toc.
-\tf@toc=\write5
-\openout5 = `Fitted-Q-Iteration--Estimación-de-niveles-de-presas.toc'.
+\tf@toc=\write4
+\openout4 = `Fitted-Q-Iteration--Estimación-de-niveles-de-presas.toc'.
 
 [5
 
@@ -987,7 +971,7 @@ chapter without number
 ]
 chapter without number
 
-LaTeX Warning: Citation `ref-puterman1994markov' on page 7 undefined on input line 372.
+LaTeX Warning: Citation `ref-puterman1994markov' on page 7 undefined on input line 332.
 
 [7
 
@@ -995,7 +979,7 @@ LaTeX Warning: Citation `ref-puterman1994markov' on page 7 undefined on input li
 part I.
 Package scrkbase Info: You've told me to use the font selection of the element
 (scrkbase)             `partprefix' that is an alias of element `partnumber'
-(scrkbase)              on input line 374.
+(scrkbase)              on input line 334.
 [8
 
 ]
@@ -1006,52 +990,52 @@ chapter 1.
 pdfTeX warning (ext4): destination with the same identifier (name{def-sub}) has been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
                                                   \__shipout_drop_firstpage_...
-l.458 \end{itemize}
+l.418 \end{itemize}
                    ]
 pdfTeX warning (ext4): destination with the same identifier (name{def-sub}) has been already used, duplicate ignored
 <to be read again> 
                    \relax 
-l.463 Refuerzo]\protect\hypertarget{def-sub}{}
+l.423 Refuerzo]\protect\hypertarget{def-sub}{}
                                               \label{def-sub}
-LaTeX Font Info:    Trying to load font information for OT1+lmr on input line 477.
+LaTeX Font Info:    Trying to load font information for OT1+lmr on input line 437.
  (C:\Users\rubi_\AppData\Local\Programs\MiKTeX\tex/latex/lm\ot1lmr.fd
 File: ot1lmr.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
 )
-LaTeX Font Info:    Trying to load font information for OML+lmm on input line 477.
+LaTeX Font Info:    Trying to load font information for OML+lmm on input line 437.
  (C:\Users\rubi_\AppData\Local\Programs\MiKTeX\tex/latex/lm\omllmm.fd
 File: omllmm.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
 )
-LaTeX Font Info:    Trying to load font information for OMS+lmsy on input line 477.
+LaTeX Font Info:    Trying to load font information for OMS+lmsy on input line 437.
  (C:\Users\rubi_\AppData\Local\Programs\MiKTeX\tex/latex/lm\omslmsy.fd
 File: omslmsy.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
 )
-LaTeX Font Info:    Trying to load font information for OMX+lmex on input line 477.
+LaTeX Font Info:    Trying to load font information for OMX+lmex on input line 437.
  (C:\Users\rubi_\AppData\Local\Programs\MiKTeX\tex/latex/lm\omxlmex.fd
 File: omxlmex.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
 )
 LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <10.95> on input line 477.
+(Font)              <10.95> on input line 437.
 LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <8> on input line 477.
+(Font)              <8> on input line 437.
 LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <6> on input line 477.
-LaTeX Font Info:    Trying to load font information for U+msa on input line 477.
+(Font)              <6> on input line 437.
+LaTeX Font Info:    Trying to load font information for U+msa on input line 437.
  (C:\Users\rubi_\AppData\Local\Programs\MiKTeX\tex/latex/amsfonts\umsa.fd
 File: umsa.fd 2013/01/14 v3.01 AMS symbols A
 ) (C:\Users\rubi_\AppData\Local\Programs\MiKTeX\tex/latex/microtype\mt-msa.cfg
 File: mt-msa.cfg 2006/02/04 v1.1 microtype config. file: AMS symbols (a) (RS)
 )
-LaTeX Font Info:    Trying to load font information for U+msb on input line 477.
+LaTeX Font Info:    Trying to load font information for U+msb on input line 437.
  (C:\Users\rubi_\AppData\Local\Programs\MiKTeX\tex/latex/amsfonts\umsb.fd
 File: umsb.fd 2013/01/14 v3.01 AMS symbols B
 ) (C:\Users\rubi_\AppData\Local\Programs\MiKTeX\tex/latex/microtype\mt-msb.cfg
 File: mt-msb.cfg 2005/06/01 v1.0 microtype config. file: AMS symbols (b) (RS)
 )
-LaTeX Font Info:    Trying to load font information for TS1+lmr on input line 482.
+LaTeX Font Info:    Trying to load font information for TS1+lmr on input line 442.
  (C:\Users\rubi_\AppData\Local\Programs\MiKTeX\tex/latex/lm\ts1lmr.fd
 File: ts1lmr.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
 )
-Underfull \hbox (badness 10000) in paragraph at lines 486--488
+Underfull \hbox (badness 10000) in paragraph at lines 446--448
 
  []
 
@@ -1059,11 +1043,11 @@ Underfull \hbox (badness 10000) in paragraph at lines 486--488
 <Imagenes/diagramaRL.jpg, id=79, 662.9568pt x 370.0224pt>
 File: Imagenes/diagramaRL.jpg Graphic file (type jpg)
 <use Imagenes/diagramaRL.jpg>
-Package pdftex.def Info: Imagenes/diagramaRL.jpg  used on input line 527.
+Package pdftex.def Info: Imagenes/diagramaRL.jpg  used on input line 487.
 (pdftex.def)             Requested size: 351.0316pt x 195.9246pt.
 
 
-LaTeX Warning: Citation `ref-ibmRL' on page 12 undefined on input line 538.
+LaTeX Warning: Citation `ref-ibmRL' on page 12 undefined on input line 498.
 
 [12 <./Imagenes/diagramaRL.jpg>] [13]
 chapter 2.
@@ -1071,2050 +1055,116 @@ chapter 2.
 
 ]
 
-LaTeX Warning: Citation `ref-Alegria2010' on page 15 undefined on input line 586.
+LaTeX Warning: Citation `ref-Alegria2010' on page 15 undefined on input line 546.
 
 
-LaTeX Warning: Citation `ref-Alegria2010' on page 15 undefined on input line 602.
+LaTeX Warning: Citation `ref-Alegria2010' on page 15 undefined on input line 562.
 
 [15]
 pdfTeX warning (ext4): destination with the same identifier (name{def-sub}) has been already used, duplicate ignored
 <to be read again> 
                    \relax 
-l.624 Q-Iteration]\protect\hypertarget{def-sub}{}
+l.584 Q-Iteration]\protect\hypertarget{def-sub}{}
                                                  \label{def-sub} [16]
 part II.
 Package scrkbase Info: You've told me to use the font selection of the element
 (scrkbase)             `partprefix' that is an alias of element `partnumber'
-(scrkbase)              on input line 631.
+(scrkbase)              on input line 591.
 [17
 
 ]
 chapter 3.
 
-LaTeX Warning: Citation `ref-Alegria2010' on page 18 undefined on input line 647.
+LaTeX Warning: Citation `ref-Alegria2010' on page 18 undefined on input line 607.
 
 
-LaTeX Warning: Citation `ref-puterman1994markov' on page 18 undefined on input line 649.
+LaTeX Warning: Citation `ref-puterman1994markov' on page 18 undefined on input line 609.
 
 [18
 
 ]
 
-LaTeX Warning: Citation `ref-Alegria2010' on page 19 undefined on input line 691.
+LaTeX Warning: Citation `ref-Alegria2010' on page 19 undefined on input line 651.
 
 [19]
 
-LaTeX Warning: Citation `ref-puterman1994markov' on page 20 undefined on input line 708.
+LaTeX Warning: Citation `ref-puterman1994markov' on page 20 undefined on input line 668.
 
 
-LaTeX Warning: Reference `sec-politicas-bellman' on page 20 undefined on input line 711.
+LaTeX Warning: Reference `sec-politicas-bellman' on page 20 undefined on input line 671.
 
 
-LaTeX Warning: Citation `ref-Alegria2010' on page 20 undefined on input line 715.
+LaTeX Warning: Citation `ref-Alegria2010' on page 20 undefined on input line 675.
 
 
-LaTeX Warning: Reference `sec-optimizacion' on page 20 undefined on input line 719.
+LaTeX Warning: Reference `sec-optimizacion' on page 20 undefined on input line 679.
 
 
-LaTeX Warning: Citation `ref-Alegria2010' on page 20 undefined on input line 721.
+LaTeX Warning: Citation `ref-Alegria2010' on page 20 undefined on input line 681.
 
 
-LaTeX Warning: Reference `sec-resolucion-pde' on page 20 undefined on input line 727.
+LaTeX Warning: Reference `sec-resolucion-pde' on page 20 undefined on input line 687.
 
 [20]
 LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <10> on input line 758.
+(Font)              <10> on input line 718.
 LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <7> on input line 758.
+(Font)              <7> on input line 718.
 LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <5> on input line 758.
+(Font)              <5> on input line 718.
 
-Overfull \hbox (53.18677pt too wide) in paragraph at lines 797--798
+Overfull \hbox (53.18677pt too wide) in paragraph at lines 757--758
  [][] 
  []
 
 
-LaTeX Warning: Citation `ref-puterman1994markov' on page 21 undefined on input line 807.
+LaTeX Warning: Citation `ref-puterman1994markov' on page 21 undefined on input line 767.
 
 [21]
-Overfull \hbox (19.66006pt too wide) in paragraph at lines 882--883
+Overfull \hbox (19.66006pt too wide) in paragraph at lines 842--843
  [][] 
  []
 
 LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <12> on input line 890.
+(Font)              <12> on input line 850.
 
-LaTeX Warning: Citation `ref-puterman1994markov' on page 22 undefined on input line 892.
+LaTeX Warning: Citation `ref-puterman1994markov' on page 22 undefined on input line 852.
 
 [22]
 
-LaTeX Warning: Citation `ref-Alegria2010' on page 23 undefined on input line 919.
+LaTeX Warning: Citation `ref-Alegria2010' on page 23 undefined on input line 879.
 
 
-Underfull \hbox (badness 2213) in paragraph at lines 923--927
+Underfull \hbox (badness 2213) in paragraph at lines 883--887
 []\T1/lmr/m/n/10.95 (+20) La in-de-xa-ci�n tem-po-ral glo-bal asig-na a ca-da par $\OT1/lmr/m/n/10.95 (+20) (\OML/lmm/m/it/10.95 c; m\OT1/lmr/m/n/10.95 (+20) )$\T1/lmr/m/n/10.95 (+20) , don-de
  []
 
 [23{C:/Users/rubi_/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/lm/lm-mathex.enc}] [24]
 
-LaTeX Warning: Citation `ref-puterman1994markov' on page 25 undefined on input line 968.
+LaTeX Warning: Citation `ref-puterman1994markov' on page 25 undefined on input line 928.
 
 
-LaTeX Warning: Citation `ref-Alegria2010' on page 25 undefined on input line 991.
+LaTeX Warning: Citation `ref-Alegria2010' on page 25 undefined on input line 950.
 
 
-LaTeX Warning: Citation `ref-puterman1994markov' on page 25 undefined on input line 992.
+LaTeX Warning: Citation `ref-puterman1994markov' on page 25 undefined on input line 951.
 
 [25]
-Overfull \hbox (1.10365pt too wide) detected at line 1009
+Overfull \hbox (1.10365pt too wide) detected at line 968
 \OMS/lmsy/m/n/10.95 A \OT1/lmr/m/n/10.95 = \OMS/lmsy/m/n/10.95 K[] ^^B K[] \OT1/lmr/m/n/10.95 = [](\OML/lmm/m/it/10.95 k[]; k[]\OT1/lmr/m/n/10.95 ) \OMS/lmsy/m/n/10.95 j \OML/lmm/m/it/10.95 k[] \OMS/lmsy/m/n/10.95 2 f\OT1/lmr/m/n/10.95 0\OML/lmm/m/it/10.95 ; \OT1/lmr/m/n/10.95 1\OML/lmm/m/it/10.95 ; [] ; K[]\OMS/lmsy/m/n/10.95 g\OML/lmm/m/it/10.95 ;  k[] \OMS/lmsy/m/n/10.95 2 f\OT1/lmr/m/n/10.95 0\OML/lmm/m/it/10.95 ; \OT1/lmr/m/n/10.95 1\OML/lmm/m/it/10.95 ; [] ; K[]\OMS/lmsy/m/n/10.95 g[]\OML/lmm/m/it/10.95 ;
  []
 
-[26] [27] [28]
-Overfull \hbox (94.00569pt too wide) detected at line 1100
-\OT1/lmr/m/n/10.95 
-[] = [](\OML/lmm/m/it/10.95 x[]; x[]\OT1/lmr/m/n/10.95 ) \OMS/lmsy/m/n/10.95 2 \U/msb/m/n/10.95 Z[] [] \OMS/lmsy/m/n/10.95 9 \OML/lmm/m/it/10.95 ^^\ \OMS/lmsy/m/n/10.95 2 f\OT1/lmr/m/n/10.95 0\OML/lmm/m/it/10.95 ; [] ; N \OMS/lmsy/m/n/10.95 ^^@ \OT1/lmr/m/n/10.95 1\OMS/lmsy/m/n/10.95 g \OT1/lmr/m/n/10.95 : \OML/lmm/m/it/10.95 ^^X[] \OT1/lmr/m/n/10.95 = (\OML/lmm/m/it/10.95 x[]; x[]\OT1/lmr/m/n/10.95 )[] [] \OML/lmm/m/it/10.95 S[] \OT1/lmr/m/n/10.95 = \OMS/lmsy/m/n/10.95 j\OT1/lmr/m/n/10.95 
-[]\OMS/lmsy/m/n/10.95 j\OML/lmm/m/it/10.95 :
- []
+[26] [27] [28] [29]
 
-[29]
-Overfull \hbox (126.12561pt too wide) detected at line 1143
-[] \OML/lmm/m/it/10.95 P[]\OT1/lmr/m/n/10.95 (\OML/lmm/m/it/10.95 x[]; x[]\OT1/lmr/m/n/10.95 ) = [] [] = [] [] \OML/lmm/m/it/10.95 n[]\OT1/lmr/m/n/10.95 (\OML/lmm/m/it/10.95 x[]; x[]\OT1/lmr/m/n/10.95 ) = [] = 1 \OMS/lmsy/m/n/10.95 8 \OML/lmm/m/it/10.95 m \OMS/lmsy/m/n/10.95 2 f\OT1/lmr/m/n/10.95 0\OML/lmm/m/it/10.95 ; [] ; \OT1/lmr/m/n/10.95 5\OMS/lmsy/m/n/10.95 g\OML/lmm/m/it/10.95 :
- []
+LaTeX Warning: Reference `tbl-afluencias' on page 30 undefined on input line 1114.
 
+c:/Users/rubi_/OneDrive/Documentos/TESIS/Quarto/tesis/Fitted-Q-Iteration--Estimación-de-niveles-de-presas.tex:1161: ignored error: Infinite glue shrinkage found in box being split [30]
 
-LaTeX Warning: Reference `tbl-afluencias' on page 30 undefined on input line 1152.
-
-c:/Users/rubi_/OneDrive/Documentos/TESIS/Quarto/tesis/Fitted-Q-Iteration--Estimación-de-niveles-de-presas.tex:1199: ignored error: Infinite glue shrinkage found in box being split [30]
-
-LaTeX Warning: Reference `sec-afluencias' on page 31 undefined on input line 1217.
+LaTeX Warning: Reference `sec-afluencias' on page 31 undefined on input line 1179.
 
 [31] [32]
 
-LaTeX Warning: Reference `eq-balance-angostura' on page 33 undefined on input line 1279.
+LaTeX Warning: Reference `eq-balance-angostura' on page 33 undefined on input line 1242.
 
 
-LaTeX Warning: Reference `eq-balance-malp' on page 33 undefined on input line 1280.
-
-
-LaTeX Warning: Citation `ref-puterman1994markov' on page 33 undefined on input line 1288.
-
-[33]
-
-LaTeX Warning: Reference `sec-bellman' on page 34 undefined on input line 1317.
-
-
-LaTeX Warning: Citation `ref-puterman1994markov' on page 34 undefined on input line 1318.
-
-
-LaTeX Warning: Citation `ref-puterman1994markov' on page 34 undefined on input line 1324.
-
-[34]
-
-LaTeX Warning: Citation `ref-Alegria2010' on page 35 undefined on input line 1356.
-
-[35]
-
-LaTeX Warning: Citation `ref-Bertsekas2019' on page 36 undefined on input line 1376.
-
-[36]
-
-LaTeX Warning: Reference `tbl-pol7' on page 37 undefined on input line 1401.
-
-[37]
-
-LaTeX Warning: Reference `tbl-pol7' on page 38 undefined on input line 1481.
-
-
-LaTeX Warning: Citation `ref-puterman1994markov' on page 38 undefined on input line 1502.
-
-
-LaTeX Warning: Reference `eq-recompensa-puterman' on page 38 undefined on input line 1503.
-
-[38]
-
-LaTeX Warning: Citation `ref-puterman1994markov' on page 39 undefined on input line 1516.
-
-[39]
-
-LaTeX Warning: Reference `sec-funcion-valor' on page 40 undefined on input line 1544.
-
-
-LaTeX Warning: Reference `sec-convergencia' on page 40 undefined on input line 1548.
-
-
-LaTeX Warning: Citation `ref-puterman1994markov' on page 40 undefined on input line 1564.
-
-[40]
-c:/Users/rubi_/OneDrive/Documentos/TESIS/Quarto/tesis/Fitted-Q-Iteration--Estimación-de-niveles-de-presas.tex:1586: Undefined control sequence.
-l.1586   \(q_{\pi_t(s_t)}(\cdot) \in \mathscr
-                                             {P}(\mathcal{A}_{s_t})\) sobre el
-The control sequence at the end of the top line
-of your error message was never \def'ed. If you have
-misspelled it (e.g., `\hobx'), type `I' and the correct
-spelling (e.g., `I\hbox'). Otherwise just continue,
-and I'll forget about whatever was undefined.
-
-
-LaTeX Warning: Citation `ref-puterman1994markov' on page 41 undefined on input line 1610.
-
-[41] [42]
-
-LaTeX Warning: Citation `ref-Alegria2010' on page 43 undefined on input line 1659.
-
-
-LaTeX Warning: Citation `ref-puterman1994markov' on page 43 undefined on input line 1670.
-
-
-Overfull \hbox (2.7006pt too wide) detected at line 1680
-[][][][][][]
- []
-
-
-LaTeX Warning: Reference `eq-nucleo-markoviano' on page 43 undefined on input line 1682.
-
-
-Overfull \hbox (1.43457pt too wide) detected at line 1696
-[][][][][][]
- []
-
-[43]
-
-LaTeX Warning: Reference `eq-beneficio-esperado' on page 44 undefined on input line 1706.
-
-
-LaTeX Warning: Reference `eq-operador-bellman' on page 44 undefined on input line 1713.
-
-
-LaTeX Warning: Reference `eq-bellman-conceptual' on page 44 undefined on input line 1714.
-
-[44]
-
-LaTeX Warning: Reference `sec-optimizacion' on page 45 undefined on input line 1737.
-
-
-LaTeX Warning: Reference `eq-beneficio-esperado' on page 45 undefined on input line 1750.
-
-[45]
-LaTeX Font Info:    Font shape `T1/lmss/bx/it' in size <12> not available
-(Font)              Font shape `T1/lmss/bx/sl' tried instead on input line 1773.
-
-
-LaTeX Warning: Reference `eq-operador-bellman' on page 46 undefined on input line 1780.
-
-[46]
-
-LaTeX Warning: Reference `eq-greedy' on page 47 undefined on input line 1804.
-
-
-LaTeX Warning: Reference `sec-convergencia' on page 47 undefined on input line 1808.
-
-
-LaTeX Warning: Reference `eq-etapas' on page 47 undefined on input line 1816.
-
-
-LaTeX Warning: Reference `eq-probabilidad-clasica' on page 47 undefined on input line 1822.
-
-
-LaTeX Warning: Reference `eq-mapeo-transicion' on page 47 undefined on input line 1824.
-
-
-LaTeX Warning: Reference `eq-nucleo-markoviano' on page 47 undefined on input line 1825.
-
-
-LaTeX Warning: Reference `tbl-pol7' on page 47 undefined on input line 1827.
-
-
-LaTeX Warning: Reference `eq-beneficio-esperado' on page 47 undefined on input line 1833.
-
-[47]
-
-LaTeX Warning: Reference `eq-enlace-ciclico' on page 48 undefined on input line 1840.
-
-
-LaTeX Warning: Reference `eq-operador-bellman' on page 48 undefined on input line 1847.
-
-
-LaTeX Warning: Reference `eq-induccion-ciclo' on page 48 undefined on input line 1847.
-
-
-LaTeX Warning: Reference `eq-greedy' on page 48 undefined on input line 1848.
-
-
-Overfull \hbox (11.922pt too wide) detected at line 1849
-\OML/lmm/m/it/10.95 u[]\OT1/lmr/m/n/10.95 (\OML/lmm/m/it/10.95 s\OT1/lmr/m/n/10.95 ) \OMS/lmsy/m/n/10.95   [] [] \OML/lmm/m/it/10.95 ;
- []
-
-
-Overfull \hbox (25.84184pt too wide) detected at line 1850
-\OML/lmm/m/it/10.95 ^^Y[]\OT1/lmr/m/n/10.95 (\OML/lmm/m/it/10.95 s\OT1/lmr/m/n/10.95 ) \OMS/lmsy/m/n/10.95 2 [] [] [] \OML/lmm/m/it/10.95 :
- []
-
-
-LaTeX Warning: Reference `eq-iteracion-valor' on page 48 undefined on input line 1852.
-
-
-LaTeX Warning: Reference `sec-convergencia' on page 48 undefined on input line 1854.
-
-
-LaTeX Warning: Reference `eq-incrementos-convergen' on page 48 undefined on input line 1858.
-
-
-LaTeX Warning: Reference `eq-span' on page 48 undefined on input line 1859.
-
-
-LaTeX Warning: Reference `eq-criterio-parada' on page 48 undefined on input line 1859.
-
-
-Overfull \hbox (19.35587pt too wide) detected at line 1860
-[] []\OML/lmm/m/it/10.95 d[][] \OT1/lmr/m/n/10.95 = [] []\OML/lmm/m/it/10.95 v[] \OMS/lmsy/m/n/10.95 ^^@ \OML/lmm/m/it/10.95 v[][] < " [] \OT1/lmr/m/n/10.95 ^^A\OML/lmm/m/it/10.95 d[] \OT1/lmr/m/n/10.95 = [] [] \OT1/lmr/bx/n/10.95 1  [] \OT1/lmr/m/n/10.95 = 0\OML/lmm/m/it/10.95 :
- []
-
-[48]
-
-LaTeX Warning: Citation `ref-puterman1994markov' on page 49 undefined on input line 1879.
-
-
-LaTeX Warning: Citation `ref-puterman1994markov' on page 49 undefined on input line 1902.
-
-[49]
-
-LaTeX Warning: Reference `eq-incrementos-convergen' on page 50 undefined on input line 1914.
-
-
-LaTeX Warning: Citation `ref-Alegria2010' on page 50 undefined on input line 1920.
-
-
-LaTeX Warning: Reference `eq-greedy' on page 50 undefined on input line 1930.
-
-
-LaTeX Warning: Citation `ref-puterman1994markov' on page 50 undefined on input line 1933.
-
-
-Overfull \hbox (12.29723pt too wide) detected at line 1938
-[][][][][][]
- []
-
-[50]
-
-LaTeX Warning: Reference `sec-convergencia' on page 51 undefined on input line 1996.
-
-[51]
-LaTeX Font Info:    Font shape `T1/lmss/bx/it' in size <14.4> not available
-(Font)              Font shape `T1/lmss/bx/sl' tried instead on input line 2014.
-
-
-LaTeX Warning: Reference `sec-recompensa' on page 52 undefined on input line 2029.
-
-[52]
-
-LaTeX Warning: Citation `ref-Alegria2010' on page 53 undefined on input line 2075.
-
-
-LaTeX Warning: Citation `ref-Alegria2010' on page 53 undefined on input line 2088.
-
-[53]
-
-LaTeX Warning: Reference `eq-elevacion-media' on page 54 undefined on input line 2129.
-
-c:/Users/rubi_/OneDrive/Documentos/TESIS/Quarto/tesis/Fitted-Q-Iteration--Estimación-de-niveles-de-presas.tex:2134: ignored error: Infinite glue shrinkage found in box being split [54]
-
-LaTeX Warning: Citation `ref-Alegria2010' on page 55 undefined on input line 2143.
-
-
-LaTeX Warning: Citation `ref-Alegria2010' on page 55 undefined on input line 2155.
-
-[55]
-
-LaTeX Warning: Reference `eq-generacion-relativa' on page 56 undefined on input line 2179.
-
-
-LaTeX Warning: Reference `eq-energia-gwh' on page 56 undefined on input line 2181.
-
-
-LaTeX Warning: Reference `eq-operador-discretizacion' on page 56 undefined on input line 2202.
-
-[56]
-
-LaTeX Warning: Reference `eq-decodificacion-meevs' on page 57 undefined on input line 2205.
-
-
-LaTeX Warning: Reference `eq-desagregacion-quincenal' on page 57 undefined on input line 2210.
-
-
-Underfull \hbox (badness 1484) in paragraph at lines 2218--2226
-[]\T1/lmr/m/n/10.95 (+20) En La An-gos-tu-ra ($\OML/lmm/m/it/10.95 i \OT1/lmr/m/n/10.95 (+20) = 1$\T1/lmr/m/n/10.95 (+20) ): $\OML/lmm/m/it/10.95 V[] \OT1/lmr/m/n/10.95 (+20) = \OML/lmm/m/it/10.95 V[] \OT1/lmr/m/n/10.95 (+20) + \OML/lmm/m/it/10.95 W[] \OMS/lmsy/m/n/10.95 ^^@$
- []
-
-
-Underfull \hbox (badness 1874) in paragraph at lines 2218--2226
-$\OML/lmm/m/it/10.95 k[] \OMS/lmsy/m/n/10.95 ^^A \OT1/lmr/m/n/10.95 (+20) ^^A\OML/lmm/m/it/10.95 V=N[]$\T1/lmr/m/n/10.95 (+20) , de don-de $\OML/lmm/m/it/10.95 D[] \OT1/lmr/m/n/10.95 (+20) = [](0\OML/lmm/m/it/10.95 ; V[] \OMS/lmsy/m/n/10.95 ^^@ \OML/lmm/m/it/10.95 V[]\OT1/lmr/m/n/10.95 (+20) )$\T1/lmr/m/n/10.95 (+20) ,
- []
-
-
-LaTeX Warning: Reference `eq-elevacion-angostura' on page 57 undefined on input line 2238.
-
-
-LaTeX Warning: Reference `eq-elevacion-malpaso' on page 57 undefined on input line 2239.
-
-
-LaTeX Warning: Reference `eq-elevacion-media' on page 57 undefined on input line 2240.
-
-
-LaTeX Warning: Reference `eq-carga-angostura' on page 57 undefined on input line 2244.
-
-
-LaTeX Warning: Reference `eq-carga-malpaso' on page 57 undefined on input line 2245.
-
-
-LaTeX Warning: Reference `eq-energia-gwh' on page 57 undefined on input line 2249.
-
-
-LaTeX Warning: Reference `tbl-resultados' on page 57 undefined on input line 2253.
-
-[57]
-
-LaTeX Warning: Citation `ref-puterman1994markov' on page 58 undefined on input line 2313.
-
-[58]
-
-LaTeX Warning: Citation `ref-Alegria2010' on page 59 undefined on input line 2327.
-
-
-LaTeX Warning: Reference `tbl-comparativa-tesis' on page 59 undefined on input line 2343.
-
-
-LaTeX Warning: Citation `ref-Alegria2010' on page 59 undefined on input line 2345.
-
-
-LaTeX Warning: Citation `ref-Alegria2010' on page 59 undefined on input line 2358.
-
-
-LaTeX Warning: Citation `ref-Alegria2010' on page 59 undefined on input line 2358.
-
-
-Overfull \hbox (0.51968pt too wide) in paragraph at lines 2385--2385
-\T1/lmr/m/n/10.95 (-20) (GWh/quincena)|  
- []
-
-
-Overfull \hbox (0.51968pt too wide) in paragraph at lines 2387--2387
-\T1/lmr/m/n/10.95 (-20) (GWh/quincena)|  
- []
-
-
-Overfull \hbox (13.97758pt too wide) in paragraph at lines 2389--2389
-\T1/lmr/bx/sc/10.95 (-20) (GWh/quincena)|  
- []
-
-
-c:/Users/rubi_/OneDrive/Documentos/TESIS/Quarto/tesis/Fitted-Q-Iteration--Estimación-de-niveles-de-presas.tex:2394: LaTeX Error: Unicode character − (U+2212)
-               not set up for use with LaTeX.
-
-See the LaTeX manual or LaTeX Companion for explanation.
-Type  H <return>  for immediate help.
- ...                                              
-                                                  
-l.2394 & −
-            2,413.49 \(\text{hm}^3\) (sin déficit) \\
-You may provide a definition with
-\DeclareUnicodeCharacter 
-
-[59]
-c:/Users/rubi_/OneDrive/Documentos/TESIS/Quarto/tesis/Fitted-Q-Iteration--Estimación-de-niveles-de-presas.tex:2407: ignored error: Infinite glue shrinkage found in box being split [60]
-
-LaTeX Warning: Reference `tbl-comparativa-tesis' on page 61 undefined on input line 2409.
-
-
-LaTeX Warning: Citation `ref-Alegria2010' on page 61 undefined on input line 2429.
-
-
-LaTeX Warning: Citation `ref-Alegria2010' on page 61 undefined on input line 2439.
-
-[61] [62]
-chapter 4.
-
-LaTeX Warning: Citation `ref-Ernst2005' on page 63 undefined on input line 2459.
-
-
-LaTeX Warning: Citation `ref-Castelletti2010' on page 63 undefined on input line 2460.
-
-
-LaTeX Warning: Citation `ref-puterman1994markov' on page 63 undefined on input line 2463.
-
-
-LaTeX Warning: Citation `ref-Alegria2010' on page 63 undefined on input line 2464.
-
-[63
-
-]
-
-LaTeX Warning: Reference `sec-mdp' on page 64 undefined on input line 2493.
-
-
-LaTeX Warning: Reference `sec-resolucion-pde' on page 64 undefined on input line 2494.
-
-
-LaTeX Warning: Reference `sec-simulacion-forward' on page 64 undefined on input line 2496.
-
-
-LaTeX Warning: Reference `tbl-resultados' on page 64 undefined on input line 2497.
-
-
-LaTeX Warning: Citation `ref-Castelletti2010' on page 64 undefined on input line 2508.
-
-
-LaTeX Warning: Reference `eq-operador-bellman' on page 64 undefined on input line 2513.
-
-
-LaTeX Warning: Citation `ref-Bellman1957' on page 64 undefined on input line 2516.
-
-
-LaTeX Warning: Reference `eq-etapas' on page 64 undefined on input line 2529.
-
-
-LaTeX Warning: Citation `ref-Castelletti2010' on page 64 undefined on input line 2531.
-
-[64]
-
-LaTeX Warning: Reference `eq-fqi-complejidad-pde' on page 65 undefined on input line 2536.
-
-
-LaTeX Warning: Citation `ref-BertsekasTsitsiklis1996' on page 65 undefined on input line 2544.
-
-
-LaTeX Warning: Citation `ref-Castelletti2010' on page 65 undefined on input line 2545.
-
-
-LaTeX Warning: Reference `eq-probabilidad-clasica' on page 65 undefined on input line 2547.
-
-
-LaTeX Warning: Reference `eq-nucleo-markoviano' on page 65 undefined on input line 2549.
-
-
-LaTeX Warning: Reference `sec-recompensa-esperada' on page 65 undefined on input line 2551.
-
-
-LaTeX Warning: Citation `ref-BartoSutton1998' on page 65 undefined on input line 2564.
-
-
-LaTeX Warning: Citation `ref-Bertsekas2019' on page 65 undefined on input line 2565.
-
-
-LaTeX Warning: Citation `ref-Castelletti2001' on page 65 undefined on input line 2571.
-
-
-LaTeX Warning: Citation `ref-Castelletti2010' on page 65 undefined on input line 2572.
-
-[65]
-
-LaTeX Warning: Citation `ref-Watkins1992' on page 66 undefined on input line 2575.
-
-
-LaTeX Warning: Citation `ref-Castelletti2010' on page 66 undefined on input line 2579.
-
-
-LaTeX Warning: Citation `ref-Ernst2005' on page 66 undefined on input line 2582.
-
-
-LaTeX Warning: Citation `ref-Castelletti2010' on page 66 undefined on input line 2583.
-
-
-LaTeX Warning: Citation `ref-Kalyanakrishnan2007' on page 66 undefined on input line 2594.
-
-
-LaTeX Warning: Citation `ref-Ernst2005' on page 66 undefined on input line 2599.
-
-
-LaTeX Warning: Citation `ref-Ormoneit2002' on page 66 undefined on input line 2599.
-
-LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <14.4> on input line 2606.
-
-LaTeX Warning: Reference `sec-mdp' on page 66 undefined on input line 2615.
-
-[66]
-
-LaTeX Warning: Reference `eq-operador-discretizacion' on page 67 undefined on input line 2625.
-
-
-LaTeX Warning: Reference `eq-balance-angostura' on page 67 undefined on input line 2631.
-
-
-LaTeX Warning: Reference `eq-mapeo-transicion' on page 67 undefined on input line 2631.
-
-
-LaTeX Warning: Reference `sec-recompensa' on page 67 undefined on input line 2635.
-
-
-LaTeX Warning: Reference `eq-generacion-relativa' on page 67 undefined on input line 2636.
-
-
-LaTeX Warning: Reference `tbl-pol7' on page 67 undefined on input line 2640.
-
-
-LaTeX Warning: Citation `ref-Alegria2010' on page 67 undefined on input line 2642.
-
-
-LaTeX Warning: Citation `ref-Alegria2010' on page 67 undefined on input line 2660.
-
-
-LaTeX Warning: Reference `sec-horizonte-intro' on page 67 undefined on input line 2660.
-
-
-LaTeX Warning: Reference `eq-valor-optimo' on page 67 undefined on input line 2661.
-
-
-LaTeX Warning: Reference `eq-iteracion-valor' on page 67 undefined on input line 2661.
-
-
-LaTeX Warning: Reference `eq-probabilidad-clasica' on page 67 undefined on input line 2669.
-
-
-LaTeX Warning: Reference `eq-nucleo-markoviano' on page 67 undefined on input line 2670.
-
-
-LaTeX Warning: Reference `sec-recompensa-esperada' on page 67 undefined on input line 2671.
-
-[67]
-
-LaTeX Warning: Reference `sec-optimizacion' on page 68 undefined on input line 2679.
-
-
-LaTeX Warning: Reference `tbl-fqi-puente-notacional' on page 68 undefined on input line 2688.
-
-
-LaTeX Warning: Citation `ref-puterman1994markov' on page 68 undefined on input line 2690.
-
-
-LaTeX Warning: Citation `ref-Alegria2010' on page 68 undefined on input line 2691.
-
-
-LaTeX Warning: Citation `ref-Castelletti2010' on page 68 undefined on input line 2692.
-
-
-LaTeX Warning: Citation `ref-Ernst2005' on page 68 undefined on input line 2693.
-
-
-LaTeX Warning: Reference `sec-afluencias' on page 68 undefined on input line 2696.
-
-
-LaTeX Warning: Citation `ref-Castelletti2010' on page 68 undefined on input line 2707.
-
-
-LaTeX Warning: Citation `ref-Castelletti2010' on page 68 undefined on input line 2707.
-
-
-LaTeX Warning: Citation `ref-Castelletti2010' on page 68 undefined on input line 2714.
-
-
-LaTeX Warning: Citation `ref-Castelletti2010' on page 68 undefined on input line 2726.
-
-
-LaTeX Warning: Reference `eq-etapas' on page 68 undefined on input line 2736.
-
-
-Overfull \hbox (3.56746pt too wide) in paragraph at lines 2739--2741
-[]|\T1/lmr/m/n/10.95 (-20) Almacenamientos 
- []
-
-
-LaTeX Warning: Reference `eq-balance-angostura' on page 68 undefined on input line 2755.
-
-
-LaTeX Warning: Reference `eq-mapeo-transicion' on page 68 undefined on input line 2755.
-
-
-LaTeX Warning: Reference `sec-recompensa' on page 68 undefined on input line 2758.
-
-
-LaTeX Warning: Reference `eq-valor-optimo' on page 68 undefined on input line 2763.
-
-
-Overfull \hbox (12.5252pt too wide) in paragraph at lines 2764--2765
-$[][] \OML/lmm/m/it/10.95 Q[]\OT1/lmr/m/n/10.95 (-20) (\OT1/lmr/bx/n/10.95 (-20) x[]\OML/lmm/m/it/10.95 ; \OT1/lmr/bx/n/10.95 (-20) u[]\OT1/lmr/m/n/10.95 (-20) )$|  
- []
-
-
-LaTeX Warning: Reference `eq-operador-bellman' on page 68 undefined on input line 2767.
-
-
-LaTeX Warning: Reference `eq-politica-periodica' on page 68 undefined on input line 2772.
-
-
-Overfull \hbox (6.99591pt too wide) in paragraph at lines 2773--2773
-$\OMS/lmsy/m/n/10.95 f\OML/lmm/m/it/10.95 m[]; [] ; m[]\OMS/lmsy/m/n/10.95 g[]$ 
- []
-
-
-Overfull \hbox (6.99585pt too wide) in paragraph at lines 2773--2776
-$\OMS/lmsy/m/n/10.95 f[]\OML/lmm/m/it/10.95 ; [] ; []\OMS/lmsy/m/n/10.95 g[]$|  
- []
-
-c:/Users/rubi_/OneDrive/Documentos/TESIS/Quarto/tesis/Fitted-Q-Iteration--Estimación-de-niveles-de-presas.tex:2776: ignored error: Infinite glue shrinkage found in box being split [68]
-c:/Users/rubi_/OneDrive/Documentos/TESIS/Quarto/tesis/Fitted-Q-Iteration--Estimación-de-niveles-de-presas.tex:2776: ignored error: Infinite glue shrinkage found in box being split [69]
-
-LaTeX Warning: Citation `ref-puterman1994markov' on page 70 undefined on input line 2783.
-
-
-LaTeX Warning: Citation `ref-Castelletti2010' on page 70 undefined on input line 2784.
-
-
-LaTeX Warning: Citation `ref-Castelletti2010' on page 70 undefined on input line 2789.
-
-LaTeX Font Info:    Trying to load font information for U+fontawesomefree1 on input line 2801.
-(C:\Users\rubi_\AppData\Local\Programs\MiKTeX\tex/latex/fontawesome5\ufontawesomefree1.fd)
-
-LaTeX Warning: Citation `ref-Castelletti2010' on page 70 undefined on input line 2804.
-
-
-LaTeX Warning: Reference `sec-recompensa' on page 70 undefined on input line 2810.
-
-
-LaTeX Warning: Reference `eq-valor-optimo' on page 70 undefined on input line 2813.
-
-[70]
-
-LaTeX Warning: Citation `ref-puterman1994markov' on page 71 undefined on input line 2819.
-
-
-LaTeX Warning: Citation `ref-Castelletti2010' on page 71 undefined on input line 2820.
-
-
-LaTeX Warning: Reference `eq-fqi-criterio-tdr' on page 71 undefined on input line 2821.
-
-
-Overfull \hbox (66.54846pt too wide) detected at line 2825
-[][][][][][]
- []
-
-
-LaTeX Warning: Reference `eq-valor-optimo' on page 71 undefined on input line 2834.
-
-
-LaTeX Warning: Citation `ref-Castelletti2010' on page 71 undefined on input line 2835.
-
-
-LaTeX Warning: Reference `eq-greedy' on page 71 undefined on input line 2844.
-
-
-LaTeX Warning: Reference `eq-fqi-politica-teorica' on page 71 undefined on input line 2845.
-
-
-LaTeX Warning: Citation `ref-Castelletti2010' on page 71 undefined on input line 2852.
-
-[71{C:/Users/rubi_/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/fontawesome5/fa5free1.enc}]
-
-LaTeX Warning: Citation `ref-Ernst2005' on page 72 undefined on input line 2857.
-
-
-LaTeX Warning: Reference `tbl-pol7' on page 72 undefined on input line 2861.
-
-
-LaTeX Warning: Citation `ref-Castelletti2010' on page 72 undefined on input line 2863.
-
-
-LaTeX Warning: Citation `ref-Castelletti2010' on page 72 undefined on input line 2867.
-
-
-LaTeX Warning: Reference `eq-etapas' on page 72 undefined on input line 2869.
-
-
-LaTeX Warning: Citation `ref-Ernst2005' on page 72 undefined on input line 2882.
-
-
-LaTeX Warning: Citation `ref-Castelletti2010' on page 72 undefined on input line 2885.
-
-
-LaTeX Warning: Citation `ref-Ernst2005' on page 72 undefined on input line 2897.
-
-
-LaTeX Warning: Citation `ref-Castelletti2010' on page 72 undefined on input line 2898.
-
-[72]
-
-LaTeX Warning: Reference `eq-fqi-transicion-temporal' on page 73 undefined on input line 2904.
-
-
-LaTeX Warning: Citation `ref-TsitsiklisRoy1996' on page 73 undefined on input line 2913.
-
-
-LaTeX Warning: Citation `ref-Castelletti2010' on page 73 undefined on input line 2914.
-
-
-LaTeX Warning: Citation `ref-Castelletti2001' on page 73 undefined on input line 2918.
-
-
-LaTeX Warning: Citation `ref-Castelletti2010' on page 73 undefined on input line 2919.
-
-
-LaTeX Warning: Reference `eq-probabilidad-clasica' on page 73 undefined on input line 2929.
-
-
-LaTeX Warning: Reference `eq-nucleo-markoviano' on page 73 undefined on input line 2930.
-
-
-LaTeX Warning: Reference `sec-recompensa-esperada' on page 73 undefined on input line 2932.
-
-
-LaTeX Warning: Reference `sec-afluencias' on page 73 undefined on input line 2933.
-
-
-LaTeX Warning: Reference `eq-afluencias-etapa' on page 73 undefined on input line 2934.
-
-
-LaTeX Warning: Reference `eq-balance-angostura' on page 73 undefined on input line 2941.
-
-
-LaTeX Warning: Reference `eq-mapeo-transicion' on page 73 undefined on input line 2941.
-
-
-LaTeX Warning: Reference `sec-recompensa' on page 73 undefined on input line 2943.
-
-
-LaTeX Warning: Reference `eq-generacion-relativa' on page 73 undefined on input line 2943.
-
-
-LaTeX Warning: Reference `tbl-pol7' on page 73 undefined on input line 2944.
-
-[73]
-
-LaTeX Warning: Reference `eq-fqi-generacion-tupla' on page 74 undefined on input line 2949.
-
-
-LaTeX Warning: Reference `eq-beneficio-esperado' on page 74 undefined on input line 2952.
-
-
-LaTeX Warning: Citation `ref-Castelletti2010' on page 74 undefined on input line 2963.
-
-
-LaTeX Warning: Reference `sec-mdp' on page 74 undefined on input line 2967.
-
-[74]
-Overfull \hbox (44.7321pt too wide) detected at line 2993
-[][][][][][]
- []
-
-
-LaTeX Warning: Reference `tbl-fqi-malla' on page 75 undefined on input line 2995.
-
-
-LaTeX Warning: Reference `eq-etapas' on page 75 undefined on input line 3033.
-
-c:/Users/rubi_/OneDrive/Documentos/TESIS/Quarto/tesis/Fitted-Q-Iteration--Estimación-de-niveles-de-presas.tex:3053: ignored error: Infinite glue shrinkage found in box being split [75]
-
-LaTeX Warning: Citation `ref-Ernst2005' on page 76 undefined on input line 3061.
-
-[76]
-
-LaTeX Warning: Reference `sec-fqi-paro-complejidad' on page 77 undefined on input line 3072.
-
-
-LaTeX Warning: Citation `ref-Castelletti2010' on page 77 undefined on input line 3074.
-
-
-LaTeX Warning: Citation `ref-Castelletti2010' on page 77 undefined on input line 3084.
-
-
-Overfull \hbox (25.13641pt too wide) detected at line 3089
-[][][][][][]
- []
-
-
-LaTeX Warning: Reference `eq-fqi-ts-acotado' on page 77 undefined on input line 3112.
-
-[77]
-
-LaTeX Warning: Reference `eq-fqi-bellman-q' on page 78 undefined on input line 3131.
-
-
-LaTeX Warning: Citation `ref-Ernst2005' on page 78 undefined on input line 3132.
-
-
-LaTeX Warning: Citation `ref-Castelletti2010' on page 78 undefined on input line 3133.
-
-
-Overfull \hbox (34.77596pt too wide) detected at line 3136
-[][][][][][]
- []
-
-
-LaTeX Warning: Reference `eq-fqi-estado-aumentado' on page 78 undefined on input line 3147.
-
-
-LaTeX Warning: Reference `eq-fqi-transicion-temporal' on page 78 undefined on input line 3147.
-
-
-LaTeX Warning: Reference `eq-fqi-ts' on page 78 undefined on input line 3149.
-
-
-LaTeX Warning: Reference `eq-fqi-esperanza-condicional' on page 78 undefined on input line 3149.
-
-
-LaTeX Warning: Reference `sec-fqi-extratrees' on page 78 undefined on input line 3163.
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 3159--3167
-[]\T1/lmr/bx/sc/10.95 (+20) Entradas: \T1/lmr/m/n/10.95 (+20) Con-jun-to de ex-pe-rien-cia $\OMS/lmsy/m/n/10.95 F \OT1/lmr/m/n/10.95 (+20) =$
- []
-
-
-Overfull \hbox (21.40558pt too wide) detected at line 3168
-\OML/lmm/m/it/10.95 h \OMS/lmsy/m/n/10.95   \OT1/lmr/m/n/10.95 0\OML/lmm/m/it/10.95 ;  []  [] \OMS/lmsy/m/n/10.95 ^^Q \OT1/lmr/m/n/10.95 0 \OMS/lmsy/m/n/10.95 8 \OT1/lmr/m/n/10.95 (\OML/lmm/m/it/10.95 t; \OT1/lmr/bx/n/10.95 x[]\OML/lmm/m/it/10.95 ; \OT1/lmr/bx/n/10.95 u[]\OT1/lmr/m/n/10.95 ) \OMS/lmsy/m/n/10.95 2 f\OT1/lmr/m/n/10.95 0\OML/lmm/m/it/10.95 ; [] ; T \OMS/lmsy/m/n/10.95 ^^@ \OT1/lmr/m/n/10.95 1\OMS/lmsy/m/n/10.95 g ^^B S[] ^^B \OML/lmm/m/it/10.95 U:
- []
-
-
-Overfull \hbox (42.75604pt too wide) detected at line 3179
-\OT1/lmr/bx/n/10.95 z[] \OT1/lmr/m/n/10.95 = [] \OML/lmm/m/it/10.95 ;  o[] \OT1/lmr/m/n/10.95 = \OML/lmm/m/it/10.95 g[] \OT1/lmr/m/n/10.95 + \OML/lmm/m/it/10.95 ^^M [] []  [] ;
- []
-
-
-Overfull \hbox (12.96494pt too wide) detected at line 3191
-[]\OT1/lmr/m/n/10.95 (\OT1/lmr/bx/n/10.95 x[]\OT1/lmr/m/n/10.95 ) \OMS/lmsy/m/n/10.95 2 [] [] []  [] \OML/lmm/m/it/10.95 ;  \OMS/lmsy/m/n/10.95 8 \OML/lmm/m/it/10.95 t \OMS/lmsy/m/n/10.95 2 f\OT1/lmr/m/n/10.95 0\OML/lmm/m/it/10.95 ; [] ; T \OMS/lmsy/m/n/10.95 ^^@ \OT1/lmr/m/n/10.95 1\OMS/lmsy/m/n/10.95 g\OML/lmm/m/it/10.95 ;  \OT1/lmr/bx/n/10.95 x[] \OMS/lmsy/m/n/10.95 2 S\OML/lmm/m/it/10.95 :
- []
-
-[78]
-
-LaTeX Warning: Citation `ref-Ernst2005' on page 79 undefined on input line 3205.
-
-
-LaTeX Warning: Citation `ref-Castelletti2010' on page 79 undefined on input line 3206.
-
-[79]
-
-LaTeX Warning: Citation `ref-BertsekasTsitsiklis1996' on page 80 undefined on input line 3220.
-
-
-LaTeX Warning: Citation `ref-TsitsiklisRoy1996' on page 80 undefined on input line 3221.
-
-
-LaTeX Warning: Citation `ref-Ernst2005' on page 80 undefined on input line 3226.
-
-
-LaTeX Warning: Citation `ref-Ernst2005' on page 80 undefined on input line 3227.
-
-
-LaTeX Warning: Citation `ref-Castelletti2010' on page 80 undefined on input line 3228.
-
-
-LaTeX Warning: Citation `ref-geurts2006' on page 80 undefined on input line 3230.
-
-
-LaTeX Warning: Citation `ref-geurts2006' on page 80 undefined on input line 3240.
-
-
-LaTeX Warning: Citation `ref-Castelletti2010' on page 80 undefined on input line 3241.
-
-[80]
-Overfull \hbox (19.50285pt too wide) detected at line 3273
-[][][][][][]
- []
-
-
-LaTeX Warning: Citation `ref-geurts2006' on page 81 undefined on input line 3282.
-
-
-LaTeX Warning: Reference `eq-fqi-score-varianza' on page 81 undefined on input line 3289.
-
-[81]
-
-LaTeX Warning: Citation `ref-geurts2006' on page 82 undefined on input line 3307.
-
-
-LaTeX Warning: Citation `ref-Castelletti2010' on page 82 undefined on input line 3308.
-
-
-LaTeX Warning: Citation `ref-geurts2006' on page 82 undefined on input line 3319.
-
-
-LaTeX Warning: Citation `ref-Castelletti2010' on page 82 undefined on input line 3320.
-
-
-LaTeX Warning: Citation `ref-Castelletti2010' on page 82 undefined on input line 3326.
-
-
-LaTeX Warning: Reference `eq-fqi-hoja' on page 82 undefined on input line 3327.
-
-
-LaTeX Warning: Reference `eq-fqi-esperanza-condicional' on page 82 undefined on input line 3328.
-
-[82]
-
-LaTeX Warning: Citation `ref-Breiman2001' on page 83 undefined on input line 3339.
-
-
-LaTeX Warning: Citation `ref-Castelletti2010' on page 83 undefined on input line 3340.
-
-
-LaTeX Warning: Reference `tbl-fqi-hiperparametros' on page 83 undefined on input line 3348.
-
-
-LaTeX Warning: Citation `ref-geurts2006' on page 83 undefined on input line 3366.
-
-
-LaTeX Warning: Citation `ref-Castelletti2010' on page 83 undefined on input line 3367.
-
-
-LaTeX Warning: Citation `ref-geurts2006' on page 83 undefined on input line 3379.
-
-
-LaTeX Warning: Citation `ref-Castelletti2010' on page 83 undefined on input line 3380.
-
-c:/Users/rubi_/OneDrive/Documentos/TESIS/Quarto/tesis/Fitted-Q-Iteration--Estimación-de-niveles-de-presas.tex:3399: ignored error: Infinite glue shrinkage found in box being split [83]
-
-LaTeX Warning: Reference `sec-convergencia' on page 84 undefined on input line 3408.
-
-
-LaTeX Warning: Citation `ref-Castelletti2010' on page 84 undefined on input line 3415.
-
-[84]
-
-LaTeX Warning: Citation `ref-Castelletti2010' on page 85 undefined on input line 3428.
-
-
-LaTeX Warning: Citation `ref-Castelletti2010' on page 85 undefined on input line 3434.
-
-[85]
-
-LaTeX Warning: Reference `eq-fqi-politica-optima' on page 86 undefined on input line 3474.
-
-
-LaTeX Warning: Reference `eq-meevs' on page 86 undefined on input line 3478.
-
-
-LaTeX Warning: Reference `sec-simulacion-forward' on page 86 undefined on input line 3480.
-
-
-LaTeX Warning: Reference `eq-desagregacion-quincenal' on page 86 undefined on input line 3481.
-
-
-LaTeX Warning: Citation `ref-Castelletti2010' on page 86 undefined on input line 3484.
-
-
-LaTeX Warning: Citation `ref-Castelletti2010' on page 86 undefined on input line 3490.
-
-
-LaTeX Warning: Reference `eq-fqi-complejidad-pde' on page 86 undefined on input line 3492.
-
-
-LaTeX Warning: Citation `ref-Castelletti2010' on page 86 undefined on input line 3501.
-
-[86]
-
-LaTeX Warning: Reference `tbl-fqi-complejidad' on page 87 undefined on input line 3510.
-
-
-LaTeX Warning: Citation `ref-Castelletti2010' on page 87 undefined on input line 3521.
-
-
-LaTeX Warning: Citation `ref-Castelletti2010' on page 87 undefined on input line 3521.
-
-
-LaTeX Warning: Reference `eq-fqi-tiempo-pde' on page 87 undefined on input line 3526.
-
-
-LaTeX Warning: Reference `eq-fqi-tiempo-q1' on page 87 undefined on input line 3529.
-
-
-LaTeX Warning: Reference `eq-fqi-tiempo-q2' on page 87 undefined on input line 3529.
-
-
-LaTeX Warning: Reference `eq-fqi-tiempo-pde' on page 87 undefined on input line 3539.
-
-
-LaTeX Warning: Reference `eq-fqi-tiempo-q1' on page 87 undefined on input line 3542.
-
-
-LaTeX Warning: Reference `eq-fqi-tiempo-q2' on page 87 undefined on input line 3542.
-
-c:/Users/rubi_/OneDrive/Documentos/TESIS/Quarto/tesis/Fitted-Q-Iteration--Estimación-de-niveles-de-presas.tex:3565: ignored error: Infinite glue shrinkage found in box being split [87] [88]
-
-LaTeX Warning: Reference `sec-mdp' on page 89 undefined on input line 3649.
-
-
-LaTeX Warning: Reference `eq-probabilidad-clasica' on page 89 undefined on input line 3654.
-
-
-LaTeX Warning: Reference `eq-nucleo-markoviano' on page 89 undefined on input line 3655.
-
-
-LaTeX Warning: Reference `eq-fqi-conjunto-F' on page 89 undefined on input line 3658.
-
-
-LaTeX Warning: Reference `eq-valor-optimo' on page 89 undefined on input line 3666.
-
-
-LaTeX Warning: Reference `eq-iteracion-valor' on page 89 undefined on input line 3666.
-
-
-LaTeX Warning: Reference `eq-fqi-bellman-q' on page 89 undefined on input line 3669.
-
-
-LaTeX Warning: Reference `eq-induccion-ciclo' on page 89 undefined on input line 3675.
-
-
-LaTeX Warning: Reference `eq-enlace-ciclico' on page 89 undefined on input line 3675.
-
-
-LaTeX Warning: Reference `eq-fqi-estado-aumentado' on page 89 undefined on input line 3678.
-
-
-LaTeX Warning: Reference `eq-fqi-transicion-temporal' on page 89 undefined on input line 3678.
-
-
-LaTeX Warning: Reference `eq-criterio-parada' on page 89 undefined on input line 3681.
-
-
-LaTeX Warning: Reference `eq-fqi-tiempo-pde' on page 89 undefined on input line 3687.
-
-
-LaTeX Warning: Reference `eq-fqi-tiempo-q2' on page 89 undefined on input line 3690.
-
-[89]
-c:/Users/rubi_/OneDrive/Documentos/TESIS/Quarto/tesis/Fitted-Q-Iteration--Estimación-de-niveles-de-presas.tex:3697: ignored error: Infinite glue shrinkage found in box being split [90]
-c:/Users/rubi_/OneDrive/Documentos/TESIS/Quarto/tesis/Fitted-Q-Iteration--Estimación-de-niveles-de-presas.tex:3697: ignored error: Infinite glue shrinkage found in box being split [91]
-
-LaTeX Warning: Reference `tbl-resultados' on page 92 undefined on input line 3704.
-
-
-LaTeX Warning: Reference `tbl-comparativa-tesis' on page 92 undefined on input line 3704.
-
-
-LaTeX Warning: Reference `sec-simulacion-forward' on page 92 undefined on input line 3708.
-
-
-Overfull \hbox (1.99335pt too wide) in paragraph at lines 3747--3747
-\T1/lmr/m/n/10.95 (-20) ($[]\OML/lmm/m/it/10.95 =[]$\T1/lmr/m/n/10.95 (-20) )|  
- []
-
-
-Overfull \hbox (1.99335pt too wide) in paragraph at lines 3749--3749
-\T1/lmr/m/n/10.95 (-20) ($[]\OML/lmm/m/it/10.95 =[]$\T1/lmr/m/n/10.95 (-20) )|  
- []
-
-
-Overfull \hbox (3.90012pt too wide) in paragraph at lines 3752--3752
-\T1/lmr/bx/sc/10.95 (-20) ($[]\OML/lmm/m/it/10.95 =[]$\T1/lmr/m/n/10.95 (-20) )|  
- []
-
-[92]
-c:/Users/rubi_/OneDrive/Documentos/TESIS/Quarto/tesis/Fitted-Q-Iteration--Estimación-de-niveles-de-presas.tex:3788: ignored error: Infinite glue shrinkage found in box being split [93]
-c:/Users/rubi_/OneDrive/Documentos/TESIS/Quarto/tesis/Fitted-Q-Iteration--Estimación-de-niveles-de-presas.tex:3788: ignored error: Infinite glue shrinkage found in box being split [94]
-
-LaTeX Warning: Citation `ref-Castelletti2010' on page 95 undefined on input line 3792.
-
-[95] [96]
-chapter 5.
-
-LaTeX Warning: Citation `ref-Alegria2010' on page 97 undefined on input line 3842.
-
-[97
-
-]
-
-LaTeX Warning: Citation `ref-puterman1994markov' on page 98 undefined on input line 3865.
-
-
-LaTeX Warning: Citation `ref-Alegria2010' on page 98 undefined on input line 3871.
-
-[98]
-Overfull \hbox (53.18677pt too wide) in paragraph at lines 3948--3950
- [][] 
- []
-
-
-LaTeX Warning: Command \textendash invalid in math mode on input line 3958.
-
-
-LaTeX Warning: Citation `ref-Alegria2010' on page 99 undefined on input line 3962.
-
-[99]
-
-LaTeX Warning: Citation `ref-puterman1994markov' on page 100 undefined on input line 3979.
-
-
-Overfull \hbox (19.66006pt too wide) in paragraph at lines 4051--4053
- [][] 
- []
-
-
-LaTeX Warning: Citation `ref-puterman1994markov' on page 100 undefined on input line 4061.
-
-
-LaTeX Warning: Citation `ref-Alegria2010' on page 100 undefined on input line 4074.
-
-[100] [101]
-Underfull \hbox (badness 2213) in paragraph at lines 4098--4102
-[]\T1/lmr/m/n/10.95 (+20) La in-de-xa-ci�n tem-po-ral glo-bal asig-na a ca-da par $\OT1/lmr/m/n/10.95 (+20) (\OML/lmm/m/it/10.95 c; m\OT1/lmr/m/n/10.95 (+20) )$\T1/lmr/m/n/10.95 (+20) , don-de
- []
-
-[102]
-
-LaTeX Warning: Citation `ref-puterman1994markov' on page 103 undefined on input line 4139.
-
-[103]
-
-LaTeX Warning: Citation `ref-Alegria2010' on page 104 undefined on input line 4158.
-
-
-LaTeX Warning: Citation `ref-puterman1994markov' on page 104 undefined on input line 4159.
-
-[104] [105] [106]
-Overfull \hbox (12.6544pt too wide) detected at line 4256
-\OT1/lmr/m/n/10.95 
-[] = [](\OML/lmm/m/it/10.95 x[]; x[]\OT1/lmr/m/n/10.95 ) \OMS/lmsy/m/n/10.95 2 \U/msb/m/n/10.95 Z[] [] \OMS/lmsy/m/n/10.95 9 \OML/lmm/m/it/10.95 t \OT1/lmr/m/n/10.95 : \OML/lmm/m/it/10.95 ^^X[] \OT1/lmr/m/n/10.95 = (\OML/lmm/m/it/10.95 x[]; x[]\OT1/lmr/m/n/10.95 )[] [] \OML/lmm/m/it/10.95 S[] \OT1/lmr/m/n/10.95 = \OMS/lmsy/m/n/10.95 j\OT1/lmr/m/n/10.95 
-[]\OMS/lmsy/m/n/10.95 j\OML/lmm/m/it/10.95 :
- []
-
-[107]
-Overfull \hbox (63.46751pt too wide) detected at line 4297
-[] \OML/lmm/m/it/10.95 P[]\OT1/lmr/m/n/10.95 (\OML/lmm/m/it/10.95 x[]; x[]\OT1/lmr/m/n/10.95 ) = [] [] = [] [] \OML/lmm/m/it/10.95 n[]\OT1/lmr/m/n/10.95 (\OML/lmm/m/it/10.95 x[]; x[]\OT1/lmr/m/n/10.95 ) = [] = 1 \OMS/lmsy/m/n/10.95 8 \OML/lmm/m/it/10.95 m
- []
-
-c:/Users/rubi_/OneDrive/Documentos/TESIS/Quarto/tesis/Fitted-Q-Iteration--Estimación-de-niveles-de-presas.tex:4351: ignored error: Infinite glue shrinkage found in box being split [108] [109] [110]
-
-LaTeX Warning: Reference `eq-balance-angostura' on page 111 undefined on input line 4416.
-
-
-LaTeX Warning: Reference `eq-balance-malp' on page 111 undefined on input line 4417.
-
-
-LaTeX Warning: Citation `ref-puterman1994markov' on page 111 undefined on input line 4427.
-
-
-LaTeX Warning: Reference `sec-bellman' on page 111 undefined on input line 4442.
-
-
-LaTeX Warning: Citation `ref-puterman1994markov' on page 111 undefined on input line 4443.
-
-[111]
-
-LaTeX Warning: Citation `ref-puterman1994markov' on page 112 undefined on input line 4463.
-
-[112]
-
-LaTeX Warning: Citation `ref-Alegria2010' on page 113 undefined on input line 4490.
-
-
-LaTeX Warning: Citation `ref-Bertsekas2019' on page 113 undefined on input line 4505.
-
-[113]
-c:/Users/rubi_/OneDrive/Documentos/TESIS/Quarto/tesis/Fitted-Q-Iteration--Estimación-de-niveles-de-presas.tex:4575: ignored error: Infinite glue shrinkage found in box being split [114] [115]
-
-LaTeX Warning: Citation `ref-puterman1994markov' on page 116 undefined on input line 4631.
-
-[116]
-
-LaTeX Warning: Citation `ref-puterman1994markov' on page 117 undefined on input line 4652.
-
-[117]
-
-LaTeX Warning: Reference `sec-convergencia' on page 118 undefined on input line 4682.
-
-
-LaTeX Warning: Citation `ref-puterman1994markov' on page 118 undefined on input line 4691.
-
-[118] [119] [120]
-
-LaTeX Warning: Citation `ref-Alegria2010' on page 121 undefined on input line 4793.
-
-
-LaTeX Warning: Citation `ref-puterman1994markov' on page 121 undefined on input line 4801.
-
-
-Overfull \hbox (1.43457pt too wide) detected at line 4820
-[][][][][][]
- []
-
-[121] [122]
-
-LaTeX Warning: Reference `sec-convergencia' on page 123 undefined on input line 4877.
-
-
-LaTeX Warning: Citation `ref-puterman1994markov' on page 123 undefined on input line 4887.
-
-[123]
-
-LaTeX Warning: Citation `ref-puterman1994markov' on page 124 undefined on input line 4910.
-
-[124]
-
-LaTeX Warning: Citation `ref-Alegria2010' on page 125 undefined on input line 4927.
-
-
-LaTeX Warning: Citation `ref-puterman1994markov' on page 125 undefined on input line 4937.
-
-
-Overfull \hbox (7.2681pt too wide) detected at line 4943
-[][][][][][]
- []
-
-
-c:/Users/rubi_/OneDrive/Documentos/TESIS/Quarto/tesis/Fitted-Q-Iteration--Estimación-de-niveles-de-presas.tex:4991: LaTeX Error: Unicode character ✓ (U+2713)
-               not set up for use with LaTeX.
-
-See the LaTeX manual or LaTeX Companion for explanation.
-Type  H <return>  for immediate help.
- ...                                              
-                                                  
-l.4991 ...f{4} & \(7.57 \times 10^{-5}\) & 0 & ✓
-                                                   & \\
-You may provide a definition with
-\DeclareUnicodeCharacter 
-
-c:/Users/rubi_/OneDrive/Documentos/TESIS/Quarto/tesis/Fitted-Q-Iteration--Estimación-de-niveles-de-presas.tex:4992: ignored error: Infinite glue shrinkage found in box being split [125]
-
-LaTeX Warning: Reference `sec-recompensa' on page 126 undefined on input line 5015.
-
-[126]
-
-LaTeX Warning: Citation `ref-Alegria2010' on page 127 undefined on input line 5059.
-
-
-LaTeX Warning: Citation `ref-Alegria2010' on page 127 undefined on input line 5075.
-
-[127]
-
-LaTeX Warning: Reference `eq-elevacion-media' on page 128 undefined on input line 5114.
-
-c:/Users/rubi_/OneDrive/Documentos/TESIS/Quarto/tesis/Fitted-Q-Iteration--Estimación-de-niveles-de-presas.tex:5119: ignored error: Infinite glue shrinkage found in box being split [128]
-
-LaTeX Warning: Citation `ref-Alegria2010' on page 129 undefined on input line 5128.
-
-
-LaTeX Warning: Citation `ref-Alegria2010' on page 129 undefined on input line 5143.
-
-[129]
-
-LaTeX Warning: Reference `eq-generacion-relativa' on page 130 undefined on input line 5166.
-
-
-LaTeX Warning: Reference `eq-energia-gwh' on page 130 undefined on input line 5168.
-
-
-LaTeX Warning: Reference `eq-operador-discretizacion' on page 130 undefined on input line 5188.
-
-
-Overfull \hbox (17.80461pt too wide) in paragraph at lines 5190--5193
-[]\T1/lmr/m/n/10.95 (-20) Se con-sul-ta la po-l�-ti-ca �p-ti-ma pe-ri�-di-ca: $\OT1/lmr/m/n/10.95 (-20) (\OML/lmm/m/it/10.95 k[]; k[]\OT1/lmr/m/n/10.95 (-20) ) \OMS/lmsy/m/n/10.95   [][]\OT1/lmr/m/n/10.95 (-20) (\OML/lmm/m/it/10.95 s[]; s[]\OT1/lmr/m/n/10.95 (-20) )$\T1/lmr/m/n/10.95 (-20) . 
- []
-
-
-LaTeX Warning: Reference `eq-desagregacion-quincenal' on page 130 undefined on input line 5195.
-
-[130]
-
-LaTeX Warning: Reference `eq-elevacion-angostura' on page 131 undefined on input line 5219.
-
-
-LaTeX Warning: Reference `eq-elevacion-malpaso' on page 131 undefined on input line 5220.
-
-
-LaTeX Warning: Reference `eq-elevacion-media' on page 131 undefined on input line 5221.
-
-
-LaTeX Warning: Reference `eq-carga-angostura' on page 131 undefined on input line 5225.
-
-
-LaTeX Warning: Reference `eq-carga-malpaso' on page 131 undefined on input line 5225.
-
-
-LaTeX Warning: Reference `eq-energia-gwh' on page 131 undefined on input line 5229.
-
-
-LaTeX Warning: Reference `tbl-resultados' on page 131 undefined on input line 5233.
-
-[131]
-
-LaTeX Warning: Citation `ref-puterman1994markov' on page 132 undefined on input line 5295.
-
-[132]
-
-LaTeX Warning: Citation `ref-Alegria2010' on page 133 undefined on input line 5308.
-
-
-LaTeX Warning: Reference `tbl-comparativa-tesis' on page 133 undefined on input line 5323.
-
-LaTeX Font Info:    Trying to load font information for T1+lmtt on input line 5324.
-(C:\Users\rubi_\AppData\Local\Programs\MiKTeX\tex/latex/lm\t1lmtt.fd
-File: t1lmtt.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
-)
-
-LaTeX Warning: Citation `ref-Alegria2010' on page 133 undefined on input line 5326.
-
-
-LaTeX Warning: Citation `ref-Alegria2010' on page 133 undefined on input line 5338.
-
-
-LaTeX Warning: Citation `ref-Alegria2010' on page 133 undefined on input line 5338.
-
-
-Overfull \hbox (4.46512pt too wide) in paragraph at lines 5343--5344
- []\T1/lmtt/m/n/10.95 Simulador_pde.py 
- []
-
-
-Overfull \hbox (4.46512pt too wide) in paragraph at lines 5355--5356
- []\T1/lmtt/m/n/10.95 Simulador_pde.py 
- []
-
-
-Overfull \hbox (9.27788pt too wide) in paragraph at lines 5365--5365
-\T1/lmr/m/n/10.95 (-20) (GWh/quincena)|  
- []
-
-
-Overfull \hbox (9.27788pt too wide) in paragraph at lines 5367--5367
-\T1/lmr/m/n/10.95 (-20) (GWh/quincena)|  
- []
-
-
-Overfull \hbox (22.73578pt too wide) in paragraph at lines 5369--5369
-\T1/lmr/bx/sc/10.95 (-20) (GWh/quincena)|  
- []
-
-
-Overfull \hbox (8.09282pt too wide) in paragraph at lines 5373--5373
-[]|\T1/lmr/m/n/10.95 (-20) Almacenamiento 
- []
-
-
-c:/Users/rubi_/OneDrive/Documentos/TESIS/Quarto/tesis/Fitted-Q-Iteration--Estimación-de-niveles-de-presas.tex:5373: LaTeX Error: Unicode character − (U+2212)
-               not set up for use with LaTeX.
-
-See the LaTeX manual or LaTeX Companion for explanation.
-Type  H <return>  for immediate help.
- ...                                              
-                                                  
-l.5373 ...gostura (hm³) & 671.90 & 3,085.39 & −
-                                                  2,413.49
-You may provide a definition with
-\DeclareUnicodeCharacter 
-
-
-Overfull \hbox (8.09282pt too wide) in paragraph at lines 5375--5375
-[]|\T1/lmr/m/n/10.95 (-20) Almacenamiento 
- []
-
-
-Overfull \hbox (1.64668pt too wide) in paragraph at lines 5384--5385
-[]|\T1/lmr/bx/sc/10.95 (-20) Confiabilidad 
- []
-
-[133]
-c:/Users/rubi_/OneDrive/Documentos/TESIS/Quarto/tesis/Fitted-Q-Iteration--Estimación-de-niveles-de-presas.tex:5387: ignored error: Infinite glue shrinkage found in box being split [134]
-
-LaTeX Warning: Reference `tbl-comparativa-tesis' on page 135 undefined on input line 5389.
-
-
-LaTeX Warning: Citation `ref-Alegria2010' on page 135 undefined on input line 5409.
-
-
-LaTeX Warning: Citation `ref-Alegria2010' on page 135 undefined on input line 5419.
-
-[135] [136]
-chapter 6.
-
-LaTeX Warning: Reference `sec-convergencia' on page 137 undefined on input line 5436.
-
-
-LaTeX Warning: Reference `sec-simulacion-forward' on page 137 undefined on input line 5442.
-
-
-LaTeX Warning: Reference `tbl-resultados' on page 137 undefined on input line 5442.
-
-
-LaTeX Warning: Citation `ref-Castelletti2010' on page 137 undefined on input line 5450.
-
-
-LaTeX Warning: Reference `eq-operador-bellman' on page 137 undefined on input line 5460.
-
-
-LaTeX Warning: Citation `ref-Bellman1957' on page 137 undefined on input line 5463.
-
-
-LaTeX Warning: Citation `ref-Castelletti2010' on page 137 undefined on input line 5474.
-
-[137
-
-]
-
-LaTeX Warning: Reference `eq-fqi-complejidad-pde' on page 138 undefined on input line 5480.
-
-
-LaTeX Warning: Citation `ref-BertsekasTsitsiklis1996' on page 138 undefined on input line 5489.
-
-
-LaTeX Warning: Citation `ref-Castelletti2010' on page 138 undefined on input line 5490.
-
-
-LaTeX Warning: Reference `eq-nucleo-markoviano' on page 138 undefined on input line 5494.
-
-
-LaTeX Warning: Reference `eq-beneficio-esperado' on page 138 undefined on input line 5496.
-
-
-LaTeX Warning: Citation `ref-BartoSutton1998' on page 138 undefined on input line 5509.
-
-
-LaTeX Warning: Citation `ref-Bertsekas2019' on page 138 undefined on input line 5510.
-
-
-LaTeX Warning: Citation `ref-Castelletti2001' on page 138 undefined on input line 5517.
-
-
-LaTeX Warning: Citation `ref-Castelletti2010' on page 138 undefined on input line 5518.
-
-[138]
-
-LaTeX Warning: Citation `ref-Watkins1992' on page 139 undefined on input line 5521.
-
-
-LaTeX Warning: Citation `ref-Ernst2005' on page 139 undefined on input line 5530.
-
-
-LaTeX Warning: Citation `ref-Castelletti2010' on page 139 undefined on input line 5531.
-
-
-LaTeX Warning: Citation `ref-Kalyanakrishnan2007' on page 139 undefined on input line 5542.
-
-
-LaTeX Warning: Citation `ref-Ernst2005' on page 139 undefined on input line 5550.
-
-
-LaTeX Warning: Citation `ref-Ormoneit2002' on page 139 undefined on input line 5551.
-
-
-LaTeX Warning: Citation `ref-Castelletti2010' on page 139 undefined on input line 5552.
-
-
-LaTeX Warning: Citation `ref-Castelletti2010' on page 139 undefined on input line 5562.
-
-
-LaTeX Warning: Citation `ref-Ernst2005' on page 139 undefined on input line 5563.
-
-
-LaTeX Warning: Reference `tbl-fqi-puente-notacional' on page 139 undefined on input line 5564.
-
-
-LaTeX Warning: Citation `ref-Castelletti2010' on page 139 undefined on input line 5570.
-
-
-LaTeX Warning: Reference `sec-afluencias' on page 139 undefined on input line 5572.
-
-[139]
-
-LaTeX Warning: Citation `ref-Castelletti2010' on page 140 undefined on input line 5586.
-
-
-LaTeX Warning: Citation `ref-Castelletti2010' on page 140 undefined on input line 5586.
-
-
-LaTeX Warning: Citation `ref-Castelletti2010' on page 140 undefined on input line 5593.
-
-
-LaTeX Warning: Citation `ref-Castelletti2010' on page 140 undefined on input line 5605.
-
-
-Overfull \hbox (3.56746pt too wide) in paragraph at lines 5619--5620
-[]|\T1/lmr/m/n/10.95 (-20) Almacenamientos 
- []
-
-
-LaTeX Warning: Reference `eq-balance-angostura' on page 140 undefined on input line 5639.
-
-
-LaTeX Warning: Reference `eq-valor-optimo' on page 140 undefined on input line 5649.
-
-
-Overfull \hbox (0.70172pt too wide) in paragraph at lines 5650--5651
-$[][] \OML/lmm/m/it/10.95 Q[]\OT1/lmr/m/n/10.95 (-20) (\OT1/lmr/bx/n/10.95 (-20) x[]\OML/lmm/m/it/10.95 ; \OT1/lmr/bx/n/10.95 (-20) u[]\OT1/lmr/m/n/10.95 (-20) )$|  
- []
-
-
-LaTeX Warning: Reference `eq-politica-periodica' on page 140 undefined on input line 5656.
-
-c:/Users/rubi_/OneDrive/Documentos/TESIS/Quarto/tesis/Fitted-Q-Iteration--Estimación-de-niveles-de-presas.tex:5660: ignored error: Infinite glue shrinkage found in box being split [140]
-c:/Users/rubi_/OneDrive/Documentos/TESIS/Quarto/tesis/Fitted-Q-Iteration--Estimación-de-niveles-de-presas.tex:5660: ignored error: Infinite glue shrinkage found in box being split [141]
-
-LaTeX Warning: Citation `ref-puterman1994' on page 142 undefined on input line 5675.
-
-
-LaTeX Warning: Citation `ref-Castelletti2010' on page 142 undefined on input line 5676.
-
-
-LaTeX Warning: Citation `ref-Castelletti2010' on page 142 undefined on input line 5690.
-
-[142]
-
-LaTeX Warning: Citation `ref-Castelletti2010' on page 143 undefined on input line 5702.
-
-
-LaTeX Warning: Reference `eq-fqi-criterio-tdr' on page 143 undefined on input line 5706.
-
-
-LaTeX Warning: Citation `ref-Castelletti2010' on page 143 undefined on input line 5716.
-
-
-LaTeX Warning: Reference `eq-valor-optimo' on page 143 undefined on input line 5727.
-
-
-LaTeX Warning: Citation `ref-Castelletti2010' on page 143 undefined on input line 5728.
-
-[143]
-
-LaTeX Warning: Citation `ref-puterman1994' on page 144 undefined on input line 5735.
-
-
-LaTeX Warning: Citation `ref-Castelletti2010' on page 144 undefined on input line 5736.
-
-
-Overfull \hbox (61.43613pt too wide) detected at line 5747
-[][][][][][]
- []
-
-
-LaTeX Warning: Reference `eq-valor-optimo' on page 144 undefined on input line 5754.
-
-
-LaTeX Warning: Citation `ref-Castelletti2010' on page 144 undefined on input line 5755.
-
-
-LaTeX Warning: Reference `eq-greedy' on page 144 undefined on input line 5770.
-
-
-LaTeX Warning: Reference `eq-fqi-politica-teorica' on page 144 undefined on input line 5771.
-
-
-LaTeX Warning: Citation `ref-Ernst2005' on page 144 undefined on input line 5784.
-
-
-LaTeX Warning: Reference `tbl-pol7' on page 144 undefined on input line 5790.
-
-
-LaTeX Warning: Citation `ref-Castelletti2010' on page 144 undefined on input line 5793.
-
-[144]
-
-LaTeX Warning: Citation `ref-Castelletti2010' on page 145 undefined on input line 5796.
-
-
-LaTeX Warning: Citation `ref-Castelletti2010' on page 145 undefined on input line 5806.
-
-
-LaTeX Warning: Citation `ref-Ernst2005' on page 145 undefined on input line 5829.
-
-
-LaTeX Warning: Citation `ref-Castelletti2010' on page 145 undefined on input line 5834.
-
-[145]
-
-LaTeX Warning: Citation `ref-Ernst2005' on page 146 undefined on input line 5849.
-
-
-LaTeX Warning: Citation `ref-Castelletti2010' on page 146 undefined on input line 5850.
-
-
-LaTeX Warning: Citation `ref-Castelletti2010' on page 146 undefined on input line 5870.
-
-
-LaTeX Warning: Citation `ref-TsitsiklisRoy1996' on page 146 undefined on input line 5871.
-
-[146]
-
-LaTeX Warning: Citation `ref-Castelletti2001' on page 147 undefined on input line 5881.
-
-
-LaTeX Warning: Citation `ref-Castelletti2010' on page 147 undefined on input line 5882.
-
-
-LaTeX Warning: Reference `eq-nucleo-markoviano' on page 147 undefined on input line 5897.
-
-
-LaTeX Warning: Reference `eq-balance-angostura' on page 147 undefined on input line 5906.
-
-
-LaTeX Warning: Reference `eq-generacion-relativa' on page 147 undefined on input line 5908.
-
-
-LaTeX Warning: Reference `tbl-pol7' on page 147 undefined on input line 5920.
-
-
-LaTeX Warning: Reference `eq-beneficio-esperado' on page 147 undefined on input line 5924.
-
-[147]
-
-LaTeX Warning: Citation `ref-Castelletti2010' on page 148 undefined on input line 5935.
-
-[148]
-Overfull \hbox (41.69043pt too wide) detected at line 5990
-[][][][][][]
- []
-
-
-LaTeX Warning: Reference `tbl-fqi-malla' on page 149 undefined on input line 5993.
-
-[149] [150]
-
-LaTeX Warning: Citation `ref-Ernst2005' on page 151 undefined on input line 6063.
-
-
-LaTeX Warning: Citation `ref-Castelletti2010' on page 151 undefined on input line 6078.
-
-
-Overfull \hbox (99.55818pt too wide) detected at line 6094
-[][][][][][]
- []
-
-[151]
-
-LaTeX Warning: Reference `eq-fqi-ts-acotado' on page 152 undefined on input line 6136.
-
-[152]
-
-LaTeX Warning: Reference `eq-fqi-bellman-q' on page 153 undefined on input line 6143.
-
-
-Overfull \hbox (44.29512pt too wide) detected at line 6169
-[][][][][][]
- []
-
-
-LaTeX Warning: Citation `ref-Ernst2005' on page 153 undefined on input line 6176.
-
-
-LaTeX Warning: Citation `ref-Castelletti2010' on page 153 undefined on input line 6177.
-
-[153]
-Overfull \hbox (39.20726pt too wide) in paragraph at lines 6193--6200
-[]\T1/lmr/bx/sc/10.95 (-20) Entradas: \T1/lmr/m/n/10.95 (-20) Con-jun-to de ex-pe-rien-cia $\OMS/lmsy/m/n/10.95 F \OT1/lmr/m/n/10.95 (-20) = \OMS/lmsy/m/n/10.95 fh\OT1/lmr/m/n/10.95 (-20) (\OML/lmm/m/it/10.95 ^^\[]; \OT1/lmr/bx/n/10.95 (-20) x[]\OT1/lmr/m/n/10.95 (-20) )[]\OML/lmm/m/it/10.95 ; \OT1/lmr/bx/n/10.95 (-20) u[]\OML/lmm/m/it/10.95 ; \OT1/lmr/m/n/10.95 (-20) (\OML/lmm/m/it/10.95 ^^\[]; \OT1/lmr/bx/n/10.95 (-20) x[]\OT1/lmr/m/n/10.95 (-20) )[]\OML/lmm/m/it/10.95 ; g[]\OMS/lmsy/m/n/10.95 ig[]$\T1/lmr/m/n/10.95 (-20) ;
- []
-
-
-Overfull \hbox (26.92647pt too wide) detected at line 6229
-\OML/lmm/m/it/10.95 i[] \OMS/lmsy/m/n/10.95   [] \OML/lmm/m/it/10.95 ;  o[] \OMS/lmsy/m/n/10.95   \OT1/lmr/m/n/10.95 ^^E[]  []
- []
-
-[154]
-Underfull \hbox (badness 2393) in paragraph at lines 6238--6242
-[]\T1/lmr/bx/sc/10.95 (+20) Salida: \T1/lmr/m/n/10.95 (+20) Apro-xi-ma-ci�n fi-nal $[]\OT1/lmr/m/n/10.95 (+20) (\OMS/lmsy/m/n/10.95 ^^A\OT1/lmr/m/n/10.95 (+20) )$ \T1/lmr/m/n/10.95 (+20) y po-l�-ti-ca pe-ri�-di-ca co-di-
- []
-
-
-Underfull \hbox (badness 2134) in paragraph at lines 6238--6242
-\T1/lmr/m/n/10.95 (+20) cio-sa (\T1/lmr/m/it/10.95 (+20) greedy\T1/lmr/m/n/10.95 (+20) ) $[] \OT1/lmr/m/n/10.95 (+20) = \OMS/lmsy/m/n/10.95 f[]\OML/lmm/m/it/10.95 ; [] ; []\OMS/lmsy/m/n/10.95 g[]$ \T1/lmr/m/n/10.95 (+20) de-fi-ni-da por $[]\OT1/lmr/m/n/10.95 (+20) (\OT1/lmr/bx/n/10.95 (+20) x\OT1/lmr/m/n/10.95 (+20) ) =$
- []
-
-
-Overfull \hbox (1329.42943pt too wide) detected at line 6254
-[][]$ $\T1/lmtt/m/n/10.95 %| fig-cap: "Diagrama de flujo del algoritmo Fitted Q-Iteration (FQI) peri�dico por lotes aplicado al sistema La Angostura^^UMalpaso. En cada iteraci�n $h$, el ensamble de Extra-Trees ajusta $\\hat{Q}_h$ sobre el conjunto completo de entrenamiento $\\mathcal{TS}_h$ derivado de $\\mathcal{F}$."[] 
- []
-
-
-Overfull \hbox (97.37549pt too wide) detected at line 6261
-[][]                   \T1/lmtt/m/n/10.95 minimum height=0.72cm, font=\small\bfseries, align=center},[] 
- []
-
-
-Overfull \hbox (5.39575pt too wide) detected at line 6269
-[][]                   \T1/lmtt/m/n/10.95 minimum width=4.2cm, minimum height=0.75cm,[] 
- []
-
-
-Overfull \hbox (39.88815pt too wide) detected at line 6275
-[][]\T1/lmtt/m/n/10.95 \node[terminal] (ini) {INICIO: $\hat{Q}_0 \equiv 0$,\; $h \gets 0$};[] 
- []
-
-
-Overfull \hbox (5.39575pt too wide) detected at line 6278
-[][]  \T1/lmtt/m/n/10.95 {Muestra fija $\mathcal{F}$ ($\#\mathcal{F} = 170{,}100$),\\[] 
- []
-
-LaTeX Font Info:    Trying to load font information for TS1+lmtt on input line 6285.
-(C:\Users\rubi_\AppData\Local\Programs\MiKTeX\tex/latex/lm\ts1lmtt.fd
-File: ts1lmtt.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
-)
-Overfull \hbox (298.58116pt too wide) detected at line 6285
-[][]  \T1/lmtt/m/n/10.95 {$\hat{V}_{h-1}(\tau\TS1/lmtt/m/n/10.95 '\T1/lmtt/m/n/10.95 ,\mathbf{x}\TS1/lmtt/m/n/10.95 '\T1/lmtt/m/n/10.95 ) = \max_{\mathbf{u}\TS1/lmtt/m/n/10.95 ' \T1/lmtt/m/n/10.95 \in U} \hat{Q}_{h-1}((\tau\TS1/lmtt/m/n/10.95 '\T1/lmtt/m/n/10.95 ,\mathbf{x}\TS1/lmtt/m/n/10.95 '\T1/lmtt/m/n/10.95 ),\mathbf{u}\TS1/lmtt/m/n/10.95 '\T1/lmtt/m/n/10.95 )$};[] 
- []
-
-
-Overfull \hbox (39.88815pt too wide) detected at line 6288
-[][]  \T1/lmtt/m/n/10.95 {Construir $\mathcal{TS}_h = \{\langle i^^Bl,\, o^^Bl \rangle\}$ con\\[] 
- []
-
-
-Overfull \hbox (281.33496pt too wide) detected at line 6289
-[][]   \T1/lmtt/m/n/10.95 $o^^Bl = \Pi_{[-M_Q, M_Q]}\!\bigl(g_{t+1}^^Bl + \gamma\,\hat{V}_{h-1}(\tau_{t+1}^^Bl,\mathbf{x}_{t+1}^^Bl)\bigr)$};[] 
- []
-
-
-Overfull \hbox (74.38055pt too wide) detected at line 6293
-[][]   \T1/lmtt/m/n/10.95 sobre $\mathcal{TS}_h \implies \hat{Q}_h(\tau,\mathbf{x},\mathbf{u})$};[] 
- []
-
-
-Overfull \hbox (269.8375pt too wide) detected at line 6299
-[][]  \T1/lmtt/m/n/10.95 {$\hat{m}_\tau(\mathbf{x}) = \arg\max_{\mathbf{u}\in U} \hat{Q}_{\bar{h}}((\tau,\mathbf{x}),\mathbf{u})$};[] 
- []
-
-[155]
-Underfull \vbox (badness 10000) detected at line 6316
- []
-
-
-Underfull \vbox (badness 10000) detected at line 6316
- []
-
-[156]
-
-LaTeX Warning: Citation `ref-Ernst2005' on page 157 undefined on input line 6329.
-
-
-LaTeX Warning: Citation `ref-Castelletti2010' on page 157 undefined on input line 6330.
-
-[157]
-
-LaTeX Warning: Citation `ref-BertsekasTsitsiklis1996' on page 158 undefined on input line 6355.
-
-
-LaTeX Warning: Citation `ref-TsitsiklisRoy1996' on page 158 undefined on input line 6356.
-
-
-LaTeX Warning: Citation `ref-Castelletti2010' on page 158 undefined on input line 6357.
-
-
-LaTeX Warning: Citation `ref-Ernst2005' on page 158 undefined on input line 6367.
-
-
-LaTeX Warning: Citation `ref-Ernst2005' on page 158 undefined on input line 6370.
-
-
-LaTeX Warning: Citation `ref-geurts2006' on page 158 undefined on input line 6372.
-
-
-LaTeX Warning: Citation `ref-geurts2006' on page 158 undefined on input line 6380.
-
-
-LaTeX Warning: Citation `ref-geurts2006' on page 158 undefined on input line 6387.
-
-
-LaTeX Warning: Citation `ref-Castelletti2010' on page 158 undefined on input line 6388.
-
-[158]
-Overfull \hbox (13.3172pt too wide) detected at line 6423
-[][][][][][]
- []
-
-
-LaTeX Warning: Citation `ref-geurts2006' on page 159 undefined on input line 6432.
-
-[159]
-
-LaTeX Warning: Reference `eq-fqi-score-varianza' on page 160 undefined on input line 6441.
-
-
-LaTeX Warning: Citation `ref-geurts2006' on page 160 undefined on input line 6464.
-
-
-LaTeX Warning: Citation `ref-Castelletti2010' on page 160 undefined on input line 6465.
-
-
-LaTeX Warning: Citation `ref-geurts2006' on page 160 undefined on input line 6478.
-
-
-LaTeX Warning: Citation `ref-Castelletti2010' on page 160 undefined on input line 6479.
-
-[160]
-
-LaTeX Warning: Citation `ref-Castelletti2010' on page 161 undefined on input line 6490.
-
-
-LaTeX Warning: Reference `eq-fqi-esperanza-condicional' on page 161 undefined on input line 6493.
-
-
-LaTeX Warning: Reference `eq-fqi-hoja' on page 161 undefined on input line 6494.
-
-
-LaTeX Warning: Citation `ref-Breiman2001' on page 161 undefined on input line 6511.
-
-
-LaTeX Warning: Citation `ref-Castelletti2010' on page 161 undefined on input line 6512.
-
-
-LaTeX Warning: Citation `ref-Castelletti2010' on page 161 undefined on input line 6519.
-
-[161]
-
-LaTeX Warning: Reference `tbl-fqi-hiperparametros' on page 162 undefined on input line 6525.
-
-
-Overfull \hbox (4.61777pt too wide) in paragraph at lines 6538--6539
-[]\T1/lmr/m/n/10.95 (-20) Hiperpar�metro  
- []
-
-
-LaTeX Warning: Citation `ref-geurts2006' on page 162 undefined on input line 6545.
-
-
-LaTeX Warning: Citation `ref-Castelletti2010' on page 162 undefined on input line 6546.
-
-
-Overfull \hbox (4.61777pt too wide) in paragraph at lines 6552--6553
-[]\T1/lmr/m/n/10.95 (-20) Hiperpar�metro  
- []
-
-
-LaTeX Warning: Citation `ref-geurts2006' on page 162 undefined on input line 6559.
-
-
-LaTeX Warning: Citation `ref-Castelletti2010' on page 162 undefined on input line 6560.
-
-c:/Users/rubi_/OneDrive/Documentos/TESIS/Quarto/tesis/Fitted-Q-Iteration--Estimación-de-niveles-de-presas.tex:6579: ignored error: Infinite glue shrinkage found in box being split [162]
-
-LaTeX Warning: Reference `sec-convergencia' on page 163 undefined on input line 6590.
-
-
-LaTeX Warning: Citation `ref-Castelletti2010' on page 163 undefined on input line 6599.
-
-[163]
-
-LaTeX Warning: Citation `ref-Castelletti2010' on page 164 undefined on input line 6615.
-
-
-LaTeX Warning: Citation `ref-Castelletti2010' on page 164 undefined on input line 6632.
-
-[164]
-
-LaTeX Warning: Citation `ref-Castelletti2010' on page 165 undefined on input line 6646.
-
-[165]
-
-LaTeX Warning: Reference `eq-fqi-politica-optima' on page 166 undefined on input line 6691.
-
-
-LaTeX Warning: Reference `eq-greedy' on page 166 undefined on input line 6692.
-
-
-LaTeX Warning: Reference `eq-fqi-politica-optima' on page 166 undefined on input line 6701.
-
-
-LaTeX Warning: Reference `eq-meevs' on page 166 undefined on input line 6704.
-
-
-LaTeX Warning: Reference `sec-simulacion-forward' on page 166 undefined on input line 6706.
-
-
-LaTeX Warning: Reference `eq-desagregacion-quincenal' on page 166 undefined on input line 6707.
-
-
-LaTeX Warning: Citation `ref-Castelletti2010' on page 166 undefined on input line 6713.
-
-
-LaTeX Warning: Citation `ref-Castelletti2010' on page 166 undefined on input line 6722.
-
-
-LaTeX Warning: Reference `eq-fqi-complejidad-pde' on page 166 undefined on input line 6725.
-
-[166]
-
-LaTeX Warning: Citation `ref-Castelletti2010' on page 167 undefined on input line 6739.
-
-
-LaTeX Warning: Reference `tbl-fqi-complejidad' on page 167 undefined on input line 6751.
-
-
-LaTeX Warning: Citation `ref-Castelletti2010' on page 167 undefined on input line 6762.
-
-
-LaTeX Warning: Citation `ref-Castelletti2010' on page 167 undefined on input line 6762.
-
-
-LaTeX Warning: Reference `eq-fqi-tiempo-pde' on page 167 undefined on input line 6767.
-
-
-LaTeX Warning: Reference `eq-fqi-tiempo-q1' on page 167 undefined on input line 6770.
-
-
-LaTeX Warning: Reference `eq-fqi-tiempo-q2' on page 167 undefined on input line 6770.
-
-
-LaTeX Warning: Reference `eq-fqi-tiempo-pde' on page 167 undefined on input line 6780.
-
-
-LaTeX Warning: Reference `eq-fqi-tiempo-q1' on page 167 undefined on input line 6783.
-
-
-LaTeX Warning: Reference `eq-fqi-tiempo-q2' on page 167 undefined on input line 6783.
-
-[167]
-
-LaTeX Warning: Reference `eq-fqi-tiempo-pde' on page 168 undefined on input line 6809.
-
-
-LaTeX Warning: Reference `eq-fqi-tiempo-q2' on page 168 undefined on input line 6809.
-
-
-LaTeX Warning: Reference `tbl-fqi-complejidad' on page 168 undefined on input line 6810.
-
-[168]
-
-LaTeX Warning: Citation `ref-puterman1994' on page 169 undefined on input line 6838.
-
-
-LaTeX Warning: Citation `ref-Castelletti2010' on page 169 undefined on input line 6840.
-
-
-LaTeX Warning: Reference `tbl-fqi-puente-notacional' on page 169 undefined on input line 6841.
-
-[169] [170]
-chapter 7.
-[171
-
-]
-chapter 8.
-[172
-
-]
-chapter without number
-
-Overfull \hbox (0.13039pt too wide) in paragraph at lines 6914--6916
-$\T1/lmr/m/n/10.95 (+2) m . c o m / mx -[] e s / t h i n k / t o p i c s / r e i n f o r c e m e n t -[] l e a r n i n g ? m h s r c = i b m s e a r c h$
- []
-
-[173
-
-] (Fitted-Q-Iteration--Estimación-de-niveles-de-presas.aux
-LaTeX Info: Redefining \. on input line 10.
-LaTeX Info: Redefining \% on input line 10.
-)
- ***********
-LaTeX2e <2025-11-01>
-L3 programming layer <2020/03/25>
- ***********
-
-
-LaTeX Font Warning: Some font shapes were not available, defaults substituted.
-
-
-LaTeX Warning: There were undefined references.
-
-
-LaTeX Warning: Label(s) may have changed. Rerun to get cross-references right.
-
- ) 
-Here is how much of TeX's memory you used:
- 39907 strings out of 467871
- 805429 string characters out of 5418375
- 1366117 words of memory out of 5000000
- 66944 multiletter control sequences out of 15000+600000
- 809123 words of font info for 383 fonts, out of 8000000 for 9000
- 1141 hyphenation exceptions out of 8191
- 108i,12n,107p,11328b,1059s stack positions out of 10000i,1000n,20000p,200000b,200000s
-<C:/Users/rubi_/AppData/Local/Programs/MiKTeX/fonts/type1/public/fontawesome5/FontAwesome5Free-Solid.pfb><C:/Users/rubi_/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmbx10.pfb><C:/Users/rubi_/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmbx12.pfb><C:/Users/rubi_/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmbx8.pfb><C:/Users/rubi_/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmbxi10.pfb><C:/Users/rubi_/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmcsc10.pfb><C:/Users/rubi_/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmex10.pfb><C:/Users/rubi_/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmmi10.pfb><C:/Users/rubi_/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmmi12.pfb><C:/Users/rubi_/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmmi6.pfb><C:/Users/rubi_/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmmi8.pfb><C:/Users/rubi_/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmr10.pfb><C:/Users/rubi_/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmr12.pfb><C:/Users/rubi_/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmr6.pfb><C:/Users/rubi_/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmr7.pfb><C:/Users/rubi_/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmr8.pfb><C:/Users/rubi_/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmri10.pfb><C:/Users/rubi_/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmss10.pfb><C:/Users/rubi_/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmssbo10.pfb><C:/Users/rubi_/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmssbx10.pfb><C:/Users/rubi_/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmsy10.pfb><C:/Users/rubi_/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmsy6.pfb><C:/Users/rubi_/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmsy7.pfb><C:/Users/rubi_/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmsy8.pfb><C:/Users/rubi_/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmtt10.pfb><C:/Users/rubi_/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/symbols/msam10.pfb><C:/Users/rubi_/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/symbols/msbm10.pfb>
-Output written on Fitted-Q-Iteration--Estimación-de-niveles-de-presas.pdf (173 pages, 2685784 bytes).
-PDF statistics:
- 2018 PDF objects out of 2073 (max. 8388607)
- 751 named destinations out of 1000 (max. 500000)
- 105460 words of extra memory for PDF output out of 106986 (max. 10000000)
-
+LaTeX Warning: Reference `eq-balance-malp' on page 33 unde
