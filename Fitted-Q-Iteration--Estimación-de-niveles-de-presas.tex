@@ -2240,22 +2240,39 @@ se ejecutan las operaciones siguientes:
   \begin{itemize}
   \item
     En La Angostura (\(i = 1\)):
-    \(V_{1,\text{bal}} = V_{1,\text{ini}} + W_{1,\tau,q} - k_1^* \cdot \Delta V / N_{q,m}\),
-    de donde \(D_1 = \max(0, V_{1,\text{bal}} - V_{1,\max})\),
-    \(\text{Def}_1 = \max(0, -V_{1,\text{bal}})\),
-    \(\text{Turb}_1 = \max(0, k_1^* \cdot \Delta V / N_{q,m} - \text{Def}_1)\)
-    y
-    \(V_{1,\text{fin}} = \min(\max(V_{1,\text{bal}}, 0), V_{1,\max})\).
+    \[V_{1,\text{bal}} = V_{1,\text{ini}} + W_{1,\tau,q} - k_1^* \cdot \Delta V / N_{q,m},\]
+    de donde:
+
+    \begin{itemize}
+    \tightlist
+    \item
+      \(D_1 = \max(0, V_{1,\text{bal}} - V_{1,\max})\),
+    \item
+      \(\text{Def}_1 = \max(0, -V_{1,\text{bal}})\),
+    \item
+      \(\text{Turb}_1 = \max(0, k_1^* \cdot \Delta V / N_{q,m} - \text{Def}_1)\)
+    \item
+      y
+      \(V_{1,\text{fin}} = \min(\max(V_{1,\text{bal}}, 0), V_{1,\max}).\)
+    \end{itemize}
   \item
     En Malpaso (\(i = 2\)): recibe la descarga total de La Angostura
-    (\(\text{Turb}_1 + D_1\)), resultando
-    \(V_{2,\text{bal}} = V_{2,\text{ini}} + W_{2,\tau,q} + (\text{Turb}_1 + D_1) - k_2^* \cdot \Delta V / N_{q,m}\),
+    (\(\text{Turb}_1 + D_1\)), resultando:
+    \[V_{2,\text{bal}} = V_{2,\text{ini}} + W_{2,\tau,q} + (\text{Turb}_1 + D_1) - k_2^* \cdot \Delta V / N_{q,m},\]
     con las correspondientes holguras
-    \(D_2 = \max(0, V_{2,\text{bal}} - V_{2,\max})\),
-    \(\text{Def}_2 = \max(0, -V_{2,\text{bal}})\),
-    \(\text{Turb}_2 = \max(0, k_2^* \cdot \Delta V / N_{q,m} - \text{Def}_2)\)
-    y el volumen final acotado
-    \(V_{2,\text{fin}} = \min(\max(V_{2,\text{bal}}, 0), V_{2,\max}) \in [0, V_{2,\max}]\).
+
+    \begin{itemize}
+    \tightlist
+    \item
+      \(D_2 = \max(0, V_{2,\text{bal}} - V_{2,\max})\),
+    \item
+      \(\text{Def}_2 = \max(0, -V_{2,\text{bal}})\),
+    \item
+      \(\text{Turb}_2 = \max(0, k_2^* \cdot \Delta V / N_{q,m} - \text{Def}_2)\)
+    \item
+      y el volumen final acotado
+      \(V_{2,\text{fin}} = \min(\max(V_{2,\text{bal}}, 0), V_{2,\max}) \in [0, V_{2,\max}].\)
+    \end{itemize}
   \end{itemize}
 \item
   Se evalúa la elevación media quincenal \(\bar{Z}_i\) mediante la
@@ -2772,7 +2789,7 @@ solución óptima del problema (Ecuación~\ref{eq-fqi-criterio-tdr})
 satisface de forma única la ecuación recursiva para la función de valor
 estado-acción \(Q_t(\mathbf{x}_t, \mathbf{u}_t)\):
 
-\begin{equation}\protect\phantomsection\label{eq-fqi-bellman-q}{Q_t(\mathbf{x}_t, \mathbf{u}_t) = \mathbb{E}_{\varepsilon_{t+1}} \left[ g_t(\mathbf{x}_t, \mathbf{u}_t, \varepsilon_{t+1}) + \gamma \max_{\mathbf{u}_{t+1} \in U} Q_{t+1}(\mathbf{x}_{t+1}, \mathbf{u}_{t+1}) \right], \qquad \forall\, (\mathbf{x}_t, \mathbf{u}_t) \in \mathcal{S}_x \times U,}\end{equation}
+\begin{equation}\protect\phantomsection\label{eq-fqi-bellman-q}{Q_t(\mathbf{x}_t, \mathbf{u}_t) = \mathbb{E}_{\varepsilon_{t+1}} \left[ g_t(\mathbf{x}_t, \mathbf{u}_t, \varepsilon_{t+1}) + \gamma \max_{\mathbf{u}_{t+1} \in U} Q_{t+1}(\mathbf{x}_{t+1}, \mathbf{u}_{t+1}) \right], \forall\, (\mathbf{x}_t, \mathbf{u}_t) \in \mathcal{S}_x \times U,}\end{equation}
 
 donde
 \(\mathbf{x}_{t+1} = f_t(\mathbf{x}_t, \mathbf{u}_t, \varepsilon_{t+1})\).
@@ -3515,8 +3532,8 @@ Estructura de cálculo & Barrido acoplado por estado y etapa & \(M\)
 paralela natural de orden \(M\) \\
 \end{longtable}
 
-\section{Conclusiones del Capítulo: Comparación Metodológica y de
-Resultados entre PDE y FQI}\label{sec-fqi-conclusiones}
+\section{Comparación Metodológica y de Resultados entre PDE y
+FQI}\label{sec-fqi-conclusiones}
 
 \subsection{Síntesis Metodológica
 Comparativa}\label{suxedntesis-metodoluxf3gica-comparativa}

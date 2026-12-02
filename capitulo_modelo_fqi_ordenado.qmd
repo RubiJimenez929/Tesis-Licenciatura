@@ -112,9 +112,9 @@ En su planteamiento teórico general [@Castelletti2010, Secs. 2.2 y 3.1, Ecs. 8�
 
 Por el Principio de Optimalidad de Bellman [@puterman1994markov, Teorema 6.2.3; @Castelletti2010, Ec. 12], la solución óptima del problema (@eq-fqi-criterio-tdr) satisface de forma única la ecuación recursiva para la función de valor estado-acción $Q_t(\mathbf{x}_t, \mathbf{u}_t)$:
 
-$$Q_t(\mathbf{x}_t, \mathbf{u}_t) = \mathbb{E}_{\varepsilon_{t+1}} \left[ g_t(\mathbf{x}_t, \mathbf{u}_t, \varepsilon_{t+1}) + \gamma \max_{\mathbf{u}_{t+1} \in U} Q_{t+1}(\mathbf{x}_{t+1}, \mathbf{u}_{t+1}) \right], \qquad \forall\, (\mathbf{x}_t, \mathbf{u}_t) \in \mathcal{S}_x \times U,$$ {#eq-fqi-bellman-q}
+$$Q_t(\mathbf{x}_t, \mathbf{u}_t) = \mathbb{E}_{\varepsilon_{t+1}} \left[ g_t(\mathbf{x}_t, \mathbf{u}_t, \varepsilon_{t+1}) + \gamma \max_{\mathbf{u}_{t+1} \in U} Q_{t+1}(\mathbf{x}_{t+1}, \mathbf{u}_{t+1}) \right],$$ {#eq-fqi-bellman-q}
 
-donde $\mathbf{x}_{t+1} = f_t(\mathbf{x}_t, \mathbf{u}_t, \varepsilon_{t+1})$. La solución óptima $Q_t^*(\mathbf{x}_t, \mathbf{u}_t)$ representa la recompensa descontada acumulada esperada al ejecutar $\mathbf{u}_t$ desde $\mathbf{x}_t$ en $t$ y operar óptimamente a partir de $t+1$. Su enlace exacto con la función de valor de estado $V_t^*(\mathbf{x}_t)$ —equivalente a $V^*(s)$ (@eq-valor-optimo) y denotada $H_t(\mathbf{x}_t)$ en @Castelletti2010 (Ec. 13)— está dado por:
+$\forall\, (\mathbf{x}_t, \mathbf{u}_t) \in \mathcal{S}_x \times U$ y donde $\mathbf{x}_{t+1} = f_t(\mathbf{x}_t, \mathbf{u}_t, \varepsilon_{t+1})$. La solución óptima $Q_t^*(\mathbf{x}_t, \mathbf{u}_t)$ representa la recompensa descontada acumulada esperada al ejecutar $\mathbf{u}_t$ desde $\mathbf{x}_t$ en $t$ y operar óptimamente a partir de $t+1$. Su enlace exacto con la función de valor de estado $V_t^*(\mathbf{x}_t)$ —equivalente a $V^*(s)$ (@eq-valor-optimo) y denotada $H_t(\mathbf{x}_t)$ en @Castelletti2010 (Ec. 13)— está dado por:
 
 $$V_t^*(\mathbf{x}_t) \equiv H_t(\mathbf{x}_t) = \max_{\mathbf{u}_t \in U} Q_t^*(\mathbf{x}_t, \mathbf{u}_t),$$ {#eq-fqi-relacion-vq}
 
@@ -179,9 +179,9 @@ $$U_1 = U_2 = \{0,\, 1,\, 2,\, \ldots,\, 8\}, \qquad \lvert U \rvert = 9 \times 
 
 lo cual introduce un factor de reducción $r_u = 121 / 81 \approx 1.49$ respecto de $\mathcal{A}$, generando $5{,}670$ combinaciones estado-decisión por etapa ($9.84\%$ de los $57{,}596$ pares de la PDE). Tomando $N_a = 5$ realizaciones hidrológicas representativas equiespaciadas del registro histórico de $N = 50$ años (1959–2008) para cada etapa $t \in \{0, \dots, 5\}$, la cardinalidad total resulta:
 
-$$\#\mathcal{F} = T \cdot |S_1^{\text{g}}| \cdot |S_2^{\text{g}}| \cdot |U_1| \cdot |U_2| \cdot N_a = 6 \times 10 \times 7 \times 9 \times 9 \times 5 = 170{,}100\ \text{cuádruplas},$$ {#eq-fqi-cardinalidad-F}
+$$\#\mathcal{F} = T \cdot |S_1^{\text{g}}| \cdot |S_2^{\text{g}}| \cdot |U_1| \cdot |U_2| \cdot N_a = 6 \times 10 \times 7 \times 9 \times 9 \times 5 = 170{,}100\$$ {#eq-fqi-cardinalidad-F}
 
-con $28{,}350$ muestras por etapa. La @tbl-fqi-malla sintetiza ambos diseños.
+cuádruplas con $28{,}350$ muestras por etapa. La @tbl-fqi-malla sintetiza ambos diseños.
 
 | Componente del diseño | PDE discreta (capítulo previo) | FQI con malla gruesa | Relación de reducción |
 |:-----------------|:----------------:|:----------------:|:-----------------|
@@ -246,9 +246,9 @@ Integrando la formulación en estado aumentado periódico (@eq-fqi-estado-aument
 
 ::: {.callout-note appearance="simple" icon="false" title="Algoritmo 1: Fitted Q-Iteration (FQI) periódico por lotes"}
 - **Entradas:** Conjunto de experiencia $\mathcal{F} = \left\{ \left\langle (t, \mathbf{x}_t)^l,\, \mathbf{u}_t^l,\, (t', \mathbf{x}_{t+1})^l,\, g_{t+1}^l \right\rangle \right\}_{l=1}^{\#\mathcal{F}}$ con $t'^l = (t^l + 1) \bmod T$; algoritmo de regresión no paramétrica *Extra-Trees* parametrizado por $(K, n_{\min}, M)$ (@sec-fqi-extratrees); factor de descuento $\gamma \in (0, 1)$; horizonte máximo de iteraciones $\bar{h} \in \mathbb{N}$.
-- **Inicialización:** $$h \gets 0, \qquad \hat{Q}_0\!\left((t, \mathbf{x}_t),\, \mathbf{u}_t\right) \equiv 0 \quad \forall\, (t, \mathbf{x}_t, \mathbf{u}_t) \in \{0, \dots, T-1\} \times \mathcal{S}_x \times U.$$
+- **Inicialización:** $$h \gets 0, \text{ } \hat{Q}_0\!\left((t, \mathbf{x}_t),\, \mathbf{u}_t\right) \equiv 0 \quad \forall\, (t, \mathbf{x}_t, \mathbf{u}_t) \in \{0, \dots, T-1\} \times \mathcal{S}_x \times U.$$
 - **Ciclo iterativo:** Para $h = 1, 2, \dots, \bar{h}$:
-  1.  **Construcción del conjunto de entrenamiento** $\mathcal{TS}_h = \left\{ \left\langle \mathbf{z}^l,\, o^l \right\rangle \right\}_{l=1}^{\#\mathcal{F}}$, asignando para cada $l = 1, \dots, \#\mathcal{F}$: $$\mathbf{z}^l = \left((t, \mathbf{x}_t)^l,\, \mathbf{u}_t^l\right), \qquad o^l = g_{t+1}^l + \gamma \max_{\mathbf{u}_{t+1} \in U} \hat{Q}_{h-1}\!\left((t'^l, \mathbf{x}_{t+1}^l),\, \mathbf{u}_{t+1}\right),$$ aplicando la cota simétrica $\Pi_{[-M_Q, M_Q]}$ sobre el respaldo recursivo para $h \ge 2$.
+  1.  **Construcción del conjunto de entrenamiento** $$\mathcal{TS}_h = \left\{ \left\langle \mathbf{z}^l,\, o^l \right\rangle \right\}_{l=1}^{\#\mathcal{F}},$$ asignando para cada $l = 1, \dots, \#\mathcal{F}$: $$\mathbf{z}^l = \left((t, \mathbf{x}_t)^l,\, \mathbf{u}_t^l\right), \text{ } o^l = g_{t+1}^l + \gamma \max_{\mathbf{u}_{t+1} \in U} \hat{Q}_{h-1}\!\left((t'^l, \mathbf{x}_{t+1}^l),\, \mathbf{u}_{t+1}\right),$$ aplicando la cota simétrica $\Pi_{[-M_Q, M_Q]}$ sobre el respaldo recursivo para $h \ge 2$.
   2.  **Regresión por lotes:** Ajustar el ensamble *Extra-Trees* por mínimos cuadrados sobre $\mathcal{TS}_h$ para obtener la aproximación actualizada $\hat{Q}_h(\cdot)$.
 - **Salida:** Función de valor estado-acción aproximada $\hat{Q}_{\bar{h}}(\cdot)$ y política periódica derivada $\hat{p} = \{\hat{m}_0, \dots, \hat{m}_{T-1}\}^\infty$, donde: $$\hat{m}_t(\mathbf{x}_t) \in \arg\max_{\mathbf{u}_t \in U} \hat{Q}_{\bar{h}}\!\left((t, \mathbf{x}_t),\, \mathbf{u}_t\right), \qquad \forall\, t \in \{0, \dots, T-1\},\; \mathbf{x}_t \in \mathcal{S}.$$
 :::
@@ -263,7 +263,7 @@ Aunque el Algoritmo 1 es compatible en principio con cualquier regresor por mín
 
 **Flexibilidad estructural.** La combinación de generación hidroeléctrica cóncava, acoplamiento en cascada y penalizaciones discontinuas por derrame, déficit y Curva Guía POL 7 genera superficies de valor $Q^*$ altamente no lineales con cambios de curvatura entre estaciones y fronteras de factibilidad, imposibles de capturar mediante formas paramétricas rígidas.
 
-**Estabilidad iterativa y ausencia de calibración no lineal.** Al ejecutarse la regresión desde cero en cada iteración $h$, los aproximadores paramétricos globales —como redes neuronales artificiales— exigen optimizaciones iterativas costosas en cada paso y pueden divergir al acoplarse con el operador de Bellman [@BertsekasTsitsiklis1996; @TsitsiklisRoy1996]. Por el contrario, los ensambles de árboles de regresión generan estimaciones mediante promedios convexos locales de observaciones en $\mathcal{TS}_h$, lo cual los convierte en operadores no expansivos que garantizan aproximaciones acotadas [@Ernst2005]. Entre las arquitecturas arbóreas comparadas por @Ernst2005 y @Castelletti2010, **Extra-Trees** (*Extremely Randomized Trees*) [@geurts2006] ofrece el equilibrio óptimo entre suavizado, precisión de política y escalabilidad.
+**Estabilidad iterativa y ausencia de calibración no lineal.** Al ejecutarse la regresión desde cero en cada iteración $h$, los aproximadores paramétricos globales, como redes neuronales artificiales, exigen optimizaciones iterativas costosas en cada paso y pueden divergir al acoplarse con el operador de Bellman [@BertsekasTsitsiklis1996; @TsitsiklisRoy1996]. Por el contrario, los ensambles de árboles de regresión generan estimaciones mediante promedios convexos locales de observaciones en $\mathcal{TS}_h$, lo cual los convierte en operadores no expansivos que garantizan aproximaciones acotadas [@Ernst2005]. Entre las arquitecturas arbóreas comparadas por @Ernst2005 y @Castelletti2010, **Extra-Trees** (*Extremely Randomized Trees*) [@geurts2006] ofrece el equilibrio óptimo entre suavizado, precisión de política y escalabilidad.
 :::
 
 ### Formulación Matemática de Extra-Trees
@@ -277,8 +277,7 @@ Sobre el conjunto de entrenamiento $\mathcal{TS}_h = \{\langle \mathbf{z}^l, o^l
 
 2.  **Selección aleatoria de direcciones y puntos de corte:** En cada nodo interno se sortean aleatoriamente sin reemplazo $K \in \{1, \dots, n\}$ coordenadas candidatas $\{d_1, \dots, d_K\} \subseteq \{1, \dots, n\}$. Para cada dirección $d_k$, en lugar de buscar exhaustivamente el corte óptimo sobre todos los datos, se extrae un **umbral aleatorio** $\theta_k$ distribuido uniformemente en $[\min_{l \in \mathcal{D}} z_{d_k}^l,\, \max_{l \in \mathcal{D}} z_{d_k}^l]$, induciendo la partición binaria:
 
-    $$\mathcal{D}_L(d_k, \theta_k) = \left\{ \langle \mathbf{z}^l, o^l \rangle \in \mathcal{D} \;\middle|\; z_{d_k}^l \le \theta_k \right\},
-    \qquad
+    $$\mathcal{D}_L(d_k, \theta_k) = \left\{ \langle \mathbf{z}^l, o^l \rangle \in \mathcal{D} \;\middle|\; z_{d_k}^l \le \theta_k \right\}, \text{ }
     \mathcal{D}_R(d_k, \theta_k) = \mathcal{D} \setminus \mathcal{D}_L(d_k, \theta_k),$$ {#eq-fqi-particion}
 
     sujeta a que ambos hijos satisfagan el requisito de cardinalidad mínima de hoja $|\mathcal{D}_L| \ge n_{\text{hoja}}$ y $|\mathcal{D}_R| \ge n_{\text{hoja}}$.
@@ -367,7 +366,7 @@ siendo $\#\mathcal{F} = T \, (N_{x_s}/r_s)^{n_s} \, (N_{u}/r_u)^{n_u} \, N_a$ y 
 : Comparación analítica de complejidad computacional y escalamiento entre la PDE discreta y FQI con Extra-Trees [@Castelletti2010]. {#tbl-fqi-complejidad}
 :::
 
-## Conclusiones del Capítulo: Comparación Metodológica y de Resultados entre PDE y FQI {#sec-fqi-conclusiones}
+## Comparación Metodológica y de Resultados entre PDE y FQI {#sec-fqi-conclusiones}
 
 ### Síntesis Metodológica Comparativa
 

@@ -794,9 +794,19 @@ Partiendo al inicio de 1959 con el 70% de la capacidad máxima de diseño del mo
 
 4.  Se ejecuta el balance físico continuo acoplado en cascada (en $\text{hm}^3$) con la afluencia histórica observada $W_{i,\tau,q}$:
 
-    - En La Angostura ($i = 1$): $V_{1,\text{bal}} = V_{1,\text{ini}} + W_{1,\tau,q} - k_1^* \cdot \Delta V / N_{q,m}$, de donde $D_1 = \max(0, V_{1,\text{bal}} - V_{1,\max})$, $\text{Def}_1 = \max(0, -V_{1,\text{bal}})$, $\text{Turb}_1 = \max(0, k_1^* \cdot \Delta V / N_{q,m} - \text{Def}_1)$ y $V_{1,\text{fin}} = \min(\max(V_{1,\text{bal}}, 0), V_{1,\max})$.
+    - En La Angostura ($i = 1$): $$V_{1,\text{bal}} = V_{1,\text{ini}} + W_{1,\tau,q} - k_1^* \cdot \Delta V / N_{q,m},$$ de donde:
 
-    - En Malpaso ($i = 2$): recibe la descarga total de La Angostura ($\text{Turb}_1 + D_1$), resultando $V_{2,\text{bal}} = V_{2,\text{ini}} + W_{2,\tau,q} + (\text{Turb}_1 + D_1) - k_2^* \cdot \Delta V / N_{q,m}$, con las correspondientes holguras $D_2 = \max(0, V_{2,\text{bal}} - V_{2,\max})$, $\text{Def}_2 = \max(0, -V_{2,\text{bal}})$, $\text{Turb}_2 = \max(0, k_2^* \cdot \Delta V / N_{q,m} - \text{Def}_2)$ y el volumen final acotado $V_{2,\text{fin}} = \min(\max(V_{2,\text{bal}}, 0), V_{2,\max}) \in [0, V_{2,\max}]$.
+        - $D_1 = \max(0, V_{1,\text{bal}} - V_{1,\max})$, 
+        - $\text{Def}_1 = \max(0, -V_{1,\text{bal}})$, 
+        - $\text{Turb}_1 = \max(0, k_1^* \cdot \Delta V / N_{q,m} - \text{Def}_1)$ 
+        - y $V_{1,\text{fin}} = \min(\max(V_{1,\text{bal}}, 0), V_{1,\max}).$
+
+    - En Malpaso ($i = 2$): recibe la descarga total de La Angostura ($\text{Turb}_1 + D_1$), resultando: $$V_{2,\text{bal}} = V_{2,\text{ini}} + W_{2,\tau,q} + (\text{Turb}_1 + D_1) - k_2^* \cdot \Delta V / N_{q,m},$$ con las correspondientes holguras 
+
+        - $D_2 = \max(0, V_{2,\text{bal}} - V_{2,\max})$, 
+        - $\text{Def}_2 = \max(0, -V_{2,\text{bal}})$, 
+        - $\text{Turb}_2 = \max(0, k_2^* \cdot \Delta V / N_{q,m} - \text{Def}_2)$ 
+        - y el volumen final acotado $V_{2,\text{fin}} = \min(\max(V_{2,\text{bal}}, 0), V_{2,\max}) \in [0, V_{2,\max}].$
 
 5.  Se evalúa la elevación media quincenal $\bar{Z}_i$ mediante la @eq-elevacion-angostura, la @eq-elevacion-malpaso y la @eq-elevacion-media a partir de $V_{i,\text{ini}}$ y $V_{i,\text{fin}}$ en $\text{hm}^3$.
 
