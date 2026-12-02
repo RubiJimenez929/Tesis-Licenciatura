@@ -133,7 +133,6 @@ window.Quarto = {
 };
 </script>
 
-<link rel="stylesheet" href="estilos.css">
 </head>
 
 <body class="nav-sidebar floating quarto-light"><script id="quarto-html-before-body" type="application/javascript">
@@ -843,7 +842,7 @@ Tabla&nbsp;3.2: Niveles máximos de almacenamiento seguro según Curva Guía POL
 </div>
 </figure>
 </div>
-<p>El rebase de la Curva Guía en la presa <span class="math inline">\(i \in \{1, 2\}\)</span> durante la etapa <span class="math inline">\(m\)</span> se cuantifica al cierre de la etapa como:</p>
+<p>hola El rebase de la Curva Guía en la presa <span class="math inline">\(i \in \{1, 2\}\)</span> durante la etapa <span class="math inline">\(m\)</span> se cuantifica al cierre de la etapa como:</p>
 <p><span class="math display">\[\text{rebaseCG}_i := \max\bigl(0,\; s_i' - s_i^{\text{CG}}(m)\bigr), \quad i \in \{1, 2\}.\]</span></p>
 <p>La incorporación explícita de esta restricción en la función de recompensa, mediante una penalización proporcional al rebase, permite que la política óptima aprenda a respetar la Curva Guía sin necesidad de imponer restricciones duras dependientes del estado y la etapa que complicarían la estructura del conjunto <span class="math inline">\(\mathcal{A}\)</span>.</p>
 <p><strong>Penalizaciones exteriores y beneficio inmediato esperado.</strong> Para incorporar los objetivos de seguridad hidrológica y evitar que las decisiones óptimas violen los límites operativos seguros, el modelo adopta el <strong>método de funciones de penalización exterior</strong>, integrando tres términos lineales a tramos:</p>

@@ -133,7 +133,6 @@ window.Quarto = {
 };
 </script>
 
-<link rel="stylesheet" href="estilos.css">
 </head>
 
 <body class="nav-sidebar floating quarto-light"><script id="quarto-html-before-body" type="application/javascript">
@@ -790,7 +789,7 @@ Tabla&nbsp;4.2: Correspondencia notacional entre la formulación MDP clásica de
 <p>En FQI, la evidencia empírica sobre la dinámica en cascada y la función objetivo se concentra en un conjunto finito de transiciones de un paso denominado <strong>conjunto de experiencia</strong> <span class="citation" data-cites="Ernst2005 Castelletti2010">(<a href="references.html#ref-Ernst2005" role="doc-biblioref">Ernst et&nbsp;al. 2005</a>; <a href="references.html#ref-Castelletti2010" role="doc-biblioref">Castelletti et&nbsp;al. 2010, sec. 3.1</a>)</span>:</p>
 <p><span id="eq-fqi-conjunto-F"><span class="math display">\[\mathcal{F} = \left\{ \left\langle (t, \mathbf{x}_t)^l,\; \mathbf{u}_t^l,\; (t', \mathbf{x}_{t+1})^l,\; g_{t+1}^l \right\rangle \right\}_{l=1}^{\#\mathcal{F}}, \tag{4.8}\]</span></span></p>
 <p>donde <span class="math inline">\(\#\mathcal{F}\)</span> denota la cardinalidad del conjunto, <span class="math inline">\(t' = (t+1)\bmod T\)</span> según la <a href="#eq-fqi-transicion-temporal" class="quarto-xref">Ecuación&nbsp;<span>4.7</span></a>, y cada cuádrupla <span class="math inline">\(l\)</span> registra el estado aumentado inicial <span class="math inline">\((t, \mathbf{x}_t)^l\)</span>, la decisión <span class="math inline">\(\mathbf{u}_t^l\)</span>, el estado aumentado sucesor <span class="math inline">\((t', \mathbf{x}_{t+1})^l\)</span> y la recompensa inmediata realizada <span class="math inline">\(g_{t+1}^l\)</span>.</p>
-<p>Extraer <span class="math inline">\(\mathcal{F}\)</span> exclusivamente de la trayectoria histórica real de operación sesga el aprendizaje hacia políticas subóptimas cuando dicha operación fue conservadora <span class="citation" data-cites="TsitsiklisRoy1996 Castelletti2010">(<a href="references.html#ref-TsitsiklisRoy1996" role="doc-biblioref"><strong>TsitsiklisRoy1996?</strong></a>; <a href="references.html#ref-Castelletti2010" role="doc-biblioref">Castelletti et&nbsp;al. 2010, sec. 3.2</a>)</span>. Para garantizar cobertura uniforme del espacio sin reintroducir la maldición del modelado hidrológico, se adopta el esquema <strong>parcialmente libre de modelo</strong> (<em>partial model-free</em>) <span class="citation" data-cites="Castelletti2001 Castelletti2010">(<a href="references.html#ref-Castelletti2001" role="doc-biblioref">Castelletti et&nbsp;al. 2001</a>; <a href="references.html#ref-Castelletti2010" role="doc-biblioref">Castelletti et&nbsp;al. 2010, sec. 3.2</a>)</span>:</p>
+<p>Extraer <span class="math inline">\(\mathcal{F}\)</span> exclusivamente de la trayectoria histórica real de operación sesga el aprendizaje hacia políticas subóptimas cuando dicha operación fue conservadora <span class="citation" data-cites="TsitsiklisRoy1996 Castelletti2010">(<a href="references.html#ref-TsitsiklisRoy1996" role="doc-biblioref">Tsitsiklis y Van Roy 1996</a>; <a href="references.html#ref-Castelletti2010" role="doc-biblioref">Castelletti et&nbsp;al. 2010, sec. 3.2</a>)</span>. Para garantizar cobertura uniforme del espacio sin reintroducir la maldición del modelado hidrológico, se adopta el esquema <strong>parcialmente libre de modelo</strong> (<em>partial model-free</em>) <span class="citation" data-cites="Castelletti2001 Castelletti2010">(<a href="references.html#ref-Castelletti2001" role="doc-biblioref">Castelletti et&nbsp;al. 2001</a>; <a href="references.html#ref-Castelletti2010" role="doc-biblioref">Castelletti et&nbsp;al. 2010, sec. 3.2</a>)</span>:</p>
 <ul>
 <li><strong>Componentes no controlados (escurrimientos de cuenca):</strong> Las afluencias naturales <span class="math inline">\(\varepsilon_{t+1} = (\varepsilon_{1,t+1}, \varepsilon_{2,t+1})\)</span> son independientes de las decisiones <span class="math inline">\(\mathbf{u}_t\)</span>. Por ello, se prescinde de modelos hidrológicos paramétricos, de las probabilidades <span class="math inline">\(P_m(x_1, x_2)\)</span> (<a href="ModeloMatematicoNew_ordenado.html#eq-probabilidad-clasica" class="quarto-xref">Ecuación&nbsp;<span>3.5</span></a>), del núcleo <span class="math inline">\(p_m(s' \mid s, a)\)</span> (<a href="ModeloMatematicoNew_ordenado.html#eq-nucleo-markoviano" class="quarto-xref">Ecuación&nbsp;<span>3.9</span></a>) y del tensor esperado <span class="math inline">\(\Phi_m(s, a)\)</span> (<a href="ModeloMatematicoNew_ordenado.html#sec-recompensa-esperada" class="quarto-xref"><span>Sección 3.4.1</span></a>). Las series históricas agregadas y discretizadas en la <a href="ModeloMatematicoNew_ordenado.html#sec-afluencias" class="quarto-xref"><span>Sección 3.2.4</span></a> (<a href="ModeloMatematicoNew_ordenado.html#eq-afluencias-etapa" class="quarto-xref">Ecuación&nbsp;<span>3.4</span></a>) se utilizan directamente como realizaciones no paramétricas que preservan la correlación espacial entre ambos embalses.</li>
 <li><strong>Componentes controlados (dinámica en cascada y beneficio neto):</strong> El estado sucesor y el desempeño inmediato de cada muestra se evalúan mediante el balance acoplado en cascada (<a href="ModeloMatematicoNew_ordenado.html#eq-balance-angostura" class="quarto-xref">Ecuación&nbsp;<span>3.6</span></a>–<a href="ModeloMatematicoNew_ordenado.html#eq-mapeo-transicion" class="quarto-xref">Ecuación&nbsp;<span>3.8</span></a>) y la función de beneficio neto <span class="math inline">\(b_m\)</span> de la <a href="ModeloMatematicoNew_ordenado.html#sec-recompensa" class="quarto-xref"><span>Sección 3.2.6</span></a> (<a href="ModeloMatematicoNew_ordenado.html#eq-generacion-relativa" class="quarto-xref">Ecuación&nbsp;<span>3.13</span></a>, <a href="ModeloMatematicoNew_ordenado.html#tbl-pol7" class="quarto-xref">Tabla&nbsp;<span>3.2</span></a>):</li>
@@ -810,9 +809,14 @@ Tabla&nbsp;4.2: Correspondencia notacional entre la formulación MDP clásica de
 <p><span id="eq-fqi-espacio-decisiones"><span class="math display">\[U_1 = U_2 = \{0,\, 1,\, 2,\, \ldots,\, 8\}, \qquad \lvert U \rvert = 9 \times 9 = 81\ \text{decisiones conjuntas}, \tag{4.12}\]</span></span></p>
 <p>lo cual introduce un factor de reducción <span class="math inline">\(r_u = 121 / 81 \approx 1.49\)</span> respecto de <span class="math inline">\(\mathcal{A}\)</span>, generando <span class="math inline">\(5{,}670\)</span> combinaciones estado-decisión por etapa (<span class="math inline">\(9.84\%\)</span> de los <span class="math inline">\(57{,}596\)</span> pares de la PDE). Tomando <span class="math inline">\(N_a = 5\)</span> realizaciones hidrológicas representativas equiespaciadas del registro histórico de <span class="math inline">\(N = 50\)</span> años (1959–2008) para cada etapa <span class="math inline">\(t \in \{0, \dots, 5\}\)</span>, la cardinalidad total resulta:</p>
 <p><span id="eq-fqi-cardinalidad-F"><span class="math display">\[\#\mathcal{F} = T \cdot |S_1^{\text{g}}| \cdot |S_2^{\text{g}}| \cdot |U_1| \cdot |U_2| \cdot N_a = 6 \times 10 \times 7 \times 9 \times 9 \times 5 = 170{,}100\ \text{cuádruplas}, \tag{4.13}\]</span></span></p>
-<p>con <span class="math inline">\(28{,}350\)</span> muestras por etapa. La <span class="quarto-unresolved-ref">?tbl-fqi-malla</span> sintetiza ambos diseños.</p>
+<p>con <span class="math inline">\(28{,}350\)</span> muestras por etapa. La <a href="#tbl-fqi-malla" class="quarto-xref">Tabla&nbsp;<span>4.3</span></a> sintetiza ambos diseños.</p>
+<div id="tbl-fqi-malla" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-fqi-malla-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Tabla&nbsp;4.3: Contraste estructural entre la retícula densa de la PDE discreta y la malla gruesa del conjunto de experiencia <span class="math inline">\(\mathcal{F}\)</span> en FQI para el sistema La Angostura–Malpaso.
+</figcaption>
+<div aria-describedby="tbl-fqi-malla-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <table class="caption-top table">
-<caption>Contraste estructural entre la retícula densa de la PDE discreta y la malla gruesa del conjunto de experiencia <span class="math inline">\(\mathcal{F}\)</span> en FQI para el sistema La Angostura–Malpaso.</caption>
 <colgroup>
 <col style="width: 23%">
 <col style="width: 26%">
@@ -879,6 +883,9 @@ Tabla&nbsp;4.2: Correspondencia notacional entre la formulación MDP clásica de
 </tbody>
 </table>
 </div>
+</figure>
+</div>
+</div>
 </section>
 </section>
 <section id="sec-fqi-algoritmo" class="level2" data-number="4.4">
@@ -944,13 +951,13 @@ o^l = g_{t+1}^l + \gamma \max_{\mathbf{u}_{t+1} \in U} \hat{Q}_{h-1}\!\left((t'^
 <div style="text-align: justify">
 <p>Aunque el Algoritmo 1 es compatible en principio con cualquier regresor por mínimos cuadrados, su aplicación al control óptimo multirreservorio impone dos condiciones críticas <span class="citation" data-cites="Ernst2005 Castelletti2010">(<a href="references.html#ref-Ernst2005" role="doc-biblioref">Ernst et&nbsp;al. 2005</a>; <a href="references.html#ref-Castelletti2010" role="doc-biblioref">Castelletti et&nbsp;al. 2010, sec. 3.3.1</a>)</span>:</p>
 <p><strong>Flexibilidad estructural.</strong> La combinación de generación hidroeléctrica cóncava, acoplamiento en cascada y penalizaciones discontinuas por derrame, déficit y Curva Guía POL 7 genera superficies de valor <span class="math inline">\(Q^*\)</span> altamente no lineales con cambios de curvatura entre estaciones y fronteras de factibilidad, imposibles de capturar mediante formas paramétricas rígidas.</p>
-<p><strong>Estabilidad iterativa y ausencia de calibración no lineal.</strong> Al ejecutarse la regresión desde cero en cada iteración <span class="math inline">\(h\)</span>, los aproximadores paramétricos globales —como redes neuronales artificiales— exigen optimizaciones iterativas costosas en cada paso y pueden divergir al acoplarse con el operador de Bellman <span class="citation" data-cites="BertsekasTsitsiklis1996 TsitsiklisRoy1996">(<a href="references.html#ref-BertsekasTsitsiklis1996" role="doc-biblioref">Bertsekas y Tsitsiklis 1996</a>; <a href="references.html#ref-TsitsiklisRoy1996" role="doc-biblioref"><strong>TsitsiklisRoy1996?</strong></a>)</span>. Por el contrario, los ensambles de árboles de regresión generan estimaciones mediante promedios convexos locales de observaciones en <span class="math inline">\(\mathcal{TS}_h\)</span>, lo cual los convierte en operadores no expansivos que garantizan aproximaciones acotadas <span class="citation" data-cites="Ernst2005">(<a href="references.html#ref-Ernst2005" role="doc-biblioref">Ernst et&nbsp;al. 2005</a>)</span>. Entre las arquitecturas arbóreas comparadas por <span class="citation" data-cites="Ernst2005">Ernst et&nbsp;al. (<a href="references.html#ref-Ernst2005" role="doc-biblioref">2005</a>)</span> y <span class="citation" data-cites="Castelletti2010">Castelletti et&nbsp;al. (<a href="references.html#ref-Castelletti2010" role="doc-biblioref">2010</a>)</span>, <strong>Extra-Trees</strong> (<em>Extremely Randomized Trees</em>) <span class="citation" data-cites="geurts2006">(<a href="references.html#ref-geurts2006" role="doc-biblioref"><strong>geurts2006?</strong></a>)</span> ofrece el equilibrio óptimo entre suavizado, precisión de política y escalabilidad.</p>
+<p><strong>Estabilidad iterativa y ausencia de calibración no lineal.</strong> Al ejecutarse la regresión desde cero en cada iteración <span class="math inline">\(h\)</span>, los aproximadores paramétricos globales —como redes neuronales artificiales— exigen optimizaciones iterativas costosas en cada paso y pueden divergir al acoplarse con el operador de Bellman <span class="citation" data-cites="BertsekasTsitsiklis1996 TsitsiklisRoy1996">(<a href="references.html#ref-BertsekasTsitsiklis1996" role="doc-biblioref">Bertsekas y Tsitsiklis 1996</a>; <a href="references.html#ref-TsitsiklisRoy1996" role="doc-biblioref">Tsitsiklis y Van Roy 1996</a>)</span>. Por el contrario, los ensambles de árboles de regresión generan estimaciones mediante promedios convexos locales de observaciones en <span class="math inline">\(\mathcal{TS}_h\)</span>, lo cual los convierte en operadores no expansivos que garantizan aproximaciones acotadas <span class="citation" data-cites="Ernst2005">(<a href="references.html#ref-Ernst2005" role="doc-biblioref">Ernst et&nbsp;al. 2005</a>)</span>. Entre las arquitecturas arbóreas comparadas por <span class="citation" data-cites="Ernst2005">Ernst et&nbsp;al. (<a href="references.html#ref-Ernst2005" role="doc-biblioref">2005</a>)</span> y <span class="citation" data-cites="Castelletti2010">Castelletti et&nbsp;al. (<a href="references.html#ref-Castelletti2010" role="doc-biblioref">2010</a>)</span>, <strong>Extra-Trees</strong> (<em>Extremely Randomized Trees</em>) <span class="citation" data-cites="geurts2006">(<a href="references.html#ref-geurts2006" role="doc-biblioref">Geurts et&nbsp;al. 2006</a>)</span> ofrece el equilibrio óptimo entre suavizado, precisión de política y escalabilidad.</p>
 </div>
 </section>
 <section id="formulación-matemática-de-extra-trees" class="level3" data-number="4.5.2">
 <h3 data-number="4.5.2" class="anchored" data-anchor-id="formulación-matemática-de-extra-trees"><span class="header-section-number">4.5.2</span> Formulación Matemática de Extra-Trees</h3>
 <div style="text-align: justify">
-<p>Sobre el conjunto de entrenamiento <span class="math inline">\(\mathcal{TS}_h = \{\langle \mathbf{z}^l, o^l \rangle\}_{l=1}^{\#\mathcal{F}}\)</span> con dimensión de entrada <span class="math inline">\(n = 5\)</span> (<span class="math inline">\(\mathbf{z}^l \in \mathbb{R}^n\)</span>), el algoritmo <strong>Extra-Trees</strong> <span class="citation" data-cites="geurts2006 Castelletti2010">(<a href="references.html#ref-geurts2006" role="doc-biblioref"><strong>geurts2006?</strong></a>; <a href="references.html#ref-Castelletti2010" role="doc-biblioref">Castelletti et&nbsp;al. 2010, sec. 3.3.2</a>)</span> construye un ensamble de <span class="math inline">\(M \in \mathbb{N}\)</span> árboles binarios independientes sobre la totalidad de <span class="math inline">\(\mathcal{TS}_h\)</span> (sin muestreo <em>bootstrap</em>) mediante particionamiento recursivo:</p>
+<p>Sobre el conjunto de entrenamiento <span class="math inline">\(\mathcal{TS}_h = \{\langle \mathbf{z}^l, o^l \rangle\}_{l=1}^{\#\mathcal{F}}\)</span> con dimensión de entrada <span class="math inline">\(n = 5\)</span> (<span class="math inline">\(\mathbf{z}^l \in \mathbb{R}^n\)</span>), el algoritmo <strong>Extra-Trees</strong> <span class="citation" data-cites="geurts2006 Castelletti2010">(<a href="references.html#ref-geurts2006" role="doc-biblioref">Geurts et&nbsp;al. 2006</a>; <a href="references.html#ref-Castelletti2010" role="doc-biblioref">Castelletti et&nbsp;al. 2010, sec. 3.3.2</a>)</span> construye un ensamble de <span class="math inline">\(M \in \mathbb{N}\)</span> árboles binarios independientes sobre la totalidad de <span class="math inline">\(\mathcal{TS}_h\)</span> (sin muestreo <em>bootstrap</em>) mediante particionamiento recursivo:</p>
 <ol type="1">
 <li><p><strong>Condición de hoja terminal y regla de asignación:</strong> Sea <span class="math inline">\(\mathcal{D} \subseteq \mathcal{TS}_h\)</span> el subconjunto muestral que alcanza un nodo de profundidad <span class="math inline">\(d \in \mathbb{Z}_{\ge 0}\)</span>. Si la cardinalidad es inferior al umbral mínimo de división (<span class="math inline">\(|\mathcal{D}| &lt; n_{\min}\)</span>), si se alcanza la profundidad máxima permitida (<span class="math inline">\(d = d_{\max}\)</span>), o si las entradas o salidas en <span class="math inline">\(\mathcal{D}\)</span> son constantes, el nodo se declara <strong>hoja terminal</strong> <span class="math inline">\(\mathcal{L}\)</span> con estimador constante igual a la media local:</p>
 <p><span id="eq-fqi-hoja"><span class="math display">\[\hat{q}_{\mathcal{L}} = \frac{1}{|\mathcal{D}|} \sum_{\langle \mathbf{z}^l, o^l \rangle \in \mathcal{D}} o^l. \tag{4.21}\]</span></span></p></li>
@@ -959,7 +966,7 @@ o^l = g_{t+1}^l + \gamma \max_{\mathbf{u}_{t+1} \in U} \hat{Q}_{h-1}\!\left((t'^
 \qquad
 \mathcal{D}_R(d_k, \theta_k) = \mathcal{D} \setminus \mathcal{D}_L(d_k, \theta_k), \tag{4.22}\]</span></span></p>
 <p>sujeta a que ambos hijos satisfagan el requisito de cardinalidad mínima de hoja <span class="math inline">\(|\mathcal{D}_L| \ge n_{\text{hoja}}\)</span> y <span class="math inline">\(|\mathcal{D}_R| \ge n_{\text{hoja}}\)</span>.</p></li>
-<li><p><strong>Puntuación por reducción de varianza explicada:</strong> Cada división candidata se evalúa mediante la reducción relativa de varianza muestral del objetivo <span class="math inline">\(o\)</span> <span class="citation" data-cites="geurts2006">(<a href="references.html#ref-geurts2006" role="doc-biblioref"><strong>geurts2006?</strong></a>)</span>:</p>
+<li><p><strong>Puntuación por reducción de varianza explicada:</strong> Cada división candidata se evalúa mediante la reducción relativa de varianza muestral del objetivo <span class="math inline">\(o\)</span> <span class="citation" data-cites="geurts2006">(<a href="references.html#ref-geurts2006" role="doc-biblioref">Geurts et&nbsp;al. 2006</a>)</span>:</p>
 <p><span id="eq-fqi-score-varianza"><span class="math display">\[\text{Score}(d_k, \theta_k; \mathcal{D}) = \frac{\widehat{\text{Var}}(\mathcal{D}) - \dfrac{|\mathcal{D}_L|}{|\mathcal{D}|}\widehat{\text{Var}}(\mathcal{D}_L) - \dfrac{|\mathcal{D}_R|}{|\mathcal{D}|}\widehat{\text{Var}}(\mathcal{D}_R)}{\widehat{\text{Var}}(\mathcal{D})}, \tag{4.23}\]</span></span></p>
 <p>donde <span class="math inline">\(\widehat{\text{Var}}(\cdot)\)</span> denota la varianza muestral de los valores <span class="math inline">\(o^l\)</span> en el conjunto correspondiente. Se selecciona el par <span class="math inline">\((d^*, \theta^*)\)</span> que maximiza la <a href="#eq-fqi-score-varianza" class="quarto-xref">Ecuación&nbsp;<span>4.23</span></a> y la construcción prosigue recursivamente en <span class="math inline">\(\mathcal{D}_L^*\)</span> y <span class="math inline">\(\mathcal{D}_R^*\)</span>.</p></li>
 <li><p><strong>Agregación del ensamble:</strong> Repitiendo el proceso estocástico <span class="math inline">\(M\)</span> veces para obtener las funciones constantes a trozos <span class="math inline">\(\hat{Q}_h^{(1)}, \dots, \hat{Q}_h^{(M)}\)</span>, la aproximación resultante de la iteración <span class="math inline">\(h\)</span> es su promedio aritmético:</p>
@@ -970,15 +977,20 @@ o^l = g_{t+1}^l + \gamma \max_{\mathbf{u}_{t+1} \in U} \hat{Q}_{h-1}\!\left((t'^
 <section id="hiperparámetros-adoptados-y-compromiso-sesgovarianza" class="level3" data-number="4.5.3">
 <h3 data-number="4.5.3" class="anchored" data-anchor-id="hiperparámetros-adoptados-y-compromiso-sesgovarianza"><span class="header-section-number">4.5.3</span> Hiperparámetros Adoptados y Compromiso Sesgo–Varianza</h3>
 <div style="text-align: justify">
-<p>La capacidad de generalización y suavizado del regresor Extra-Trees está regulada por <span class="math inline">\(K\)</span>, <span class="math inline">\(n_{\min}\)</span> (junto con <span class="math inline">\(n_{\text{hoja}}\)</span> y <span class="math inline">\(d_{\max}\)</span>) y <span class="math inline">\(M\)</span>, cuya selección obedece al equilibrio teórico sesgo–varianza analizado por <span class="citation" data-cites="geurts2006">(<a href="references.html#ref-geurts2006" role="doc-biblioref"><strong>geurts2006?</strong></a>)</span> y <span class="citation" data-cites="Castelletti2010">Castelletti et&nbsp;al. (<a href="references.html#ref-Castelletti2010" role="doc-biblioref">2010</a>)</span> (Sec. 5.2):</p>
+<p>La capacidad de generalización y suavizado del regresor Extra-Trees está regulada por <span class="math inline">\(K\)</span>, <span class="math inline">\(n_{\min}\)</span> (junto con <span class="math inline">\(n_{\text{hoja}}\)</span> y <span class="math inline">\(d_{\max}\)</span>) y <span class="math inline">\(M\)</span>, cuya selección obedece al equilibrio teórico sesgo–varianza analizado por <span class="citation" data-cites="geurts2006">Geurts et&nbsp;al. (<a href="references.html#ref-geurts2006" role="doc-biblioref">2006</a>)</span> y <span class="citation" data-cites="Castelletti2010">Castelletti et&nbsp;al. (<a href="references.html#ref-Castelletti2010" role="doc-biblioref">2010</a>)</span> (Sec. 5.2):</p>
 <ul>
-<li><strong>Direcciones candidatas por nodo (</strong><span class="math inline">\(K\)</span>): Al variar en <span class="math inline">\(\{1, \dots, n\}\)</span> con <span class="math inline">\(n = 5\)</span>, valores pequeños incrementan la aleatoriedad descartando variables relevantes y elevan el sesgo. Fijar <span class="math inline">\(K = n = 5\)</span> evalúa sistemáticamente las cinco variables de estado-decisión en cada nodo mientras mantiene aleatorios los umbrales <span class="math inline">\(\theta_k\)</span>, configuración demostrada como óptima en problemas de regresión continua <span class="citation" data-cites="geurts2006 Castelletti2010">(<a href="references.html#ref-geurts2006" role="doc-biblioref"><strong>geurts2006?</strong></a>; <a href="references.html#ref-Castelletti2010" role="doc-biblioref">Castelletti et&nbsp;al. 2010, sec. 5.2.1</a>)</span>.</li>
+<li><strong>Direcciones candidatas por nodo (</strong><span class="math inline">\(K\)</span>): Al variar en <span class="math inline">\(\{1, \dots, n\}\)</span> con <span class="math inline">\(n = 5\)</span>, valores pequeños incrementan la aleatoriedad descartando variables relevantes y elevan el sesgo. Fijar <span class="math inline">\(K = n = 5\)</span> evalúa sistemáticamente las cinco variables de estado-decisión en cada nodo mientras mantiene aleatorios los umbrales <span class="math inline">\(\theta_k\)</span>, configuración demostrada como óptima en problemas de regresión continua <span class="citation" data-cites="geurts2006 Castelletti2010">(<a href="references.html#ref-geurts2006" role="doc-biblioref">Geurts et&nbsp;al. 2006</a>; <a href="references.html#ref-Castelletti2010" role="doc-biblioref">Castelletti et&nbsp;al. 2010, sec. 5.2.1</a>)</span>.</li>
 <li><strong>Cardinalidad mínima de hoja (</strong><span class="math inline">\(n_{\text{hoja}}\)</span>) y de división (<span class="math inline">\(n_{\min}\)</span>): Valores excesivamente bajos sobreajustan las perturbaciones individuales de las afluencias; valores demasiado altos suavizan en exceso aumentando el sesgo. Como establecen <span class="citation" data-cites="Castelletti2010">Castelletti et&nbsp;al. (<a href="references.html#ref-Castelletti2010" role="doc-biblioref">2010</a>)</span> (Sec. 5.2.2), puesto que cada hoja (<a href="#eq-fqi-hoja" class="quarto-xref">Ecuación&nbsp;<span>4.21</span></a>) debe estimar la esperanza condicional (<a href="#eq-fqi-esperanza-condicional" class="quarto-xref">Ecuación&nbsp;<span>4.20</span></a>), su tamaño mínimo no debe ser inferior al número <span class="math inline">\(N_a\)</span> de realizaciones históricas de afluencia por combinación de malla. Para <span class="math inline">\(N_a = 5\)</span> en el sistema Grijalva, se fija <span class="math inline">\(n_{\text{hoja}} = 5 = N_a\)</span> junto con <span class="math inline">\(n_{\min} = 10 = 2\,n_{\text{hoja}}\)</span> (condición necesaria para generar dos hojas completas válidas en toda división) y una profundidad máxima regularizadora <span class="math inline">\(d_{\max} = 14\)</span> (acotando la fragmentación a <span class="math inline">\(2^{14} = 16{,}384\)</span> hojas frente a <span class="math inline">\(\#\mathcal{F} = 170{,}100\)</span> tuplas).</li>
-<li><strong>Número de árboles del ensamble (</strong><span class="math inline">\(M\)</span>): Conforme a <span class="citation" data-cites="Breiman2001">(<a href="references.html#ref-Breiman2001" role="doc-biblioref"><strong>Breiman2001?</strong></a>)</span> y <span class="citation" data-cites="Castelletti2010">Castelletti et&nbsp;al. (<a href="references.html#ref-Castelletti2010" role="doc-biblioref">2010</a>)</span> (Sec. 5.2.3), la varianza del ensamble decae inversamente con <span class="math inline">\(M\)</span> y la ganancia en precisión exhibe saturación a partir de <span class="math inline">\(M \approx 30\text{–}40\)</span> árboles, mientras el costo crece linealmente con <span class="math inline">\(M\)</span>. Adoptar <span class="math inline">\(M = 100\)</span> proporciona estabilidad estadística holgada más allá de la región de saturación.</li>
+<li><strong>Número de árboles del ensamble (</strong><span class="math inline">\(M\)</span>): Conforme a <span class="citation" data-cites="Breiman2001">Breiman (<a href="references.html#ref-Breiman2001" role="doc-biblioref">2001</a>)</span> y <span class="citation" data-cites="Castelletti2010">Castelletti et&nbsp;al. (<a href="references.html#ref-Castelletti2010" role="doc-biblioref">2010</a>)</span> (Sec. 5.2.3), la varianza del ensamble decae inversamente con <span class="math inline">\(M\)</span> y la ganancia en precisión exhibe saturación a partir de <span class="math inline">\(M \approx 30\text{–}40\)</span> árboles, mientras el costo crece linealmente con <span class="math inline">\(M\)</span>. Adoptar <span class="math inline">\(M = 100\)</span> proporciona estabilidad estadística holgada más allá de la región de saturación.</li>
 </ul>
-<p>La <span class="quarto-unresolved-ref">?tbl-fqi-hiperparametros</span> resume la parametrización teórica adoptada para el sistema La Angostura–Malpaso.</p>
+<p>La <a href="#tbl-fqi-hiperparametros" class="quarto-xref">Tabla&nbsp;<span>4.4</span></a> resume la parametrización teórica adoptada para el sistema La Angostura–Malpaso.</p>
+<div id="tbl-fqi-hiperparametros" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-fqi-hiperparametros-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Tabla&nbsp;4.4: Hiperparámetros del regresor Extra-Trees adoptados en la formulación FQI del sistema La Angostura–Malpaso.
+</figcaption>
+<div aria-describedby="tbl-fqi-hiperparametros-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <table class="caption-top table">
-<caption>Hiperparámetros del regresor Extra-Trees adoptados en la formulación FQI del sistema La Angostura–Malpaso.</caption>
 <colgroup>
 <col style="width: 23%">
 <col style="width: 26%">
@@ -990,7 +1002,7 @@ o^l = g_{t+1}^l + \gamma \max_{\mathbf{u}_{t+1} \in U} \hat{Q}_{h-1}\!\left((t'^
 <th style="text-align: left;">Hiperparámetro</th>
 <th style="text-align: center;">Símbolo</th>
 <th style="text-align: center;">Valor adoptado</th>
-<th style="text-align: left;">Fundamento teórico (<span class="citation" data-cites="geurts2006">(<a href="references.html#ref-geurts2006" role="doc-biblioref"><strong>geurts2006?</strong></a>)</span>; <span class="citation" data-cites="Castelletti2010">Castelletti et&nbsp;al. (<a href="references.html#ref-Castelletti2010" role="doc-biblioref">2010</a>)</span>)</th>
+<th style="text-align: left;">Fundamento teórico (<span class="citation" data-cites="geurts2006">Geurts et&nbsp;al. (<a href="references.html#ref-geurts2006" role="doc-biblioref">2006</a>)</span>; <span class="citation" data-cites="Castelletti2010">Castelletti et&nbsp;al. (<a href="references.html#ref-Castelletti2010" role="doc-biblioref">2010</a>)</span>)</th>
 </tr>
 </thead>
 <tbody>
@@ -1027,6 +1039,9 @@ o^l = g_{t+1}^l + \gamma \max_{\mathbf{u}_{t+1} \in U} \hat{Q}_{h-1}\!\left((t'^
 </tbody>
 </table>
 </div>
+</figure>
+</div>
+</div>
 </section>
 </section>
 <section id="sec-fqi-paro-complejidad" class="level2" data-number="4.6">
@@ -1057,9 +1072,14 @@ o^l = g_{t+1}^l + \gamma \max_{\mathbf{u}_{t+1} \in U} \hat{Q}_{h-1}\!\left((t'^
 <p>y en FQI el costo total <span class="math inline">\(t_Q = t_{Q_1} + t_{Q_2}\)</span> se descompone en el costo <span class="math inline">\(t_{Q_1}\)</span> de generación del conjunto <span class="math inline">\(\mathcal{F}\)</span> y el costo <span class="math inline">\(t_{Q_2}\)</span> del ajuste de Extra-Trees durante <span class="math inline">\(\bar{h}\)</span> iteraciones. Cuando la malla gruesa reduce la densidad de estados y decisiones por factores <span class="math inline">\(r_s\)</span> y <span class="math inline">\(r_u\)</span> respecto de una PDE equivalente, se obtiene <span class="citation" data-cites="Castelletti2010">(<a href="references.html#ref-Castelletti2010" role="doc-biblioref">Castelletti et&nbsp;al. 2010</a>, Ecs. 22–23)</span>:</p>
 <p><span id="eq-fqi-tiempo-q1"><span class="math display">\[t_{Q_1} = b \cdot T \cdot \left(\frac{N_{x_s}}{r_s}\right)^{n_s} \cdot \left(\frac{N_{u}}{r_u}\right)^{n_u} \cdot N_a, \tag{4.28}\]</span></span></p>
 <p><span id="eq-fqi-tiempo-q2"><span class="math display">\[t_{Q_2} = c \cdot \left(\#\mathcal{F} \, \log(\#\mathcal{F})\right) \cdot M \cdot \left(n_s + n_I + n_u + 1\right) \cdot \bar{h}, \tag{4.29}\]</span></span></p>
-<p>siendo <span class="math inline">\(\#\mathcal{F} = T \, (N_{x_s}/r_s)^{n_s} \, (N_{u}/r_u)^{n_u} \, N_a\)</span> y <span class="math inline">\(a, b, c &gt; 0\)</span> constantes positivas de proporcionalidad. La <span class="quarto-unresolved-ref">?tbl-fqi-complejidad</span> resume las propiedades de escalamiento asintótico entre ambos métodos.</p>
+<p>siendo <span class="math inline">\(\#\mathcal{F} = T \, (N_{x_s}/r_s)^{n_s} \, (N_{u}/r_u)^{n_u} \, N_a\)</span> y <span class="math inline">\(a, b, c &gt; 0\)</span> constantes positivas de proporcionalidad. La <a href="#tbl-fqi-complejidad" class="quarto-xref">Tabla&nbsp;<span>4.5</span></a> resume las propiedades de escalamiento asintótico entre ambos métodos.</p>
+<div id="tbl-fqi-complejidad" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-fqi-complejidad-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Tabla&nbsp;4.5: Comparación analítica de complejidad computacional y escalamiento entre la PDE discreta y FQI con Extra-Trees <span class="citation" data-cites="Castelletti2010">(<a href="references.html#ref-Castelletti2010" role="doc-biblioref">Castelletti et&nbsp;al. 2010</a>)</span>.
+</figcaption>
+<div aria-describedby="tbl-fqi-complejidad-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <table class="caption-top table">
-<caption>Comparación analítica de complejidad computacional y escalamiento entre la PDE discreta y FQI con Extra-Trees <span class="citation" data-cites="Castelletti2010">(<a href="references.html#ref-Castelletti2010" role="doc-biblioref">Castelletti et&nbsp;al. 2010</a>)</span>.</caption>
 <colgroup>
 <col style="width: 25%">
 <col style="width: 25%">
@@ -1102,6 +1122,9 @@ o^l = g_{t+1}^l + \gamma \max_{\mathbf{u}_{t+1} \in U} \hat{Q}_{h-1}\!\left((t'^
 </tbody>
 </table>
 </div>
+</figure>
+</div>
+</div>
 </section>
 </section>
 <section id="sec-fqi-conclusiones" class="level2" data-number="4.7">
@@ -1116,9 +1139,14 @@ o^l = g_{t+1}^l + \gamma \max_{\mathbf{u}_{t+1} \in U} \hat{Q}_{h-1}\!\left((t'^
 <li><strong>Capacidad de generalización desde una malla gruesa:</strong> Gracias a la aproximación no paramétrica con Extra-Trees (<span class="math inline">\(M = 100\)</span>, <span class="math inline">\(K = 5\)</span>, <span class="math inline">\(n_{\min} = 10\)</span>, <span class="math inline">\(n_{\text{hoja}} = 5\)</span>, <span class="math inline">\(d_{\max} = 14\)</span>), FQI aprende una política periódica completa para los <span class="math inline">\(476\)</span> estados de <span class="math inline">\(\mathcal{S}\)</span> a partir de únicamente <span class="math inline">\(70\)</span> estados muestreados en <span class="math inline">\(S^{\text{g}}\)</span> (<span class="math inline">\(r_s = 6.80\)</span>) y <span class="math inline">\(N_a = 5\)</span> escenarios históricos por etapa.</li>
 <li><strong>Compromiso entre exactitud discreta y escalabilidad:</strong> Mientras la PDE entrega un referente exacto sobre la malla densa de dos vasos, FQI introduce una variabilidad inherente de aproximación arbórea que exige un paro en horizonte deslizante (<span class="math inline">\(\bar{h} = 20\)</span> etapas), a cambio de abrir la puerta a sistemas multirreservorio completos y pronósticos climáticos exógenos.</li>
 </ol>
-<p>La <span class="quarto-unresolved-ref">?tbl-fqi-comparacion-pde</span> sintetiza integralmente el contraste metodológico entre ambos enfoques en todas las dimensiones relevantes para el control óptimo del sistema Grijalva.</p>
+<p>La <a href="#tbl-fqi-comparacion-pde" class="quarto-xref">Tabla&nbsp;<span>4.6</span></a> sintetiza integralmente el contraste metodológico entre ambos enfoques en todas las dimensiones relevantes para el control óptimo del sistema Grijalva.</p>
+<div id="tbl-fqi-comparacion-pde" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-fqi-comparacion-pde-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Tabla&nbsp;4.6: Comparación metodológica integral entre la Programación Dinámica Estocástica (PDE) y Fitted Q-Iteration (FQI) para la operación óptima del sistema La Angostura–Malpaso.
+</figcaption>
+<div aria-describedby="tbl-fqi-comparacion-pde-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <table class="caption-top table">
-<caption>Comparación metodológica integral entre la Programación Dinámica Estocástica (PDE) y Fitted Q-Iteration (FQI) para la operación óptima del sistema La Angostura–Malpaso.</caption>
 <colgroup>
 <col style="width: 33%">
 <col style="width: 33%">
@@ -1175,13 +1203,21 @@ o^l = g_{t+1}^l + \gamma \max_{\mathbf{u}_{t+1} \in U} \hat{Q}_{h-1}\!\left((t'^
 </tbody>
 </table>
 </div>
+</figure>
+</div>
+</div>
 </section>
 <section id="comparación-cuantitativa-de-resultados-sobre-el-registro-histórico-19592008" class="level3" data-number="4.7.2">
 <h3 data-number="4.7.2" class="anchored" data-anchor-id="comparación-cuantitativa-de-resultados-sobre-el-registro-histórico-19592008"><span class="header-section-number">4.7.2</span> Comparación Cuantitativa de Resultados sobre el Registro Histórico (1959–2008)</h3>
 <div style="text-align: justify">
-<p>Al evaluar las políticas periódicas MEEVS inducidas por PDE (<a href="ModeloMatematicoNew_ordenado.html#tbl-resultados" class="quarto-xref">Tabla&nbsp;<span>3.4</span></a>, <a href="conclusiones.html#tbl-comparativa-tesis" class="quarto-xref">Tabla&nbsp;<span>5.1</span></a>) y por FQI bajo exactamente el mismo protocolo cronológico quincenal a lazo cerrado sobre el registro histórico de <span class="math inline">\(50\)</span> años (<span class="math inline">\(1{,}200\)</span> quincenas, partiendo al <span class="math inline">\(70\%\)</span> de capacidad útil conforme a la <a href="ModeloMatematicoNew_ordenado.html#sec-simulacion-forward" class="quarto-xref"><span>Sección 3.5</span></a>), se obtienen los indicadores operativos y energéticos reportados en la <span class="quarto-unresolved-ref">?tbl-fqi-resultados-comparados</span>.</p>
+<p>Al evaluar las políticas periódicas MEEVS inducidas por PDE (<a href="ModeloMatematicoNew_ordenado.html#tbl-resultados" class="quarto-xref">Tabla&nbsp;<span>3.4</span></a>, <a href="conclusiones.html#tbl-comparativa-tesis" class="quarto-xref">Tabla&nbsp;<span>5.1</span></a>) y por FQI bajo exactamente el mismo protocolo cronológico quincenal a lazo cerrado sobre el registro histórico de <span class="math inline">\(50\)</span> años (<span class="math inline">\(1{,}200\)</span> quincenas, partiendo al <span class="math inline">\(70\%\)</span> de capacidad útil conforme a la <a href="ModeloMatematicoNew_ordenado.html#sec-simulacion-forward" class="quarto-xref"><span>Sección 3.5</span></a>), se obtienen los indicadores operativos y energéticos reportados en la <a href="#tbl-fqi-resultados-comparados" class="quarto-xref">Tabla&nbsp;<span>4.7</span></a>.</p>
+<div id="tbl-fqi-resultados-comparados" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-fqi-resultados-comparados-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Tabla&nbsp;4.7: Comparación cuantitativa de desempeño operativo y energético entre PDE y FQI en la simulación histórica cronológica quincenal del sistema La Angostura–Malpaso (1959–2008, <span class="math inline">\(1{,}200\)</span> quincenas).
+</figcaption>
+<div aria-describedby="tbl-fqi-resultados-comparados-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <table class="caption-top table">
-<caption>Comparación cuantitativa de desempeño operativo y energético entre PDE y FQI en la simulación histórica cronológica quincenal del sistema La Angostura–Malpaso (1959–2008, <span class="math inline">\(1{,}200\)</span> quincenas).</caption>
 <colgroup>
 <col style="width: 25%">
 <col style="width: 25%">
@@ -1307,7 +1343,10 @@ o^l = g_{t+1}^l + \gamma \max_{\mathbf{u}_{t+1} \in U} \hat{Q}_{h-1}\!\left((t'^
 </tr>
 </tbody>
 </table>
-<p>Los resultados de la <span class="quarto-unresolved-ref">?tbl-fqi-resultados-comparados</span> confirman cuantitativamente las hipótesis teóricas de <span class="citation" data-cites="Castelletti2010">Castelletti et&nbsp;al. (<a href="references.html#ref-Castelletti2010" role="doc-biblioref">2010</a>)</span> (Sec. 5) y explican el mecanismo físico que distingue a ambas políticas sobre el control de niveles en cascada:</p>
+</div>
+</figure>
+</div>
+<p>Los resultados de la <a href="#tbl-fqi-resultados-comparados" class="quarto-xref">Tabla&nbsp;<span>4.7</span></a> confirman cuantitativamente las hipótesis teóricas de <span class="citation" data-cites="Castelletti2010">Castelletti et&nbsp;al. (<a href="references.html#ref-Castelletti2010" role="doc-biblioref">2010</a>)</span> (Sec. 5) y explican el mecanismo físico que distingue a ambas políticas sobre el control de niveles en cascada:</p>
 <ul>
 <li><strong>Competitividad energética casi óptima:</strong> FQI alcanza el <span class="math inline">\(97.46\%\)</span> de la generación eléctrica obtenida por la solución exacta de la PDE (<span class="math inline">\(564.43\)</span> frente a <span class="math inline">\(579.16\ \text{GWh}/\text{quincena}\)</span>, una diferencia de <span class="math inline">\(-2.54\%\)</span>, inferior al umbral de <span class="math inline">\(5\%\)</span> reportado en la literatura), con un aprovechamiento volumétrico turbinado prácticamente equivalente (<span class="math inline">\(+0.56\%\)</span> total).</li>
 <li><strong>Regulación preventiva de niveles y reducción sustancial de derrames:</strong> Mientras la PDE mantiene a Malpaso cerca de su límite superior (almacenamiento medio de <span class="math inline">\(8{,}864.19\ \text{hm}^3\)</span>) para maximizar la carga neta hidráulica, la política aprendida por FQI adopta una estrategia preventivamente más conservadora en el vaso regulador inferior (<span class="math inline">\(6{,}353.01\ \text{hm}^3\)</span> en media, <span class="math inline">\(-28.33\%\)</span>), sacrificando <span class="math inline">\(5.58\%\)</span> de generación en Malpaso por menor carga pero liberando colchón de amortiguamiento ante avenidas. En consecuencia, el derrame acumulado en Malpaso cae un <span class="math inline">\(40.56\%\)</span> (de <span class="math inline">\(11{,}692.40\)</span> a <span class="math inline">\(6{,}950.10\ \text{hm}^3\)</span>) y el derrame total del sistema disminuye en <span class="math inline">\(3{,}902.30\ \text{hm}^3\)</span> (<span class="math inline">\(-23.07\%\)</span>, bajando de <span class="math inline">\(64\)</span> a solo <span class="math inline">\(9\)</span> quincenas con vertido).</li>
@@ -1326,6 +1365,9 @@ Bertsekas, Dimitri P. 2019. <em>Reinforcement Learning and Optimal Control</em>.
 <div id="ref-BertsekasTsitsiklis1996" class="csl-entry" role="listitem">
 Bertsekas, Dimitri P., y John N. Tsitsiklis. 1996. <em>Neuro-Dynamic Programming</em>. Athena Scientific.
 </div>
+<div id="ref-Breiman2001" class="csl-entry" role="listitem">
+Breiman, Leo. 2001. <span>«Random forests»</span>. <em>Machine Learning</em> 45 (1): 5-32.
+</div>
 <div id="ref-Castelletti2010" class="csl-entry" role="listitem">
 Castelletti, A., S. Galelli, M. Restelli, y R. Soncini-Sessa. 2010. <span>«Tree-based reinforcement learning for optimal water reservoir operation»</span>. <em>Water Resources Research</em> 46: W09507. <a href="https://doi.org/10.1029/2009WR008898">https://doi.org/10.1029/2009WR008898</a>.
 </div>
@@ -1338,6 +1380,9 @@ Díaz, Arallely Alegría. 2010. <span>«Política de operación óptima del sist
 <div id="ref-Ernst2005" class="csl-entry" role="listitem">
 Ernst, Damien, Pierre Geurts, y Louis Wehenkel. 2005. <span>«Tree-Based Batch Mode Reinforcement Learning»</span>. <em>Journal of Machine Learning Research</em> 6: 503-56. <a href="http://www.jmlr.org/papers/volume6/ernst05a/ernst05a.pdf">http://www.jmlr.org/papers/volume6/ernst05a/ernst05a.pdf</a>.
 </div>
+<div id="ref-geurts2006" class="csl-entry" role="listitem">
+Geurts, Pierre, Damien Ernst, y Louis Wehenkel. 2006. <span>«Extremely randomized trees»</span>. <em>Machine Learning</em> 63 (1): 3-42. <a href="https://doi.org/10.1007/s10994-006-6226-1">https://doi.org/10.1007/s10994-006-6226-1</a>.
+</div>
 <div id="ref-Kalyanakrishnan2007" class="csl-entry" role="listitem">
 Kalyanakrishnan, Shivaram, y Peter Stone. 2007. <span>«Batch reinforcement learning in a complex domain»</span>. <em>Proceedings of the 6th International Conference on Autonomous Agents and Multiagent Systems (AAMAS)</em> (Honolulu, HI).
 </div>
@@ -1349,6 +1394,9 @@ Puterman, Martin L. 1994. <em>Markov Decision Processes: Discrete Stochastic Dyn
 </div>
 <div id="ref-BartoSutton1998" class="csl-entry" role="listitem">
 Sutton, Richard S., y Andrew G. Barto. 1998. <em>Reinforcement Learning: An Introduction</em>. MIT Press.
+</div>
+<div id="ref-TsitsiklisRoy1996" class="csl-entry" role="listitem">
+Tsitsiklis, John N., y Benjamin Van Roy. 1996. <span>«Feature-based methods for large scale dynamic programming»</span>. <em>Machine Learning</em> 22 (1–3): 59-94.
 </div>
 <div id="ref-Watkins1992" class="csl-entry" role="listitem">
 Watkins, Christopher J. C. H., y Peter Dayan. 1992. <span>«<span>Q</span>-learning»</span>. <em>Machine Learning</em> 8 (3–4): 279-92.
