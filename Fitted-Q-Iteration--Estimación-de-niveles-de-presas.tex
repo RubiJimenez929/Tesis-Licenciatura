@@ -150,9 +150,14 @@
 
 \usepackage{tikz}
 \usetikzlibrary{arrows.meta, positioning, calc}
+\usepackage{colortbl}
 \usepackage{etoolbox}
-\renewcommand{\arraystretch}{1.35}
-\AtBeginEnvironment{longtable}{\rowcolors{2}{gray!10}{white}}
+\renewcommand{\arraystretch}{1.5}
+\setlength{\extrarowheight}{2pt}
+\setlength{\aboverulesep}{0pt}
+\setlength{\belowrulesep}{0pt}
+\BeforeBeginEnvironment{longtable}{\rowcolors{2}{gray!12}{white}}
+\AfterEndEnvironment{longtable}{\rowcolors{0}{}{}}
 \makeatletter
 \@ifpackageloaded{tcolorbox}{}{\usepackage[skins,breakable]{tcolorbox}}
 \@ifpackageloaded{fontawesome5}{}{\usepackage{fontawesome5}}
