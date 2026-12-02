@@ -1219,8 +1219,20 @@ Tabla&nbsp;3.3: Historial de convergencia del algoritmo de inducción hacia atr�
 <li><p>Se desagrega la extracción programada por quincena: <span class="math inline">\(k_i^* \cdot \Delta V / N_{q,m}\)</span> (<a href="#eq-desagregacion-quincenal" class="quarto-xref">Ecuación&nbsp;<span>3.3</span></a>), en <span class="math inline">\(\text{hm}^3\)</span>.</p></li>
 <li><p>Se ejecuta el balance físico continuo acoplado en cascada (en <span class="math inline">\(\text{hm}^3\)</span>) con la afluencia histórica observada <span class="math inline">\(W_{i,\tau,q}\)</span>:</p>
 <ul>
-<li><p>En La Angostura (<span class="math inline">\(i = 1\)</span>): <span class="math inline">\(V_{1,\text{bal}} = V_{1,\text{ini}} + W_{1,\tau,q} - k_1^* \cdot \Delta V / N_{q,m}\)</span>, de donde <span class="math inline">\(D_1 = \max(0, V_{1,\text{bal}} - V_{1,\max})\)</span>, <span class="math inline">\(\text{Def}_1 = \max(0, -V_{1,\text{bal}})\)</span>, <span class="math inline">\(\text{Turb}_1 = \max(0, k_1^* \cdot \Delta V / N_{q,m} - \text{Def}_1)\)</span> y <span class="math inline">\(V_{1,\text{fin}} = \min(\max(V_{1,\text{bal}}, 0), V_{1,\max})\)</span>.</p></li>
-<li><p>En Malpaso (<span class="math inline">\(i = 2\)</span>): recibe la descarga total de La Angostura (<span class="math inline">\(\text{Turb}_1 + D_1\)</span>), resultando <span class="math inline">\(V_{2,\text{bal}} = V_{2,\text{ini}} + W_{2,\tau,q} + (\text{Turb}_1 + D_1) - k_2^* \cdot \Delta V / N_{q,m}\)</span>, con las correspondientes holguras <span class="math inline">\(D_2 = \max(0, V_{2,\text{bal}} - V_{2,\max})\)</span>, <span class="math inline">\(\text{Def}_2 = \max(0, -V_{2,\text{bal}})\)</span>, <span class="math inline">\(\text{Turb}_2 = \max(0, k_2^* \cdot \Delta V / N_{q,m} - \text{Def}_2)\)</span> y el volumen final acotado <span class="math inline">\(V_{2,\text{fin}} = \min(\max(V_{2,\text{bal}}, 0), V_{2,\max}) \in [0, V_{2,\max}]\)</span>.</p></li>
+<li><p>En La Angostura (<span class="math inline">\(i = 1\)</span>): <span class="math display">\[V_{1,\text{bal}} = V_{1,\text{ini}} + W_{1,\tau,q} - k_1^* \cdot \Delta V / N_{q,m},\]</span> de donde:</p>
+<ul>
+<li><span class="math inline">\(D_1 = \max(0, V_{1,\text{bal}} - V_{1,\max})\)</span>,</li>
+<li><span class="math inline">\(\text{Def}_1 = \max(0, -V_{1,\text{bal}})\)</span>,</li>
+<li><span class="math inline">\(\text{Turb}_1 = \max(0, k_1^* \cdot \Delta V / N_{q,m} - \text{Def}_1)\)</span></li>
+<li>y <span class="math inline">\(V_{1,\text{fin}} = \min(\max(V_{1,\text{bal}}, 0), V_{1,\max}).\)</span></li>
+</ul></li>
+<li><p>En Malpaso (<span class="math inline">\(i = 2\)</span>): recibe la descarga total de La Angostura (<span class="math inline">\(\text{Turb}_1 + D_1\)</span>), resultando: <span class="math display">\[V_{2,\text{bal}} = V_{2,\text{ini}} + W_{2,\tau,q} + (\text{Turb}_1 + D_1) - k_2^* \cdot \Delta V / N_{q,m},\]</span> con las correspondientes holguras</p>
+<ul>
+<li><span class="math inline">\(D_2 = \max(0, V_{2,\text{bal}} - V_{2,\max})\)</span>,</li>
+<li><span class="math inline">\(\text{Def}_2 = \max(0, -V_{2,\text{bal}})\)</span>,</li>
+<li><span class="math inline">\(\text{Turb}_2 = \max(0, k_2^* \cdot \Delta V / N_{q,m} - \text{Def}_2)\)</span></li>
+<li>y el volumen final acotado <span class="math inline">\(V_{2,\text{fin}} = \min(\max(V_{2,\text{bal}}, 0), V_{2,\max}) \in [0, V_{2,\max}].\)</span></li>
+</ul></li>
 </ul></li>
 <li><p>Se evalúa la elevación media quincenal <span class="math inline">\(\bar{Z}_i\)</span> mediante la <a href="#eq-elevacion-angostura" class="quarto-xref">Ecuación&nbsp;<span>3.36</span></a>, la <a href="#eq-elevacion-malpaso" class="quarto-xref">Ecuación&nbsp;<span>3.37</span></a> y la <a href="#eq-elevacion-media" class="quarto-xref">Ecuación&nbsp;<span>3.38</span></a> a partir de <span class="math inline">\(V_{i,\text{ini}}\)</span> y <span class="math inline">\(V_{i,\text{fin}}\)</span> en <span class="math inline">\(\text{hm}^3\)</span>.</p></li>
 <li><p>Se calcula la carga hidráulica neta <span class="math inline">\(H_{\text{net},i}\)</span> mediante la <a href="#eq-carga-angostura" class="quarto-xref">Ecuación&nbsp;<span>3.40</span></a> y la <a href="#eq-carga-malpaso" class="quarto-xref">Ecuación&nbsp;<span>3.41</span></a>.</p></li>
