@@ -1,0 +1,19 @@
+
+/* Líneas horizontales en la tabla de correspondencia */
+#tbl-fqi-puente-notacional {
+  border-collapse: collapse;
+  width: 100%;
+}
+
+/* Separación horizontal entre filas */
+#tbl-fqi-puente-notacional th,
+#tbl-fqi-puente-notacional td {
+  border-bottom: 1px solid #999;
+  padding: 5px 6px;
+}
+
+/* Encabezado de la tabla */
+#tbl-fqi-puente-notacional thead th {
+  border-top: 1.5px solid black;
+  border-bottom: 1.5px solid black;
+}
