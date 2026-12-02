@@ -276,7 +276,7 @@ La coherencia probabilística de la distribución estimada se verifica comproban
 La siguiente tabla reporta el número de pares únicos $S_m$ identificados en cada etapa tras procesar los 50 años del registro:
 
 | Etapa $m$ | Período | $N_{q,m}$ | $S_m = |\Omega_m|$ | Régimen hidrológico |
-|:------------:|:------------:|:------------:|:------------:|:------------:|
+|:-------------:|:-------------:|:-------------:|:-------------:|:-------------:|
 | 0 | Ene–May | 10 | 8 | Estiaje (baja variabilidad) |
 | 1 | Jun–Jul | 4 | 16 | Inicio de lluvias |
 | 2 | Ago | 2 | 13 | Lluvias plenas |
@@ -355,7 +355,7 @@ Esta concavidad asegura que el problema de maximización posea rendimientos marg
 La Curva Guía POL 7 representa el instrumento normativo que establece los niveles máximos de almacenamiento seguro para cada embalse y cada etapa del año hidrológico. Esta restricción surge del conflicto operativo entre la Comisión Federal de Electricidad (CFE), que tiene incentivos para mantener los embalses lo más llenos posible con el fin de maximizar la generación, y la Comisión Nacional del Agua (CONAGUA), que exige niveles de almacenamiento suficientemente bajos para garantizar la capacidad de control de avenidas durante la temporada de lluvias. Los niveles máximos de almacenamiento seguro $\bar{s}_i(m)$, expresados en unidades discretas, se muestran en la siguiente tabla:
 
 | Etapa $m$ | $\bar{s}_1(m)$ (La Angostura) | Vol. equiv. ($hm^3$) | $\bar{s}_2(m)$ (Malpaso) | Vol. equiv. ($hm^3$) |
-|:------------:|:------------:|:------------:|:------------:|:------------:|
+|:-------------:|:-------------:|:-------------:|:-------------:|:-------------:|
 | 0 | 27 | 16,200 | 16 | 9,600 |
 | 1 | 27 | 16,200 | 16 | 9,600 |
 | 2 | 26 | 15,600 | 16 | 9,600 |
@@ -573,7 +573,7 @@ donde $\Delta d^{(c)}$ contabiliza los cambios en la política entre ciclos cons
 La siguiente tabla documenta la trayectoria de convergencia del algoritmo:
 
 | Ciclo $c$ | $\text{sp}(d^{(c)})$ | Cambios de política $\Delta d^{(c)}$ | ¿Convergió? |   |
-|:------------:|:------------:|:------------:|:------------:|:------------:|
+|:-------------:|:-------------:|:-------------:|:-------------:|:-------------:|
 | 1 | 1,047.5921 | 2,856 | No |  |
 | 2 | 5.9814 | 810 | No |  |
 | 3 | 0.0241 | 0 | Política estable |  |
@@ -609,7 +609,7 @@ La simulación *forward* opera con volúmenes físicos continuos (en $\text{hm}^
 - **Carga hidráulica neta** Siguiendo la formulación de cargas referidas al nivel de desfogue y la reducción del sistema hidroeléctrico del río Grijalva a un sistema equivalente de dos presas, la **carga hidráulica neta** $H_{\text{net},i}$ integra el salto propio de la presa $i$ y la contribución hidráulica de la central de paso inmediatamente aguas abajo: $$H_{\text{net},i} = \bigl(\bar{Z}_i - Z_{i,\text{abajo}}\bigr) + \Delta H_{i,\text{int}} \quad [\text{m}]$$ {#eq-carga-neta-general} donde:
 
   | Símbolo | Significado | Valor para $i=1$ | Valor para $i=2$ |
-  |:----------------|:----------------|:-----------------:|:-----------------:|
+  |:-----------------|:-----------------|:----------------:|:----------------:|
   | $\bar{Z}_i$ | Elevación media del embalse $i$ (ver @eq-elevacion-media) | — | — |
   | $Z_{i,\text{abajo}}$ | Cota de restitución / nivel de desfogue ($h_{\text{desfogue},i}$) | 392.5 msnm | 87.5 msnm |
   | $\Delta H_{i,\text{int}}$ | Carga equivalente aportada por la central intermedia | +170.0 m (Chicoasén) | +40.0 m (Peñitas) |
@@ -677,7 +677,7 @@ La formulación del modelo matemático de Programación Dinámica Estocástica p
 La @tbl-comparativa-tesis contrasta los resultados obtenidos por `Simulador_pde.py` (puede consultarlo en el repositorio de GitHub) frente a los reportados por Alegría Díaz (@Alegria2010, Tabla 4.2, p. 114; Cap. 5, p. 129 y Tabla 5.8) para la misma política óptima **POL 7** evaluada sobre el registro histórico de 50 años (1959–2008, 1,200 quincenas):
 
 | Indicador (Registro histórico 1959–2008, POL 7) | `Simulador_pde.py` | Alegría Díaz | Diferencia / Observación |
-|:----------------|:-----------------:|:-----------------:|:----------------|
+|:-----------------|:----------------:|:----------------:|:-----------------|
 | Generación media La Angostura (GWh/quincena) | 337.00 (58.2%) | 276.84 (57.2%) | +60.16 GWh/q (+21.73%) |
 | Generación media Malpaso (GWh/quincena) | 242.16 (41.8%) | 207.01 (42.8%) | +35.15 GWh/q (+16.98%) |
 | **Generación media total (GWh/quincena)** | **579.16** | **483.85** | **+95.31 GWh/q (+19.70%)** |

@@ -439,7 +439,7 @@ Los niveles máximos de almacenamiento seguro $s_i^{\text{CG}}(m)$ en la etapa $
 
 : Niveles máximos de almacenamiento seguro según Curva Guía POL 7. {#tbl-pol7}
 
-El rebase de la Curva Guía en la presa $i \in \{1, 2\}$ durante la etapa $m$ se cuantifica al cierre de la etapa como:
+hola El rebase de la Curva Guía en la presa $i \in \{1, 2\}$ durante la etapa $m$ se cuantifica al cierre de la etapa como:
 
 $$\text{rebaseCG}_i := \max\bigl(0,\; s_i' - s_i^{\text{CG}}(m)\bigr), \quad i \in \{1, 2\}.$$
 
