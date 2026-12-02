@@ -165,7 +165,7 @@ Nótese que $g_{t+1}^l$ en la @eq-fqi-generacion-tupla constituye una **realizac
 ### Diseño de la Malla Gruesa en el Espacio Estado-Decisión
 
 ::: {style="text-align: justify"}
-Al carecer de interpolación entre celdas, la PDE sobre malla discreta debe evaluar exhaustivamente toda la retícula $\mathcal{S} \times \mathcal{A}$. En contraste, la aproximación funcional continua de FQI permite muestrear el dominio sobre una **malla gruesa** (*coarse grid*) manteniendo intacta la calidad de la política derivada [@Castelletti2010, Sec. 3.2 y Fig. 1].
+Al carecer de interpolación entre celdas, la PDE sobre malla discreta debe evaluar exhaustivamente toda la retícula $\mathcal{S} \times \mathcal{A}$. En contraste, la aproximación funcional continua de FQI permite muestrear el dominio sobre una **malla gruesa** manteniendo intacta la calidad de la política derivada [@Castelletti2010, Sec. 3.2 y Fig. 1].
 
 Conservando $\Delta V = 600\ \text{hm}^3$ y las capacidades $N_1 = 27$ y $N_2 = 16$ (@sec-mdp), la malla gruesa de almacenamientos se define por submuestreo uniforme con paso $\Delta s = 3$ unidades ($1{,}800\ \text{hm}^3$), asegurando la inclusión explícita de los extremos $0$ y $N_i$:
 
@@ -179,7 +179,7 @@ $$U_1 = U_2 = \{0,\, 1,\, 2,\, \ldots,\, 8\}, \qquad \lvert U \rvert = 9 \times 
 
 lo cual introduce un factor de reducción $r_u = 121 / 81 \approx 1.49$ respecto de $\mathcal{A}$, generando $5{,}670$ combinaciones estado-decisión por etapa ($9.84\%$ de los $57{,}596$ pares de la PDE). Tomando $N_a = 5$ realizaciones hidrológicas representativas equiespaciadas del registro histórico de $N = 50$ años (1959–2008) para cada etapa $t \in \{0, \dots, 5\}$, la cardinalidad total resulta:
 
-$$\#\mathcal{F} = T \cdot |S_1^{\text{g}}| \cdot |S_2^{\text{g}}| \cdot |U_1| \cdot |U_2| \cdot N_a = 6 \times 10 \times 7 \times 9 \times 9 \times 5 = 170{,}100\$$ {#eq-fqi-cardinalidad-F}
+$$\#\mathcal{F} = T \cdot |S_1^{\text{g}}| \cdot |S_2^{\text{g}}| \cdot |U_1| \cdot |U_2| \cdot N_a = 6 \times 10 \times 7 \times 9 \times 9 \times 5 = 170{,}100$$ {#eq-fqi-cardinalidad-F}
 
 cuádruplas con $28{,}350$ muestras por etapa. La @tbl-fqi-malla sintetiza ambos diseños.
 
@@ -216,7 +216,7 @@ $$\mathcal{TS}_h = \left\{ \left\langle \mathbf{z}^l,\; o^l \right\rangle \right
 
 donde $\mathbf{z}^l \in \mathbb{R}^5$ denota el vector de entrada estado–decisión (equivalente a $i^l$ en @Castelletti2010, renominado para evitar ambigüedad con el índice de presa $i \in \{1, 2\}$) y $o^l \in \mathbb{R}$ es el valor objetivo respaldado de Bellman:
 
-$$\mathbf{z}^l = \left( t^l,\; s_{1,t}^l,\; s_{2,t}^l,\; u_{1,t}^l,\; u_{2,t}^l \right), \qquad
+$$\mathbf{z}^l = \left( t^l,\; s_{1,t}^l,\; s_{2,t}^l,\; u_{1,t}^l,\; u_{2,t}^l \right), \text{ }
 o^l = g_{t+1}^l + \gamma \max_{\mathbf{u}_{t+1} \in U} \hat{Q}_{h-1}\!\left((t'^l, \mathbf{x}_{t+1}^l),\, \mathbf{u}_{t+1}\right),$$ {#eq-fqi-ts-acotado}
 
 con $t'^l = (t^l + 1) \bmod T$. En particular, para $h = 1$ se verifica $o^l = g_{t+1}^l$ por la inicialización nula $\hat{Q}_0 \equiv 0$; asimismo, para evitar la amplificación ilimitada de penalizaciones exteriores en combinaciones inviables de frontera durante iteraciones recursivas ($h \ge 2$), el objetivo puede proyectarse simétricamente mediante $\Pi_{[-M_Q, M_Q]}(z) = \min(M_Q, \max(-M_Q, z))$ con $M_Q = 35{,}000$, cota que supera en dos órdenes de magnitud a la generación relativa por etapa ($\sim 10^2$) preservando intacta la dominancia de las restricciones físicas y de la Curva Guía POL 7. Aunque los estados de partida $\mathbf{x}_t^l$ pertenecen a la malla gruesa $S^{\text{g}}$, la continuidad funcional de $\hat{Q}_{h-1}$ permite evaluar el máximo futuro $\max_{\mathbf{u}_{t+1} \in U} \hat{Q}_{h-1}((t'^l, \mathbf{x}_{t+1}^l), \mathbf{u}_{t+1})$ sobre cualquiera de los $476$ estados sucesores de $\mathcal{S}$.
@@ -248,7 +248,7 @@ Integrando la formulación en estado aumentado periódico (@eq-fqi-estado-aument
 - **Entradas:** Conjunto de experiencia $\mathcal{F} = \left\{ \left\langle (t, \mathbf{x}_t)^l,\, \mathbf{u}_t^l,\, (t', \mathbf{x}_{t+1})^l,\, g_{t+1}^l \right\rangle \right\}_{l=1}^{\#\mathcal{F}}$ con $t'^l = (t^l + 1) \bmod T$; algoritmo de regresión no paramétrica *Extra-Trees* parametrizado por $(K, n_{\min}, M)$ (@sec-fqi-extratrees); factor de descuento $\gamma \in (0, 1)$; horizonte máximo de iteraciones $\bar{h} \in \mathbb{N}$.
 - **Inicialización:** $$h \gets 0, \text{ } \hat{Q}_0\!\left((t, \mathbf{x}_t),\, \mathbf{u}_t\right) \equiv 0 \quad \forall\, (t, \mathbf{x}_t, \mathbf{u}_t) \in \{0, \dots, T-1\} \times \mathcal{S}_x \times U.$$
 - **Ciclo iterativo:** Para $h = 1, 2, \dots, \bar{h}$:
-  1.  **Construcción del conjunto de entrenamiento** $$\mathcal{TS}_h = \left\{ \left\langle \mathbf{z}^l,\, o^l \right\rangle \right\}_{l=1}^{\#\mathcal{F}},$$ asignando para cada $l = 1, \dots, \#\mathcal{F}$: $$\mathbf{z}^l = \left((t, \mathbf{x}_t)^l,\, \mathbf{u}_t^l\right), \text{ } o^l = g_{t+1}^l + \gamma \max_{\mathbf{u}_{t+1} \in U} \hat{Q}_{h-1}\!\left((t'^l, \mathbf{x}_{t+1}^l),\, \mathbf{u}_{t+1}\right),$$ aplicando la cota simétrica $\Pi_{[-M_Q, M_Q]}$ sobre el respaldo recursivo para $h \ge 2$.
+  1.  **Construcción del conjunto de entrenamiento** $$\mathcal{TS}_h = \left\{ \left\langle \mathbf{z}^l,\, o^l \right\rangle \right\}_{l=1}^{\#\mathcal{F}},$$ asignando para cada $l = 1, \dots, \#\mathcal{F}$: $$\mathbf{z}^l = \left((t, \mathbf{x}_t)^l,\, \mathbf{u}_t^l\right),$$ $$o^l = g_{t+1}^l + \gamma \max_{\mathbf{u}_{t+1} \in U} \hat{Q}_{h-1}\!\left((t'^l, \mathbf{x}_{t+1}^l),\, \mathbf{u}_{t+1}\right),$$ aplicando la cota simétrica $\Pi_{[-M_Q, M_Q]}$ sobre el respaldo recursivo para $h \ge 2$.
   2.  **Regresión por lotes:** Ajustar el ensamble *Extra-Trees* por mínimos cuadrados sobre $\mathcal{TS}_h$ para obtener la aproximación actualizada $\hat{Q}_h(\cdot)$.
 - **Salida:** Función de valor estado-acción aproximada $\hat{Q}_{\bar{h}}(\cdot)$ y política periódica derivada $\hat{p} = \{\hat{m}_0, \dots, \hat{m}_{T-1}\}^\infty$, donde: $$\hat{m}_t(\mathbf{x}_t) \in \arg\max_{\mathbf{u}_t \in U} \hat{Q}_{\bar{h}}\!\left((t, \mathbf{x}_t),\, \mathbf{u}_t\right), \qquad \forall\, t \in \{0, \dots, T-1\},\; \mathbf{x}_t \in \mathcal{S}.$$
 :::
@@ -322,7 +322,7 @@ La @tbl-fqi-hiperparametros resume la parametrización teórica adoptada para el
 ::: {style="text-align: justify"}
 En la PDE discreta del capítulo anterior (@sec-convergencia), la retícula inmutable y determinista asegura la convergencia exacta de la semi-norma Span por debajo de $\varepsilon = 10^{-4}$ en cuatro ciclos anuales (@tbl-convergencia). Por el contrario, cuando FQI utiliza Extra-Trees, el sorteo aleatorio de los umbrales $\theta_k$ regenera en cada iteración $h$ la estructura geométrica de particiones del bosque [@Castelletti2010, Sec. 3.3.2 y 5.1].
 
-Debido a esta re-aleatorización estructural, la distancia entre aproximaciones consecutivas —medida en la norma del supremo $\|\hat{Q}_h - \hat{Q}_{h-1}\|_\infty$, mediante la variación media absoluta $\Delta_h$ o mediante la semi-norma Span sobre $\{0,\dots,T-1\} \times \mathcal{S}_x \times U$— disminuye aceleradamente durante las primeras iteraciones mientras se aprende la estructura principal de la política, pero **nunca se anula asintóticamente**. Superado dicho transitorio inicial, tanto la discrepancia entre iterados como el desempeño de $\hat{p}_h$ ingresan en una meseta de oscilaciones residuales inducida por la varianza estructural del ensamble [@Castelletti2010, Fig. 3]. En consecuencia, un criterio clásico $\Delta_h < \varepsilon$ con tolerancia estricta resulta analíticamente inalcanzable y las métricas de diferencia cumplen un rol exclusivamente diagnóstico.
+Debido a esta re-aleatorización estructural, la distancia entre aproximaciones consecutivas, medida en la norma del supremo $\|\hat{Q}_h - \hat{Q}_{h-1}\|_\infty$, mediante la variación media absoluta $\Delta_h$ o mediante la semi-norma Span sobre $\{0,\dots,T-1\} \times \mathcal{S}_x \times U$, disminuye aceleradamente durante las primeras iteraciones mientras se aprende la estructura principal de la política, pero **nunca se anula asintóticamente**. Superado dicho transitorio inicial, tanto la discrepancia entre iterados como el desempeño de $\hat{p}_h$ ingresan en una meseta de oscilaciones residuales inducida por la varianza estructural del ensamble [@Castelletti2010, Fig. 3]. En consecuencia, un criterio clásico $\Delta_h < \varepsilon$ con tolerancia estricta resulta analíticamente inalcanzable y las métricas de diferencia cumplen un rol exclusivamente diagnóstico.
 
 **Interpretación como horizonte deslizante y selección de** $\bar{h}$. @Castelletti2010 (Sec. 3.1 y 5.1) prueban que detener la iteración en un entero finito $\bar{h}$ equivale exactamente a despreciar el valor futuro residual más allá de $t+\bar{h}$ (es decir, imponer $H_{\bar{h}}(\mathbf{x}_{t+\bar{h}}) \equiv 0$) al resolver un problema de **horizonte deslizante** (*receding horizon*) de $\bar{h}$ pasos:
 
@@ -371,7 +371,7 @@ siendo $\#\mathcal{F} = T \, (N_{x_s}/r_s)^{n_s} \, (N_{u}/r_u)^{n_u} \, N_a$ y 
 ### Síntesis Metodológica Comparativa
 
 ::: {style="text-align: justify"}
-En correspondencia con el objetivo central de la tesis —evaluar a **Fitted Q-Iteration** como una alternativa moderna de control óptimo frente a la Programación Dinámica Estocástica clásica para la operación y regulación de niveles del sistema en cascada La Angostura–Malpaso—, la formulación desarrollada permite establecer cuatro conclusiones fundamentales:
+En correspondencia con el objetivo central de la tesis, evaluar a **Fitted Q-Iteration** como una alternativa moderna de control óptimo frente a la Programación Dinámica Estocástica clásica para la operación y regulación de niveles del sistema en cascada La Angostura–Malpaso, la formulación desarrollada permite establecer cuatro conclusiones fundamentales:
 
 1.  **Identidad física y continuidad axiomática:** FQI se construye sobre el mismo MDP físico del capítulo anterior (mismo espacio volumétrico discreto $\mathcal{S}$, idéntico balance hidráulico en cascada y la misma estructura de beneficio neto con Curva Guía POL 7), asegurando que las diferencias de desempeño operativo obedezcan exclusivamente al paradigma de resolución y optimización.
 2.  **Eliminación de la dependencia probabilística explícita:** Al sustituir el cálculo de $P_m(x_1, x_2)$ y del núcleo $p_m(s' \mid s, a)$ por la proyección en mínimos cuadrados sobre el conjunto de experiencia $\mathcal{F}$, FQI elimina la maldición del modelado hidrológico y preserva intacta la estructura de dependencia espacial entre las aportaciones de ambas presas.

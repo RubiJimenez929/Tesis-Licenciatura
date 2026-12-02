@@ -2789,8 +2789,9 @@ solución óptima del problema (Ecuación~\ref{eq-fqi-criterio-tdr})
 satisface de forma única la ecuación recursiva para la función de valor
 estado-acción \(Q_t(\mathbf{x}_t, \mathbf{u}_t)\):
 
-\begin{equation}\protect\phantomsection\label{eq-fqi-bellman-q}{Q_t(\mathbf{x}_t, \mathbf{u}_t) = \mathbb{E}_{\varepsilon_{t+1}} \left[ g_t(\mathbf{x}_t, \mathbf{u}_t, \varepsilon_{t+1}) + \gamma \max_{\mathbf{u}_{t+1} \in U} Q_{t+1}(\mathbf{x}_{t+1}, \mathbf{u}_{t+1}) \right], \forall\, (\mathbf{x}_t, \mathbf{u}_t) \in \mathcal{S}_x \times U,}\end{equation}
+\begin{equation}\protect\phantomsection\label{eq-fqi-bellman-q}{Q_t(\mathbf{x}_t, \mathbf{u}_t) = \mathbb{E}_{\varepsilon_{t+1}} \left[ g_t(\mathbf{x}_t, \mathbf{u}_t, \varepsilon_{t+1}) + \gamma \max_{\mathbf{u}_{t+1} \in U} Q_{t+1}(\mathbf{x}_{t+1}, \mathbf{u}_{t+1}) \right],}\end{equation}
 
+\(\forall\, (\mathbf{x}_t, \mathbf{u}_t) \in \mathcal{S}_x \times U\) y
 donde
 \(\mathbf{x}_{t+1} = f_t(\mathbf{x}_t, \mathbf{u}_t, \varepsilon_{t+1})\).
 La solución óptima \(Q_t^*(\mathbf{x}_t, \mathbf{u}_t)\) representa la
@@ -2925,10 +2926,9 @@ Al carecer de interpolación entre celdas, la PDE sobre malla discreta
 debe evaluar exhaustivamente toda la retícula
 \(\mathcal{S} \times \mathcal{A}\). En contraste, la aproximación
 funcional continua de FQI permite muestrear el dominio sobre una
-\textbf{malla gruesa} (\emph{coarse grid}) manteniendo intacta la
-calidad de la política derivada
-(\citeproc{ref-Castelletti2010}{Castelletti et~al. 2010, sec. 3.2} y
-Fig. 1).
+\textbf{malla gruesa} manteniendo intacta la calidad de la política
+derivada (\citeproc{ref-Castelletti2010}{Castelletti et~al. 2010, sec.
+3.2} y Fig. 1).
 
 Conservando \(\Delta V = 600\ \text{hm}^3\) y las capacidades
 \(N_1 = 27\) y \(N_2 = 16\) (Sección~\ref{sec-mdp}), la malla gruesa de
@@ -2957,10 +2957,10 @@ equiespaciadas del registro histórico de \(N = 50\) años (1959--2008)
 para cada etapa \(t \in \{0, \dots, 5\}\), la cardinalidad total
 resulta:
 
-\begin{equation}\protect\phantomsection\label{eq-fqi-cardinalidad-F}{\#\mathcal{F} = T \cdot |S_1^{\text{g}}| \cdot |S_2^{\text{g}}| \cdot |U_1| \cdot |U_2| \cdot N_a = 6 \times 10 \times 7 \times 9 \times 9 \times 5 = 170{,}100\ \text{cuádruplas},}\end{equation}
+\begin{equation}\protect\phantomsection\label{eq-fqi-cardinalidad-F}{\#\mathcal{F} = T \cdot |S_1^{\text{g}}| \cdot |S_2^{\text{g}}| \cdot |U_1| \cdot |U_2| \cdot N_a = 6 \times 10 \times 7 \times 9 \times 9 \times 5 = 170{,}100}\end{equation}
 
-con \(28{,}350\) muestras por etapa. La Tabla~\ref{tbl-fqi-malla}
-sintetiza ambos diseños.
+cuádruplas con \(28{,}350\) muestras por etapa. La
+Tabla~\ref{tbl-fqi-malla} sintetiza ambos diseños.
 
 \begin{longtable}[]{@{}
   >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}
@@ -3053,7 +3053,7 @@ estado--decisión (equivalente a \(i^l\) en Castelletti et~al.
 ambigüedad con el índice de presa \(i \in \{1, 2\}\)) y
 \(o^l \in \mathbb{R}\) es el valor objetivo respaldado de Bellman:
 
-\begin{equation}\protect\phantomsection\label{eq-fqi-ts-acotado}{\mathbf{z}^l = \left( t^l,\; s_{1,t}^l,\; s_{2,t}^l,\; u_{1,t}^l,\; u_{2,t}^l \right), \qquad
+\begin{equation}\protect\phantomsection\label{eq-fqi-ts-acotado}{\mathbf{z}^l = \left( t^l,\; s_{1,t}^l,\; s_{2,t}^l,\; u_{1,t}^l,\; u_{2,t}^l \right), \text{ }
 o^l = g_{t+1}^l + \gamma \max_{\mathbf{u}_{t+1} \in U} \hat{Q}_{h-1}\!\left((t'^l, \mathbf{x}_{t+1}^l),\, \mathbf{u}_{t+1}\right),}\end{equation}
 
 con \(t'^l = (t^l + 1) \bmod T\). En particular, para \(h = 1\) se
@@ -3133,7 +3133,7 @@ el procedimiento formal queda sintetizado en el siguiente algoritmo:
   \(\bar{h} \in \mathbb{N}\).
 \item
   \textbf{Inicialización:}
-  \[h \gets 0, \qquad \hat{Q}_0\!\left((t, \mathbf{x}_t),\, \mathbf{u}_t\right) \equiv 0 \quad \forall\, (t, \mathbf{x}_t, \mathbf{u}_t) \in \{0, \dots, T-1\} \times \mathcal{S}_x \times U.\]
+  \[h \gets 0, \text{ } \hat{Q}_0\!\left((t, \mathbf{x}_t),\, \mathbf{u}_t\right) \equiv 0 \quad \forall\, (t, \mathbf{x}_t, \mathbf{u}_t) \in \{0, \dots, T-1\} \times \mathcal{S}_x \times U.\]
 \item
   \textbf{Ciclo iterativo:} Para \(h = 1, 2, \dots, \bar{h}\):
 
@@ -3142,9 +3142,10 @@ el procedimiento formal queda sintetizado en el siguiente algoritmo:
   \tightlist
   \item
     \textbf{Construcción del conjunto de entrenamiento}
-    \(\mathcal{TS}_h = \left\{ \left\langle \mathbf{z}^l,\, o^l \right\rangle \right\}_{l=1}^{\#\mathcal{F}}\),
+    \[\mathcal{TS}_h = \left\{ \left\langle \mathbf{z}^l,\, o^l \right\rangle \right\}_{l=1}^{\#\mathcal{F}},\]
     asignando para cada \(l = 1, \dots, \#\mathcal{F}\):
-    \[\mathbf{z}^l = \left((t, \mathbf{x}_t)^l,\, \mathbf{u}_t^l\right), \qquad o^l = g_{t+1}^l + \gamma \max_{\mathbf{u}_{t+1} \in U} \hat{Q}_{h-1}\!\left((t'^l, \mathbf{x}_{t+1}^l),\, \mathbf{u}_{t+1}\right),\]
+    \[\mathbf{z}^l = \left((t, \mathbf{x}_t)^l,\, \mathbf{u}_t^l\right),\]
+    \[o^l = g_{t+1}^l + \gamma \max_{\mathbf{u}_{t+1} \in U} \hat{Q}_{h-1}\!\left((t'^l, \mathbf{x}_{t+1}^l),\, \mathbf{u}_{t+1}\right),\]
     aplicando la cota simétrica \(\Pi_{[-M_Q, M_Q]}\) sobre el respaldo
     recursivo para \(h \ge 2\).
   \item
@@ -3182,9 +3183,9 @@ formas paramétricas rígidas.
 
 \textbf{Estabilidad iterativa y ausencia de calibración no lineal.} Al
 ejecutarse la regresión desde cero en cada iteración \(h\), los
-aproximadores paramétricos globales ---como redes neuronales
-artificiales--- exigen optimizaciones iterativas costosas en cada paso y
-pueden divergir al acoplarse con el operador de Bellman
+aproximadores paramétricos globales, como redes neuronales artificiales,
+exigen optimizaciones iterativas costosas en cada paso y pueden divergir
+al acoplarse con el operador de Bellman
 (\citeproc{ref-BertsekasTsitsiklis1996}{Bertsekas y Tsitsiklis 1996};
 \citeproc{ref-TsitsiklisRoy1996}{Tsitsiklis y Van Roy 1996}). Por el
 contrario, los ensambles de árboles de regresión generan estimaciones
@@ -3235,8 +3236,7 @@ muestreo \emph{bootstrap}) mediante particionamiento recursivo:
   \([\min_{l \in \mathcal{D}} z_{d_k}^l,\, \max_{l \in \mathcal{D}} z_{d_k}^l]\),
   induciendo la partición binaria:
 
-  \begin{equation}\protect\phantomsection\label{eq-fqi-particion}{\mathcal{D}_L(d_k, \theta_k) = \left\{ \langle \mathbf{z}^l, o^l \rangle \in \mathcal{D} \;\middle|\; z_{d_k}^l \le \theta_k \right\},
-  \qquad
+  \begin{equation}\protect\phantomsection\label{eq-fqi-particion}{\mathcal{D}_L(d_k, \theta_k) = \left\{ \langle \mathbf{z}^l, o^l \rangle \in \mathcal{D} \;\middle|\; z_{d_k}^l \le \theta_k \right\}, \text{ }
   \mathcal{D}_R(d_k, \theta_k) = \mathcal{D} \setminus \mathcal{D}_L(d_k, \theta_k),}\end{equation}
 
   sujeta a que ambos hijos satisfagan el requisito de cardinalidad
@@ -3383,10 +3383,10 @@ bosque (\citeproc{ref-Castelletti2010}{Castelletti et~al. 2010, sec.
 3.3.2} y 5.1).
 
 Debido a esta re-aleatorización estructural, la distancia entre
-aproximaciones consecutivas ---medida en la norma del supremo
+aproximaciones consecutivas, medida en la norma del supremo
 \(\|\hat{Q}_h - \hat{Q}_{h-1}\|_\infty\), mediante la variación media
 absoluta \(\Delta_h\) o mediante la semi-norma Span sobre
-\(\{0,\dots,T-1\} \times \mathcal{S}_x \times U\)--- disminuye
+\(\{0,\dots,T-1\} \times \mathcal{S}_x \times U\), disminuye
 aceleradamente durante las primeras iteraciones mientras se aprende la
 estructura principal de la política, pero \textbf{nunca se anula
 asintóticamente}. Superado dicho transitorio inicial, tanto la
@@ -3538,11 +3538,11 @@ FQI}\label{sec-fqi-conclusiones}
 \subsection{Síntesis Metodológica
 Comparativa}\label{suxedntesis-metodoluxf3gica-comparativa}
 
-En correspondencia con el objetivo central de la tesis ---evaluar a
+En correspondencia con el objetivo central de la tesis, evaluar a
 \textbf{Fitted Q-Iteration} como una alternativa moderna de control
 óptimo frente a la Programación Dinámica Estocástica clásica para la
 operación y regulación de niveles del sistema en cascada La
-Angostura--Malpaso---, la formulación desarrollada permite establecer
+Angostura--Malpaso, la formulación desarrollada permite establecer
 cuatro conclusiones fundamentales:
 
 \begin{enumerate}
