@@ -1,0 +1,75 @@
+---
+lang: es
+---
+
+# Fundamentos Matemáticos {#sec-cap1-fundamentos}
+
+## Teoría de la Probabilidad {#sec-cap1-probabilidad}
+
+### Espacios de Probabilidad y Axiomática de Kolmogorov {#sec-cap1-espacios-probabilidad}
+<!-- Formaliza la terna $(\Omega, \mathcal{F}, \mathbb{P})$, los axiomas de Kolmogorov, la probabilidad clásica laplaciana y las distribuciones empíricas discretas sobre muestras finitas; enlaza con @sec-afluencias. -->
+
+### Variables Aleatorias, Vectores Aleatorios y Distribuciones {#sec-cap1-variables-aleatorias}
+<!-- Define variables y vectores aleatorios medibles, distribuciones discretas y continuas, distribuciones conjuntas y marginales, dependencia e independencia estocástica y cuantización medible; enlaza con @sec-mdp, @sec-afluencias y @sec-fqi-experiencia. -->
+
+### Esperanza Matemática, Espacio $L^2$ y Esperanza Condicional {#sec-cap1-esperanza-condicional}
+<!-- Establece la esperanza matemática, su linealidad, el espacio de Hilbert $L^2(\Omega, \mathcal{F}, \mathbb{P})$, la esperanza condicional $\mathbb{E}[Y \mid \mathcal{G}]$ y el teorema de proyección ortogonal en $L^2$ como minimizador único del error cuadrático medio; enlaza con @sec-recompensa, @sec-recompensa-esperada, @sec-bellman y @sec-fqi-algoritmo. -->
+
+## Procesos Estocásticos {#sec-cap1-procesos-estocasticos}
+
+### Procesos en Tiempo Discreto, Filtraciones y Adaptabilidad {#sec-cap1-procesos-filtraciones}
+<!-- Define procesos estocásticos $\{X_t\}_{t \in \mathcal{T}}$, trayectorias muestrales, filtraciones $\{\mathcal{F}_t\}_{t \in \mathcal{T}}$, procesos adaptados y la condición de no anticipatividad en la toma secuencial de decisiones; enlaza con @sec-horizonte-intro, @sec-transicion y @sec-politicas-bellman. -->
+
+### Propiedad de Markov y Cadenas de Markov {#sec-cap1-cadenas-markov}
+<!-- Formaliza la propiedad de Markov, la ecuación de Chapman–Kolmogorov, la clasificación de estados (recurrencia, transitoriedad y aperiodicidad) y la hipótesis estructural unichain; enlaza con @sec-transicion y @sec-convergencia. -->
+
+### Núcleos de Transición y Procesos Periódicos Cicloestacionarios {#sec-cap1-nucleos-cicloestacionarios}
+<!-- Introduce los núcleos de transición markovianos inducidos por dinámicas perturbadas y la transformación de cadenas no homogéneas periódicas de periodo $T$ en procesos homogéneos mediante estado aumentado cíclico; enlaza con @sec-transicion y @sec-fqi-mdp-q. -->
+
+## Teoría de Control Óptimo y Decisión Secuencial {#sec-cap1-control-optimo}
+
+### Sistemas Dinámicos Discretos Controlados y Leyes de Retroalimentación {#sec-cap1-sistemas-controlados}
+<!-- Modela la ecuación de estado controlada $\mathbf{x}_{t+1} = f_t(\mathbf{x}_t, \mathbf{u}_t, \varepsilon_{t+1})$, las leyes de retroalimentación en lazo cerrado, la concavidad de funciones de pago y el método de funciones de penalización exterior; enlaza con @sec-transicion, @sec-recompensa, @sec-simulacion-forward y @sec-fqi-mdp-q. -->
+
+### Procesos de Decisión de Markov Abstractos y Clasificación de Políticas {#sec-cap1-mdp-abstracto}
+<!-- Define la tupla $(\mathcal{T}, \mathcal{S}, \mathcal{A}, \mathbb{P}, \mathcal{R})$, la jerarquía de reglas de decisión ($\Pi_t^{HR}, \Pi_t^{HD}, \Pi_t^{MR}, \Pi_t^{MD}$), el Teorema de Suficiencia de Puterman y las políticas periódicas estacionarias; enlaza con @sec-mdp y @sec-politicas-bellman. -->
+
+### Criterios de Desempeño Intertemporal {#sec-cap1-criterios-desempeno}
+<!-- Contrasta los criterios de horizonte finito (y horizonte deslizante), horizonte infinito descontado ($\gamma \in (0, 1)$) y recompensa promedio ($\lambda = 1$) con ganancia media y función de sesgo; enlaza con @sec-horizonte-intro, @sec-mdp, @sec-funcion-valor, @sec-optimizacion, @sec-fqi-mdp-q y @sec-fqi-paro-complejidad. -->
+
+### Principio de Optimalidad de Bellman, Contractividad y Semi-norma Span {#sec-cap1-bellman}
+<!-- Demuestra el Principio de Optimalidad de Bellman, la monotonía y contractividad en norma del supremo (Teorema del Punto Fijo de Banach), las reglas codiciosas, la descomposición de Laurent y la invarianza traslacional de la semi-norma Span; enlaza con @sec-bellman, @sec-convergencia y @sec-fqi-mdp-q. -->
+
+### Programación Dinámica Estocástica y la Doble Maldición {#sec-cap1-pde}
+<!-- Desarrolla la inducción hacia atrás e iteración de valor periódica sobre retículas cuantizadas, su criterio dual de convergencia en Span y las maldiciones de la dimensionalidad y del modelado; enlaza con @sec-resolucion-pde, @sec-convergencia y @sec-fqi-motivacion. -->
+
+## Inteligencia Artificial y Aprendizaje Automático {#sec-cap1-aprendizaje-automatico}
+
+### Marco Formal del Aprendizaje Estadístico Supervisado {#sec-cap1-aprendizaje-supervisado}
+<!-- Establece la formulación probabilística de la regresión supervisada bajo pérdida cuadrática, la minimización del riesgo empírico frente al riesgo esperado, el compromiso sesgo–varianza y la estimación de $\mathbb{E}[Y \mid \mathbf{Z} = \mathbf{z}]$; enlaza con @sec-fqi-algoritmo y @sec-fqi-extratrees. -->
+
+### Regresión No Paramétrica y Aproximadores Locales No Expansivos {#sec-cap1-regresion-no-parametrica}
+<!-- Contrasta aproximadores paramétricos globales frente a métodos no paramétricos locales, caracterizando los promediadores convexos como operadores no expansivos en norma del supremo; enlaza con @sec-fqi-motivacion y @sec-fqi-extratrees. -->
+
+### Árboles de Decisión y Regresión (CART) {#sec-cap1-arboles-cart}
+<!-- Formaliza el particionamiento binario recursivo de $\mathbb{R}^n$, los estimadores constantes a trozos por media local en hojas terminales, la reducción de varianza muestral como criterio de división y la regularización estructural; enlaza con @sec-fqi-extratrees. -->
+
+### Métodos de Ensamble: *Bagging*, *Random Forests* y Extra-Trees {#sec-cap1-ensambles-extratrees}
+<!-- Desarrolla la reducción de varianza mediante agregación de $M$ predictores, diferenciando *Bagging* y *Random Forests* de *Extremely Randomized Trees* (Extra-Trees) con umbrales aleatorios sin *bootstrap* y su complejidad asintótica; enlaza con @sec-fqi-extratrees y @sec-fqi-paro-complejidad. -->
+
+## Aprendizaje por Refuerzo, $Q$-Learning y Fitted Q-Iteration {#sec-cap1-aprendizaje-refuerzo}
+
+### Paradigma Agente–Entorno y Función de Valor Estado–Acción $Q$ {#sec-cap1-paradigma-rl-q}
+<!-- Introduce la interacción agente–entorno, las funciones $Q^\pi$ y $Q^*$, el operador de Bellman contractivo en el espacio $Q$, su relación con $V^*$ y la extracción directa de políticas óptimas sin modelo de transición; enlaza con @sec-fqi-motivacion y @sec-fqi-mdp-q. -->
+
+### Aprendizaje en Línea frente a Aprendizaje Fuera de Línea por Lotes {#sec-cap1-online-vs-batch}
+<!-- Contrasta el aprendizaje incremental en línea (*on-line*) sujeto a exploración–explotación con el aprendizaje fuera de línea por lotes (*off-line batch-mode RL*) sobre conjuntos fijos de experiencia $\mathcal{F}$ y el sesgo por falta de cobertura del dominio; enlaza con @sec-fqi-motivacion y @sec-fqi-experiencia. -->
+
+### El Algoritmo $Q$-Learning Clásico y sus Limitaciones Estructurales {#sec-cap1-qlearning-limitaciones}
+<!-- Presenta la regla tabular estocástica por diferencias temporales de $Q$-Learning y analiza sus limitaciones en espacios continuos o de alta dimensión, así como los riesgos de inestabilidad bajo aproximación paramétrica (*off-policy* y *bootstrapping*); enlaza con @sec-fqi-motivacion y @sec-fqi-extratrees. -->
+
+### Aproximación Funcional de $Q$ y Algoritmo Fitted Q-Iteration {#sec-cap1-fqi-formal}
+<!-- Formula *Fitted Q-Iteration* (FQI) mediante iteración de Bellman empírica proyectada por mínimos cuadrados en $L^2$ con aproximadores arbóreos no expansivos, truncamiento de respaldos recursivos, régimen oscilatorio residual y paro en horizonte deslizante; enlaza con @sec-fqi-algoritmo, @sec-fqi-extratrees y @sec-fqi-paro-complejidad. -->
+
+### Extensiones de FQI: Políticas Periódicas y Enfoque Parcialmente Libre de Modelo {#sec-cap1-fqi-extensiones}
+<!-- Generaliza FQI a sistemas no estacionarios periódicos mediante estado aumentado modular, formaliza el paradigma parcialmente libre de modelo sobre mallas gruesas con realizaciones exógenas no paramétricas y deriva sus leyes de escalamiento computacional; enlaza con @sec-fqi-mdp-q, @sec-fqi-experiencia, @sec-fqi-paro-complejidad y @sec-fqi-conclusiones. -->

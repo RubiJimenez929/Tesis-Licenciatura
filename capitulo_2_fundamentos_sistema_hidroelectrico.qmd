@@ -1,0 +1,86 @@
+---
+lang: es
+---
+
+# Fundamentos del Sistema Hidroeléctrico {#sec-cap2-fundamentos}
+
+## Aprovechamiento Hidroeléctrico y Morfología de Presas {#sec-cap2-aprovechamiento}
+
+### Definición y Clasificación de los Sistemas Hidroeléctricos {#sec-cap2-definicion-clasificacion}
+<!-- Define formalmente un sistema hidroeléctrico como aprovechamiento hidráulico de conversión energética, distinguiendo entre centrales de regulación plurianual o estacional con vaso de almacenamiento y centrales de paso, así como configuraciones individuales y en cascada; enlaza con @sec-horizonte-intro, @sec-mdp y @sec-fqi-paro-complejidad. -->
+
+### Componentes Estructurales de Almacenamiento, Captación y Excedencias {#sec-cap2-componentes-estructurales}
+<!-- Caracteriza la función hidráulica y geométrica de la cortina (altura de desplante, corona, ancho y longitud), el vaso de almacenamiento, la obra de toma (rejillas, túneles y compuertas de control), las tuberías a presión y los vertedores de demasías de servicio y emergencia (cresta, labio superior de compuerta y descarga máxima); enlaza con @sec-transicion, @eq-balance-angostura, @eq-balance-malp y @sec-fundamentos-energeticos. -->
+
+### Sistema Electromecánico: Casa de Máquinas, Turbinas Francis y Generadores {#sec-cap2-sistema-electromecanico}
+<!-- Describe la casa de máquinas, el principio hidráulico–mecánico de las turbinas de reacción tipo Francis, los grupos turbina–generador síncronos, la potencia nominal y la capacidad efectiva instalada de generación; enlaza con @sec-fundamentos-energeticos, @eq-carga-angostura, @eq-carga-malpaso, @eq-energia-gwh y @eq-constante-gwh. -->
+
+## Niveles Característicos, Capacidades y Geometría del Embalse {#sec-cap2-niveles-geometria}
+
+### Elevaciones y Volúmenes Característicos de Operación {#sec-cap2-niveles-volumenes}
+<!-- Formaliza las cotas características en metros sobre el nivel del mar (NAMINO o $Z_{i,0}$, NAMO, NAME, cresta del vertedor y corona) y las particiones volumétricas asociadas (volumen muerto, volumen útil, capacidad de control de avenidas, capacidad total y bordo libre); enlaza con @sec-mdp, @sec-transicion, @sec-recompensa, @tbl-pol7 y @eq-curva-ev-general. -->
+
+### Curvas Batimétricas Elevación–Área–Capacidad y Elevación–Volumen {#sec-cap2-curvas-batimetricas}
+<!-- Establece las relaciones batimétricas entre almacenamiento útil $V$ ($\text{hm}^3$), área del espejo de agua $A$ y elevación de la superficie libre $Z(V) = \alpha V^\beta + Z_0$ ($\text{msnm}$), junto con la elevación media en un intervalo operativo $\bar{Z}$; enlaza con @sec-fundamentos-energeticos, @eq-curva-ev-general, @eq-elevacion-angostura, @eq-elevacion-malpaso y @eq-elevacion-media. -->
+
+### Discretización Volumétrica del Almacenamiento {#sec-cap2-discretizacion-volumetrica}
+<!-- Define la partición uniforme del volumen útil en $N_i$ intervalos mediante un incremento volumétrico característico $\Delta V$ ($\text{hm}^3$) tal que $V_{i,\max} = N_i \Delta V$, estableciendo el mapeo físico de almacenamiento continuo a niveles discretos sin introducir aún la formulación algorítmica; enlaza con @sec-mdp, @eq-operador-discretizacion, @tbl-interpretacion-parametros, @sec-fqi-experiencia, @eq-fqi-malla-ang y @eq-fqi-malla-mal. -->
+
+## Dinámica Hidrológica e Hidráulica de Embalses {#sec-cap2-dinamica-hidraulica}
+
+### Ecuación de Continuidad y Balance de Masa en un Embalse {#sec-cap2-ecuacion-continuidad}
+<!-- Deduce la ecuación general de conservación de masa hidrológica por intervalo operativo ($V_{\text{fin}} = V_{\text{ini}} + W - \text{Turb} - D - \text{Evap}$) sujeta a las cotas físicas $[0, V_{\max}]$, separando entradas estocásticas de decisiones controlables; enlaza con @sec-transicion, @eq-balance-angostura, @eq-balance-malp, @sec-simulacion-forward y @sec-fqi-experiencia. -->
+
+### Afluencias por Cuenca Propia, Pérdidas por Evaporación y Extracciones {#sec-cap2-componentes-balance}
+<!-- Define el escurrimiento natural por cuenca propia $W$, sus unidades volumétricas ($\text{hm}^3$) y predictores hidrometeorológicos exógenos, las pérdidas por evaporación en función de la lámina evaporada y el área expuesta, y la distinción entre extracción programada y turbinado efectivo; enlaza con @sec-afluencias, @eq-afluencias-etapa, @sec-recompensa, @sec-simulacion-forward, @sec-fqi-motivacion y @tbl-fqi-resultados-comparados. -->
+
+### Fenómenos de Frontera Operativa: Derrame y Déficit {#sec-cap2-derrame-deficit}
+<!-- Caracteriza formalmente el derrame volumétrico por vertedor ($D$ o $\text{derr}$) al exceder la capacidad máxima de almacenamiento y el déficit ($\text{Def}$ o $\text{def}$) al resultar insuficiente el volumen disponible para cubrir la extracción comprometida, explicando sus implicaciones físicas y de seguridad; enlaza con @sec-transicion, @sec-recompensa, @eq-balance-angostura, @eq-balance-malp, @tbl-resultados y @tbl-fqi-resultados-comparados. -->
+
+### Topología en Cascada y Acoplamiento Hidráulico en Serie {#sec-cap2-topologia-cascada}
+<!-- Formula la topología dirigida de aprovechamientos hidráulicos en serie y el acoplamiento unidireccional de masas, donde el volumen descargado aguas arriba (turbinado efectivo y derrame) ingresa directamente al embalse consecutivo junto con los escurrimientos de su cuenca propia y su correlación espacial; enlaza con @sec-afluencias, @sec-transicion, @eq-balance-malp, @sec-simulacion-forward y @sec-fqi-conclusiones. -->
+
+## Física de la Generación Hidroeléctrica y Restricciones de Capacidad {#sec-cap2-fisica-generacion}
+
+### Carga Hidráulica Bruta, Neta y de Diseño {#sec-cap2-carga-hidraulica}
+<!-- Define el nivel de aguas arriba $h$ ($Z$), la cota de restitución o nivel de desfogue $h_{\text{desfogue}}$ ($Z_{\text{abajo}}$), la carga bruta $H = h - h_{\text{desfogue}}$, las pérdidas hidráulicas de conducción, la carga neta $H_{\text{net}}$, la carga de diseño y los pisos mínimos operativos de carga para turbinado seguro; enlaza con @sec-fundamentos-energeticos, @eq-elevacion-media, @eq-carga-neta-general, @eq-carga-angostura y @eq-carga-malpaso. -->
+
+### Eficiencia Electromecánica y Ecuaciones de Potencia y Energía {#sec-cap2-potencia-energia}
+<!-- Deriva la ecuación de potencia hidroeléctrica instantánea $P = \rho g \eta Q H$ ($\text{kW}$, $\text{MW}$) con eficiencia global $\eta$, su integración sobre un intervalo $\Delta t$ bajo carga media para obtener energía $E = \frac{9.81\,\eta}{3600}\,\bar{H}\,V$ ($\text{kWh}$ y factor $\mathcal{C}_{\text{GWh}}$ en $\text{GWh}$) y la justificación física de la métrica relativa cóncava $turb_i \cdot \bar{s}_i$; enlaza con @sec-recompensa, @eq-generacion-relativa, @sec-fundamentos-energeticos, @eq-energia-gwh y @eq-constante-gwh. -->
+
+### Gasto Máximo Turbinable y Volumen Máximo por Etapa {#sec-cap2-capacidad-turbinable}
+<!-- Define el gasto máximo turbinable $Q_{\max}$ ($\text{m}^3/\text{s}$) impuesto por la obra de toma, la capacidad de las turbinas y la seguridad hidráulica del cauce aguas abajo, derivando formalmente el volumen máximo turbinable por etapa $V_{\text{turb},\max} = Q_{\max}\Delta t$ ($\text{hm}^3$), su cota discreta $K_{\max}$ y su desagregación quincenal uniforme; enlaza con @sec-mdp, @eq-desagregacion-quincenal, @tbl-interpretacion-parametros, @sec-fqi-mdp-q y @eq-fqi-espacio-decisiones. -->
+
+## Operación de Embalses, Estacionalidad y Curva Guía {#sec-cap2-operacion-curva-guia}
+
+### Naturaleza Multiobjetivo y Conflicto Energético–Hidrológico {#sec-cap2-conflicto-multiobjetivo}
+<!-- Analiza el conflicto operativo inherente entre maximizar la generación hidroeléctrica (manteniendo niveles altos para mayor carga, energía firme, energía de pico y entrega mínima garantizada) y preservar un colchón de almacenamiento bajo para el control de avenidas y protección aguas abajo; enlaza con @sec-recompensa, @sec-fqi-mdp-q, @sec-fqi-conclusiones y @tbl-fqi-resultados-comparados. -->
+
+### Año Hidrológico, Estacionalidad y Discretización Temporal {#sec-cap2-estacionalidad-temporal}
+<!-- Define el año hidrológico frente al año cronológico, los regímenes estacionales de estiaje, lluvias convectivas o ciclónicas y frentes fríos, la resolución operativa de $24$ quincenas ($q$) y su agregación en $M = 6$ etapas estacionales homogéneas ($N_{q,m}$ quincenas por etapa) para preservar la señal hidrológica estacional; enlaza con @sec-mdp, @eq-etapas, @eq-desagregacion-quincenal, @sec-afluencias, @tbl-afluencias y @sec-fqi-mdp-q. -->
+
+### Concepto de Política de Operación y Tablas Operativas {#sec-cap2-politica-operacion}
+<!-- Establece la definición física y operativa de una política de operación como regla de decisión dependiente del almacenamiento inicial y de la época del año, así como su expresión práctica mediante tablas o matrices de extracción por volumen y etapa para operación en tiempo real; enlaza con @sec-politicas-bellman, @eq-politica-periodica, @sec-resolucion-pde, @eq-esmvs, @eq-decodificacion-esmvs y @sec-fqi-paro-complejidad. -->
+
+### Definición Formal de Curva Guía y Criterios de Seguridad {#sec-cap2-curva-guia}
+<!-- Define formalmente la Curva Guía o curva índice de seguridad emitida por la autoridad hídrica como envolvente estacional máxima de almacenamiento seguro, precisando los conceptos de colchón de amortiguamiento, rebase y diseño estadístico basado en la dispersión de escurrimientos acumulados y cotas NAMO–NAME; enlaza con @sec-recompensa, @tbl-pol7, @tbl-resultados, @sec-fqi-conclusiones y @tbl-fqi-resultados-comparados. -->
+
+### Criterios de Agregación y Reducción a Sistemas Equivalentes {#sec-cap2-agregacion-equivalente}
+<!-- Formaliza los principios físicos de reducción dimensional en cascadas hidroeléctricas, integrando centrales de paso o baja capacidad de regulación dentro de embalses reguladores adyacentes mediante incrementos de carga equivalente ($\Delta H_{\text{int}}$) y transferencia de aportes por cuenca propia; enlaza con @sec-mdp, @sec-fundamentos-energeticos, @eq-carga-neta-general, @sec-fqi-motivacion y @eq-fqi-complejidad-pde. -->
+
+## Caso de Estudio: Sistema Hidroeléctrico del Río Grijalva {#sec-cap2-sistema-grijalva}
+
+### Ubicación Geográfica e Importancia Energética Nacional {#sec-cap2-ubicacion-importancia}
+<!-- Sitúa geográficamente la cuenca del río Grijalva en Chiapas y Tabasco ($91^\circ 30'$–$94^\circ 30'\text{ O}$, $14^\circ 30'$–$19^\circ\text{ N}$), destacando sus $4{,}800\ \text{MW}$ de capacidad instalada (más del $50\%$ de la capacidad hidroeléctrica nacional junto con el sistema Balsas) y su función estratégica de generación y mitigación de inundaciones en la planicie tabasqueña; enlaza con @sec-horizonte-intro, @sec-mdp y @tbl-fqi-resultados-comparados. -->
+
+### Descripción Técnica de las Cuatro Centrales en Cascada {#sec-cap2-cuatro-centrales}
+<!-- Detalla las características fisiográficas, niveles operativos (NAMINO, NAMO, NAME, corona y cresta de vertedor), capacidades de almacenamiento, obras de toma, vertedores, unidades tipo Francis y generación de diseño de La Angostura (Dr. Belisario Domínguez), Chicoasén (Ing. Manuel Moreno Torres), Malpaso (Netzahualcóyotl) y Peñitas (Gral. Ángel Albino Corzo); enlaza con @sec-mdp, @sec-fundamentos-energeticos y @sec-fqi-motivacion. -->
+
+### Sistema Equivalente La Angostura–Malpaso y Parametrización Física {#sec-cap2-sistema-equivalente}
+<!-- Justifica la reducción de las cuatro centrales al sistema equivalente de dos embalses de regulación plurianual ($i=1$ La Angostura, $i=2$ Malpaso; $\Delta V = 600\ \text{hm}^3$, $N_1 = 27$, $N_2 = 16$, capacidad modelada $25{,}800\ \text{hm}^3$ e inicialización al $70\%$), fijando curvas elevación–volumen, cotas de desfogue ($392.5$ y $87.5\ \text{msnm}$), cargas equivalentes de Chicoasén ($170.0\ \text{m}$) y Peñitas ($40.0\ \text{m}$), pisos mínimos ($100.0$ y $50.0\ \text{m}$) y eficiencia ($\eta = 0.88$); enlaza con @sec-mdp, @eq-operador-discretizacion, @sec-fundamentos-energeticos, @eq-elevacion-angostura–@eq-constante-gwh, @sec-simulacion-forward y @sec-fqi-mdp-q. -->
+
+### Caracterización del Registro Hidrológico Histórico (1959–2008) {#sec-cap2-registro-historico}
+<!-- Documenta la serie hidrométrica de $N = 50$ años ($1{,}200$ quincenas, 1959–2008) de escurrimientos por cuenca propia para La Angostura y Malpaso (integrando la depuración de 1975–1976 y los aportes propios de Chicoasén hacia Malpaso), su estacionalidad extrema, periodos desfavorables de avenida (julio–octubre y agosto–noviembre), asimetría y correlación espacial positiva; enlaza con @sec-afluencias, @eq-afluencias-etapa, @tbl-afluencias, @sec-simulacion-forward, @sec-fqi-experiencia y @tbl-interpretacion-parametros. -->
+
+### Marco Normativo y Evolución de las Curvas Guía: CONAGUA 2009 y POL 7 {#sec-cap2-marco-curvas-guia}
+<!-- Contrasta la Curva Guía oficial CONAGUA 2009 frente a las envolventes experimentales ajustadas con lámina de evaporación y desviación estándar histórica (POL XIV a POL 6) hasta derivar la Curva Guía POL 7 (desplazamiento de $-2\Delta V$ acotado bajo el NAME todo el año y bajo el NAMO en época crítica de avenidas), definiendo sus cotas por etapa; enlaza con @sec-recompensa, @tbl-pol7, @tbl-resultados, @sec-fqi-mdp-q, @tbl-fqi-comparacion-pde y @tbl-fqi-resultados-comparados. -->
