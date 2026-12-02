@@ -3271,8 +3271,13 @@ precisamente la esperanza condicional de la ecuación de Bellman
 2005}; \citeproc{ref-Castelletti2010}{Castelletti et~al. 2010, sec.
 3.1}):
 
-\begin{equation}\protect\phantomsection\label{eq-fqi-esperanza-condicional}{\arg\min_{\varphi} \mathbb{E}\!\left[\left(Y_h - \varphi(\mathbf{z})\right)^2\right]
-= \mathbb{E}\!\left[\, g_{t+1} + \gamma \max_{\mathbf{u}_{t+1} \in U} \hat{Q}_{h-1}\!\left((t', \mathbf{x}_{t+1}),\, \mathbf{u}_{t+1}\right) \;\middle|\; (t, \mathbf{x}_t),\, \mathbf{u}_t \,\right].}\end{equation}
+\begin{equation}\protect\phantomsection\label{eq-fqi-esperanza-condicional}{
+\begin{aligned}
+\arg\min_{\varphi} \mathbb{E}\!\Big[\left(Y_h - \varphi(\mathbf{z})\right)^2\Big]
+= \mathbb{E}\! & \Big[g_{t+1} \\
+&\quad + \gamma \max_{\mathbf{u}_{t+1} \in U} \hat{Q}_{h-1}\!\left((t', \mathbf{x}_{t+1}), \mathbf{u}_{t+1}\right) \Big| (t, \mathbf{x}_t), \mathbf{u}_t \Big].
+\end{aligned}
+}\end{equation}
 
 En consecuencia, ajustar sobre \(\mathcal{TS}_h\) un regresor por
 mínimos cuadrados aproxima directamente la esperanza condicional de

@@ -233,8 +233,13 @@ $$\mathbb{E}\!\left[\left(Y_h - \varphi(\mathbf{z})\right)^2\right]
 
 Dado que el primer término no depende de $\varphi$ y el segundo se anula únicamente cuando $\varphi(\mathbf{z}) = \mathbb{E}[Y_h \mid \mathbf{z}]$ casi seguramente, el minimizador único del criterio de mínimos cuadrados es precisamente la esperanza condicional de la ecuación de Bellman (@eq-fqi-bellman-q) [@Ernst2005; @Castelletti2010, Sec. 3.1]:
 
-$$\arg\min_{\varphi} \mathbb{E}\!\left[\left(Y_h - \varphi(\mathbf{z})\right)^2\right]
-= \mathbb{E}\!\left[\, g_{t+1} + \gamma \max_{\mathbf{u}_{t+1} \in U} \hat{Q}_{h-1}\!\left((t', \mathbf{x}_{t+1}),\, \mathbf{u}_{t+1}\right) \;\middle|\; (t, \mathbf{x}_t),\, \mathbf{u}_t \,\right].$$ {#eq-fqi-esperanza-condicional}
+$$
+\begin{aligned}
+\arg\min_{\varphi} \mathbb{E}\!\Big[\left(Y_h - \varphi(\mathbf{z})\right)^2\Big]
+= \mathbb{E}\! & \Big[g_{t+1} \\
+&\quad + \gamma \max_{\mathbf{u}_{t+1} \in U} \hat{Q}_{h-1}\!\left((t', \mathbf{x}_{t+1}), \mathbf{u}_{t+1}\right) \Big| (t, \mathbf{x}_t), \mathbf{u}_t \Big].
+\end{aligned}
+$$ {#eq-fqi-esperanza-condicional}
 
 En consecuencia, ajustar sobre $\mathcal{TS}_h$ un regresor por mínimos cuadrados aproxima directamente la esperanza condicional de Bellman sobre todo el dominio continuo sin conocer explícitamente $\mathbb{P}$.
 :::
