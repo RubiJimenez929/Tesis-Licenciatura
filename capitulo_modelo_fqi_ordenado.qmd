@@ -25,25 +25,24 @@ $$\mathcal{N}_{\text{eval}} = k \, T \cdot \left( N_{x_s}^{n_s} \cdot N_{I}^{n_I
 
 donde $N_I^{n_I} = 1$ por convención cuando $n_I = 0$. El crecimiento exponencial de la @eq-fqi-complejidad-pde en $n_s$, $n_I$, $n_u$ y $n_\varepsilon$ vuelve intratable la PDE sobre malla discreta al superar dos o tres vasos o incorporar predictores climáticos multivariados.
 
-**Interpretación Variable por Variable en La Angostura–Malpaso**
-::: {style="text-align: justify"}
+**Interpretación Variable por Variable en La Angostura–Malpaso** 
 Cada parámetro de la @eq-fqi-complejidad-pde corresponde a una dimensión física, temporal o estocástica del Problema de Decisión de Markov (MDP) formulado para el sistema en cascada:
 
 | Símbolo | Significado teórico | Valor en Grijalva | Interpretación física y operativa |
-|:---:|:------------------|:-----------------:|:---------------------------------------|
+|:-------------:|:--------------|:-------------:|:-------------------------|
 | $n_s$ | Dimensión de almacenamientos | $2$ | Dos embalses: La Angostura ($i=1$) y Malpaso ($i=2$). |
-| $N_{x_s}$ | Niveles discretos por presa | $28$ y $17$ *(media geom. $\approx 21.82$)* | Con $\Delta V = 600\ \text{hm}^3$, La Angostura usa $28$ niveles ($\{0,\dots,27\}$) y Malpaso $17$ ($\{0,\dots,16\}$), generando $28 \times 17 = 476$ estados conjuntos. |
+| $N_{x_s}$ | Niveles discretos por presa | $28$ y $17$ *(media geom.* $\approx 21.82$) | Con $\Delta V = 600\ \text{hm}^3$, La Angostura usa $28$ niveles ($\{0,\dots,27\}$) y Malpaso $17$ ($\{0,\dots,16\}$), generando $28 \times 17 = 476$ estados conjuntos. |
 | $n_I$ | Variables exógenas en $I_t$ | $0$ | En el modelo base no se condicionan las decisiones sobre pronósticos climáticos o caudales antecedentes ($I_t$ omitido). |
 | $N_I$ | Niveles por variable exógena | — ($N_I^0 = 1$) | Al ser $n_I = 0$, el factor $N_I^{n_I}$ vale $1$ y no expande el estado ($n_x = n_s + n_I = 2 + 0 = 2$). |
 | $n_u$ | Dimensión de decisiones | $2$ | Dos controles por etapa: turbinado en La Angostura ($k_1$) y en Malpaso ($k_2$). |
 | $N_u$ | Niveles de decisión por central | $11$ | Cada central admite $k_i \in \{0, \dots, 10\}$ unidades de $\Delta V$, originando $N_u^{n_u} = 11^2 = 121$ combinaciones de extracción. |
 | $n_\varepsilon$ | Dimensión de perturbaciones | $2$ | Dos afluencias aleatorias: entrada natural a La Angostura ($x_1$) y cuenca propia de Malpaso ($x_2$). |
-| $N_\varepsilon$ | Realizaciones por componente | $\approx 4.2$ *(pares $|\Omega_m| \in [8, 26]$)* | En $50$ años históricos (1959–2008), las parejas empíricas suman $106$ en el año (media $17.67$/etapa $\approx 4.20^2$; cota homogénea $N_\varepsilon = 5 \implies 25$). |
+| $N_\varepsilon$ | Realizaciones por componente | $\approx 4.2$ *(pares* $|\Omega_m| \in [8, 26]$) | En $50$ años históricos (1959–2008), las parejas empíricas suman $106$ en el año (media $17.67$/etapa $\approx 4.20^2$; cota homogénea $N_\varepsilon = 5 \implies 25$). |
 | $T$ | Etapas estacionales / año | $6$ | Partición del año hidrológico en $6$ etapas ($M=6$ en el capítulo de PDE: Ene–May, Jun–Jul, Ago, Sep, Oct, Nov–Dic). |
 | $k$ | Ciclos anuales a convergencia | $4$ | La inducción hacia atrás converge en el $4.\!^\circ$ ciclo anual (semi-norma Span $= 7.57 \times 10^{-5}$, $0$ cambios de política). |
 
-: Interpretación de los parámetros de la @eq-fqi-complejidad-pde en el caso de estudio La Angostura–Malpaso. {#tbl-fqi-variables-pde}
-:::
+: Interpretación de los parámetros de la @eq-fqi-complejidad-pde en el caso de estudio La Angostura–Malpaso.
+
 
 **Maldición del modelado.** La PDE exige identificar modelos analíticos y probabilísticos explícitos para cada componente del sistema con el fin de anticipar el efecto esperado de cada decisión [@BertsekasTsitsiklis1996; @Castelletti2010]. En el capítulo previo, este requisito demandó estimar la distribución empírica conjunta $P_m(x_1, x_2)$ (@eq-probabilidad-clasica), ensamblar el núcleo markoviano completo $p_m(s' \mid s, a)$ (@eq-nucleo-markoviano) y precalcular el tensor de recompensas esperadas $\Phi_m(s, a)$ (@sec-recompensa-esperada). Más aún, toda variable exógena $I_t$ solo puede integrarse en la PDE mediante un modelo estocástico dinámico adicional que gobierne su evolución temporal, exacerbando simultáneamente la dimensión del espacio de estados.
 :::
@@ -185,7 +184,7 @@ $$\#\mathcal{F} = T \cdot |S_1^{\text{g}}| \cdot |S_2^{\text{g}}| \cdot |U_1| \c
 con $28{,}350$ muestras por etapa. La @tbl-fqi-malla sintetiza ambos diseños.
 
 | Componente del diseño | PDE discreta (capítulo previo) | FQI con malla gruesa | Relación de reducción |
-|:----------------|:-----------------:|:-----------------:|:----------------|
+|:-----------------|:----------------:|:----------------:|:-----------------|
 | Periodo anual ($T$) | $6$ etapas estacionales | $6$ etapas estacionales | Misma partición (@eq-etapas) |
 | Niveles en La Angostura | $28$ ($\{0, \dots, 27\}$) | $10$ ($S_1^{\text{g}}$, paso $\Delta s = 3$) | Submuestreo con cotas extremas |
 | Niveles en Malpaso | $17$ ($\{0, \dots, 16\}$) | $7$ ($S_2^{\text{g}}$, paso $\Delta s = 3$ y tope $16$) | Submuestreo con cotas extremas |
@@ -307,7 +306,7 @@ La capacidad de generalización y suavizado del regresor Extra-Trees está regul
 La @tbl-fqi-hiperparametros resume la parametrización teórica adoptada para el sistema La Angostura–Malpaso.
 
 | Hiperparámetro | Símbolo | Valor adoptado | Fundamento teórico (@geurts2006; @Castelletti2010) |
-|:----------------|:-----------------:|:-----------------:|:----------------|
+|:-----------------|:----------------:|:----------------:|:-----------------|
 | Direcciones candidatas por corte | $K$ | $5$ ($= n$) | Óptimo en regresión; examina las 5 coordenadas con umbrales $\theta_k$ aleatorios |
 | Mínimo de muestras por hoja | $n_{\text{hoja}}$ | $5$ ($= N_a$) | Iguala las $N_a$ realizaciones históricas para estimar la esperanza condicional |
 | Tamaño mínimo para dividir nodo | $n_{\min}$ | $10$ | Equivale a $2\,n_{\text{hoja}}$; previene particiones sobre ruido muestral |
@@ -315,7 +314,6 @@ La @tbl-fqi-hiperparametros resume la parametrización teórica adoptada para el
 | Número de árboles del ensamble | $M$ | $100$ | Supera la meseta de saturación ($30\text{–}40$ árboles), estabilizando la varianza |
 
 : Hiperparámetros del regresor Extra-Trees adoptados en la formulación FQI del sistema La Angostura–Malpaso. {#tbl-fqi-hiperparametros}
-
 :::
 
 ## Criterio de Paro, Extracción de la Política Óptima y Complejidad Computacional {#sec-fqi-paro-complejidad}
@@ -334,14 +332,14 @@ $$\hat{p}_{\bar{h}} = \arg\max_{p_{\bar{h}}} \mathbb{E}_{\varepsilon_1, \ldots, 
 Bajo esta equivalencia, $\bar{h}$ debe igualar o superar la memoria física efectiva del sistema hidroeléctrico, es decir, el horizonte a partir del cual las decisiones presentes resultan insensibles a la condición terminal nula. Mientras que sistemas de baja capacidad relativa como el Lago de Como requieren un horizonte estacional ($\bar{h} = 150$ días $\approx 5$ meses), la capacidad conjunta de $25{,}800\ \text{hm}^3$ entre La Angostura y Malpaso confiere regulación plurianual. Establecer $\bar{h} = 20$ iteraciones equivale a un horizonte deslizante de $20 / 6 \approx 3.33$ años hidrológicos completos, coherente con el lapso de estabilización en $3\text{–}4$ ciclos del sistema Grijalva (@tbl-convergencia), suficiente para atenuar el peso terminal ($\gamma^{20} = 0.95^{20} \approx 0.3585$) y apropiado para concluir antes de acumular ruido de re-aleatorización.
 :::
 
-### Extracción de la Política Periódica Aproximada y Matrices MEEVS
+### Extracción de la Política Periódica Aproximada y Matrices ESMVS
 
 ::: {style="text-align: justify"}
 Al alcanzar $\bar{h} = 20$, la función estado-acción final $\hat{Q}_{\bar{h}}$ induce directamente la **política periódica aproximada** $\hat{p} = \{\hat{m}_0, \hat{m}_1, \dots, \hat{m}_5\}^\infty$, cuyas seis reglas markovianas deterministas se obtienen maximizando sobre $U$ para cada etapa $t \in \{0, \dots, 5\}$ y estado $\mathbf{x}_t = (s_{1,t}, s_{2,t})$:
 
 $$\hat{m}_t(\mathbf{x}_t) \in \arg\max_{\mathbf{u}_t \in U} \hat{Q}_{\bar{h}}\!\left((t, \mathbf{x}_t),\, \mathbf{u}_t\right), \qquad \forall\, t \in \{0, \dots, 5\},\; \mathbf{x}_t \in \mathcal{S}.$$ {#eq-fqi-politica-optima}
 
-Pese a que $\mathcal{F}$ solo contiene los $70$ puntos de la malla gruesa $S^{\text{g}}$, la evaluación de la @eq-fqi-politica-optima sobre los $476$ estados de la retícula completa $\mathcal{S}$ aprovecha la interpolación no paramétrica de Extra-Trees y permite definir directamente las seis matrices operativas de política periódica (MEEVS, @eq-meevs) para su evaluación comparativa bajo el protocolo cronológico quincenal de la @sec-simulacion-forward (@eq-desagregacion-quincenal). Además, al ser $t$ argumento explícito de los árboles, las particiones agrupan de manera natural etapas consecutivas con régimen hidrológico similar [@Castelletti2010, Sec. 6.1].
+Pese a que $\mathcal{F}$ solo contiene los $70$ puntos de la malla gruesa $S^{\text{g}}$, la evaluación de la @eq-fqi-politica-optima sobre los $476$ estados de la retícula completa $\mathcal{S}$ aprovecha la interpolación no paramétrica de Extra-Trees y permite definir directamente las seis matrices operativas de política periódica (ESMVS, @eq-esmvs) para su evaluación comparativa bajo el protocolo cronológico quincenal de la @sec-simulacion-forward (@eq-desagregacion-quincenal). Además, al ser $t$ argumento explícito de los árboles, las particiones agrupan de manera natural etapas consecutivas con régimen hidrológico similar [@Castelletti2010, Sec. 6.1].
 :::
 
 ### Análisis Comparativo de Complejidad Computacional
@@ -400,7 +398,7 @@ La @tbl-fqi-comparacion-pde sintetiza integralmente el contraste metodológico e
 ### Comparación Cuantitativa de Resultados sobre el Registro Histórico (1959–2008)
 
 ::: {style="text-align: justify"}
-Al evaluar las políticas periódicas MEEVS inducidas por PDE (@tbl-resultados, @tbl-comparativa-tesis) y por FQI bajo exactamente el mismo protocolo cronológico quincenal a lazo cerrado sobre el registro histórico de $50$ años ($1{,}200$ quincenas, partiendo al $70\%$ de capacidad útil conforme a la @sec-simulacion-forward), se obtienen los indicadores operativos y energéticos reportados en la @tbl-fqi-resultados-comparados.
+Al evaluar las políticas periódicas ESMVS inducidas por PDE (@tbl-resultados, @tbl-comparativa-tesis) y por FQI bajo exactamente el mismo protocolo cronológico quincenal a lazo cerrado sobre el registro histórico de $50$ años ($1{,}200$ quincenas, partiendo al $70\%$ de capacidad útil conforme a la @sec-simulacion-forward), se obtienen los indicadores operativos y energéticos reportados en la @tbl-fqi-resultados-comparados.
 
 | Indicador operativo / energético (1959–2008) | PDE (Referencia) | FQI (Extra-Trees) | Diferencia / Variación |
 |:-----------------|:----------------:|:----------------:|:----------------:|

@@ -237,7 +237,7 @@
 \title{Fitted Q-Iteration: Estimación de niveles de presas}
 \author{Erika Rubí Jiménez Guzmán \and Asesor: Dr.~Yofre Hernán García
 Gómez}
-\date{2026-12-01}
+\date{2026-12-02}
 \begin{document}
 \begin{titlepage}
 \hspace{-1.7cm} %Este comando es para mandar a la izquierda ;)
@@ -1409,8 +1409,8 @@ Vol. equiv. (\(\text{hm}^3\))
 5 & 20 & 12,000 & 15 & 9,000 \\
 \end{longtable}
 
-El rebase de la Curva Guía en la presa \(i \in \{1, 2\}\) durante la
-etapa \(m\) se cuantifica al cierre de la etapa como:
+hola El rebase de la Curva Guía en la presa \(i \in \{1, 2\}\) durante
+la etapa \(m\) se cuantifica al cierre de la etapa como:
 
 \[\text{rebaseCG}_i := \max\bigl(0,\; s_i' - s_i^{\text{CG}}(m)\bigr), \quad i \in \{1, 2\}.\]
 
@@ -2408,19 +2408,18 @@ sobre malla discreta al superar dos o tres vasos o incorporar
 predictores climáticos multivariados.
 
 \textbf{Interpretación Variable por Variable en La Angostura--Malpaso}
-::: \{style=``text-align: justify''\} Cada parámetro de la
-Ecuación~\ref{eq-fqi-complejidad-pde} corresponde a una dimensión
-física, temporal o estocástica del Problema de Decisión de Markov (MDP)
-formulado para el sistema en cascada:
+Cada parámetro de la Ecuación~\ref{eq-fqi-complejidad-pde} corresponde a
+una dimensión física, temporal o estocástica del Problema de Decisión de
+Markov (MDP) formulado para el sistema en cascada:
 
 \begin{longtable}[]{@{}
-  >{\centering\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.0602}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2289}}
-  >{\centering\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2289}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.4819}}@{}}
+  >{\centering\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2113}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2113}}
+  >{\centering\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2113}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.3662}}@{}}
 \caption{Interpretación de los parámetros de la
 Ecuación~\ref{eq-fqi-complejidad-pde} en el caso de estudio La
-Angostura--Malpaso.}\label{tbl-fqi-variables-pde}\tabularnewline
+Angostura--Malpaso.}\tabularnewline
 \toprule\noalign{}
 \begin{minipage}[b]{\linewidth}\centering
 Símbolo
@@ -2450,7 +2449,7 @@ Interpretación física y operativa
 \(n_s\) & Dimensión de almacenamientos & \(2\) & Dos embalses: La
 Angostura (\(i=1\)) y Malpaso (\(i=2\)). \\
 \(N_{x_s}\) & Niveles discretos por presa & \(28\) y \(17\) \emph{(media
-geom. \(\approx 21.82\))} & Con \(\Delta V = 600\ \text{hm}^3\), La
+geom.} \(\approx 21.82\)) & Con \(\Delta V = 600\ \text{hm}^3\), La
 Angostura usa \(28\) niveles (\(\{0,\dots,27\}\)) y Malpaso \(17\)
 (\(\{0,\dots,16\}\)), generando \(28 \times 17 = 476\) estados
 conjuntos. \\
@@ -2469,7 +2468,7 @@ turbinado en La Angostura (\(k_1\)) y en Malpaso (\(k_2\)). \\
 aleatorias: entrada natural a La Angostura (\(x_1\)) y cuenca propia de
 Malpaso (\(x_2\)). \\
 \(N_\varepsilon\) & Realizaciones por componente & \(\approx 4.2\)
-\emph{(pares \(|\Omega_m| \in [8, 26]\))} & En \(50\) años históricos
+\emph{(pares} \(|\Omega_m| \in [8, 26]\)) & En \(50\) años históricos
 (1959--2008), las parejas empíricas suman \(106\) en el año (media
 \(17.67\)/etapa \(\approx 4.20^2\); cota homogénea
 \(N_\varepsilon = 5 \implies 25\)). \\
@@ -2494,7 +2493,7 @@ recompensas esperadas \(\Phi_m(s, a)\)
 (Sección~\ref{sec-recompensa-esperada}). Más aún, toda variable exógena
 \(I_t\) solo puede integrarse en la PDE mediante un modelo estocástico
 dinámico adicional que gobierne su evolución temporal, exacerbando
-simultáneamente la dimensión del espacio de estados. :::
+simultáneamente la dimensión del espacio de estados.
 
 \subsection{Aprendizaje por Refuerzo Fuera de Línea por Lotes como
 Alternativa
@@ -2854,7 +2853,7 @@ decisión \(\mathbf{u}_t^l\), el estado aumentado sucesor
 Extraer \(\mathcal{F}\) exclusivamente de la trayectoria histórica real
 de operación sesga el aprendizaje hacia políticas subóptimas cuando
 dicha operación fue conservadora
-(\citeproc{ref-TsitsiklisRoy1996}{\textbf{TsitsiklisRoy1996?}};
+(\citeproc{ref-TsitsiklisRoy1996}{Tsitsiklis y Van Roy 1996};
 \citeproc{ref-Castelletti2010}{Castelletti et~al. 2010, sec. 3.2}). Para
 garantizar cobertura uniforme del espacio sin reintroducir la maldición
 del modelado hidrológico, se adopta el esquema \textbf{parcialmente
@@ -2936,17 +2935,18 @@ resulta:
 
 \begin{equation}\protect\phantomsection\label{eq-fqi-cardinalidad-F}{\#\mathcal{F} = T \cdot |S_1^{\text{g}}| \cdot |S_2^{\text{g}}| \cdot |U_1| \cdot |U_2| \cdot N_a = 6 \times 10 \times 7 \times 9 \times 9 \times 5 = 170{,}100\ \text{cuádruplas},}\end{equation}
 
-con \(28{,}350\) muestras por etapa. La \textbf{?@tbl-fqi-malla}
+con \(28{,}350\) muestras por etapa. La Tabla~\ref{tbl-fqi-malla}
 sintetiza ambos diseños.
 
 \begin{longtable}[]{@{}
-  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2361}}
-  >{\centering\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2639}}
-  >{\centering\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2639}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2361}}@{}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}
+  >{\centering\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}
+  >{\centering\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}@{}}
 \caption{Contraste estructural entre la retícula densa de la PDE
 discreta y la malla gruesa del conjunto de experiencia \(\mathcal{F}\)
-en FQI para el sistema La Angostura--Malpaso.}\tabularnewline
+en FQI para el sistema La
+Angostura--Malpaso.}\label{tbl-fqi-malla}\tabularnewline
 \toprule\noalign{}
 \begin{minipage}[b]{\linewidth}\raggedright
 Componente del diseño
@@ -3162,7 +3162,7 @@ aproximadores paramétricos globales ---como redes neuronales
 artificiales--- exigen optimizaciones iterativas costosas en cada paso y
 pueden divergir al acoplarse con el operador de Bellman
 (\citeproc{ref-BertsekasTsitsiklis1996}{Bertsekas y Tsitsiklis 1996};
-\citeproc{ref-TsitsiklisRoy1996}{\textbf{TsitsiklisRoy1996?}}). Por el
+\citeproc{ref-TsitsiklisRoy1996}{Tsitsiklis y Van Roy 1996}). Por el
 contrario, los ensambles de árboles de regresión generan estimaciones
 mediante promedios convexos locales de observaciones en
 \(\mathcal{TS}_h\), lo cual los convierte en operadores no expansivos
@@ -3170,9 +3170,9 @@ que garantizan aproximaciones acotadas (\citeproc{ref-Ernst2005}{Ernst
 et~al. 2005}). Entre las arquitecturas arbóreas comparadas por Ernst
 et~al. (\citeproc{ref-Ernst2005}{2005}) y Castelletti et~al.
 (\citeproc{ref-Castelletti2010}{2010}), \textbf{Extra-Trees}
-(\emph{Extremely Randomized Trees})
-(\citeproc{ref-geurts2006}{\textbf{geurts2006?}}) ofrece el equilibrio
-óptimo entre suavizado, precisión de política y escalabilidad.
+(\emph{Extremely Randomized Trees}) (\citeproc{ref-geurts2006}{Geurts
+et~al. 2006}) ofrece el equilibrio óptimo entre suavizado, precisión de
+política y escalabilidad.
 
 \subsection{Formulación Matemática de
 Extra-Trees}\label{formulaciuxf3n-matemuxe1tica-de-extra-trees}
@@ -3180,12 +3180,11 @@ Extra-Trees}\label{formulaciuxf3n-matemuxe1tica-de-extra-trees}
 Sobre el conjunto de entrenamiento
 \(\mathcal{TS}_h = \{\langle \mathbf{z}^l, o^l \rangle\}_{l=1}^{\#\mathcal{F}}\)
 con dimensión de entrada \(n = 5\) (\(\mathbf{z}^l \in \mathbb{R}^n\)),
-el algoritmo \textbf{Extra-Trees}
-(\citeproc{ref-geurts2006}{\textbf{geurts2006?}};
-\citeproc{ref-Castelletti2010}{Castelletti et~al. 2010, sec. 3.3.2})
-construye un ensamble de \(M \in \mathbb{N}\) árboles binarios
-independientes sobre la totalidad de \(\mathcal{TS}_h\) (sin muestreo
-\emph{bootstrap}) mediante particionamiento recursivo:
+el algoritmo \textbf{Extra-Trees} (\citeproc{ref-geurts2006}{Geurts
+et~al. 2006}; \citeproc{ref-Castelletti2010}{Castelletti et~al. 2010,
+sec. 3.3.2}) construye un ensamble de \(M \in \mathbb{N}\) árboles
+binarios independientes sobre la totalidad de \(\mathcal{TS}_h\) (sin
+muestreo \emph{bootstrap}) mediante particionamiento recursivo:
 
 \begin{enumerate}
 \def\labelenumi{\arabic{enumi}.}
@@ -3222,8 +3221,8 @@ independientes sobre la totalidad de \(\mathcal{TS}_h\) (sin muestreo
 \item
   \textbf{Puntuación por reducción de varianza explicada:} Cada división
   candidata se evalúa mediante la reducción relativa de varianza
-  muestral del objetivo \(o\)
-  (\citeproc{ref-geurts2006}{\textbf{geurts2006?}}):
+  muestral del objetivo \(o\) (\citeproc{ref-geurts2006}{Geurts et~al.
+  2006}):
 
   \begin{equation}\protect\phantomsection\label{eq-fqi-score-varianza}{\text{Score}(d_k, \theta_k; \mathcal{D}) = \frac{\widehat{\text{Var}}(\mathcal{D}) - \dfrac{|\mathcal{D}_L|}{|\mathcal{D}|}\widehat{\text{Var}}(\mathcal{D}_L) - \dfrac{|\mathcal{D}_R|}{|\mathcal{D}|}\widehat{\text{Var}}(\mathcal{D}_R)}{\widehat{\text{Var}}(\mathcal{D})},}\end{equation}
 
@@ -3247,8 +3246,8 @@ Sesgo--Varianza}\label{hiperparuxe1metros-adoptados-y-compromiso-sesgovarianza}
 La capacidad de generalización y suavizado del regresor Extra-Trees está
 regulada por \(K\), \(n_{\min}\) (junto con \(n_{\text{hoja}}\) y
 \(d_{\max}\)) y \(M\), cuya selección obedece al equilibrio teórico
-sesgo--varianza analizado por
-(\citeproc{ref-geurts2006}{\textbf{geurts2006?}}) y Castelletti et~al.
+sesgo--varianza analizado por Geurts et~al.
+(\citeproc{ref-geurts2006}{2006}) y Castelletti et~al.
 (\citeproc{ref-Castelletti2010}{2010}) (Sec. 5.2):
 
 \begin{itemize}
@@ -3260,7 +3259,7 @@ sesgo--varianza analizado por
   \(K = n = 5\) evalúa sistemáticamente las cinco variables de
   estado-decisión en cada nodo mientras mantiene aleatorios los umbrales
   \(\theta_k\), configuración demostrada como óptima en problemas de
-  regresión continua (\citeproc{ref-geurts2006}{\textbf{geurts2006?}};
+  regresión continua (\citeproc{ref-geurts2006}{Geurts et~al. 2006};
   \citeproc{ref-Castelletti2010}{Castelletti et~al. 2010, sec. 5.2.1}).
 \item
   \textbf{Cardinalidad mínima de hoja (}\(n_{\text{hoja}}\)) y de
@@ -3279,26 +3278,27 @@ sesgo--varianza analizado por
   fragmentación a \(2^{14} = 16{,}384\) hojas frente a
   \(\#\mathcal{F} = 170{,}100\) tuplas).
 \item
-  \textbf{Número de árboles del ensamble (}\(M\)): Conforme a
-  (\citeproc{ref-Breiman2001}{\textbf{Breiman2001?}}) y Castelletti
-  et~al. (\citeproc{ref-Castelletti2010}{2010}) (Sec. 5.2.3), la
-  varianza del ensamble decae inversamente con \(M\) y la ganancia en
-  precisión exhibe saturación a partir de \(M \approx 30\text{–}40\)
-  árboles, mientras el costo crece linealmente con \(M\). Adoptar
-  \(M = 100\) proporciona estabilidad estadística holgada más allá de la
-  región de saturación.
+  \textbf{Número de árboles del ensamble (}\(M\)): Conforme a Breiman
+  (\citeproc{ref-Breiman2001}{2001}) y Castelletti et~al.
+  (\citeproc{ref-Castelletti2010}{2010}) (Sec. 5.2.3), la varianza del
+  ensamble decae inversamente con \(M\) y la ganancia en precisión
+  exhibe saturación a partir de \(M \approx 30\text{–}40\) árboles,
+  mientras el costo crece linealmente con \(M\). Adoptar \(M = 100\)
+  proporciona estabilidad estadística holgada más allá de la región de
+  saturación.
 \end{itemize}
 
-La \textbf{?@tbl-fqi-hiperparametros} resume la parametrización teórica
+La Tabla~\ref{tbl-fqi-hiperparametros} resume la parametrización teórica
 adoptada para el sistema La Angostura--Malpaso.
 
 \begin{longtable}[]{@{}
-  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2361}}
-  >{\centering\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2639}}
-  >{\centering\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2639}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2361}}@{}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}
+  >{\centering\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}
+  >{\centering\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}@{}}
 \caption{Hiperparámetros del regresor Extra-Trees adoptados en la
-formulación FQI del sistema La Angostura--Malpaso.}\tabularnewline
+formulación FQI del sistema La
+Angostura--Malpaso.}\label{tbl-fqi-hiperparametros}\tabularnewline
 \toprule\noalign{}
 \begin{minipage}[b]{\linewidth}\raggedright
 Hiperparámetro
@@ -3307,7 +3307,7 @@ Símbolo
 \end{minipage} & \begin{minipage}[b]{\linewidth}\centering
 Valor adoptado
 \end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
-Fundamento teórico ((\citeproc{ref-geurts2006}{\textbf{geurts2006?}});
+Fundamento teórico (Geurts et~al. (\citeproc{ref-geurts2006}{2006});
 Castelletti et~al. (\citeproc{ref-Castelletti2010}{2010}))
 \end{minipage} \\
 \midrule\noalign{}
@@ -3320,7 +3320,7 @@ Símbolo
 \end{minipage} & \begin{minipage}[b]{\linewidth}\centering
 Valor adoptado
 \end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
-Fundamento teórico ((\citeproc{ref-geurts2006}{\textbf{geurts2006?}});
+Fundamento teórico (Geurts et~al. (\citeproc{ref-geurts2006}{2006});
 Castelletti et~al. (\citeproc{ref-Castelletti2010}{2010}))
 \end{minipage} \\
 \midrule\noalign{}
@@ -3401,7 +3401,7 @@ para atenuar el peso terminal
 antes de acumular ruido de re-aleatorización.
 
 \subsection{Extracción de la Política Periódica Aproximada y Matrices
-MEEVS}\label{extracciuxf3n-de-la-poluxedtica-periuxf3dica-aproximada-y-matrices-meevs}
+ESMVS}\label{extracciuxf3n-de-la-poluxedtica-periuxf3dica-aproximada-y-matrices-esmvs}
 
 Al alcanzar \(\bar{h} = 20\), la función estado-acción final
 \(\hat{Q}_{\bar{h}}\) induce directamente la \textbf{política periódica
@@ -3418,9 +3418,10 @@ gruesa \(S^{\text{g}}\), la evaluación de la
 Ecuación~\ref{eq-fqi-politica-optima} sobre los \(476\) estados de la
 retícula completa \(\mathcal{S}\) aprovecha la interpolación no
 paramétrica de Extra-Trees y permite definir directamente las seis
-matrices operativas de política periódica (MEEVS, \textbf{?@eq-meevs})
-para su evaluación comparativa bajo el protocolo cronológico quincenal
-de la Sección~\ref{sec-simulacion-forward}
+matrices operativas de política periódica (ESMVS,
+Ecuación~\ref{eq-esmvs}) para su evaluación comparativa bajo el
+protocolo cronológico quincenal de la
+Sección~\ref{sec-simulacion-forward}
 (Ecuación~\ref{eq-desagregacion-quincenal}). Además, al ser \(t\)
 argumento explícito de los árboles, las particiones agrupan de manera
 natural etapas consecutivas con régimen hidrológico similar
@@ -3450,7 +3451,7 @@ factores \(r_s\) y \(r_u\) respecto de una PDE equivalente, se obtiene
 siendo
 \(\#\mathcal{F} = T \, (N_{x_s}/r_s)^{n_s} \, (N_{u}/r_u)^{n_u} \, N_a\)
 y \(a, b, c > 0\) constantes positivas de proporcionalidad. La
-\textbf{?@tbl-fqi-complejidad} resume las propiedades de escalamiento
+Tabla~\ref{tbl-fqi-complejidad} resume las propiedades de escalamiento
 asintótico entre ambos métodos.
 
 \begin{longtable}[]{@{}
@@ -3461,7 +3462,7 @@ asintótico entre ambos métodos.
 \caption{Comparación analítica de complejidad computacional y
 escalamiento entre la PDE discreta y FQI con Extra-Trees
 (\citeproc{ref-Castelletti2010}{Castelletti et~al.
-2010}).}\tabularnewline
+2010}).}\label{tbl-fqi-complejidad}\tabularnewline
 \toprule\noalign{}
 \begin{minipage}[b]{\linewidth}\raggedright
 Factor de escalamiento
@@ -3554,7 +3555,7 @@ cuatro conclusiones fundamentales:
   pronósticos climáticos exógenos.
 \end{enumerate}
 
-La \textbf{?@tbl-fqi-comparacion-pde} sintetiza integralmente el
+La Tabla~\ref{tbl-fqi-comparacion-pde} sintetiza integralmente el
 contraste metodológico entre ambos enfoques en todas las dimensiones
 relevantes para el control óptimo del sistema Grijalva.
 
@@ -3564,7 +3565,8 @@ relevantes para el control óptimo del sistema Grijalva.
   >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}@{}}
 \caption{Comparación metodológica integral entre la Programación
 Dinámica Estocástica (PDE) y Fitted Q-Iteration (FQI) para la operación
-óptima del sistema La Angostura--Malpaso.}\tabularnewline
+óptima del sistema La
+Angostura--Malpaso.}\label{tbl-fqi-comparacion-pde}\tabularnewline
 \toprule\noalign{}
 \begin{minipage}[b]{\linewidth}\raggedright
 Dimensión metodológica
@@ -3643,14 +3645,14 @@ la Curva Guía POL 7 con eventual varianza residual de aproximación. \\
 Histórico
 (1959--2008)}\label{comparaciuxf3n-cuantitativa-de-resultados-sobre-el-registro-histuxf3rico-19592008}
 
-Al evaluar las políticas periódicas MEEVS inducidas por PDE
+Al evaluar las políticas periódicas ESMVS inducidas por PDE
 (Tabla~\ref{tbl-resultados}, Tabla~\ref{tbl-comparativa-tesis}) y por
 FQI bajo exactamente el mismo protocolo cronológico quincenal a lazo
 cerrado sobre el registro histórico de \(50\) años (\(1{,}200\)
 quincenas, partiendo al \(70\%\) de capacidad útil conforme a la
 Sección~\ref{sec-simulacion-forward}), se obtienen los indicadores
 operativos y energéticos reportados en la
-\textbf{?@tbl-fqi-resultados-comparados}.
+Tabla~\ref{tbl-fqi-resultados-comparados}.
 
 \begin{longtable}[]{@{}
   >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}
@@ -3660,7 +3662,7 @@ operativos y energéticos reportados en la
 \caption{Comparación cuantitativa de desempeño operativo y energético
 entre PDE y FQI en la simulación histórica cronológica quincenal del
 sistema La Angostura--Malpaso (1959--2008, \(1{,}200\)
-quincenas).}\tabularnewline
+quincenas).}\label{tbl-fqi-resultados-comparados}\tabularnewline
 \toprule\noalign{}
 \begin{minipage}[b]{\linewidth}\raggedright
 Indicador operativo / energético (1959--2008)
@@ -3730,7 +3732,7 @@ Cumplimiento Curva Guía POL 7 --- Malpaso & \(94.25\%\) (\(69\) rebases)
 (\(-75.00\%\) rebases) \\
 \end{longtable}
 
-Los resultados de la \textbf{?@tbl-fqi-resultados-comparados} confirman
+Los resultados de la Tabla~\ref{tbl-fqi-resultados-comparados} confirman
 cuantitativamente las hipótesis teóricas de Castelletti et~al.
 (\citeproc{ref-Castelletti2010}{2010}) (Sec. 5) y explican el mecanismo
 físico que distingue a ambas políticas sobre el control de niveles en
@@ -3942,6 +3944,10 @@ Control}. Athena Scientific.
 Bertsekas, Dimitri P., y John N. Tsitsiklis. 1996. \emph{Neuro-Dynamic
 Programming}. Athena Scientific.
 
+\bibitem[\citeproctext]{ref-Breiman2001}
+Breiman, Leo. 2001. {«Random forests»}. \emph{Machine Learning} 45 (1):
+5-32.
+
 \bibitem[\citeproctext]{ref-Castelletti2010}
 Castelletti, A., S. Galelli, M. Restelli, y R. Soncini-Sessa. 2010.
 {«Tree-based reinforcement learning for optimal water reservoir
@@ -3967,6 +3973,11 @@ Mode Reinforcement Learning»}. \emph{Journal of Machine Learning
 Research} 6: 503-56.
 \url{http://www.jmlr.org/papers/volume6/ernst05a/ernst05a.pdf}.
 
+\bibitem[\citeproctext]{ref-geurts2006}
+Geurts, Pierre, Damien Ernst, y Louis Wehenkel. 2006. {«Extremely
+randomized trees»}. \emph{Machine Learning} 63 (1): 3-42.
+\url{https://doi.org/10.1007/s10994-006-6226-1}.
+
 \bibitem[\citeproctext]{ref-ibmRL}
 IBM. 2025. {«¿Qué es el aprendizaje por refuerzo?»} IBM.
 \url{https://www.ibm.com/mx-es/think/topics/reinforcement-learning?mhsrc=ibmsearch_a&mhq=aprendizaje\%20por\%20refuerzo}.
@@ -3990,6 +4001,11 @@ Statistics. John Wiley \& Sons.
 \bibitem[\citeproctext]{ref-BartoSutton1998}
 Sutton, Richard S., y Andrew G. Barto. 1998. \emph{Reinforcement
 Learning: An Introduction}. MIT Press.
+
+\bibitem[\citeproctext]{ref-TsitsiklisRoy1996}
+Tsitsiklis, John N., y Benjamin Van Roy. 1996. {«Feature-based methods
+for large scale dynamic programming»}. \emph{Machine Learning} 22
+(1--3): 59-94.
 
 \bibitem[\citeproctext]{ref-Watkins1992}
 Watkins, Christopher J. C. H., y Peter Dayan. 1992. {«{Q}-learning»}.

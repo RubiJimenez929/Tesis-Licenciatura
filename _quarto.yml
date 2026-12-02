@@ -24,7 +24,7 @@ book:
   author:
     - name: "Erika Rubí Jiménez Guzmán"
       affiliations:
-        - name: "Universidad Autónoma Chiapas"
+        - name: "Universidad Autónoma de Chiapas"
     
     - name: "Asesor: Dr. Yofre Hernán García Gómez"
       affiliations:
@@ -102,4 +102,4 @@ format:
     cover-image: Imagenes\FCFMLOGO.png
 
 
-editor: visual
+editor: source
