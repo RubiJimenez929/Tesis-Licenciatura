@@ -7,7 +7,7 @@
 \documentclass[
   spanish,
   letterpaper,
-]{scrreprt}
+  table]{scrreprt}
 \usepackage{xcolor}
 \usepackage{amsmath,amssymb}
 \setcounter{secnumdepth}{5}
@@ -150,6 +150,9 @@
 
 \usepackage{tikz}
 \usetikzlibrary{arrows.meta, positioning, calc}
+\usepackage{etoolbox}
+\renewcommand{\arraystretch}{1.35}
+\AtBeginEnvironment{longtable}{\rowcolors{2}{gray!10}{white}}
 \makeatletter
 \@ifpackageloaded{tcolorbox}{}{\usepackage[skins,breakable]{tcolorbox}}
 \@ifpackageloaded{fontawesome5}{}{\usepackage{fontawesome5}}
@@ -2419,7 +2422,7 @@ Markov (MDP) formulado para el sistema en cascada:
   >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.3662}}@{}}
 \caption{Interpretación de los parámetros de la
 Ecuación~\ref{eq-fqi-complejidad-pde} en el caso de estudio La
-Angostura--Malpaso.}\tabularnewline
+Angostura--Malpaso.}\label{tbl-interpretacion-parametros}\tabularnewline
 \toprule\noalign{}
 \begin{minipage}[b]{\linewidth}\centering
 Símbolo
@@ -2544,9 +2547,8 @@ mediante dos principios complementarios:
   operativo.
 \end{enumerate}
 
-\section{\texorpdfstring{Sustento en el Proceso de Decisión de Markov y
-Formulación mediante la Función
-\(Q\)}{Sustento en el Proceso de Decisión de Markov y Formulación mediante la Función Q}}\label{sec-fqi-mdp-q}
+\section{\texorpdfstring{Reformulación del MDP mediante la Función
+\(Q\)}{Reformulación del MDP mediante la Función Q}}\label{sec-fqi-mdp-q}
 
 \subsection{Herencia del MDP Subyacente y Cambios Estructurales en
 FQI}\label{herencia-del-mdp-subyacente-y-cambios-estructurales-en-fqi}

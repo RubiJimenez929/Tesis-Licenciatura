@@ -41,7 +41,7 @@ Cada parámetro de la @eq-fqi-complejidad-pde corresponde a una dimensión físi
 | $T$ | Etapas estacionales / año | $6$ | Partición del año hidrológico en $6$ etapas ($M=6$ en el capítulo de PDE: Ene–May, Jun–Jul, Ago, Sep, Oct, Nov–Dic). |
 | $k$ | Ciclos anuales a convergencia | $4$ | La inducción hacia atrás converge en el $4.\!^\circ$ ciclo anual (semi-norma Span $= 7.57 \times 10^{-5}$, $0$ cambios de política). |
 
-: Interpretación de los parámetros de la @eq-fqi-complejidad-pde en el caso de estudio La Angostura–Malpaso.
+: Interpretación de los parámetros de la @eq-fqi-complejidad-pde en el caso de estudio La Angostura–Malpaso. {#tbl-interpretacion-parametros}
 
 
 **Maldición del modelado.** La PDE exige identificar modelos analíticos y probabilísticos explícitos para cada componente del sistema con el fin de anticipar el efecto esperado de cada decisión [@BertsekasTsitsiklis1996; @Castelletti2010]. En el capítulo previo, este requisito demandó estimar la distribución empírica conjunta $P_m(x_1, x_2)$ (@eq-probabilidad-clasica), ensamblar el núcleo markoviano completo $p_m(s' \mid s, a)$ (@eq-nucleo-markoviano) y precalcular el tensor de recompensas esperadas $\Phi_m(s, a)$ (@sec-recompensa-esperada). Más aún, toda variable exógena $I_t$ solo puede integrarse en la PDE mediante un modelo estocástico dinámico adicional que gobierne su evolución temporal, exacerbando simultáneamente la dimensión del espacio de estados.
@@ -58,7 +58,7 @@ Los esquemas de RL incremental, como $Q$-learning (@Watkins1992), evitan enumera
 2.  **Aproximación funcional continua no paramétrica:** La función de valor estado-acción se ajusta de manera continua mediante regresión basada en ensambles de árboles (@Ernst2005; @Ormoneit2002), permitiendo muestrear una **malla gruesa** y generalizar la política hacia todo el dominio operativo.
 :::
 
-## Sustento en el Proceso de Decisión de Markov y Formulación mediante la Función $Q$ {#sec-fqi-mdp-q}
+## Reformulación del MDP mediante la Función $Q$ {#sec-fqi-mdp-q}
 
 ### Herencia del MDP Subyacente y Cambios Estructurales en FQI
 
