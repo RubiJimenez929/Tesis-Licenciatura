@@ -195,7 +195,7 @@ con $28{,}350$ muestras por etapa. La @tbl-fqi-malla sintetiza ambos diseños.
 | Escenarios de afluencia / etapa | Hasta $26$ pares únicos ($N=50$) | $N_a = 5$ realizaciones históricas | Muestreo no paramétrico sin $P_m$ |
 | Objeto de aprendizaje | Tensor $\Phi_m$ y núcleo $p_m$ | Conjunto $\mathcal{F}$ ($\#\mathcal{F} = 170{,}100$) | $28{,}350$ cuádruplas por etapa |
 
-: Contraste estructural entre la retícula densa de la PDE discreta y la malla gruesa del conjunto de experiencia $\mathcal{F}$ en FQI para el sistema La Angostura–Malpaso.
+: Contraste estructural entre la retícula densa de la PDE discreta y la malla gruesa del conjunto de experiencia $\mathcal{F}$ en FQI para el sistema La Angostura–Malpaso. {#tbl-fqi-malla}
 :::
 
 ## Algoritmo Fitted Q-Iteration {#sec-fqi-algoritmo}
@@ -314,7 +314,8 @@ La @tbl-fqi-hiperparametros resume la parametrización teórica adoptada para el
 | Profundidad máxima por árbol | $d_{\max}$ | $14$ | Cota regularizadora ($\le 2^{14}$ hojas) sobre $\#\mathcal{F} = 170{,}100$ |
 | Número de árboles del ensamble | $M$ | $100$ | Supera la meseta de saturación ($30\text{–}40$ árboles), estabilizando la varianza |
 
-: Hiperparámetros del regresor Extra-Trees adoptados en la formulación FQI del sistema La Angostura–Malpaso.
+: Hiperparámetros del regresor Extra-Trees adoptados en la formulación FQI del sistema La Angostura–Malpaso. {#tbl-fqi-hiperparametros}
+
 :::
 
 ## Criterio de Paro, Extracción de la Política Óptima y Complejidad Computacional {#sec-fqi-paro-complejidad}
@@ -365,7 +366,7 @@ siendo $\#\mathcal{F} = T \, (N_{x_s}/r_s)^{n_s} \, (N_{u}/r_u)^{n_u} \, N_a$ y 
 | Perturbaciones ($n_\varepsilon$) | Exponencial: $N_\varepsilon^{n_\varepsilon}$ en la esperanza | **Lineal** en muestras históricas $N_a$ | Independiente del número de afluencias correlacionadas |
 | Estructura de cálculo | Barrido acoplado por estado y etapa | $M$ árboles mutuamente independientes por iteración | Descomposición paralela natural de orden $M$ |
 
-: Comparación analítica de complejidad computacional y escalamiento entre la PDE discreta y FQI con Extra-Trees [@Castelletti2010].
+: Comparación analítica de complejidad computacional y escalamiento entre la PDE discreta y FQI con Extra-Trees [@Castelletti2010]. {#tbl-fqi-complejidad}
 :::
 
 ## Conclusiones del Capítulo: Comparación Metodológica y de Resultados entre PDE y FQI {#sec-fqi-conclusiones}
@@ -393,7 +394,7 @@ La @tbl-fqi-comparacion-pde sintetiza integralmente el contraste metodológico e
 | **Escalabilidad (**$n_s$ y $n_I$) | Explosión combinatoria exponencial en $n_s, n_I, n_u, n_\varepsilon$ (@eq-fqi-tiempo-pde); intratable más allá de $2\text{–}3$ presas. | Crecimiento atenuado por malla gruesa en $t_{Q_1}$ y estrictamente **lineal** en $(n_s + n_I + n_u + 1)$ y $N_a$ en $t_{Q_2}$ (@eq-fqi-tiempo-q2). |
 | **Compromisos en regulación y energía** | Referencia óptima exacta sobre la retícula discreta; decisiones rígidas sin suavizado entre celdas vecinas en bordes de restricción. | Políticas suaves con generalización continua; tiende a operar de forma más preventiva ante avenidas, buscando equilibrar generación eléctrica, derrames y respeto a la Curva Guía POL 7 con eventual varianza residual de aproximación. |
 
-: Comparación metodológica integral entre la Programación Dinámica Estocástica (PDE) y Fitted Q-Iteration (FQI) para la operación óptima del sistema La Angostura–Malpaso.
+: Comparación metodológica integral entre la Programación Dinámica Estocástica (PDE) y Fitted Q-Iteration (FQI) para la operación óptima del sistema La Angostura–Malpaso. {#tbl-fqi-comparacion-pde}
 :::
 
 ### Comparación Cuantitativa de Resultados sobre el Registro Histórico (1959–2008)
@@ -422,7 +423,7 @@ Al evaluar las políticas periódicas MEEVS inducidas por PDE (@tbl-resultados, 
 | Cumplimiento Curva Guía POL 7 — Malpaso | $94.25\%$ ($69$ rebases) | $99.00\%$ ($12$ rebases) | $+5.04\%$ |
 | **Cumplimiento Curva Guía POL 7 — Sistema Total** | $94.00\%$ ($72$ rebases) | $98.50\%$ ($18$ rebases) | $+4.79\%$ ($-75.00\%$ rebases) |
 
-: Comparación cuantitativa de desempeño operativo y energético entre PDE y FQI en la simulación histórica cronológica quincenal del sistema La Angostura–Malpaso (1959–2008, $1{,}200$ quincenas).
+: Comparación cuantitativa de desempeño operativo y energético entre PDE y FQI en la simulación histórica cronológica quincenal del sistema La Angostura–Malpaso (1959–2008, $1{,}200$ quincenas). {#tbl-fqi-resultados-comparados}
 
 Los resultados de la @tbl-fqi-resultados-comparados confirman cuantitativamente las hipótesis teóricas de @Castelletti2010 (Sec. 5) y explican el mecanismo físico que distingue a ambas políticas sobre el control de niveles en cascada:
 

@@ -71,7 +71,6 @@ book:
 
 format:
   html:
-    css: estilos.css
     theme:
       light: flatly
       dark: darkly
