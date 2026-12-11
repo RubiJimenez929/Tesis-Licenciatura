@@ -475,16 +475,14 @@ discreto y se equipa con la \(\sigma\)-álgebra total
 \(\mathcal{F} = \wp(\Omega)\), la medida \(\mathbb{P}\) queda
 unívocamente determinada por los pesos atómicos
 \(p(\omega) := \mathbb{P}(\{\omega\}) \ge 0\) sujetos a la condición de
-normalización \(\sum_{\omega \in \Omega} p(\omega) = 1\), mediante
-(\citeproc{ref-Blanco2012}{Blanco Castañeda et~al. 2012, n. 1.2--1.3}):
+normalización \(\sum_{\omega \in \Omega} p(\omega) = 1\), mediante:
 
 \begin{equation}\protect\phantomsection\label{eq-cap1-prob-discreta}{
 \mathbb{P}(A) = \sum_{\omega \in A} p(\omega), \qquad A \in \wp(\Omega).
 }\end{equation}
 
 Un caso particular de interés es el \emph{espacio de probabilidad de
-Laplace} (\citeproc{ref-Blanco2012}{Blanco Castañeda et~al. 2012}, Def.
-1.10), definido sobre un espacio muestral finito \(\Omega\)
+Laplace}, definido sobre un espacio muestral finito \(\Omega\)
 (\(|\Omega| < \infty\)) bajo la hipótesis estructural de
 equiprobabilidad, donde \(p(\omega) = 1/|\Omega|\) para todo
 \(\omega \in \Omega\), lo que implica
@@ -511,11 +509,10 @@ dotado de la medida de Laplace
 \(\Omega_{\text{emp}} = \{x^{(0)}, \ldots, x^{(N-1)}\} \subseteq \mathcal{X}\)
 al conjunto soporte de realizaciones únicas observadas, la
 \emph{frecuencia relativa} de cualquier subconjunto
-\(B \subseteq \Omega_{\text{emp}}\), \(fr(B) := n(B)/N\)
-(\citeproc{ref-Blanco2012}{Blanco Castañeda et~al. 2012}, Def. 1.8),
-donde \(n(B) = \sum_{\tau=0}^{N-1} \mathbf{1}[x^{(\tau)} \in B]\)
-contabiliza las ocurrencias en el registro, induce una medida de
-probabilidad empírica \(\mathbb{P}_N\) sobre
+\(B \subseteq \Omega_{\text{emp}}\), \(fr(B) := n(B)/N\), donde
+\(n(B) = \sum_{\tau=0}^{N-1} \mathbf{1}[x^{(\tau)} \in B]\) contabiliza
+las ocurrencias en el registro, induce una medida de probabilidad
+empírica \(\mathbb{P}_N\) sobre
 \((\Omega_{\text{emp}}, \wp(\Omega_{\text{emp}}))\) caracterizada por
 masas atómicas
 
@@ -665,21 +662,19 @@ equivalente a que cada coordenada \(X_i: \Omega \to \mathbb{R}\) sea una
 variable aleatoria real. Su ley conjunta
 \(\mathbb{P}_{\mathbf{X}}(B) := \mathbb{P}(\mathbf{X}^{-1}(B))\) sobre
 \(\mathcal{B}(\mathbb{R}^d)\) determina una cdf conjunta
-\(F_{\mathbf{X}}(x_1, \ldots, x_d) = \mathbb{P}(X_1 \le x_1, \ldots, X_d \le x_d)\)
-(\citeproc{ref-Blanco2012}{Blanco Castañeda et~al. 2012}, Def. 5.4).
+\(F_{\mathbf{X}}(x_1, \ldots, x_d) = \mathbb{P}(X_1 \le x_1, \ldots, X_d \le x_d)\).
 
 En el caso discreto, el vector \(\mathbf{X}\) posee una \emph{pmf
 conjunta}
 \(p_{\mathbf{X}}(\mathbf{x}) = \mathbb{P}(X_1 = x_1, \ldots, X_d = x_d)\)
-con \(\sum_{\mathbf{x}} p_{\mathbf{X}}(\mathbf{x}) = 1\)
-(\citeproc{ref-Blanco2012}{Blanco Castañeda et~al. 2012}, Def. 5.3); en
-el caso conjuntamente continuo, admite una \emph{pdf conjunta} no
-negativa \(f_{\mathbf{X}}(\mathbf{x})\) cuya integral sobre
-\(\mathbb{R}^d\) es \(1\). A partir de la distribución conjunta se
-recuperan las \emph{distribuciones marginales} integrando o sumando
-sobre las componentes restantes (\citeproc{ref-Blanco2012}{Blanco
-Castañeda et~al. 2012}, Teors. 5.1, 5.5--5.6); por ejemplo, para un par
-aleatorio discreto \((X_1, X_2)\):
+con \(\sum_{\mathbf{x}} p_{\mathbf{X}}(\mathbf{x}) = 1\). En el caso
+conjuntamente continuo, admite una \emph{pdf conjunta} no negativa
+\(f_{\mathbf{X}}(\mathbf{x})\) cuya integral sobre \(\mathbb{R}^d\) es
+\(1\). A partir de la distribución conjunta se recuperan las
+\emph{distribuciones marginales} integrando o sumando sobre las
+componentes restantes (\citeproc{ref-Blanco2012}{Blanco Castañeda et~al.
+2012}, Teors. 5.1, 5.5--5.6); por ejemplo, para un par aleatorio
+discreto \((X_1, X_2)\):
 
 \begin{equation}\protect\phantomsection\label{eq-cap1-marginal-discreta}{
 p_{X_1}(x_1) = \sum_{x_2} p_{X_1, X_2}(x_1, x_2), \qquad p_{X_2}(x_2) = \sum_{x_1} p_{X_1, X_2}(x_1, x_2).
@@ -725,8 +720,7 @@ p_Y(y) = \mathbb{P}\big(h(\mathbf{X}) = y\big) = \sum_{\mathbf{x} \in \mathcal{X
 
 Una clase esencial de transformaciones medibles es la \emph{cuantización
 discreta} de magnitudes continuas (como el truncamiento por escalones
-enteros o umbrales (\citeproc{ref-Blanco2012}{Blanco Castañeda et~al.
-2012}, Ej. 2.37)). Formalmente, sea
+enteros o umbrales). Formalmente, sea
 \(\mathcal{D} \subset \mathbb{Z}_{\ge 0}^d\) una retícula finita o
 numerable y sea
 \(\{C_k\}_{k \in \mathcal{D}} \subset \mathcal{B}(\mathbb{R}^d)\) una
