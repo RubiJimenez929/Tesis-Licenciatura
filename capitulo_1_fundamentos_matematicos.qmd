@@ -51,13 +51,13 @@ para toda sucesión $\{A_n\}_{n \ge 1} \subset \mathcal{F}$ de eventos mutuament
 
 Asimismo, se dice que un evento $A \in \mathcal{F}$ ocurre *casi seguramente* (abreviado c.s., o $\mathbb{P}$-c.s.) cuando $\mathbb{P}(A) = 1$, lo cual equivale a $\mathbb{P}(A^c) = 0$.
 
-**Espacios discretos, probabilidad clásica de Laplace y distribución empírica finita.** Cuando el espacio muestral $\Omega$ es discreto y se equipa con la $\sigma$-álgebra total $\mathcal{F} = \wp(\Omega)$, la medida $\mathbb{P}$ queda unívocamente determinada por los pesos atómicos $p(\omega) := \mathbb{P}(\{\omega\}) \ge 0$ sujetos a la condición de normalización $\sum_{\omega \in \Omega} p(\omega) = 1$, mediante [@Blanco2012, Notas 1.2–1.3]:
+**Espacios discretos, probabilidad clásica de Laplace y distribución empírica finita.** Cuando el espacio muestral $\Omega$ es discreto y se equipa con la $\sigma$-álgebra total $\mathcal{F} = \wp(\Omega)$, la medida $\mathbb{P}$ queda unívocamente determinada por los pesos atómicos $p(\omega) := \mathbb{P}(\{\omega\}) \ge 0$ sujetos a la condición de normalización $\sum_{\omega \in \Omega} p(\omega) = 1$, mediante:
 
 $$
 \mathbb{P}(A) = \sum_{\omega \in A} p(\omega), \qquad A \in \wp(\Omega).
 $$ {#eq-cap1-prob-discreta}
 
-Un caso particular de interés es el *espacio de probabilidad de Laplace* [@Blanco2012, Def. 1.10], definido sobre un espacio muestral finito $\Omega$ ($|\Omega| < \infty$) bajo la hipótesis estructural de equiprobabilidad, donde $p(\omega) = 1/|\Omega|$ para todo $\omega \in \Omega$, lo que implica
+Un caso particular de interés es el *espacio de probabilidad de Laplace*, definido sobre un espacio muestral finito $\Omega$ ($|\Omega| < \infty$) bajo la hipótesis estructural de equiprobabilidad, donde $p(\omega) = 1/|\Omega|$ para todo $\omega \in \Omega$, lo que implica
 
 $$
 \mathbb{P}(A) = \frac{|A|}{|\Omega|}, \qquad A \in \wp(\Omega).
@@ -65,7 +65,7 @@ $$ {#eq-cap1-laplace}
 
 Como puntualiza @Blanco2012 [Nota 1.4], la relación de cociente de cardinalidades de la @eq-cap1-laplace no constituye una definición general de probabilidad, sino una consecuencia estricta de la finitud del espacio muestral combinada con la equiprobabilidad elemental.
 
-Esta distinción fundamenta formalmente la construcción de *distribuciones empíricas discretas sobre muestras finitas*. Considérese un registro finito de $N \in \mathbb{N}$ observaciones $\{x^{(0)}, x^{(1)}, \ldots, x^{(N-1)}\}$ pertenecientes a un conjunto discreto o medible $\mathcal{X}$, donde distintas realizaciones pueden repetirse. Si se toma como espacio muestral equiprobable al conjunto de índices históricos $\Omega_{\text{hist}} = \{0, 1, \ldots, N-1\}$ dotado de la medida de Laplace $\mathbb{P}_{\text{Lap}}(\{\tau\}) = 1/N$ y se denota por $\Omega_{\text{emp}} = \{x^{(0)}, \ldots, x^{(N-1)}\} \subseteq \mathcal{X}$ al conjunto soporte de realizaciones únicas observadas, la *frecuencia relativa* de cualquier subconjunto $B \subseteq \Omega_{\text{emp}}$, $fr(B) := n(B)/N$ [@Blanco2012, Def. 1.8], donde $n(B) = \sum_{\tau=0}^{N-1} \mathbf{1}[x^{(\tau)} \in B]$ contabiliza las ocurrencias en el registro, induce una medida de probabilidad empírica $\mathbb{P}_N$ sobre $(\Omega_{\text{emp}}, \wp(\Omega_{\text{emp}}))$ caracterizada por masas atómicas
+Esta distinción fundamenta formalmente la construcción de *distribuciones empíricas discretas sobre muestras finitas*. Considérese un registro finito de $N \in \mathbb{N}$ observaciones $\{x^{(0)}, x^{(1)}, \ldots, x^{(N-1)}\}$ pertenecientes a un conjunto discreto o medible $\mathcal{X}$, donde distintas realizaciones pueden repetirse. Si se toma como espacio muestral equiprobable al conjunto de índices históricos $\Omega_{\text{hist}} = \{0, 1, \ldots, N-1\}$ dotado de la medida de Laplace $\mathbb{P}_{\text{Lap}}(\{\tau\}) = 1/N$ y se denota por $\Omega_{\text{emp}} = \{x^{(0)}, \ldots, x^{(N-1)}\} \subseteq \mathcal{X}$ al conjunto soporte de realizaciones únicas observadas, la *frecuencia relativa* de cualquier subconjunto $B \subseteq \Omega_{\text{emp}}$, $fr(B) := n(B)/N$, donde $n(B) = \sum_{\tau=0}^{N-1} \mathbf{1}[x^{(\tau)} \in B]$ contabiliza las ocurrencias en el registro, induce una medida de probabilidad empírica $\mathbb{P}_N$ sobre $(\Omega_{\text{emp}}, \wp(\Omega_{\text{emp}}))$ caracterizada por masas atómicas
 
 $$
 p_N(x) := \mathbb{P}_N(\{x\}) = \frac{n(x)}{N}, \qquad x \in \Omega_{\text{emp}},
